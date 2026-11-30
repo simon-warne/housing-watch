@@ -39,7 +39,7 @@ def test_real_config_loads():
     assert cfg.rent_max == 6000 and cfg.rent_stretch == 7000
     assert cfg.move_in_from == date(2027, 4, 1) and cfg.move_in_to == date(2027, 10, 31)
     assert cfg.last_call_hours == 5
-    assert cfg.digest_weekday == 6 and cfg.digest_time == time(18, 0)
+    assert cfg.digest_weekday == 6 and cfg.digest_time == time(17, 0)
     assert cfg.tier("Idun") == 0 and cfg.tier("Forum") == 1 and cfg.tier("Lappkärrsberget") == 5
     assert cfg.tier("Somewhere new") == 6
     assert cfg.is_stretch("Roslagstull") and not cfg.is_stretch("Strix")

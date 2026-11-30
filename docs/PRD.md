@@ -37,7 +37,7 @@ Never miss an SSSB room I can win, and build my own data on how many queue days 
 | **Winnable now** | New or changed listing that matches, and my queue days > current top (a tie is alerted as "tied", since SSSB's tie rule is unknown) | high |
 | **Last call** | About 5 h before a deadline (Simon, 2026-11-26): matches, and I'm still ahead | urgent (rings through Do Not Disturb) |
 | **Lead lost** | A listing I marked as booked: someone with more days has applied | high |
-| **Weekly digest** | Sunday: matching listings seen, and the winning-days range per area | low |
+| **Weekly digest** | Sunday 17:00 (Simon, 2026-11-30): per-source summary (seen, winnable, the winning-days range per area) and where the full list is. The full list, every listing with its link, is a Markdown file built on the Mac (M7) | low |
 | **Heartbeat** | Scraper failed, or 0 listings parsed, for 3 runs in a row | high |
 
 Each alert: area, address, rent, move-in, top days vs mine, applicants, deadline, link. No duplicates for the same listing and state.
@@ -75,6 +75,8 @@ Each ends with its acceptance tests green, a short report with evidence in `docs
 4. **Wallenstam.** Re-check after its new website launches (1 Dec 2026), then decide.
 5. **HomeQ.** Its search is POST-only: **one read-only POST search per run is allowed for HomeQ only** (Simon, 2026-11-26), after checking HomeQ's user terms. Never login, apply or any other POST.
 Out: Stena Fastigheter (Stockholm goes through BF; Simon, 2026-11-26), SKB (not joined; add if Simon joins), Rikshem (Stockholm goes through BF). Same rules as SSSB/BF: GET only (except the HomeQ search above), logged out, ≤ every 30 min, own guard and heartbeat per source, and a source's failure never stops the others.
+
+**M7: Full weekly digest on the Mac** (Simon, 2026-11-30). One Markdown file per week in `~/Documents/Personal/Housing/_claude/digests/<YYYY>-W<NN>.md` with every listing per source, links, and the rows the push only counts. Built only on the Mac (launchd, Sundays 17:20): the public `history.sqlite` from the `data` branch plus my queue days, BF date, FV points and booked ids from the macOS Keychain, so nothing private reaches the repo, logs or Actions. `uv run python -m housing_watch.digest_md --week YYYY-Www` rebuilds any week. Plan: `docs/plans/M7.md`.
 
 **Later (backlog):** a small history dashboard.
 

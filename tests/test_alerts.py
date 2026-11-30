@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from housing_watch.alerts import (
+    build_digest,
     digest_alert,
     dispatch,
     listing_alerts,
@@ -256,16 +257,18 @@ def test_removed_listing_gets_no_alerts(hist):
 
 
 # --- Weekly digest ---
+SUNDAY_17 = datetime(2026, 11, 29, 17, 0, tzinfo=STHLM)  # digest time (Simon, 2026-11-30)
 SUNDAY_18 = datetime(2026, 11, 29, 18, 0, tzinfo=STHLM)
+POINTER = "Full list: Housing/_claude/digests/2026-W48.md"
 
 
 @pytest.mark.parametrize(
     ("now", "due"),
     [
-        (SUNDAY_18 - timedelta(minutes=1), False),
-        (SUNDAY_18, True),
-        (SUNDAY_18 + timedelta(hours=23, minutes=59), True),  # late run catches up
-        (SUNDAY_18 + timedelta(hours=24, minutes=1), False),
+        (SUNDAY_17 - timedelta(minutes=1), False),
+        (SUNDAY_17, True),
+        (SUNDAY_17 + timedelta(hours=23, minutes=59), True),  # late run catches up
+        (SUNDAY_17 + timedelta(hours=24, minutes=1), False),
     ],
 )
 def test_digest_timing(hist, now, due):
@@ -287,7 +290,7 @@ def test_digest_content(hist):
     t1 = T0 + timedelta(minutes=31)
     gone = {STRIX, "5102-3503-004"}  # Strix corridor (top 132) and 1 rum & kök (top 94)
     record(hist, [x for x in fixture_listings(t1) if x.id not in gone], {}, t1)
-    a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     assert (
         a.title == "Weekly digest, week 48: 24 seen, 6 winnable"
     )  # -Strix (closed), +Pax (183 > 182)
@@ -301,7 +304,7 @@ def test_digest_shows_other_types(tmp_path):
     hist = open_db(tmp_path / "h.sqlite")
     strix = next(x for x in fixture_listings() if x.id == STRIX)
     record(hist, [replace(strix, type="Rum i dubbel")], {}, T0)
-    a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     assert "other type: Rum i dubbel" in a.body
 
 
@@ -312,22 +315,79 @@ def test_digest_lists_early_move_ins_and_counts_late_ones(tmp_path):
     early = replace(strix, move_in=date(2027, 3, 31))
     late = replace(strix, id="9999-0000-001", move_in=date(2027, 11, 1))
     record(hist, [early, late], {}, T0)
-    a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     assert "2 seen" in a.title
     assert (
         "Strix, Rum i korridor, 3,841 kr · top 132 · winnable, early move-in 2027-03-31" in a.body
     )
     assert "1 more after the move-in window" in a.body
     assert a.body.count("Strix, Rum i korridor") == 1
+    sssb = a.sections[0]
+    assert sssb.name == "SSSB" and [r.text for r in sssb.counted] == [
+        "after the move-in window: Strix, Rum i korridor, 3,841 kr · top 132 · winnable"
+    ]
 
 
-def test_digest_body_fits_ntfy(tmp_path):
+def many_rows(tmp_path, n=300):
     hist = open_db(tmp_path / "h.sqlite")
     strix = next(x for x in fixture_listings() if x.id == STRIX)
-    many = [replace(strix, id=f"9999-0000-{i:03d}") for i in range(300)]
-    record(hist, many, {}, T0)
+    record(hist, [replace(strix, id=f"9999-0000-{i:03d}") for i in range(n)], {}, T0)
+    return hist
+
+
+def test_full_digest_is_never_cut(tmp_path):
+    a = build_digest(many_rows(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
+    assert a.body.count("Strix, Rum i korridor") == 300 and "more" not in a.body
+    assert len(a.sections[0].rows) == 300
+
+
+def test_digest_push_is_summary_only(hist):
+    full = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18)
-    assert len(a.body.encode()) <= 4000 and "more" in a.body
+    assert a.title == full.title
+    lines = a.body.splitlines()
+    assert lines[0].startswith("Winning days by area: ")
+    assert lines[-1] == POINTER
+    assert not any(" · top " in line for line in lines)  # no listing lines
+
+
+def test_digest_push_stays_short(tmp_path):
+    a = digest_alert(many_rows(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
+    assert len(a.body.encode()) < 1000 and "more" not in a.body
+
+
+def test_rows_link_to_https(hist):
+    rows = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18).sections[0].rows
+    assert rows and all(r.url.startswith("https://") for r in rows)
+
+
+def test_past_week_leaves_out_later_listings(tmp_path):
+    # Week 47 ends Sunday 22 Nov 17:00: listings first seen on 26 Nov are not in it.
+    hist = open_db(tmp_path / "h.sqlite")
+    strix = next(x for x in fixture_listings() if x.id == STRIX)
+    early_t = datetime(2026, 11, 20, 12, 0, tzinfo=UTC)
+    record(hist, [replace(strix, id="9999-0000-001", seen_at=early_t)], {}, early_t)
+    record(hist, [replace(strix, id="9999-0000-001"), strix], {}, T0)
+    w47 = datetime(2026, 11, 22, 17, 0, tzinfo=STHLM)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18, moment=w47)
+    assert a.week == "2026-W47" and "1 seen" in a.title
+    assert [r.text.split(" · ")[0] for r in a.sections[0].rows] == [
+        "Strix, Rum i korridor, 3,841 kr"
+    ]
+
+
+def test_past_week_ignores_later_removals(tmp_path):
+    hist = open_db(tmp_path / "h.sqlite")
+    strix = next(x for x in fixture_listings() if x.id == STRIX)
+    early_t = datetime(2026, 11, 20, 12, 0, tzinfo=UTC)
+    record(hist, [replace(strix, seen_at=early_t)], {}, early_t)
+    record(hist, [], {}, T0)  # removed on 26 Nov, after week 47
+    w47 = datetime(2026, 11, 22, 17, 0, tzinfo=STHLM)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18, moment=w47)
+    assert a.head[0] == "Winning days by area: none closed this week"
+    assert [r.text for r in a.sections[0].rows] == [
+        "Strix, Rum i korridor, 3,841 kr · top 132 · winnable"
+    ]
 
 
 # --- Heartbeat ---

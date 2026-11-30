@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Weekly Markdown digest on the Mac (M7). Rendered by scripts/install-digest-agent.sh. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>se.housingwatch.digest</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@UV@</string>
+		<string>run</string>
+		<string>--no-dev</string>
+		<string>python</string>
+		<string>-m</string>
+		<string>housing_watch.digest_md</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>@ROOT@</string>
+	<!-- Sunday 17:20 Mac time (Stockholm): after the 17:00 digest's run has pushed the data.
+	     A run missed while the Mac slept happens once on wake. -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>0</integer>
+		<key>Hour</key>
+		<integer>17</integer>
+		<key>Minute</key>
+		<integer>20</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>@HOME@/Library/Logs/housing-watch-digest.log</string>
+	<key>StandardErrorPath</key>
+	<string>@HOME@/Library/Logs/housing-watch-digest.log</string>
+</dict>
+</plist>

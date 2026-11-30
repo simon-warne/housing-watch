@@ -267,18 +267,30 @@ def active(conn: sqlite3.Connection) -> list[tuple[Listing, datetime | None]]:
     return [(_listing(r), _dl(r)) for r in _active_rows(conn, "l.removed_at IS NULL", ())]
 
 
+def _window(since: datetime, until: datetime | None) -> tuple[str, tuple]:
+    """Listings active at or after `since`; with `until`, only those first seen by then (a past
+    week rebuilt, M7)."""
+    where = "(l.removed_at IS NULL OR l.removed_at >= ?)"
+    if until is None:
+        return where, (_ts(since),)
+    return where + " AND l.first_seen <= ?", (_ts(since), _ts(until))
+
+
+def _removed(row: sqlite3.Row, until: datetime | None) -> datetime | None:
+    """removed_at, except a removal after `until` (that week, the listing was still open)."""
+    at = datetime.fromisoformat(row["removed_at"]) if row["removed_at"] else None
+    return None if at is None or (until is not None and at > until) else at
+
+
 def seen_since(
-    conn: sqlite3.Connection, since: datetime
+    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[Listing, datetime | None, datetime | None]]:
     """Listings on SSSB at any point since `since`: (latest state, deadline, removed_at).
 
     A removed listing's latest state is its last one before removal (its winning days).
     """
-    rows = _active_rows(conn, "l.removed_at IS NULL OR l.removed_at >= ?", (_ts(since),))
-    return [
-        (_listing(r), _dl(r), datetime.fromisoformat(r["removed_at"]) if r["removed_at"] else None)
-        for r in rows
-    ]
+    rows = _active_rows(conn, *_window(since, until))
+    return [(_listing(r), _dl(r), _removed(r, until)) for r in rows]
 
 
 def _insert(conn: sqlite3.Connection, id_: str, seen: str, state: dict) -> None:
@@ -450,17 +462,10 @@ def bf_active(conn: sqlite3.Connection) -> list[tuple[BfListing, BfDetail | None
 
 
 def bf_seen_since(
-    conn: sqlite3.Connection, since: datetime
+    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[BfListing, BfDetail | None, datetime | None]]:
-    rows = _bf_rows(conn, "l.removed_at IS NULL OR l.removed_at >= ?", (_ts(since),))
-    return [
-        (
-            _bf_listing(r),
-            _bf_det(r),
-            datetime.fromisoformat(r["removed_at"]) if r["removed_at"] else None,
-        )
-        for r in rows
-    ]
+    rows = _bf_rows(conn, *_window(since, until))
+    return [(_bf_listing(r), _bf_det(r), _removed(r, until)) for r in rows]
 
 
 def bf_record(
@@ -615,17 +620,10 @@ def fv_active(conn: sqlite3.Connection) -> list[tuple[FvListing, FvDetail | None
 
 
 def fv_seen_since(
-    conn: sqlite3.Connection, since: datetime
+    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[FvListing, FvDetail | None, datetime | None]]:
-    rows = _fv_rows(conn, "l.removed_at IS NULL OR l.removed_at >= ?", (_ts(since),))
-    return [
-        (
-            _fv_listing(r),
-            _fv_det(r),
-            datetime.fromisoformat(r["removed_at"]) if r["removed_at"] else None,
-        )
-        for r in rows
-    ]
+    rows = _fv_rows(conn, *_window(since, until))
+    return [(_fv_listing(r), _fv_det(r), _removed(r, until)) for r in rows]
 
 
 def fv_record(
@@ -711,15 +709,10 @@ def _list_rows(conn: sqlite3.Connection, p: str, where: str, args: tuple) -> lis
     ).fetchall()
 
 
-def _list_seen_since(conn, p: str, since: datetime, from_row) -> list:
-    rows = _list_rows(conn, p, "l.removed_at IS NULL OR l.removed_at >= ?", (_ts(since),))
+def _list_seen_since(conn, p: str, since: datetime, from_row, until=None) -> list:
+    rows = _list_rows(conn, p, *_window(since, until))
     return [
-        (
-            from_row(r),
-            datetime.fromisoformat(r["first_seen"]),
-            datetime.fromisoformat(r["removed_at"]) if r["removed_at"] else None,
-        )
-        for r in rows
+        (from_row(r), datetime.fromisoformat(r["first_seen"]), _removed(r, until)) for r in rows
     ]
 
 
@@ -821,11 +814,11 @@ def sbs_active(conn: sqlite3.Connection) -> list[SbsListing]:
 
 
 def sbs_seen_since(
-    conn: sqlite3.Connection, since: datetime
+    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[SbsListing, datetime, datetime | None]]:
     """(listing, first_seen, removed_at) for listings active at or after `since`. first_seen
     is when this listing (re-)appeared: a re-listing starts again."""
-    return _list_seen_since(conn, "sbs", since, _sbs_listing)
+    return _list_seen_since(conn, "sbs", since, _sbs_listing, until)
 
 
 def sbs_record(
@@ -889,10 +882,10 @@ def hs_active(conn: sqlite3.Connection) -> list[HsListing]:
 
 
 def hs_seen_since(
-    conn: sqlite3.Connection, since: datetime
+    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[HsListing, datetime, datetime | None]]:
     """(listing, first_seen, removed_at) for listings active at or after `since`."""
-    return _list_seen_since(conn, "hs", since, _hs_listing)
+    return _list_seen_since(conn, "hs", since, _hs_listing, until)
 
 
 def hs_record(

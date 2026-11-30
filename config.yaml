@@ -32,7 +32,8 @@ last_call_hours: 5
 
 digest:
   weekday: sunday
-  time: "18:00"
+  # 17:00 so the Mac file (17:20) is ready for the 17:47 weekly brief (Simon, 2026-11-30).
+  time: "17:00"
 
 # Bostadsförmedlingen (M5, Simon 2026-11-26). Rent, move-in window and last call as above;
 # the stretch band (6,001 to rent.stretch) applies in tier 1 only. My BF queue start date

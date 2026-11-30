@@ -116,3 +116,24 @@ def test_fetch_fails_loudly_without_a_remote(tmp_path):
     r = fetch(work, out)
     assert r.returncode != 0
     assert not out.exists() or "init=1" not in out.read_text()
+
+
+# --- M7: launchd agent for the Markdown digest ---
+def test_digest_agent_renders(tmp_path):
+    r = sh(
+        str(ROOT / "scripts/install-digest-agent.sh"),
+        "--print",
+        cwd=tmp_path,
+        env={"UV": "/opt/made-up/uv"},
+    )
+    plist = r.stdout
+    assert "<string>se.housingwatch.digest</string>" in plist
+    assert f"<string>{ROOT}</string>" in plist
+    assert "<string>/opt/made-up/uv</string>" in plist
+    for key, value in (("Weekday", 0), ("Hour", 17), ("Minute", 20)):
+        assert f"<key>{key}</key>\n\t\t<integer>{value}</integer>" in plist
+    assert "housing_watch.digest_md" in plist
+    assert "@" not in plist  # no placeholder left
+    if shutil.which("plutil"):
+        (tmp_path / "a.plist").write_text(plist)
+        sh("plutil", "-lint", str(tmp_path / "a.plist"), cwd=tmp_path)

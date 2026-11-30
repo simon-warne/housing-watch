@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from housing_watch.alerts import digest_alert
+from housing_watch.alerts import build_digest
 from housing_watch.bf import parse_bf_list
 from housing_watch.config import load_config, load_queue_days
 from housing_watch.heimstaden import parse_hs_page
@@ -40,7 +40,7 @@ def hs_lines(d):
 
 
 def test_digest_today(tmp_path):
-    d = digest_alert(hist(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(hist(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
     assert " · HS 20 seen, 1 within rent" in d.title
     assert hs_lines(d) == [
         "Heimstaden: 20 seen, 1 within rent, 2 over budget, 17 other type (not listed)",
@@ -57,7 +57,7 @@ def test_line_order_and_tags(tmp_path):
             "6937101-2110": {"rent": 5900, "move_in": date(2027, 6, 1)},
         },
     )
-    assert hs_lines(digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18))[1:] == [
+    assert hs_lines(build_digest(conn, CFG, Q, frozenset(), SUNDAY_18))[1:] == [
         # In window first (by rent), then by agreement, then early.
         "HS Stockholm - Bandhagen, Önskehemsgatan 43, 1 rum och kök, 5,900 kr"
         " · move-in 2027-06-01 · new",
@@ -70,7 +70,7 @@ def test_line_order_and_tags(tmp_path):
 
 def test_after_the_window_is_only_counted(tmp_path):
     conn = hist(tmp_path, {TABY: {"move_in": date(2027, 11, 15)}})
-    assert hs_lines(digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)) == [
+    assert hs_lines(build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)) == [
         "Heimstaden: 20 seen, 0 within rent, 1 after the window, 2 over budget,"
         " 17 other type (not listed)"
     ]
@@ -80,7 +80,7 @@ def test_closed_and_not_new(tmp_path):
     early = datetime(2026, 11, 10, 12, 0, tzinfo=UTC)
     conn = hist(tmp_path, when=early)
     hs_record(conn, [x for x in hs0() if x.id != TABY], T0)
-    lines = hs_lines(digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18))
+    lines = hs_lines(build_digest(conn, CFG, Q, frozenset(), SUNDAY_18))
     assert lines[1] == (
         "HS Täby - Täby Kyrkby, Hagmovägen 1, 1 rum och kokvrå, 5,080 kr"
         " · move-in 2027-02-01 · closed, early move-in"
@@ -92,7 +92,7 @@ def test_removed_before_the_week_is_not_in_the_digest(tmp_path):
     conn = hist(tmp_path, when=early)
     gone = early + timedelta(days=1)
     hs_record(conn, [x for x in hs0(gone) if x.id != TABY], gone)
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)
     assert " · HS 19 seen, 0 within rent" in d.title
 
 
@@ -102,7 +102,7 @@ def test_section_order_sbs_hs_bf(tmp_path):
     sbs_record(conn, parse_sbs_page(sbs, T0).listings, T0)
     bf = (FIX / "bf" / "2026-11-26-alla-annonser.json").read_text("utf-8")
     bf_record(conn, parse_bf_list(bf, T0), {}, T0)
-    d = digest_alert(
+    d = build_digest(
         conn, CFG, Q, frozenset(), SUNDAY_18, bf_since=date(2025, 1, 1), fv_points=None
     )
     lines = d.body.splitlines()
@@ -114,5 +114,5 @@ def test_section_order_sbs_hs_bf(tmp_path):
 
 
 def test_no_hs_rows_no_section(tmp_path):
-    d = digest_alert(open_db(tmp_path / "history.sqlite"), CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(open_db(tmp_path / "history.sqlite"), CFG, Q, frozenset(), SUNDAY_18)
     assert " · HS" not in d.title and not hs_lines(d)

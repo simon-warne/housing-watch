@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-11-28 15:00 UTC. Review of the whole repo (all green live; 0 gaps over 45 min) and four fixes, merged into main 15:10 UTC (cf32cf8; branch watch run 15:03 UTC `ok: 23 listings · bf ok: 617 · fv ok: 25`): one bad SSSB detail page no longer blocks SSSB (that listing gets no winnable/last call that run); a failed ntfy send fails the run; only SSSB, BF or FV failing (or a failed send) fails the run, so SBS/Heimstaden/digest blips and bad per-source secrets stay green; the "run failed" ping is main-only; actions off Node 20. 834 tests pass. Before that: `BOOKED_IDS` → secret (pushed, main = 231e911, ci green). Reports: `docs/reports/M0.md` to `M6.md`; review evidence `docs/reports/evidence/review-2026-11-28-*.txt`.
+Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest` (pushed, not merged)**: the full weekly digest as a Markdown file on the Mac (`housing_watch.digest_md`, launchd Sundays 17:20, secrets from the Keychain), the ntfy digest body is summary-only + a pointer to the file (830 bytes for week 48, was 3,869), and the digest time is 17:00. 857 tests pass, check.sh green. Report `docs/reports/M7.md`, evidence `docs/reports/evidence/M7-*.txt`. Before that (28 Nov): review fixes merged into main (cf32cf8).
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -19,7 +19,12 @@ Updated: 2026-11-28 15:00 UTC. Review of the whole repo (all green live; 0 gaps 
 4. Check Mina sidor's number against the computed one, and when the daily +1 lands.
 5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
-7. **Next session: M6 Wallenstam**, after its relaunch on 1 Dec (re-check the site first, plan first). Then HomeQ (read its terms, then one POST search).
+7. **M7 (30 Nov): merge `md-digest` into main** once you're happy (your yes; branch ci must be green). Then your setup:
+   1. Keychain, one item per name, the value typed at the prompt: `security add-generic-password -s housing-watch -a QUEUE_DAYS -w` and the same for `QUEUE_DAYS_UNTIL`, `BF_QUEUE_SINCE`, `FV_POINTS_AT`, `BOOKED_IDS` (same values as the GitHub secrets; leave out an unset one). To change one, add `-U`.
+   2. `scripts/install-digest-agent.sh`, then `uv run python -m housing_watch.digest_md --week 2026-W48`: the file lands in `~/Documents/Personal/Housing/_claude/digests/`.
+   3. Sunday 6 Dec: the push should arrive about 17:07 with a short body, and `2026-W49.md` by 17:20 (log: `~/Library/Logs/housing-watch-digest.log`). Tick M7's acceptance. The weekly brief (17:47) can read the file.
+8. **Next session: the missing week 48 digest** (BACKLOG.md "Next" 1; the short push may already fix it).
+9. Then M6 Wallenstam, after its relaunch on 1 Dec (re-check the site first, plan first). Then HomeQ (read its terms, then one POST search).
 
 ## Open for Simon
 - Done 28 Nov: `review-fixes` merged. Check the next main runs: same log line as before, and no "run failed" ping for SBS/HS blips. A bad BF/FV secret now only sends its setup note (run stays green).
@@ -32,9 +37,9 @@ Updated: 2026-11-28 15:00 UTC. Review of the whole repo (all green live; 0 gaps 
 - Log in to Heimstaden every 180 days (account deleted otherwise) and to Förvaltaren once a year.
 - Optional: ask GitHub Support to purge cached views of the pre-redaction commits.
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
-- BF lines in the digest get cut off when about 100 BF rows are in scope (backlog: only listings with a chance, or a separate BF digest).
 
 ## Gotchas learned
+- M7: the Mac file is the only full digest; the push lists no listings. `digest_md` runs `scripts/fetch-data.sh`, i.e. a `git fetch --depth=1` of `data` in this clone (shallow only for the data branch).
 - Heimstaden: one page (~3.8 MB) holds all of Sweden. Read the embedded `window.hose_objects_data` JSON, not the cards. "Ort" in `location` is unreliable (Åkersberga shows as "Stockholm"), so scope uses `district_name`. A past `available_from_date` is shown as "Nu / enligt överenskommelse". Only district listings are parsed strictly; `labels`/`restriction` are always `[]`/"0" so far.
 - BF detail with no applicants: the "Längsta anmälda kötider" heading stays, with an empty `<ul>`. Only whitespace inside reads as none; anything else odd raises.
 - SBS: the site's `?paged=N` link 301s to `/lediga-bostader/page/N/?qt_mll_search_tags=Stockholm`; request that directly. Cards have everything (no detail pages); the id is the URL slug; move-in can be "Enligt överenskommelse". `urllib` follows redirects by default: `sbs_get` uses its own handler (list pages only, one hop).

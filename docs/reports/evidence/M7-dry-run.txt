@@ -1,0 +1,22 @@
+M7 dry run, 2026-11-30: real public history.sqlite (data branch), made-up queue days/BF date/FV points, --week 2026-W48
+39676 bytes, 274 lines, 234 linked rows
+**Weekly digest, week 48: 26 seen, 0 winnable · FV 41 seen, 0 winnable · SBS 16 seen, 0 within rent · HS 21 seen, 2 within rent · BF 130 seen, 0 winnable**
+## Summary
+## SSSB (26 listed)
+## FV (25 listed)
+### Not alerted (counted in the push)
+## SBS (0 listed)
+### Not alerted (counted in the push)
+## Heimstaden (2 listed)
+### Not alerted (counted in the push)
+## BF (130 listed)
+
+Push for the same week (17:07 run): title 155 bytes, body 830 bytes:
+Winning days by area: none closed this week
+FV: 41 seen, 0 winnable, 16 over budget (not listed)
+FV winning points: none closed this week
+SBS: 16 seen, 0 within rent, 13 over budget, 3 other type (not listed)
+Heimstaden: 21 seen, 2 within rent, 1 over budget, 18 other type (not listed)
+BF: 130 seen, 0 winnable
+BF winning dates: Ladugårdsgärdet 2017-07-06 · Norra Djurgården 2021-11-27–2026-04-03 · Stadshagen 2018-02-05–2019-06-15 · Södermalm 1998-04-28 · Vasastaden 2015-01-11–2018-11-27 · Bagarmossen 2009-05-08 · Blackeberg 2022-01-26 · Farsta 2022-12-09 · Gubbängen 2025-11-27 · Husby 2022-05-13 · Huvudsta 2025-02-01 · Kista 2021-05-16 · Skytteholm 2024-01-25 · Sköndal 2016-05-16–2020-03-19 · Tensta 2022-06-01–2025-06-10 · Ulriksdal 2018-11-18
+Full list: Housing/_claude/digests/2026-W48.md

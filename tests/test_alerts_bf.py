@@ -9,7 +9,7 @@ import pytest
 
 from housing_watch.alerts import (
     bf_listing_alerts,
-    digest_alert,
+    build_digest,
     dispatch,
     open_state,
     run_failed,
@@ -160,7 +160,7 @@ def test_digest_bf_section(tmp_path):
     hist = hist_with(tmp_path, {CORRIDOR: DET})
     later = [x for x in bf_listings(SUNDAY_18) if x.id != CORRIDOR]
     bf_record(hist, later, {}, SUNDAY_18)  # the corridor closed
-    a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18, bf_since=SINCE)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18, bf_since=SINCE)
     lines = a.body.splitlines()
     assert any(line.startswith("BF: ") and "seen" in line for line in lines)
     assert "BF winning dates: Norra Djurgården 2021-11-27" in lines
@@ -174,5 +174,5 @@ def test_digest_bf_section(tmp_path):
 
 def test_digest_without_bf_rows_is_unchanged(tmp_path):
     hist = open_db(tmp_path / "h.sqlite")
-    a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18)
+    a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     assert "BF" not in a.title and "BF" not in a.body

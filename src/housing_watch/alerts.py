@@ -19,6 +19,7 @@ from housing_watch.bf import BfListing, bf_deadline
 from housing_watch.config import Config, FvPoints, QueueDays
 from housing_watch.fv import FvListing, fv_deadline
 from housing_watch.fv import detail_url as fv_url
+from housing_watch.heimstaden import LIST_URL as HS_LIST_URL
 from housing_watch.history import (
     active,
     bf_active,
@@ -47,6 +48,7 @@ from housing_watch.rules import (
     rank_key,
     sbs_classify,
 )
+from housing_watch.sbs import BASE as SBS_BASE
 from housing_watch.sssb import STOCKHOLM, Listing
 
 GRACE = timedelta(minutes=30)  # a late GitHub run still gets the last call
@@ -263,7 +265,47 @@ def _digest_moment(cfg: Config, now: datetime) -> datetime:
     return moment
 
 
-def digest_alert(
+@dataclass(frozen=True)
+class DigestRow:
+    text: str
+    url: str
+
+
+@dataclass(frozen=True)
+class Section:
+    """One source in the weekly digest: summary lines, the listed rows, the rows the push only
+    counts (over budget, after the window, other type), and the push title's suffix (M7)."""
+
+    name: str
+    head: tuple[str, ...]
+    rows: tuple[DigestRow, ...]
+    counted: tuple[DigestRow, ...]
+    title: str
+
+
+@dataclass(frozen=True)
+class Digest:
+    week: str  # "2026-W48"
+    moment: datetime  # the digest time that ends the week (Stockholm)
+    since: datetime  # 7 days before
+    title: str
+    sections: tuple[Section, ...]  # SSSB first; other sources only with rows
+
+    @property
+    def head(self) -> list[str]:
+        return [line for s in self.sections for line in s.head]
+
+    @property
+    def body(self) -> str:
+        """Every summary line, then every listed row: the full digest as text, never cut."""
+        return "\n".join(self.head + [r.text for s in self.sections for r in s.rows])
+
+
+AFTER_WINDOW = "after the move-in window"
+DIGEST_DIR = "Housing/_claude/digests"  # on the Mac (M7, Simon 2026-11-30)
+
+
+def build_digest(
     hist: sqlite3.Connection,
     cfg: Config,
     queue: QueueDays,
@@ -271,17 +313,18 @@ def digest_alert(
     now: datetime,
     bf_since: date | None = None,
     fv_points: FvPoints | None = None,
-) -> Alert | None:
-    """The weekly digest, due from the digest time until 24 h later (catch-up for late runs).
-
-    BF listings in scope of a watched type get their own summary lines and listing lines
-    (after SSSB's); without any, the digest is SSSB only."""
-    moment = _digest_moment(cfg, now)
-    if now.astimezone(UTC) - moment.astimezone(UTC) > DIGEST_CATCH_UP:
-        return None
+    moment: datetime | None = None,
+) -> Digest:
+    """The whole weekly digest for the week ending at `moment` (default: the latest digest
+    time at or before now). An earlier week only has listings first seen by its end, and
+    removals after it don't count; listings show their latest known state (M7)."""
+    latest = _digest_moment(cfg, now)
+    moment = moment or latest
+    until = None if moment == latest else moment
+    at = until or now
     since = datetime.combine(moment.date() - timedelta(days=7), cfg.digest_time, STOCKHOLM)
-    mine = _mine(queue, now)
-    rows = [(classify(x, cfg, mine), removed) for x, _, removed in seen_since(hist, since)]
+    mine = _mine(queue, at)
+    rows = [(classify(x, cfg, mine), removed) for x, _, removed in seen_since(hist, since, until)]
 
     winning: dict[str, list[int]] = defaultdict(list)
     for v, removed in rows:
@@ -301,37 +344,68 @@ def digest_alert(
         (p for p in rows if p[0].listing.move_in <= cfg.move_in_to),
         key=lambda p: (not p[0].in_window, rank_key(p[0])),
     )
-    late = len(rows) - len(shown)
+    late = sorted((p for p in rows if p not in shown), key=lambda p: rank_key(p[0]))
 
-    lines = ["Winning days by area: " + (" · ".join(ranges) or "none closed this week")]
+    head = ["Winning days by area: " + (" · ".join(ranges) or "none closed this week")]
     if late:
-        lines.append(f"{late} more after the move-in window")
-    rest = [_digest_line(v, removed, booked, cfg) for v, removed in shown]
-    fv_head, fv_lines, fv_title = _fv_digest(hist, cfg, _fv_mine(fv_points, now), since)
-    sbs_head, sbs_lines, sbs_title = _sbs_digest(hist, cfg, since)
-    hs_head, hs_lines, hs_title = _hs_digest(hist, cfg, since)
-    bf_head, bf_lines, bf_title = _bf_digest(hist, cfg, bf_since, since)
-    lines += fv_head + sbs_head + hs_head + bf_head
-    rest += fv_lines + sbs_lines + hs_lines + bf_lines
-    while rest:
-        line = rest.pop(0)
-        more = f"+{len(rest) + 1} more"
-        if len("\n".join([*lines, line, more]).encode()) > NTFY_BODY_MAX:
-            lines.append(more)
-            break
-        lines.append(line)
+        head.append(f"{len(late)} more after the move-in window")
+
+    def row(v: Verdict, removed, prefix=""):
+        return DigestRow(
+            prefix + _digest_line(v, removed, booked, cfg), _link(v.listing.detail_url)
+        )
+
+    sssb = Section(
+        "SSSB",
+        tuple(head),
+        tuple(row(v, r) for v, r in shown),
+        tuple(row(v, r, f"{AFTER_WINDOW}: ") for v, r in late),
+        "",
+    )
+    others = [
+        _fv_digest(hist, cfg, _fv_mine(fv_points, at), since, until),
+        _sbs_digest(hist, cfg, since, until),
+        _hs_digest(hist, cfg, since, until),
+        _bf_digest(hist, cfg, bf_since, since, until),
+    ]
+    sections = (sssb, *(s for s in others if s is not None))
     week = moment.isocalendar()
+    return Digest(
+        week=f"{week.year}-W{week.week:02d}",
+        moment=moment,
+        since=since,
+        title=f"Weekly digest, week {week.week}: {len(rows)} seen, {open_ahead} winnable"
+        + "".join(s.title for s in sections),
+        sections=sections,
+    )
+
+
+def digest_alert(
+    hist: sqlite3.Connection,
+    cfg: Config,
+    queue: QueueDays,
+    booked: frozenset[str],
+    now: datetime,
+    bf_since: date | None = None,
+    fv_points: FvPoints | None = None,
+) -> Alert | None:
+    """The weekly digest push, due from the digest time until 24 h later (catch-up for late
+    runs). Summary lines only, then where the full list is: the Mac builds that file (M7)."""
+    moment = _digest_moment(cfg, now)
+    if now.astimezone(UTC) - moment.astimezone(UTC) > DIGEST_CATCH_UP:
+        return None
+    d = build_digest(hist, cfg, queue, booked, now, bf_since, fv_points)
+    pointer = f"Full list: {DIGEST_DIR}/{d.week}.md"
+    lines = d.head
+    while lines and len("\n".join([*lines, pointer]).encode()) > NTFY_BODY_MAX:  # safety net
+        lines = lines[:-1]
     return Alert(
         kind="digest",
         listing_id=None,
-        state_key=f"{week.year}-W{week.week:02d}",
+        state_key=d.week,
         priority="low",
-        title=f"Weekly digest, week {week.week}: {len(rows)} seen, {open_ahead} winnable"
-        + fv_title
-        + sbs_title
-        + hs_title
-        + bf_title,
-        body="\n".join(lines),
+        title=d.title,
+        body="\n".join([*lines, pointer]),
         url=None,
     )
 
@@ -475,16 +549,20 @@ def bf_listing_alerts(
 
 
 def _bf_digest(
-    hist: sqlite3.Connection, cfg: Config, since: date | None, week_start: datetime
-) -> tuple[list[str], list[str], str]:
-    """(summary lines, listing lines, title suffix) for the digest; empty without BF rows."""
+    hist: sqlite3.Connection,
+    cfg: Config,
+    since: date | None,
+    week_start: datetime,
+    until: datetime | None = None,
+) -> Section | None:
+    """The BF section; None without BF rows in scope of a watched type."""
     rows = [
         (v, removed)
-        for x, d, removed in bf_seen_since(hist, week_start)
+        for x, d, removed in bf_seen_since(hist, week_start, until)
         if (v := bf_classify(x, d, cfg, since)).tier is not None and v.category != "other"
     ]
     if not rows:
-        return [], [], ""
+        return None
     winning: dict[tuple[int, str], list[date]] = defaultdict(list)
     for v, removed in rows:
         if removed and v.category == "alert" and v.detail and v.detail.top_dates:
@@ -499,14 +577,23 @@ def _bf_digest(
         (p for p in rows if p[0].detail is None or p[0].detail.move_in <= cfg.move_in_to),
         key=lambda p: (not p[0].in_window, bf_rank_key(p[0])),
     )
-    late = len(rows) - len(shown)
-    head = [
+    late = sorted((p for p in rows if p not in shown), key=lambda p: bf_rank_key(p[0]))
+    head = (
         f"BF: {len(rows)} seen, {open_chance} winnable"
-        + (f", {late} after the window" if late else "")
-    ]
-    head.append("BF winning dates: " + (" · ".join(ranges) or "none closed this week"))
-    lines = [_bf_digest_line(v, removed, cfg) for v, removed in shown]
-    return head, lines, f" · BF {len(rows)} seen, {open_chance} winnable"
+        + (f", {len(late)} after the window" if late else ""),
+        "BF winning dates: " + (" · ".join(ranges) or "none closed this week"),
+    )
+
+    def row(v: BfVerdict, removed, prefix=""):
+        return DigestRow(prefix + _bf_digest_line(v, removed, cfg), BF_BASE + v.listing.url)
+
+    return Section(
+        "BF",
+        head,
+        tuple(row(v, r) for v, r in shown),
+        tuple(row(v, r, f"{AFTER_WINDOW}: ") for v, r in late),
+        f" · BF {len(rows)} seen, {open_chance} winnable",
+    )
 
 
 def _bf_digest_line(v: BfVerdict, removed: datetime | None, cfg: Config) -> str:
@@ -655,14 +742,19 @@ def fv_listing_alerts(
 
 
 def _fv_digest(
-    hist: sqlite3.Connection, cfg: Config, mine: int | None, week_start: datetime
-) -> tuple[list[str], list[str], str]:
-    """(summary lines, listing lines, title suffix) for the digest; empty without FV rows."""
+    hist: sqlite3.Connection,
+    cfg: Config,
+    mine: int | None,
+    week_start: datetime,
+    until: datetime | None = None,
+) -> Section | None:
+    """The FV section; None without FV rows."""
     rows = [
-        (fv_classify(x, d, cfg, mine), removed) for x, d, removed in fv_seen_since(hist, week_start)
+        (fv_classify(x, d, cfg, mine), removed)
+        for x, d, removed in fv_seen_since(hist, week_start, until)
     ]
     if not rows:
-        return [], [], ""
+        return None
     winning: dict[str, list[int]] = defaultdict(list)
     for v, removed in rows:
         if removed and v.category == "alert" and v.detail and v.detail.top_points is not None:
@@ -680,15 +772,28 @@ def _fv_digest(
         (p for p in listed if p[0].detail is None or p[0].detail.move_in <= cfg.move_in_to),
         key=lambda p: (not p[0].in_window, p[0].category != "alert", fv_rank_key(p[0])),
     )
-    late = len(listed) - len(shown)
-    head = [
+    late = [p for p in listed if p not in shown]
+    head = (
         f"FV: {len(rows)} seen, {open_chance} winnable"
-        + (f", {late} after the window" if late else "")
+        + (f", {len(late)} after the window" if late else "")
         + (f", {len(over)} over budget (not listed)" if over else ""),
         "FV winning points: " + (" · ".join(ranges) or "none closed this week"),
-    ]
-    lines = [_fv_digest_line(v, removed, cfg) for v, removed in shown]
-    return head, lines, f" · FV {len(rows)} seen, {open_chance} winnable"
+    )
+
+    def row(v: FvVerdict, removed, prefix=""):
+        return DigestRow(prefix + _fv_digest_line(v, removed, cfg), fv_url(v.listing))
+
+    counted = [(p, "over budget") for p in over] + [(p, AFTER_WINDOW) for p in late]
+    return Section(
+        "FV",
+        head,
+        tuple(row(v, r) for v, r in shown),
+        tuple(
+            row(v, r, f"{why}: ")
+            for (v, r), why in sorted(counted, key=lambda c: fv_rank_key(c[0][0]))
+        ),
+        f" · FV {len(rows)} seen, {open_chance} winnable",
+    )
 
 
 def _fv_digest_line(v: FvVerdict, removed: datetime | None, cfg: Config) -> str:
@@ -712,33 +817,46 @@ _LIST_ORDER = {"in": 0, "agreement": 1, "early": 2}
 
 
 def _list_digest(
-    rows: list, week_start: datetime, head_name: str, title_name: str, line
-) -> tuple[list[str], list[str], str]:
-    """(summary lines, listing lines, title suffix) from (verdict, first_seen, removed_at)
-    rows; empty without rows. Only watched rooms within rent and not after the window get a
-    line; the rest are counted."""
+    rows: list, week_start: datetime, name: str, title_name: str, line, url
+) -> Section | None:
+    """A list-only source's section from (verdict, first_seen, removed_at) rows; None without
+    rows. Only watched rooms within rent and not after the window are listed in the push; the
+    rest are counted there (and listed in the Mac file, M7)."""
     if not rows:
-        return [], [], ""
-    other = sum(1 for v, _, _ in rows if not v.watched)
-    over = sum(1 for v, _, _ in rows if v.watched and v.over_budget)
+        return None
+    other = [r for r in rows if not r[0].watched]
+    over = [r for r in rows if r[0].watched and r[0].over_budget]
     fit = [r for r in rows if r[0].watched and not r[0].over_budget]
-    late = sum(1 for v, _, _ in fit if v.window == "late")
-    shown = sorted(
-        (r for r in fit if r[0].window != "late"),
-        key=lambda r: (_LIST_ORDER[r[0].window], r[0].listing.rent, r[0].listing.id),
-    )
+    late = [r for r in fit if r[0].window == "late"]
+
+    def order(r):
+        return (_LIST_ORDER.get(r[0].window, 3), r[0].listing.rent, r[0].listing.id)
+
+    shown = sorted((r for r in fit if r[0].window != "late"), key=order)
     counted = [
-        f"{late} after the window" if late else "",
-        f"{over} over budget" if over else "",
-        f"{other} other type" if other else "",
+        f"{len(late)} after the window" if late else "",
+        f"{len(over)} over budget" if over else "",
+        f"{len(other)} other type" if other else "",
     ]
     counted = [c for c in counted if c]
-    head = [
-        f"{head_name}: {len(rows)} seen, {len(shown)} within rent"
-        + (", " + ", ".join(counted) + " (not listed)" if counted else "")
-    ]
-    lines = [line(v, first >= week_start, removed) for v, first, removed in shown]
-    return head, lines, f" · {title_name} {len(rows)} seen, {len(shown)} within rent"
+    head = (
+        f"{name}: {len(rows)} seen, {len(shown)} within rent"
+        + (", " + ", ".join(counted) + " (not listed)" if counted else ""),
+    )
+
+    def row(r, prefix=""):
+        v, first, removed = r
+        return DigestRow(prefix + line(v, first >= week_start, removed), url(v.listing))
+
+    why = [(r, AFTER_WINDOW) for r in late] + [(r, "over budget") for r in over]
+    why += [(r, "other type") for r in other]
+    return Section(
+        name,
+        head,
+        tuple(row(r) for r in shown),
+        tuple(row(r, f"{w}: ") for r, w in sorted(why, key=lambda c: order(c[0]))),
+        f" · {title_name} {len(rows)} seen, {len(shown)} within rent",
+    )
 
 
 def _list_tags(v, new: bool, removed: datetime | None, extra: Iterable[str]) -> str:
@@ -753,10 +871,17 @@ def _list_tags(v, new: bool, removed: datetime | None, extra: Iterable[str]) -> 
 
 
 def _sbs_digest(
-    hist: sqlite3.Connection, cfg: Config, week_start: datetime
-) -> tuple[list[str], list[str], str]:
-    rows = [(sbs_classify(x, cfg), f, r) for x, f, r in sbs_seen_since(hist, week_start)]
-    return _list_digest(rows, week_start, "SBS", "SBS", _sbs_digest_line)
+    hist: sqlite3.Connection, cfg: Config, week_start: datetime, until: datetime | None = None
+) -> Section | None:
+    rows = [(sbs_classify(x, cfg), f, r) for x, f, r in sbs_seen_since(hist, week_start, until)]
+    return _list_digest(
+        rows,
+        week_start,
+        "SBS",
+        "SBS",
+        _sbs_digest_line,
+        lambda x: f"{SBS_BASE}/lediga-bostader/{x.id}/",
+    )
 
 
 def _sbs_digest_line(v, new: bool, removed: datetime | None) -> str:
@@ -769,10 +894,13 @@ def _sbs_digest_line(v, new: bool, removed: datetime | None) -> str:
 
 
 def _hs_digest(
-    hist: sqlite3.Connection, cfg: Config, week_start: datetime
-) -> tuple[list[str], list[str], str]:
-    rows = [(hs_classify(x, cfg), f, r) for x, f, r in hs_seen_since(hist, week_start)]
-    return _list_digest(rows, week_start, "Heimstaden", "HS", _hs_digest_line)
+    hist: sqlite3.Connection, cfg: Config, week_start: datetime, until: datetime | None = None
+) -> Section | None:
+    """Heimstaden keeps no per-listing link: rows link to the list page."""
+    rows = [(hs_classify(x, cfg), f, r) for x, f, r in hs_seen_since(hist, week_start, until)]
+    return _list_digest(
+        rows, week_start, "Heimstaden", "HS", _hs_digest_line, lambda _: HS_LIST_URL
+    )
 
 
 def _hs_digest_line(v, new: bool, removed: datetime | None) -> str:

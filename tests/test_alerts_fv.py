@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from housing_watch.alerts import (
-    digest_alert,
+    build_digest,
     dispatch,
     fv_alerted,
     fv_listing_alerts,
@@ -156,7 +156,7 @@ def test_fv_heartbeat_is_separate(tmp_path):
 
 def test_digest_fv_section(tmp_path):
     conn = hist_with(tmp_path, {DUVBO: DET, RISSNE: replace(DET, move_in=date(2027, 2, 1))})
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18, fv_points=PTS)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18, fv_points=PTS)
     lines = d.body.splitlines()
     assert "FV 17 seen, 1 winnable" in d.title
     assert "FV: 17 seen, 1 winnable, 10 over budget (not listed)" in lines
@@ -173,7 +173,7 @@ def test_digest_fv_section(tmp_path):
 
 def test_digest_without_fv_rows_has_no_fv_section(tmp_path):
     conn = open_db(tmp_path / "history.sqlite")
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18, fv_points=PTS)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18, fv_points=PTS)
     assert "FV" not in d.title and not any(x.startswith("FV") for x in d.body.splitlines())
 
 

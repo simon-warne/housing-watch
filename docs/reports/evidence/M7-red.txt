@@ -1,0 +1,40 @@
+E   ImportError: cannot import name 'build_digest' from 'housing_watch.alerts' (/Users/simonwarne/Developer/housing-watch/src/housing_watch/alerts.py)
+___________________ ERROR collecting tests/test_alerts_hs.py ___________________
+ImportError while importing test module '/Users/simonwarne/Developer/housing-watch/tests/test_alerts_hs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_alerts_hs.py:9: in <module>
+    from housing_watch.alerts import build_digest
+E   ImportError: cannot import name 'build_digest' from 'housing_watch.alerts' (/Users/simonwarne/Developer/housing-watch/src/housing_watch/alerts.py)
+__________________ ERROR collecting tests/test_alerts_sbs.py ___________________
+ImportError while importing test module '/Users/simonwarne/Developer/housing-watch/tests/test_alerts_sbs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_alerts_sbs.py:8: in <module>
+    from housing_watch.alerts import build_digest
+E   ImportError: cannot import name 'build_digest' from 'housing_watch.alerts' (/Users/simonwarne/Developer/housing-watch/src/housing_watch/alerts.py)
+___________________ ERROR collecting tests/test_digest_md.py ___________________
+ImportError while importing test module '/Users/simonwarne/Developer/housing-watch/tests/test_digest_md.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_digest_md.py:12: in <module>
+    from housing_watch import digest_md
+E   ImportError: cannot import name 'digest_md' from 'housing_watch' (/Users/simonwarne/Developer/housing-watch/src/housing_watch/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_alerts.py
+ERROR tests/test_alerts_bf.py
+ERROR tests/test_alerts_fv.py
+ERROR tests/test_alerts_hs.py
+ERROR tests/test_alerts_sbs.py
+ERROR tests/test_digest_md.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+6 errors in 0.49s

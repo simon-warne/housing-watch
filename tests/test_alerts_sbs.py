@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from housing_watch.alerts import digest_alert
+from housing_watch.alerts import build_digest
 from housing_watch.config import load_config, load_queue_days
 from housing_watch.fv import parse_fv_list
 from housing_watch.history import fv_record, open_db, sbs_record
@@ -42,7 +42,7 @@ def sbs_lines(d):
 
 
 def test_digest_today_counts_everything_lists_nothing(tmp_path):
-    d = digest_alert(hist(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(hist(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
     assert "SBS 16 seen, 0 within rent" in d.title
     assert sbs_lines(d) == [
         "SBS: 16 seen, 0 within rent, 13 over budget, 3 other type (not listed)"
@@ -51,7 +51,7 @@ def test_digest_today_counts_everything_lists_nothing(tmp_path):
 
 def test_in_rent_listing_gets_a_line(tmp_path):
     conn = hist(tmp_path, {NEK: {"rent": 5900, "move_in": date(2027, 5, 1)}})
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)
     assert "SBS 16 seen, 1 within rent" in d.title
     assert "SBS: 16 seen, 1 within rent, 12 over budget, 3 other type (not listed)" in d.body
     assert "SBS Nekvägen 23 lgh 1403, 1 rum, 5,900 kr · move-in 2027-05-01 · new" in sbs_lines(d)
@@ -67,7 +67,7 @@ def test_line_tags(tmp_path):
             CORR: {"rent": 5300, "move_in": date(2027, 4, 1)},
         },
     )
-    lines = sbs_lines(digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18))
+    lines = sbs_lines(build_digest(conn, CFG, Q, frozenset(), SUNDAY_18))
     assert lines[1:] == [
         # In window first (by rent), then by agreement, then early.
         "SBS Nekvägen 3 lgh 1103, 1 rum, 5,100 kr · move-in 2027-06-01 · new, short-term, Kampanj",
@@ -79,7 +79,7 @@ def test_line_tags(tmp_path):
 
 def test_after_the_window_is_only_counted(tmp_path):
     conn = hist(tmp_path, {NEK: {"rent": 5900, "move_in": date(2027, 11, 15)}})
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)
     assert sbs_lines(d) == [
         "SBS: 16 seen, 0 within rent, 1 after the window, 12 over budget, 3 other type (not listed)"
     ]
@@ -91,7 +91,7 @@ def test_closed_and_not_new(tmp_path):
     conn = hist(tmp_path, {NEK: {"rent": 5900, "move_in": date(2027, 5, 1)}}, when=early)
     rest = [replace(x, seen_at=T0) for x in sbs0() if x.id != NEK]
     sbs_record(conn, rest, T0)
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)
     assert "SBS Nekvägen 23 lgh 1403, 1 rum, 5,900 kr · move-in 2027-05-01 · closed" in sbs_lines(d)
 
 
@@ -100,7 +100,7 @@ def test_removed_before_the_week_is_not_in_the_digest(tmp_path):
     conn = hist(tmp_path, when=early)
     gone = early + timedelta(days=1)
     sbs_record(conn, [replace(x, seen_at=gone) for x in sbs0() if x.id != NEK], gone)
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)
     assert "SBS 15 seen, 0 within rent" in d.title
 
 
@@ -108,7 +108,7 @@ def test_section_order_sssb_fv_sbs(tmp_path):
     conn = hist(tmp_path)
     body = (FIX / "forvaltaren" / "2026-11-26-objects-lagenhet.json").read_text("utf-8")
     fv_record(conn, parse_fv_list(body, T0), {}, T0)
-    d = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18)
     lines = d.body.splitlines()
     fv_at = next(i for i, x in enumerate(lines) if x.startswith("FV winning points"))
     sbs_at = lines.index(sbs_lines(d)[0])
@@ -117,5 +117,5 @@ def test_section_order_sssb_fv_sbs(tmp_path):
 
 
 def test_no_sbs_rows_no_section(tmp_path):
-    d = digest_alert(open_db(tmp_path / "history.sqlite"), CFG, Q, frozenset(), SUNDAY_18)
+    d = build_digest(open_db(tmp_path / "history.sqlite"), CFG, Q, frozenset(), SUNDAY_18)
     assert "SBS" not in d.title and not sbs_lines(d)
