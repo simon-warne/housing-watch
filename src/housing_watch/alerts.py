@@ -53,7 +53,7 @@ from housing_watch.sssb import STOCKHOLM, Listing
 
 GRACE = timedelta(minutes=30)  # a late GitHub run still gets the last call
 DIGEST_CATCH_UP = timedelta(hours=24)
-NTFY_BODY_MAX = 3900  # ntfy's message limit is 4096 bytes
+NTFY_BODY_MAX = 1500  # under ntfy.PUSH_MAX with the title: the iPhone drops big pushes
 ORDER = {
     "last_call": 0,
     "lead_lost": 1,

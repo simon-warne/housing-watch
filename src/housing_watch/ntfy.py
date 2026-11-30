@@ -14,6 +14,9 @@ from housing_watch.alerts import Alert
 NTFY_URL = "https://ntfy.sh/"
 PRIORITY = {"urgent": 5, "high": 4, "low": 2}  # 5 rings through Do Not Disturb
 TIMEOUT_S = 20
+# Whole JSON request, bytes. The iPhone app dropped a 4.2 KB request entirely (not even in the
+# topic; ntfy.sh had stored it) while a 1 KB one arrived (week 48 bug, tested 2026-11-30).
+PUSH_MAX = 2000
 
 Post = Callable[[str, bytes, dict[str, str]], object]
 
@@ -26,6 +29,10 @@ def http_post(url: str, data: bytes, headers: dict[str, str]) -> None:
     req = urllib.request.Request(url, data=data, headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
         resp.read()
+
+
+def _encode(msg: dict) -> bytes:
+    return json.dumps(msg, ensure_ascii=False).encode("utf-8")
 
 
 def make_send(topic: str, post: Post = http_post) -> Callable[[Alert], None]:
@@ -45,7 +52,12 @@ def make_send(topic: str, post: Post = http_post) -> Callable[[Alert], None]:
         }
         if a.url:
             msg["click"] = a.url
-        data = json.dumps(msg, ensure_ascii=False).encode("utf-8")
+        data = _encode(msg)
+        # Cut rather than lose it silently; stop at an empty body (the title is ours).
+        while len(data) > PUSH_MAX and msg["message"] not in ("", "…"):
+            over = len(data) - PUSH_MAX
+            msg["message"] = msg["message"].rstrip("…")[: -max(over, 1) - 1] + "…"
+            data = _encode(msg)
         try:
             post(NTFY_URL, data, {"Content-Type": "application/json"})
         except urllib.error.HTTPError as e:

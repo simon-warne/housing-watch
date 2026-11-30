@@ -71,3 +71,33 @@ def test_errors_never_carry_the_topic(exc):
         make_send(TOPIC, post=post)(alert())
     assert TOPIC not in str(e.value)
     assert e.value.__cause__ is None and e.value.__suppress_context__
+
+
+def test_a_long_push_is_cut_to_fit_an_iphone():
+    """Week 48 bug (Simon, 2026-11-30): the iPhone app dropped a 3.9 KB message entirely
+    (not even in the topic) while an 830-byte one arrived. Every push stays under PUSH_MAX."""
+    from dataclasses import replace
+
+    from housing_watch.ntfy import PUSH_MAX
+
+    calls = []
+    long = replace(alert(), body="Testgatan 12 · Körsbärsvägen\n" * 200)
+    make_send(TOPIC, post=lambda u, d, h: calls.append(d))(long)
+    msg = json.loads(calls[0])
+    assert len(calls[0]) <= PUSH_MAX <= 2000
+    assert msg["message"].endswith("…") and msg["title"] == long.title
+    assert msg["message"].startswith("Testgatan 12 · Körsbärsvägen\n")
+
+
+def test_a_short_push_is_sent_as_is():
+    calls = []
+    make_send(TOPIC, post=lambda u, d, h: calls.append(d))(alert())
+    assert json.loads(calls[0])["message"] == "Kungshamra · Körsbärsvägen"
+
+
+def test_a_huge_title_still_sends():
+    from dataclasses import replace
+
+    calls = []
+    make_send(TOPIC, post=lambda u, d, h: calls.append(d))(replace(alert(), title="x" * 3000))
+    assert json.loads(calls[0])["message"] == "…"  # body cut to nothing; title is ours

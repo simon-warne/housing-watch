@@ -2,7 +2,7 @@
 Ideas for later. Nothing here is in scope until Simon says "now" (then it moves to the PRD and DECISIONS.md).
 
 ## Next (Simon, 2026-11-30: before Wallenstam; the Markdown digest is done as M7)
-1. **Bug: the week 48 digest never reached the phone.** Sunday 29 Nov: nothing in the ntfy app, not even inside the topic. Checked 30 Nov: rebuilding it from the public `history.sqlite` (made-up queue days, FV points and booked ids) works for 17:07, 19:37 and 11:07 UTC (title "Weekly digest, week 48: 26 seen, 0 winnable · FV 41 seen … · BF 130 seen, 0 winnable", body 3,869 bytes); every watch run from 17:07 UTC 29 Nov on is green, so ntfy answered 2xx (a failed send fails the run) and the digest didn't keep failing (3 failures would have sent a "failed runs" note). Unverified guess: the ~4 KB JSON (body near the limit plus a ~170-char title) is too big for ntfy's phone push (FCM/APNs ~4 KB), so ntfy.sh sends only a poll request and the app must fetch the message within ntfy.sh's 12 h cache; if it doesn't, it's gone. To do: read the 17:07 UTC run's log line (run 46287787574, needs a GitHub login: `digest failed` or not), check the `alerts` table in `state.db` for kind `digest`, `2026-W48`, and test-send a ~3.9 KB low-priority message to a throwaway topic. Fix follows from what that shows. Since M7 (branch `md-digest`) the push body is summary-only (a few hundred bytes), which removes the size suspect once merged.
+1. Done 2026-11-30: week 48 digest bug. Cause: the iPhone ntfy app drops ~4 KB pushes (DECISIONS.md, branch `digest-sent-log`).
 
 ## Later
 - Small history dashboard (winning queue days per area and month).

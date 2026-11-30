@@ -354,6 +354,7 @@ def test_digest_push_is_summary_only(hist):
 def test_digest_push_stays_short(tmp_path):
     a = digest_alert(many_rows(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
     assert len(a.body.encode()) < 1000 and "more" not in a.body
+    assert len((a.title + a.body).encode()) < 1500  # well under ntfy.PUSH_MAX (week 48 bug)
 
 
 def test_rows_link_to_https(hist):
