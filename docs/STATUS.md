@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest` (pushed, ci green, not merged)**: the full weekly digest as a Markdown file on the Mac (`housing_watch.digest_md`, launchd Sundays 17:20, secrets from the Keychain), the ntfy digest body is summary-only + a pointer to the file (830 bytes for week 48, was 3,869), and the digest time is 17:00. 857 tests pass, check.sh green. Report `docs/reports/M7.md`, evidence `docs/reports/evidence/M7-*.txt`. Before that (28 Nov): review fixes merged into main (cf32cf8).
+Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest`, merged into main 30 Nov (3c2be84)**: the full weekly digest as a Markdown file on the Mac (`housing_watch.digest_md`, launchd Sundays 17:20, secrets from the Keychain), the ntfy digest body is summary-only + a pointer to the file (830 bytes for week 48, was 3,869), and the digest time is 17:00. 857 tests pass, check.sh green. Report `docs/reports/M7.md`, evidence `docs/reports/evidence/M7-*.txt`. Before that (28 Nov): review fixes merged into main (cf32cf8).
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -19,10 +19,7 @@ Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest` (pushed, ci gree
 4. Check Mina sidor's number against the computed one, and when the daily +1 lands.
 5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
-7. **M7 (30 Nov): merge `md-digest` into main** once you're happy (your yes; branch ci must be green). Then your setup:
-   1. Keychain, one item per name, the value typed at the prompt: `security add-generic-password -s housing-watch -a QUEUE_DAYS -w` and the same for `QUEUE_DAYS_UNTIL`, `BF_QUEUE_SINCE`, `FV_POINTS_AT`, `BOOKED_IDS` (same values as the GitHub secrets; leave out an unset one). To change one, add `-U`.
-   2. `scripts/install-digest-agent.sh`, then `uv run python -m housing_watch.digest_md --week 2026-W48`: the file lands in `~/Documents/Personal/Housing/_claude/digests/`.
-   3. Sunday 6 Dec: the push should arrive about 17:07 with a short body, and `2026-W49.md` by 17:20 (log: `~/Library/Logs/housing-watch-digest.log`). Tick M7's acceptance. The weekly brief (17:47) can read the file.
+7. M7 done 30 Nov: merged (3c2be84, ci green); Keychain set (4 items, no `BOOKED_IDS` until something is booked: add it then, and to GitHub); agent installed and run once by hand (exit 0, `2026-W48.md` real, 234 rows). **Sunday 6 Dec:** short push ~17:07, `2026-W49.md` by 17:20 (log `~/Library/Logs/housing-watch-digest.log`), then tick M7 acceptance. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
 8. **Next session: the missing week 48 digest** (BACKLOG.md "Next" 1; the short push may already fix it).
 9. Then M6 Wallenstam, after its relaunch on 1 Dec (re-check the site first, plan first). Then HomeQ (read its terms, then one POST search).
 
