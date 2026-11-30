@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest` (pushed, not merged)**: the full weekly digest as a Markdown file on the Mac (`housing_watch.digest_md`, launchd Sundays 17:20, secrets from the Keychain), the ntfy digest body is summary-only + a pointer to the file (830 bytes for week 48, was 3,869), and the digest time is 17:00. 857 tests pass, check.sh green. Report `docs/reports/M7.md`, evidence `docs/reports/evidence/M7-*.txt`. Before that (28 Nov): review fixes merged into main (cf32cf8).
+Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest` (pushed, ci green, not merged)**: the full weekly digest as a Markdown file on the Mac (`housing_watch.digest_md`, launchd Sundays 17:20, secrets from the Keychain), the ntfy digest body is summary-only + a pointer to the file (830 bytes for week 48, was 3,869), and the digest time is 17:00. 857 tests pass, check.sh green. Report `docs/reports/M7.md`, evidence `docs/reports/evidence/M7-*.txt`. Before that (28 Nov): review fixes merged into main (cf32cf8).
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
