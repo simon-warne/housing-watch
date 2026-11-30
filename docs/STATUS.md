@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-11-30 15:00 UTC. **Week 48 digest bug solved on branch `digest-sent-log`, merged into main 30 Nov**: ntfy.sh accepted the digest (2xx at 17:07 UTC 29 Nov), but the iPhone ntfy app drops ~4 KB pushes entirely, not even listed in the topic (throwaway-topic test: 4.2 KB ×2 lost, 1 KB arrived). M7's summary-only push already fixed the digest; the branch adds a 2,000-byte cap on every push (long body cut with "…") and ` · digest sent` in the run's log line. 862 tests, check.sh green. Before that: M7 merged into main 30 Nov (3c2be84).
+Updated: 2026-11-30 20:40 UTC. **SSSB semi-basement hotfix merged (0ef870a), main run 20:37 UTC green: `ok: 38 listings · bf ok: 409 · fv ok: 33`.** Earlier today: **Week 48 digest bug solved on branch `digest-sent-log`, merged into main 30 Nov**: ntfy.sh accepted the digest (2xx at 17:07 UTC 29 Nov), but the iPhone ntfy app drops ~4 KB pushes entirely, not even listed in the topic (throwaway-topic test: 4.2 KB ×2 lost, 1 KB arrived). M7's summary-only push already fixed the digest; the branch adds a 2,000-byte cap on every push (long body cut with "…") and ` · digest sent` in the run's log line. 862 tests, check.sh green. Before that: M7 merged into main 30 Nov (3c2be84).
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -36,7 +36,7 @@ Updated: 2026-11-30 15:00 UTC. **Week 48 digest bug solved on branch `digest-sen
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
 
 ## Gotchas learned
-- SSSB `vaning` can be "Sutterängvåning" (semi-basement, first seen 30 Nov on 7101-5102-013): read as -1; every source ranks floor ≤ 0 last (`rules.low_floor`). SSSB was red 15:07–~20 UTC 30 Nov because of it.
+- SSSB `vaning` can be "Sutterängvåning" (semi-basement, first seen 30 Nov on 7101-5102-013): read as -1; every source ranks floor ≤ 0 last (`rules.low_floor`). SSSB was red 15:07–20:07 UTC 30 Nov because of it; fixed on main 20:37 UTC (`ok: 38 listings`).
 - **The iPhone ntfy app silently drops big pushes** (~4.2 KB JSON lost, not even in the topic, while ntfy.sh answers 200 and stores it; ~1 KB fine). `ntfy.PUSH_MAX` = 2,000 bytes caps every push. A green run doesn't mean the phone got it.
 - M7: the Mac file is the only full digest; the push lists no listings. `digest_md` runs `scripts/fetch-data.sh`, i.e. a `git fetch --depth=1` of `data` in this clone (shallow only for the data branch).
 - Heimstaden: one page (~3.8 MB) holds all of Sweden. Read the embedded `window.hose_objects_data` JSON, not the cards. "Ort" in `location` is unreliable (Åkersberga shows as "Stockholm"), so scope uses `district_name`. A past `available_from_date` is shown as "Nu / enligt överenskommelse". Only district listings are parsed strictly; `labels`/`restriction` are always `[]`/"0" so far.
