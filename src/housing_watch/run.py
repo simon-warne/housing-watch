@@ -519,7 +519,10 @@ def run(
                     )
                     parts.append(f"digest failed: {type(e).__name__}")
             # A failed send is retried next run, but fails this one (Simon, 2026-11-28).
-            unsent = bool(dispatch(state, alerts, send, now).failed)
+            done = dispatch(state, alerts, send, now)
+            unsent = bool(done.failed)
+            if any(a.kind == "digest" for a in done.sent):  # weekly whatever my days: public
+                parts.append("digest sent")  # week 48 went missing unseen (Simon, 2026-11-30)
             if unsent:
                 parts.append("send failed")  # no count: alert counts are private
             line = " · ".join(parts)

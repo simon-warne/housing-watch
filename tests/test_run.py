@@ -222,8 +222,9 @@ def test_detail_cap_per_run(tmp_path, sssb):
     assert len(sssb.detail_calls()) == len(sssb.items) - 20
 
 
-def _public_trace(tmp_path, sssb, env):
-    """What the world can see: detail requests per run, and the history DB's rows."""
+def _public_trace(tmp_path, sssb, env, capsys):
+    """What the world can see: detail requests and the log line per run, and the history
+    DB's rows. The last run is in the digest's catch-up window (Monday 12:00)."""
     times = [
         T0,
         T0 + timedelta(minutes=30),
@@ -234,19 +235,20 @@ def _public_trace(tmp_path, sssb, env):
     for t in times:
         sssb.calls.clear()
         go(tmp_path, sssb, t, env=env)
-        trace.append(sorted(sssb.detail_calls()))
+        trace.append((sorted(sssb.detail_calls()), capsys.readouterr().out))
     conn = sqlite3.connect(tmp_path / "history.sqlite")
     rows = conn.execute("SELECT * FROM observations ORDER BY listing_id, seen_at").fetchall()
     conn.close()
     return trace, rows
 
 
-def test_public_traces_do_not_depend_on_queue_days_or_bookings(tmp_path):
-    """M4 review: requests and history must not reveal my days or BOOKED_IDS."""
-    a = _public_trace(tmp_path / "a", FakeSSSB(), ENV)
+def test_public_traces_do_not_depend_on_queue_days_or_bookings(tmp_path, capsys):
+    """M4 review: requests, log lines and history must not reveal my days or BOOKED_IDS."""
+    a = _public_trace(tmp_path / "a", FakeSSSB(), ENV, capsys)
     other = {**ENV, "QUEUE_DAYS": "400@2026-11-26", "BOOKED_IDS": "1106-2108-009,7202-5306-106"}
-    b = _public_trace(tmp_path / "b", FakeSSSB(), other)
+    b = _public_trace(tmp_path / "b", FakeSSSB(), other, capsys)
     assert a == b
+    assert "digest sent" in a[0][-1][1]  # the digest run is covered
 
 
 def test_higher_detail_top_suppresses_false_winnable(tmp_path, sssb):
@@ -468,6 +470,24 @@ def test_digest_on_sunday_evening(tmp_path, sssb):
     )
     _, phone, _ = go(tmp_path, sssb, sunday)
     assert "digest" in {a.kind for a in phone.got}
+
+
+def test_the_log_line_says_when_the_digest_went_out(tmp_path, sssb, capsys):
+    """Week 48 bug (Simon, 2026-11-30): the public log shows the digest was sent, once."""
+    go(tmp_path, sssb, T0)
+    assert "digest" not in capsys.readouterr().out  # Thursday: not due
+    sunday = datetime(2026, 11, 29, 17, 7, tzinfo=STHLM)
+    go(tmp_path, sssb, sunday)
+    assert capsys.readouterr().out.strip() == "ok: 24 listings · digest sent"
+    go(tmp_path, sssb, sunday + timedelta(minutes=30))
+    assert "digest" not in capsys.readouterr().out  # already sent: deduped
+
+
+def test_a_failed_digest_send_is_not_logged_as_sent(tmp_path, sssb, capsys):
+    sunday = datetime(2026, 11, 29, 17, 7, tzinfo=STHLM)
+    rc, _, _ = go(tmp_path, sssb, sunday, phone=DeadPhone())
+    assert rc == 1
+    assert capsys.readouterr().out.strip() == "ok: 24 listings · send failed"
 
 
 def test_state_size_does_not_change_when_alerts_are_logged(tmp_path, sssb):
