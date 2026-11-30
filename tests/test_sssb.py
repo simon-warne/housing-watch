@@ -100,7 +100,10 @@ def test_parse_rent(raw, expected):
     assert parse_rent(raw) == expected
 
 
-@pytest.mark.parametrize("raw,expected", [("Bottenvåning", 0), ("1", 1), ("20", 20)])
+@pytest.mark.parametrize(
+    "raw,expected",
+    [("Bottenvåning", 0), ("Sutterängvåning", -1), ("1", 1), ("20", 20)],  # semi-basement: Simon
+)
 def test_parse_floor(raw, expected):
     assert parse_floor(raw) == expected
 
@@ -132,7 +135,9 @@ def test_bad_rent_raises(raw):
         parse_rent(raw)
 
 
-@pytest.mark.parametrize("raw", ["Källare", "", None, "-1", "1.5", 1, "0", "007"])
+@pytest.mark.parametrize(
+    "raw", ["Källare", "Sutteräng", "sutterängvåning", "", None, "-1", "1.5", 1, "0", "007"]
+)
 def test_bad_floor_raises(raw):
     with pytest.raises(ParseError):
         parse_floor(raw)

@@ -36,6 +36,7 @@ Updated: 2026-11-30 15:00 UTC. **Week 48 digest bug solved on branch `digest-sen
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
 
 ## Gotchas learned
+- SSSB `vaning` can be "Sutterängvåning" (semi-basement, first seen 30 Nov on 7101-5102-013): read as -1; every source ranks floor ≤ 0 last (`rules.low_floor`). SSSB was red 15:07–~20 UTC 30 Nov because of it.
 - **The iPhone ntfy app silently drops big pushes** (~4.2 KB JSON lost, not even in the topic, while ntfy.sh answers 200 and stores it; ~1 KB fine). `ntfy.PUSH_MAX` = 2,000 bytes caps every push. A green run doesn't mean the phone got it.
 - M7: the Mac file is the only full digest; the push lists no listings. `digest_md` runs `scripts/fetch-data.sh`, i.e. a `git fetch --depth=1` of `data` in this clone (shallow only for the data branch).
 - Heimstaden: one page (~3.8 MB) holds all of Sweden. Read the embedded `window.hose_objects_data` JSON, not the cards. "Ort" in `location` is unreliable (Åkersberga shows as "Stockholm"), so scope uses `district_name`. A past `available_from_date` is shown as "Nu / enligt överenskommelse". Only district listings are parsed strictly; `labels`/`restriction` are always `[]`/"0" so far.

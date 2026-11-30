@@ -55,7 +55,7 @@ class Listing:
     type: str
     size_m2: float
     rent: int  # kr/month
-    floor: int  # 0 = Bottenvåning
+    floor: int  # 0 = Bottenvåning, -1 = Sutterängvåning
     flags: tuple[str, ...]
     move_in: date
     published: date
@@ -98,9 +98,11 @@ def parse_rent(raw: Any) -> int:
 
 
 def parse_floor(raw: Any) -> int:
-    """'Bottenvåning' → 0, '6' → 6."""
+    """'Bottenvåning' → 0, 'Sutterängvåning' (semi-basement) → -1, '6' → 6."""
     if raw == "Bottenvåning":
         return 0
+    if raw == "Sutterängvåning":  # first seen 30 Nov 2026 (Simon: -1, ranked last)
+        return -1
     if not isinstance(raw, str) or not _FLOOR.fullmatch(raw):
         raise ParseError("vaning", raw)
     return int(raw)

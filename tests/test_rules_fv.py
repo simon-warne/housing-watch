@@ -108,3 +108,10 @@ def test_ranking_ground_floor_last_then_rent(duvbo):
     c = replace(duvbo, id="1-1-1-3", rent=4000, floor=1)
     vs = [fv_classify(x, DET, CFG, MINE) for x in (a, b, c)]
     assert [v.listing.id for v in fv_ranked(vs)] == ["1-1-1-3", "1-1-1-2", "1-1-1-1"]
+
+
+def test_ranking_below_ground_last_too(duvbo):
+    a = replace(duvbo, id="1-1-1-1", rent=3000, floor=-1)
+    b = replace(duvbo, id="1-1-1-2", rent=5500, floor=2)
+    vs = [fv_classify(x, DET, CFG, MINE) for x in (a, b)]
+    assert [v.listing.id for v in fv_ranked(vs)] == ["1-1-1-2", "1-1-1-1"]

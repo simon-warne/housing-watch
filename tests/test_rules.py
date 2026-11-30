@@ -115,6 +115,14 @@ def test_order_tier_then_ground_floor_then_rent(room):
     assert out == ["d", "c", "b", "a", "e"]
 
 
+def test_semi_basement_sorts_last_with_ground_floor(room):
+    """Simon, 2026-11-30: any floor ≤ 0 is last (Sutterängvåning = -1)."""
+    a = replace(room, id="a", area="Forum", floor=-1, rent=3000)
+    b = replace(room, id="b", area="Forum", floor=1, rent=5000)
+    out = [v.listing.id for v in ranked([classify(x, CFG, MINE) for x in (a, b)])]
+    assert out == ["b", "a"]
+
+
 def test_fixture_today_nothing_eligible(by_id):
     # All fixture listings move in Dec 2026/Jan 2027, outside the default window.
     assert not any(classify(x, CFG, 200).eligible for x in by_id.values())

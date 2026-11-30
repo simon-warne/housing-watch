@@ -74,13 +74,18 @@ def classify(x: Listing, cfg: Config, mine: int) -> Verdict:
     )
 
 
+def low_floor(floor: float | None) -> bool:
+    """Ground floor or below (Simon, 2026-11-30: semi-basement too): ranked last."""
+    return floor is not None and floor <= 0
+
+
 def rank_key(v: Verdict) -> tuple:
     x = v.listing
-    return (v.tier, x.floor == 0, x.rent, x.id)
+    return (v.tier, low_floor(x.floor), x.rent, x.id)
 
 
 def ranked(verdicts: Iterable[Verdict]) -> list[Verdict]:
-    """Best first: area tier, then ground floor last, then lower rent."""
+    """Best first: area tier, then ground floor or below last, then lower rent."""
     return sorted(verdicts, key=rank_key)
 
 
@@ -172,7 +177,7 @@ def bf_classify(x: BfListing, d: BfDetail | None, cfg: Config, since: date | Non
 def bf_rank_key(v: BfVerdict) -> tuple:
     x = v.listing
     tier = v.tier if v.tier is not None else 9
-    return (tier, x.floor == 0, x.rent if x.rent is not None else 10**9, x.id)
+    return (tier, low_floor(x.floor), x.rent if x.rent is not None else 10**9, x.id)
 
 
 def bf_ranked(verdicts: Iterable[BfVerdict]) -> list[BfVerdict]:
@@ -242,11 +247,11 @@ def fv_classify(x: FvListing, d: FvDetail | None, cfg: Config, mine: int | None)
 
 def fv_rank_key(v: FvVerdict) -> tuple:
     x = v.listing
-    return (x.floor == 0, x.rent, x.id)
+    return (low_floor(x.floor), x.rent, x.id)
 
 
 def fv_ranked(verdicts: Iterable[FvVerdict]) -> list[FvVerdict]:
-    """Best first: ground floor last, then lower rent (one area tier)."""
+    """Best first: ground floor or below last, then lower rent (one area tier)."""
     return sorted(verdicts, key=fv_rank_key)
 
 

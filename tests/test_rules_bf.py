@@ -111,3 +111,10 @@ def test_ranking_tier_then_ground_floor_then_rent(corridor):
     c = bf_classify(replace(corridor, id="3", rent=3000, district="Kista"), IN_WINDOW, CFG, SINCE)
     d = bf_classify(replace(corridor, id="4", rent=5000), IN_WINDOW, CFG, SINCE)
     assert [v.listing.id for v in bf_ranked([c, b, a, d])] == ["4", "1", "2", "3"]
+
+
+def test_ranking_below_ground_last_and_no_floor_is_fine(corridor):
+    a = bf_classify(replace(corridor, id="1", rent=3000, floor=-1), IN_WINDOW, CFG, SINCE)
+    b = bf_classify(replace(corridor, id="2", rent=5000, floor=None), IN_WINDOW, CFG, SINCE)
+    c = bf_classify(replace(corridor, id="3", rent=5900, floor=0.5), IN_WINDOW, CFG, SINCE)
+    assert [v.listing.id for v in bf_ranked([a, b, c])] == ["2", "3", "1"]
