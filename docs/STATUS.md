@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest`, merged into main 30 Nov (3c2be84)**: the full weekly digest as a Markdown file on the Mac (`housing_watch.digest_md`, launchd Sundays 17:20, secrets from the Keychain), the ntfy digest body is summary-only + a pointer to the file (830 bytes for week 48, was 3,869), and the digest time is 17:00. 857 tests pass, check.sh green. Report `docs/reports/M7.md`, evidence `docs/reports/evidence/M7-*.txt`. Before that (28 Nov): review fixes merged into main (cf32cf8).
+Updated: 2026-11-30 15:00 UTC. **Week 48 digest bug solved on branch `digest-sent-log` (not merged)**: ntfy.sh accepted the digest (2xx at 17:07 UTC 29 Nov), but the iPhone ntfy app drops ~4 KB pushes entirely, not even listed in the topic (throwaway-topic test: 4.2 KB ×2 lost, 1 KB arrived). M7's summary-only push already fixed the digest; the branch adds a 2,000-byte cap on every push (long body cut with "…") and ` · digest sent` in the run's log line. 862 tests, check.sh green. Before that: M7 merged into main 30 Nov (3c2be84).
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -20,7 +20,7 @@ Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest`, merged into mai
 5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
 7. M7 done 30 Nov: merged (3c2be84, ci green); Keychain set (4 items, no `BOOKED_IDS` until something is booked: add it then, and to GitHub); agent installed and run once by hand (exit 0, `2026-W48.md` real, 234 rows). **Sunday 6 Dec:** short push ~17:07, `2026-W49.md` by 17:20 (log `~/Library/Logs/housing-watch-digest.log`), then tick M7 acceptance. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
-8. **Next session: the missing week 48 digest** (BACKLOG.md "Next" 1; the short push may already fix it).
+8. **Merge `digest-sent-log`** (Simon's yes; ci on the branch first). Sunday 6 Dec: the ~17:07 UTC main run's log line ends in `digest sent` and the push is on the phone. Unsubscribe the ntfy app from the throwaway `hw-test-…` topic.
 9. Then M6 Wallenstam, after its relaunch on 1 Dec (re-check the site first, plan first). Then HomeQ (read its terms, then one POST search).
 
 ## Open for Simon
@@ -36,6 +36,7 @@ Updated: 2026-11-30 14:15 UTC. **M7 built on branch `md-digest`, merged into mai
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
 
 ## Gotchas learned
+- **The iPhone ntfy app silently drops big pushes** (~4.2 KB JSON lost, not even in the topic, while ntfy.sh answers 200 and stores it; ~1 KB fine). `ntfy.PUSH_MAX` = 2,000 bytes caps every push. A green run doesn't mean the phone got it.
 - M7: the Mac file is the only full digest; the push lists no listings. `digest_md` runs `scripts/fetch-data.sh`, i.e. a `git fetch --depth=1` of `data` in this clone (shallow only for the data branch).
 - Heimstaden: one page (~3.8 MB) holds all of Sweden. Read the embedded `window.hose_objects_data` JSON, not the cards. "Ort" in `location` is unreliable (Åkersberga shows as "Stockholm"), so scope uses `district_name`. A past `available_from_date` is shown as "Nu / enligt överenskommelse". Only district listings are parsed strictly; `labels`/`restriction` are always `[]`/"0" so far.
 - BF detail with no applicants: the "Längsta anmälda kötider" heading stays, with an empty `<ul>`. Only whitespace inside reads as none; anything else odd raises.
