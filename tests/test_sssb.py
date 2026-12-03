@@ -116,6 +116,8 @@ def test_parse_floor(raw, expected):
         (None, (None, 0)),
         ("", (None, 0)),
         ("0 (0st)", (None, 0)),
+        ("0 (1st)", (0, 1)),  # applicant with 0 queue days, seen 3 Dec on 7204-4701-106
+        ("0 (3st)", (0, 3)),
     ],
 )
 def test_parse_interest(raw, expected):
@@ -143,7 +145,9 @@ def test_bad_floor_raises(raw):
         parse_floor(raw)
 
 
-@pytest.mark.parametrize("raw", ["132", "132 (5)", "(5st)", "132 (0st)", "0 (3st)", 132])
+@pytest.mark.parametrize(
+    "raw", ["132", "132 (5)", "(5st)", "132 (0st)", "-1 (1st)", "0 (1 st)", 132]
+)
 def test_bad_interest_raises(raw):
     with pytest.raises(ParseError):
         parse_interest(raw)
@@ -279,6 +283,16 @@ def test_detail_one_person(detail_payload):
     assert got.deadline.utcoffset().total_seconds() == 7200  # summer time
 
 
+def test_detail_top_zero_days(detail_payload):
+    # Seen on the list 3 Dec (7204-4701-106, "0 (1st)"): an applicant with 0 queue days.
+    p = copy.deepcopy(detail_payload)
+    p["html"]["objektintressestatus"] = (
+        "Denna bostad har bokats av 1 person, varav den med flest ködagar just nu har 0 ködagar."
+    )
+    assert parse_detail(p, NR).top_days == 0
+    assert parse_detail(p, NR).applicants == 1
+
+
 @pytest.mark.parametrize("status", [None, "", "  "])
 def test_detail_nobody_booked(detail_payload, status):
     # Assumption (plan M1): no bookings shows as an empty status. Deadline must survive.
@@ -297,6 +311,11 @@ def test_detail_nobody_booked(detail_payload, status):
         ("objektintresse", None),
         ("objektintressestatus", "Denna bostad har bokats av flera personer."),
         ("objektintressestatus", "Ingen har bokat denna bostad."),
+        (
+            "objektintressestatus",
+            "Denna bostad har bokats av 0 personer, "
+            "varav den med flest ködagar just nu har 7 ködagar.",
+        ),
         ("objektintressestatus", 5),
         ("objektinformation@lagenheter", None),
         ("objektinformation@lagenheter", "<dl></dl>"),

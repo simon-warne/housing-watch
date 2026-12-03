@@ -109,11 +109,14 @@ def parse_floor(raw: Any) -> int:
 
 
 def parse_interest(raw: Any) -> tuple[int | None, int]:
-    """'132 (5st)' → (132, 5): top queue days, applicants. Nobody booked → (None, 0)."""
+    """'132 (5st)' → (132, 5): top queue days, applicants. Nobody booked → (None, 0).
+
+    '0 (1st)' → (0, 1): an applicant with 0 queue days (seen 3 Dec 2026; Simon).
+    """
     if raw is None or raw == "" or raw == "0 (0st)":
         return None, 0
     m = _INTEREST.fullmatch(raw) if isinstance(raw, str) else None
-    if not m or int(m.group(1)) == 0 or int(m.group(2)) == 0:
+    if not m or int(m.group(2)) == 0:
         raise ParseError("antalIntresse", raw)
     return int(m.group(1)), int(m.group(2))
 
@@ -257,7 +260,7 @@ def parse_detail(payload: dict, expected_id: str) -> Detail:
     if status is None or (isinstance(status, str) and not status.strip()):
         return Detail(deadline=deadline, applicants=0, top_days=None)
     m = _STATUS.search(status) if isinstance(status, str) else None
-    if not m or int(m.group(1)) == 0 or int(m.group(2)) == 0:
+    if not m or int(m.group(1)) == 0:  # 0 ködagar is real (3 Dec 2026), 0 people is not
         raise ParseError("objektintressestatus", status, expected_id)
     return Detail(deadline=deadline, applicants=int(m.group(1)), top_days=int(m.group(2)))
 

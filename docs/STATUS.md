@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-12-03 ~11:00 UTC. **Branch `hotfix-hs-id` pushed, waiting for Simon's merge.** Heimstaden failed every run since ~30 Nov (`hs failed: ParseError`): one Ystad listing has the id `240111081101` (no dash), and the id check runs for all of Sweden. Ids may now be `[0-9]+(?:-[0-9]+)*`; the saved live page parses (22 Stor-Stockholm listings). The run log line now names a ParseError's field: `failed: ParseError(<field>)` (field names only, never a number; else `(?)`). 892 tests, check.sh green, subagent review done (its one point fixed). SSSB was red 2 Dec 14:37–22:37 and 3 Dec 09:07–09:37 UTC with `failed: ParseError` (cause unknown; it parses now). The "run failed" ping fired live once per streak, as designed.
+Updated: 2026-12-03 UTC. **Branch `hotfix-sssb-zero-days` pushed, waiting for Simon's merge.** SSSB's intermittent `ParseError` was `antalIntresse` "0 (1st)" on 7204-4701-106: an applicant with 0 queue days, which the parser rejected as a layout change. Now "0 (Nst)" (N ≥ 1) reads as top 0 days, N applicants (you lead), and the detail page's "… har 0 ködagar" too; 0 people with days > 0 still raises. 897 tests, check.sh green. `hotfix-hs-id` is merged (9138556).
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -11,7 +11,7 @@ Updated: 2026-12-03 ~11:00 UTC. **Branch `hotfix-hs-id` pushed, waiting for Simo
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-0. **Merge `hotfix-hs-id`** (Simon), after branch ci is green. Then the next main run where Heimstaden is due shows `hs ok: ~22`. If SSSB goes red again, the log now names the field. To find out what broke it on 2 Dec, read the "Last error:" line of the "SSSB: N failed runs" push on the phone.
+0. **Merge `hotfix-sssb-zero-days`** (Simon), after branch ci is green. Then main runs show `ok: N listings` for SSSB while 7204-4701-106 is up, and the next Heimstaden-due run `hs ok: ~22`.
 0. "Run failed" ping confirmed live on 2 Dec: GitHub's Actions emails can go off now.
 0. Done 28 Nov: merged (d131d15), ci green, main run 12:07 UTC `bf ok: 617 · fv ok: 25`. Next: the first failure on main should reach the phone as "housing-watch: run failed"; once one has, GitHub's Actions emails can go off (Settings › Notifications › Actions: "Only notify for failed workflows" off, or keep it for ci only).
 0. Done 27 Nov: FV hotfix pushed (CI green 17:24 UTC); watch run 17:37 UTC (`workflow_dispatch`) shows `fv ok: 25`, `Version: 2026…` unmasked.
@@ -38,6 +38,7 @@ Updated: 2026-12-03 ~11:00 UTC. **Branch `hotfix-hs-id` pushed, waiting for Simo
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
 
 ## Gotchas learned
+- SSSB shows applicants with 0 queue days: list "0 (1st)", detail "… har 0 ködagar" (first seen 3 Dec on 7204-4701-106). Only "0 (0st)"/empty means nobody.
 - Heimstaden ids aren't always `digits-digits`: `240111081101` (Ystad, no dash) and `690-11110809` were seen on 3 Dec. The run log shows `failed: ParseError(<field>)` now; the full text is in the heartbeat push (from the 3rd failure).
 - SSSB `vaning` can be "Sutterängvåning" (semi-basement, first seen 30 Nov on 7101-5102-013): read as -1; every source ranks floor ≤ 0 last (`rules.low_floor`). SSSB was red 15:07–20:07 UTC 30 Nov because of it; fixed on main 20:37 UTC (`ok: 38 listings`).
 - **The iPhone ntfy app silently drops big pushes** (~4.2 KB JSON lost, not even in the topic, while ntfy.sh answers 200 and stores it; ~1 KB fine). `ntfy.PUSH_MAX` = 2,000 bytes caps every push. A green run doesn't mean the phone got it.
