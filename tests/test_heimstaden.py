@@ -215,6 +215,21 @@ def test_outside_the_district_id_and_district_must_still_be_there(changes):
         parse_hs_page(_malmo(**changes), SEEN, DISTRICT)
 
 
+@pytest.mark.parametrize("oid", ["240111081101", "690-11110809", "1-2-3"])
+def test_an_id_may_have_no_dash_or_several(oid):
+    # 3 Dec 2026: one Ystad listing with the id 240111081101 failed every run.
+    assert len(parse_hs_page(_malmo(rental_object_id=oid), SEEN, DISTRICT)) == 20
+    page = edit("6937101-1210", rental_object_id=oid)
+    assert oid in {x.id for x in parse_hs_page(page, SEEN, DISTRICT)}
+
+
+@pytest.mark.parametrize("oid", ["", "12-", "-12", "12--34", "12 34", "ab-12", "١٢", 12])
+def test_an_odd_id_still_raises(oid):
+    for page in (_malmo(rental_object_id=oid), edit("6937101-1210", rental_object_id=oid)):
+        with pytest.raises(ParseError):
+            parse_hs_page(page, SEEN, DISTRICT)
+
+
 def test_seen_at_must_be_tz_aware():
     with pytest.raises(ParseError):
         parse_hs_page(PAGE, datetime(2026, 11, 26, 21, 5), DISTRICT)

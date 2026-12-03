@@ -33,7 +33,7 @@ MAX_BYTES = 30_000_000  # the page is ~3.8 MB
 
 @dataclass(frozen=True)
 class HsListing:
-    id: str  # rental_object_id, e.g. 6937101-1210
+    id: str  # rental_object_id, e.g. 6937101-1210 or 240111081101
     location: str  # "Ort - område" as the site shows it, e.g. "Stockholm - Bandhagen"
     address: str
     rooms: str  # e.g. "1 rum och kök", "1 rum och kokvrå"
@@ -67,7 +67,8 @@ def _id_district(o: Any) -> tuple[str, str]:
     if not isinstance(o, dict):
         raise ParseError("object", type(o).__name__)
     nr = o.get("rental_object_id")
-    if not isinstance(nr, str) or not re.fullmatch(r"\d+-\d+", nr):
+    # Digits, optionally joined by dashes: `240111081101` (Ystad, 3 Dec 2026) has none.
+    if not isinstance(nr, str) or not re.fullmatch(r"[0-9]+(?:-[0-9]+)*", nr):
         raise ParseError("rental_object_id", nr)
     return nr, _text(o, "district_name", nr)
 

@@ -127,7 +127,10 @@ def test_a_bad_page_records_nothing(tmp_path, sssb, hs, capsys):
     assert hs.page != PAGE
     rc, _ = go(tmp_path, sssb, hs, T0)
     assert rc == 0
-    assert capsys.readouterr().out.strip() == "ok: 24 listings · hs failed: ParseError"
+    assert (
+        capsys.readouterr().out.strip()
+        == "ok: 24 listings · hs failed: ParseError(total_nr_of_objects)"
+    )
     assert count(tmp_path, "SELECT COUNT(*) FROM hs_observations") == 0
 
 

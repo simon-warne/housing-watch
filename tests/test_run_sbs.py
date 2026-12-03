@@ -146,7 +146,7 @@ def test_a_page_that_doesnt_line_up_records_nothing(tmp_path, sssb, sbs, capsys)
     sbs.pages[page_url(2)] = sbs.pages[page_url(2)].replace("av 16", "av 17")
     rc, _, _ = go(tmp_path, sssb, sbs, T0)
     assert rc == 0
-    assert capsys.readouterr().out.strip() == "ok: 24 listings · sbs failed: ParseError"
+    assert capsys.readouterr().out.strip() == "ok: 24 listings · sbs failed: ParseError(Visar)"
     assert count(tmp_path, "SELECT COUNT(*) FROM sbs_observations") == 0
 
 

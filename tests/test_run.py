@@ -14,8 +14,10 @@ from zoneinfo import ZoneInfo
 import pytest
 from cryptography.fernet import Fernet
 
+import housing_watch.run as runmod
 from housing_watch.crypto import decrypt
 from housing_watch.run import DETAIL_CAP, PAUSE_S, main, run
+from housing_watch.sssb import ParseError
 
 FIX = Path(__file__).parent / "fixtures"
 STHLM = ZoneInfo("Europe/Stockholm")
@@ -329,7 +331,7 @@ def test_three_failed_runs_send_the_heartbeat(tmp_path, sssb, kind):
 
 @pytest.mark.parametrize(
     ("bad", "err"),
-    [("<p>Bokning stängd</p>", "ParseError"), (OSError("timed out"), "OSError")],
+    [("<p>Bokning stängd</p>", "ParseError(objektintresse)"), (OSError("timed out"), "OSError")],
 )
 def test_one_bad_detail_page_does_not_block_the_others(tmp_path, sssb, capsys, bad, err):
     """Simon, 2026-11-28 (reverses M4's "a detail parse error fails the whole run"): the rest
@@ -520,3 +522,22 @@ def test_bad_sssb_queue_days_still_stop_the_whole_run(tmp_path):
             init=True,
         )
     assert sssb.calls == []
+
+
+@pytest.mark.parametrize(
+    ("field", "shown"),
+    [
+        ("rental_object_id", "ParseError(rental_object_id)"),
+        ("objektsummering-TOTAL@lagenheter", "ParseError(objektsummering-TOTAL@lagenheter)"),
+        ("Högst köpoäng", "ParseError(Högst köpoäng)"),
+        ("x" * 41, "ParseError(?)"),
+        ("a\nb", "ParseError(?)"),
+        ("a (b)", "ParseError(?)"),
+        ("", "ParseError(?)"),
+    ],
+)
+def test_the_log_names_a_parse_errors_field_only_if_it_looks_like_a_name(field, shown):
+    """Simon, 2026-12-03: the public log said only "ParseError"; field names are code
+    constants (FV's are page labels), never raw values."""
+    assert runmod.error_label(ParseError(field, "secret-ish raw value", "nr-1")) == shown
+    assert runmod.error_label(OSError("timed out")) == "OSError"

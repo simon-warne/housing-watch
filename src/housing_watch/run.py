@@ -8,6 +8,7 @@ state only exists in a temp dir during the run. When the run has saved everythin
 so every push looks alike (Simon, 2026-11-26).
 
 Logs are one fixed line (`ok: N listings`, `skipped: recent fetch`, `failed: <ErrorType>`,
+a ParseError as `failed: ParseError(<field>)`,
 then ` · bf ok: M` for Bostadsförmedlingen and ` · fv ok: K` for Förvaltaren): the Action log
 is public, so no alert counts, titles, queue days or error text. SSSB, BF and Förvaltaren run
 one after the other, each in its own try: a failure in one never stops the others' alerts,
@@ -16,6 +17,7 @@ and each has its own guard and heartbeat.
 
 import argparse
 import os
+import re
 import sqlite3
 import sys
 import tempfile
@@ -109,6 +111,19 @@ ALERTING = ("", "bf", "fv")
 
 class EmptyRun(Exception):
     """SSSB answered, but with 0 listings (counts as a failed run, PRD §4)."""
+
+
+_FIELD = re.compile(r"[\w@.-]+(?: [\w@.-]+)*")
+
+
+def error_label(e: Exception) -> str:
+    """The error's type for the public log line; a ParseError adds its field (a name from
+    the code, or an FV page label), never the raw value (Simon, 2026-12-03)."""
+    name = type(e).__name__
+    if not isinstance(e, ParseError):
+        return name
+    field = e.field if isinstance(e.field, str) else ""
+    return f"{name}({field if len(field) <= 40 and _FIELD.fullmatch(field) else '?'})"
 
 
 class PartialRun(Exception):
@@ -467,7 +482,7 @@ def run(
                     if name in ALERTING:
                         failures.append(e)
                     alerts.append(run_failed(state, now, f"{type(e).__name__}: {e}", source=name))
-                    parts.append(f"{label}failed: {type(e).__name__}")
+                    parts.append(f"{label}failed: {error_label(e)}")
 
             part(
                 "",
@@ -517,7 +532,7 @@ def run(
                     alerts.append(
                         run_failed(state, now, f"{type(e).__name__}: {e}", source="digest")
                     )
-                    parts.append(f"digest failed: {type(e).__name__}")
+                    parts.append(f"digest failed: {error_label(e)}")
             # A failed send is retried next run, but fails this one (Simon, 2026-11-28).
             done = dispatch(state, alerts, send, now)
             unsent = bool(done.failed)
