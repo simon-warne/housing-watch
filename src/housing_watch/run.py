@@ -113,7 +113,10 @@ class EmptyRun(Exception):
     """SSSB answered, but with 0 listings (counts as a failed run, PRD §4)."""
 
 
-_FIELD = re.compile(r"[\w@.-]+(?: [\w@.-]+)*")
+# Words of letters joined by @ . _ -, at most one trailing digit (`address1`): no numbers,
+# so no id, rent or date can reach the public log (review, 2026-12-03).
+_WORD = r"[^\W\d_]+(?:[@._-][^\W\d_]+)*[0-9]?"
+_FIELD = re.compile(rf"{_WORD}(?: {_WORD})*")
 
 
 def error_label(e: Exception) -> str:
