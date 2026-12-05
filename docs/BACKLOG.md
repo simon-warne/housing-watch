@@ -4,7 +4,16 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 ## Next (Simon, 2026-11-30: before Wallenstam; the Markdown digest is done as M7)
 1. Done 2026-11-30: week 48 digest bug. Cause: the iPhone ntfy app drops ~4 KB pushes (DECISIONS.md, branch `digest-sent-log`).
 
+## Review 2026-12-03 (minor, Simon: backlog)
+- run.py: the "history shrank" check runs after `dispatch()`; if it ever fired, alerts are sent but state.db isn't saved, so they repeat every run. Move the check before dispatch.
+- run.py: the three `pick_*_details` sort unknowns by `floor == 0`, ranking uses `low_floor` (≤ 0): a semi-basement gets detail priority. Use `low_floor` there too.
+- heimstaden.py: the id format is checked for every listing in Sweden (two 3 Dec failures came from outside Stockholm). Outside the district, a non-empty unique id would be enough.
+- alerts.py: a setup note is sent once per error text, ever; the same broken secret months later only shows in the log line. Key it per streak (e.g. clear on the source's next good run).
+- sssb/bf/fv fetchers use plain `urlopen`, which follows a redirect to any host (only the first URL is checked). SBS and Heimstaden have their own handlers; do the same (GET-only either way).
+- watch.yml: the weekly backup and keep-alive steps fire on both Sunday 03 UTC runs (:07 and :37): two backup artifacts a week. Harmless; check the minute too, or skip if one exists.
+
 ## Later
+- History: compact the ~9,600 SSSB rows (26 Nov–5 Dec 2026) that differ only by `detail_url` refid; needs a one-off script past the shrink guard (Simon, 2026-12-05: not now).
 - Small history dashboard (winning queue days per area and month).
 - History: keep every listing/removal period (now `first_seen` stays the first-ever date and only the last `removed_at` is kept). Only if the digest needs re-listings (M2 review).
 - History: treat flags as a set if SSSB's flag order turns out to vary (now an order change counts as "changed") (M2 review).
