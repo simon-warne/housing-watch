@@ -1,7 +1,10 @@
 """SQLite history of SSSB, BF, Förvaltaren, SBS and Heimstaden listings: a row per distinct state.
 
-A listing's state is every `Listing` field except `seen_at`, plus the deadline from its detail
-page. A run that sees no change writes nothing, so the DB file stays byte-identical.
+A listing's state is every `Listing` field except `seen_at` and `detail_url`, plus the deadline
+from its detail page. A run that sees no change adds no row. SSSB hands out a new refid in
+`detail_url` on every list fetch, so the latest row's link is updated in place instead (90% of
+SSSB rows were refid-only before, Simon 2026-12-05); with no change at all the file stays
+byte-identical.
 This DB is committed to the public `data` branch: it holds only public listing data.
 Schema v2 (M5) adds the `bf_*` tables, v3 (M6) the `fv_*` tables (Förvaltaren), v4 the
 `sbs_*` tables (SBS), v5 the `hs_*` tables (Heimstaden); an older DB gains them in place,
@@ -156,11 +159,12 @@ CREATE INDEX IF NOT EXISTS hs_observations_by_listing ON hs_observations (listin
 # Applied in order from the DB's version: v0 → all, v1 → BF onwards, … v4 → Heimstaden.
 MIGRATIONS = (SCHEMA, BF_SCHEMA, FV_SCHEMA, SBS_SCHEMA, HS_SCHEMA)
 
-# Columns compared to decide "changed" (everything but id, listing_id, seen_at).
+# Columns compared to decide "changed" (everything but id, listing_id, seen_at, detail_url).
 STATE_COLS = (
     "area area_code address type size_m2 rent floor flags_json move_in published "
-    "top_days applicants detail_url deadline"
+    "top_days applicants deadline"
 ).split()
+ROW_COLS = [*STATE_COLS, "detail_url"]  # stored in every row
 
 
 @dataclass(frozen=True)
@@ -294,9 +298,9 @@ def seen_since(
 
 
 def _insert(conn: sqlite3.Connection, id_: str, seen: str, state: dict) -> None:
-    cols = ["listing_id", "seen_at", *STATE_COLS]
+    cols = ["listing_id", "seen_at", *ROW_COLS]
     marks = ", ".join("?" for _ in cols)
-    values = [id_, seen, *(state[c] for c in STATE_COLS)]
+    values = [id_, seen, *(state[c] for c in ROW_COLS)]
     conn.execute(f"INSERT INTO observations ({', '.join(cols)}) VALUES ({marks})", values)
 
 
@@ -353,6 +357,11 @@ def record(
                 _insert(conn, x.id, seen, state)
                 changed.append((_listing(prev), x))
             else:
+                if prev["detail_url"] != state["detail_url"]:  # a new refid only
+                    conn.execute(
+                        "UPDATE observations SET detail_url = ? WHERE id = ?",
+                        (state["detail_url"], prev["id"]),
+                    )
                 unchanged += 1
         removed = sorted(active - set(ids))
         conn.executemany(

@@ -101,6 +101,61 @@ def test_changed_field_detected(db, listings, change):
     assert count(conn, "observations") == 25
 
 
+def fresh_refids(listings, n: int):
+    """SSSB hands out a new refid for every listing on every list fetch."""
+    return [
+        replace(x, detail_url=f"{x.detail_url.split('refid=')[0]}refid={n}f{i}")
+        for i, x in enumerate(listings)
+    ]
+
+
+def test_new_refid_alone_adds_no_row_but_keeps_link_fresh(db, listings, detail):
+    _, conn = db
+    record(conn, listings, {DETAIL_ID: detail}, T0)
+    nxt = fresh_refids(at(listings, T1), 1)
+    ch = record(conn, nxt, {}, T1)
+    assert ch == Changes(new=[], changed=[], removed=[], unchanged=24)
+    assert count(conn, "observations") == 24
+    for x in nxt:
+        got = latest(conn, x.id)
+        assert got.detail_url == x.detail_url  # the newest link, never an expired refid
+        assert got.seen_at == T0  # still the time this state was first seen
+    assert deadline(conn, DETAIL_ID) == detail.deadline
+
+
+def test_new_refid_with_real_change_adds_one_row(db, listings):
+    _, conn = db
+    record(conn, listings, {}, T0)
+    nxt = fresh_refids(at(listings, T1), 1)
+    nxt[3] = replace(nxt[3], applicants=42)
+    ch = record(conn, nxt, {}, T1)
+    [(old, new)] = ch.changed
+    assert old.detail_url == listings[3].detail_url and new.detail_url == nxt[3].detail_url
+    assert ch.unchanged == 23 and count(conn, "observations") == 25
+    assert latest(conn, nxt[3].id) == nxt[3]
+
+
+def test_refids_only_runs_keep_size_flat(tmp_path, listings):
+    path = tmp_path / "h.sqlite"
+    conn = open_db(path)
+    record(conn, listings, {}, T0)
+    size = path.stat().st_size
+    for n in range(1, 60):
+        when = T0 + timedelta(minutes=30 * n)
+        record(conn, fresh_refids(at(listings, when), n), {}, when)
+    conn.close()
+    assert path.stat().st_size == size
+
+
+def test_removed_listing_keeps_its_last_link(db, listings):
+    _, conn = db
+    record(conn, listings, {}, T0)
+    nxt = fresh_refids(at(listings, T1), 1)
+    record(conn, nxt, {}, T1)
+    record(conn, at(listings[1:], T2), {}, T2)
+    assert latest(conn, listings[0].id).detail_url == nxt[0].detail_url
+
+
 # 4
 def test_removed_once(db, listings):
     _, conn = db

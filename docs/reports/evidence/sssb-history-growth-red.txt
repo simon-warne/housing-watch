@@ -1,0 +1,6 @@
+E       AssertionError: assert Changes(new=[..., unchanged=0) == Changes(new=[... unchanged=24)
+E       AssertionError: assert 462848 == 102400
+FAILED tests/test_history.py::test_new_refid_alone_adds_no_row_but_keeps_link_fresh
+FAILED tests/test_history.py::test_new_refid_with_real_change_adds_one_row - ...
+FAILED tests/test_history.py::test_refids_only_runs_keep_size_flat - Assertio...
+3 failed, 22 passed in 0.34s
