@@ -1,6 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-12-03 UTC. **`hotfix-sssb-zero-days` merged into main.** SSSB's intermittent `ParseError` was `antalIntresse` "0 (1st)" on 7204-4701-106: an applicant with 0 queue days, which the parser rejected as a layout change. Now "0 (Nst)" (N ≥ 1) reads as top 0 days, N applicants (you lead), and the detail page's "… har 0 ködagar" too; 0 people with days > 0 still raises. 897 tests, check.sh green. `hotfix-hs-id` is merged (9138556).
-
+Updated: 2026-12-05 UTC. **Branch `sssb-history-growth` pushed, ready for merge (Simon's call).** SSSB's new `refid` on every list fetch made 90% of SSSB history rows link-only (4.6 MB after 9 days, ~100 MB in ~8 months). Now a refid-only change updates the latest row's link in place; real changes still add rows. 901 tests, check.sh green, review clean. Report: `docs/reports/sssb-history-growth.md`. Earlier: `hotfix-sssb-zero-days` merged 3 Dec.
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
 - New: the watch workflow's last step "Alert on failure" (`scripts/alert-failure.sh`) posts "housing-watch: run failed" + run URL to ntfy, once per failure streak (first attempt only; skipped if the previous counted watch run failed; cancelled/skipped/test-alert runs don't count; also on timeout). Not yet seen firing live (tested with fakes).
@@ -11,6 +10,7 @@ Updated: 2026-12-03 UTC. **`hotfix-sssb-zero-days` merged into main.** SSSB's in
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
+0. **Merge `sssb-history-growth`** (Simon). Then, a day later, SSSB rows per day on `data` should be ~100, not ~1,100 (command in the report).
 0. Done 3 Dec: `hotfix-sssb-zero-days` merged. Check: main runs show `ok: N listings` for SSSB while 7204-4701-106 is up, and the next Heimstaden-due run `hs ok: ~22`.
 0. "Run failed" ping confirmed live on 2 Dec: GitHub's Actions emails can go off now.
 0. Done 28 Nov: merged (d131d15), ci green, main run 12:07 UTC `bf ok: 617 · fv ok: 25`. Next: the first failure on main should reach the phone as "housing-watch: run failed"; once one has, GitHub's Actions emails can go off (Settings › Notifications › Actions: "Only notify for failed workflows" off, or keep it for ci only).

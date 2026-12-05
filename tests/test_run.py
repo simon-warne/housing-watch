@@ -74,6 +74,8 @@ class FakeSSSB:
         self.bad_detail: dict[str, Exception | str] = {}
         self.calls: list[str] = []
         self.fail: Exception | None = None
+        self.new_refids = False  # like the live site: a new refid per listing per list fetch
+        self.fetches = 0
 
     @property
     def items(self):
@@ -88,6 +90,11 @@ class FakeSSSB:
         if self.fail:
             raise self.fail
         if "objektlistabilder" in url:
+            self.fetches += 1
+            if self.new_refids:
+                for i, item in enumerate(self.items):
+                    base = item["detaljUrl"].split("refid=")[0]
+                    item["detaljUrl"] = f"{base}refid={self.fetches:x}f{i:x}"
             return _wrap(self.list)
         refid = re.search(r"refid=([0-9a-f]+)", url).group(1)
         item = next(i for i in self.items if i["detaljUrl"].endswith("refid=" + refid))
@@ -226,7 +233,9 @@ def test_detail_cap_per_run(tmp_path, sssb):
 
 def _public_trace(tmp_path, sssb, env, capsys):
     """What the world can see: detail requests and the log line per run, and the history
-    DB's rows. The last run is in the digest's catch-up window (Monday 12:00)."""
+    DB's rows. The last run is in the digest's catch-up window (Monday 12:00). Refids change
+    every fetch, as on the live site, so in-place link updates are covered too."""
+    sssb.new_refids = True
     times = [
         T0,
         T0 + timedelta(minutes=30),
@@ -251,6 +260,8 @@ def test_public_traces_do_not_depend_on_queue_days_or_bookings(tmp_path, capsys)
     b = _public_trace(tmp_path / "b", FakeSSSB(), other, capsys)
     assert a == b
     assert "digest sent" in a[0][-1][1]  # the digest run is covered
+    newest = {row[1]: row for row in a[1]}  # listing_id → its latest row (rows by seen_at)
+    assert newest and all("refid=4f" in str(row) for row in newest.values())  # 4th fetch's
 
 
 def test_higher_detail_top_suppresses_false_winnable(tmp_path, sssb):
