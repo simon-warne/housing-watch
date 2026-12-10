@@ -90,9 +90,9 @@ jobs:
           retention-days: 90
 
       - name: Alert on failure
-        # One ntfy alert per failure streak (Simon, 2026-11-28): never on a re-run attempt, and
-        # the script skips it when the previous watch run failed too. cancelled(): a run that hits
-        # timeout-minutes ends as cancelled, not failed.
+        # One ntfy alert per failure streak (Simon, 2026-11-28), on its 2nd failed run (Simon,
+        # 2026-12-10): never on a re-run attempt; the script decides from the previous runs.
+        # cancelled(): a run that hits timeout-minutes ends as cancelled, not failed.
         # Main only (Simon, 2026-11-28): branch test runs never ping. Only SSSB, BF or FV failing,
         # or a failed phone send, fails the run (run.py ALERTING).
         if: ${{ (failure() || cancelled()) && github.run_attempt == 1 && !inputs.test_alert && github.ref == 'refs/heads/main' }}

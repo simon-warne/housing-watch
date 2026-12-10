@@ -1,5 +1,6 @@
 """scripts/alert-failure.sh: one ntfy alert per failure streak of the watch workflow
-(Simon, 2026-11-28). `gh` and `curl` are fakes on PATH; the topic is made up."""
+(Simon, 2026-11-28), sent on the streak's 2nd failed run so one-run blips stay quiet
+(Simon, 2026-12-10). `gh` and `curl` are fakes on PATH; the topic is made up."""
 
 import json
 import os
@@ -42,12 +43,27 @@ def run(tmp_path, runs, *, gh_fails=False, topic=TOPIC):
     return p, (curl.read_text().splitlines() if curl.exists() else None)
 
 
-def r(i, conclusion, status="completed", title="watch"):
-    return {"databaseId": i, "status": status, "conclusion": conclusion, "displayTitle": title}
+def r(i, conclusion, status="completed", title="watch", minutes=1):
+    return {
+        "databaseId": i,
+        "status": status,
+        "conclusion": conclusion,
+        "displayTitle": title,
+        "startedAt": "2026-12-10T11:07:08Z",
+        "updatedAt": f"2026-12-10T11:{7 + minutes:02d}:08Z",
+    }
 
 
-def test_first_failure_after_a_success_alerts(tmp_path):
+def test_first_failure_after_a_success_waits_for_the_next_run(tmp_path):
+    # 7 Dec SSSB TimeoutError and 10 Dec FV EmptyRun: one run each, then green.
     p, curl = run(tmp_path, [r(RUN_ID, ""), r(499, "success"), r(498, "failure")])
+    assert p.returncode == 0, p.stderr
+    assert curl is None
+    assert "first failure" in p.stdout
+
+
+def test_second_failure_in_a_row_alerts(tmp_path):
+    p, curl = run(tmp_path, [r(RUN_ID, ""), r(499, "failure"), r(498, "success")])
     assert p.returncode == 0, p.stderr
     assert curl is not None
     assert "Title: housing-watch: run failed" in curl
@@ -58,8 +74,8 @@ def test_first_failure_after_a_success_alerts(tmp_path):
     assert TOPIC not in p.stdout + p.stderr  # public log
 
 
-def test_failure_after_a_failure_is_already_alerted(tmp_path):
-    p, curl = run(tmp_path, [r(RUN_ID, ""), r(499, "failure"), r(498, "success")])
+def test_third_failure_in_a_row_is_already_alerted(tmp_path):
+    p, curl = run(tmp_path, [r(RUN_ID, ""), r(499, "failure"), r(498, "failure")])
     assert p.returncode == 0
     assert curl is None
     assert "already alerted" in p.stdout
@@ -70,15 +86,21 @@ def test_previous_is_the_latest_completed_run_before_this_one(tmp_path):
     runs = [
         r(501, "", "queued"),
         r(RUN_ID, "", "in_progress"),
-        r(497, "failure"),
-        r(499, "success"),
+        r(497, "success"),
+        r(499, "failure"),
+        r(498, "success"),
     ]
     _, curl = run(tmp_path, runs)
     assert curl is not None
 
 
-def test_no_earlier_run_alerts(tmp_path):
+def test_no_earlier_run_is_a_first_failure(tmp_path):
     _, curl = run(tmp_path, [r(RUN_ID, "", "in_progress")])
+    assert curl is None
+
+
+def test_one_earlier_run_that_failed_alerts(tmp_path):
+    _, curl = run(tmp_path, [r(RUN_ID, ""), r(499, "failure")])
     assert curl is not None
 
 
@@ -103,6 +125,19 @@ def test_missing_topic_fails(tmp_path):
 def test_cancelled_or_skipped_runs_do_not_split_a_streak(tmp_path):
     # A run waiting in the concurrency group is cancelled when a newer one arrives.
     runs = [r(RUN_ID, ""), r(499, "cancelled"), r(498, "skipped"), r(497, "failure")]
+    _, curl = run(tmp_path, runs)
+    assert curl is not None
+    runs = [r(RUN_ID, ""), r(499, "cancelled"), r(498, "failure"), r(497, "failure")]
+    p, curl = run(tmp_path, runs)
+    assert curl is None and "already alerted" in p.stdout
+
+
+def test_a_timed_out_run_counts_as_failed(tmp_path):
+    # timeout-minutes 15 ends a run as cancelled; a run that hangs every time must still ping.
+    runs = [r(RUN_ID, ""), r(499, "cancelled", minutes=15), r(498, "success")]
+    _, curl = run(tmp_path, runs)
+    assert curl is not None
+    runs = [r(RUN_ID, ""), r(499, "cancelled", minutes=15), r(498, "cancelled", minutes=15)]
     p, curl = run(tmp_path, runs)
     assert curl is None and "already alerted" in p.stdout
 
@@ -110,7 +145,7 @@ def test_cancelled_or_skipped_runs_do_not_split_a_streak(tmp_path):
 def test_test_alert_runs_do_not_count(tmp_path):
     runs = [r(RUN_ID, ""), r(499, "success", title="watch test alert"), r(498, "failure")]
     _, curl = run(tmp_path, runs)
-    assert curl is None
+    assert curl is not None
     runs = [r(RUN_ID, ""), r(499, "failure", title="watch test alert"), r(498, "success")]
     _, curl = run(tmp_path, runs)
-    assert curl is not None
+    assert curl is None
