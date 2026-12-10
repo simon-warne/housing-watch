@@ -20,6 +20,8 @@ from datetime import datetime, timedelta
 me = int(sys.argv[1])
 
 def outcome(r):
+    if r["conclusion"] in ("timed_out", "startup_failure"):
+        return "failure"
     if r["conclusion"] != "cancelled":
         return r["conclusion"]
     ran = datetime.fromisoformat(r["updatedAt"]) - datetime.fromisoformat(r["startedAt"])

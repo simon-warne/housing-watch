@@ -149,3 +149,9 @@ def test_test_alert_runs_do_not_count(tmp_path):
     runs = [r(RUN_ID, ""), r(499, "failure", title="watch test alert"), r(498, "success")]
     _, curl = run(tmp_path, runs)
     assert curl is None
+
+
+@pytest.mark.parametrize("odd", ["timed_out", "startup_failure"])
+def test_other_failed_conclusions_count_as_failed(tmp_path, odd):
+    _, curl = run(tmp_path, [r(RUN_ID, ""), r(499, odd), r(498, "success")])
+    assert curl is not None

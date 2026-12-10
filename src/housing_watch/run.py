@@ -481,6 +481,8 @@ def run(
                     parts.append(f"{label}ok: {n}" + ("" if name else " listings"))
                     ok.append(name)
                 except ConfigError as e:  # a bad secret: one note (the signal), run stays green
+                    if ok_guard:  # a bad setting fails every run: back off too (review 12-10)
+                        _set_meta(state, f"{meta_key}_fails", str(fails + 1))
                     alerts.append(setup_note(name, str(e)))
                     parts.append(f"{label}failed: ConfigError")
                 except Exception as e:  # noqa: BLE001 - every failure feeds the heartbeat

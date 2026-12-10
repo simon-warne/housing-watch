@@ -225,6 +225,27 @@ def test_a_source_that_keeps_failing_backs_off_to_its_interval(tmp_path, sssb, h
     assert hs.calls == []
 
 
+def test_a_config_error_backs_off_too(tmp_path, sssb, hs, monkeypatch):
+    # Review 2026-12-10: a district the page can't scope raises ConfigError every run.
+    monkeypatch.setattr(runmod, "load_config", _district(runmod.load_config, "Stor-Göteborg"))
+    hs.page = gzip.decompress((FIX / "2026-12-10-sok-lagenhet.html.gz").read_bytes()).decode()
+    for i in range(8):
+        go(tmp_path, sssb, hs, T0 + timedelta(minutes=30 * i))
+    assert len(hs.calls) == 3
+
+
+def _district(load, name):
+    import dataclasses
+
+    def wrapped(*a, **k):
+        cfg = load(*a, **k)
+        return dataclasses.replace(
+            cfg, heimstaden=dataclasses.replace(cfg.heimstaden, district=name)
+        )
+
+    return wrapped
+
+
 def test_a_success_resets_the_back_off(tmp_path, sssb, hs):
     hs.fail = OSError("down")
     go(tmp_path, sssb, hs, T0)
