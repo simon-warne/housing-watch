@@ -1,5 +1,5 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-12-10 UTC. **`hotfix-hs-total` ready on its branch, not yet in main.** Heimstaden failed every run from 17:07 UTC 7 Dec (`ParseError(total_nr_of_objects)`): its page dropped the total and 46 fields per listing, `district_name` among them. Fixed: both page shapes parse, scope = `area_name` municipality in Stockholm County (22 today). Also: SBS/HS back off to their interval after 3 failed fetches in a row; the "run failed" ping now goes out on the 2nd failed run in a row (one-run blips stay quiet). 930 tests, check.sh green, review done. Report: `docs/reports/hotfix-hs-total.md`. Earlier: `sssb-history-growth` merged 5 Dec.
+Updated: 2026-12-10 UTC. **`hotfix-hs-total` merged into main.** Heimstaden failed every run from 17:07 UTC 7 Dec (`ParseError(total_nr_of_objects)`): its page dropped the total and 46 fields per listing, `district_name` among them. Fixed: both page shapes parse, scope = `area_name` municipality in Stockholm County (22 today). Also: SBS/HS back off to their interval after 3 failed fetches in a row; the "run failed" ping now goes out on the 2nd failed run in a row (one-run blips stay quiet). 930 tests, check.sh green, review done. Report: `docs/reports/hotfix-hs-total.md`. Earlier: `sssb-history-growth` merged 5 Dec.
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -11,7 +11,7 @@ Updated: 2026-12-10 UTC. **`hotfix-hs-total` ready on its branch, not yet in mai
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-0. **Merge `hotfix-hs-total`** (Simon). Then check: the next Heimstaden-due main run logs `hs ok: ~22`. 7–10 Dec: 300 runs, only 2 red (SSSB TimeoutError 7 Dec 17:37, FV EmptyRun 10 Dec 11:07, one run each).
+0. Done 10 Dec: `hotfix-hs-total` merged. Check: the next Heimstaden-due main run logs `hs ok: ~22`. 7–10 Dec: 300 runs, only 2 red (SSSB TimeoutError 7 Dec 17:37, FV EmptyRun 10 Dec 11:07, one run each).
 0. Done 5 Dec: `sssb-history-growth` merged. Checked 5 Dec 18:07 UTC: SSSB history rows fell from 72/h (~1,700/day) before 10 UTC to ~5/h (~110/day) after. Optional: confirm one full day (6 Dec) is ~100.
 0. Done 3 Dec: `hotfix-sssb-zero-days` merged. Check: main runs show `ok: N listings` for SSSB while 7204-4701-106 is up, and the next Heimstaden-due run `hs ok: ~22`.
 0. "Run failed" ping confirmed live on 2 Dec: GitHub's Actions emails can go off now.
