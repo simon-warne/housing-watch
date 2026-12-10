@@ -205,6 +205,49 @@ def test_a_failed_fetch_is_retried_next_run_but_not_sooner(tmp_path, sssb, hs):
     assert hs.calls == [LIST_URL]
 
 
+def test_a_source_that_keeps_failing_backs_off_to_its_interval(tmp_path, sssb, hs):
+    # 7–10 Dec 2026: a broken page was fetched every 30 min. After the 3rd failure in a row
+    # (the heartbeat) it waits the normal interval (Simon, 2026-12-10).
+    hs.fail = OSError("down")
+    beats = []
+    times = [T0 + timedelta(minutes=30 * i) for i in range(16)]  # 7.5 h of runs
+    for t in times:
+        _, phone = go(tmp_path, sssb, hs, t)
+        beats += [a.title for a in phone.got if a.kind == "heartbeat"]
+    assert len(hs.calls) == 4  # T0, +30, +60, then +60 + 6 h
+    assert beats == ["HS: 3 failed runs since 20:37"]
+    hs.fail = None
+    hs.calls.clear()
+    go(tmp_path, sssb, hs, times[-1] + SIX_H)
+    assert hs.calls == [LIST_URL]
+    hs.calls.clear()
+    go(tmp_path, sssb, hs, times[-1] + SIX_H + timedelta(minutes=30))  # back to ok_guard
+    assert hs.calls == []
+
+
+def test_a_success_resets_the_back_off(tmp_path, sssb, hs):
+    hs.fail = OSError("down")
+    go(tmp_path, sssb, hs, T0)
+    go(tmp_path, sssb, hs, T0 + timedelta(minutes=30))
+    hs.fail = None
+    go(tmp_path, sssb, hs, T0 + timedelta(minutes=60))
+    hs.fail = OSError("down")
+    hs.calls.clear()
+    for m in (60, 90, 120):  # minutes after the success: the 6 h guard holds
+        go(tmp_path, sssb, hs, T0 + timedelta(minutes=60 + m))
+    assert hs.calls == []
+    for h in (6, 6.5, 7):  # failures again: 1st and 2nd are retried, the count started over
+        go(tmp_path, sssb, hs, T0 + timedelta(minutes=60) + timedelta(hours=h))
+    assert len(hs.calls) == 3
+
+
+def test_new_page_runs_green(tmp_path, sssb, hs, capsys):
+    hs.page = gzip.decompress((FIX / "2026-12-10-sok-lagenhet.html.gz").read_bytes()).decode()
+    rc, _ = go(tmp_path, sssb, hs, T0)
+    assert rc == 0
+    assert capsys.readouterr().out.strip() == "ok: 24 listings · hs ok: 22"
+
+
 def test_a_listing_gone_from_the_page_is_closed(tmp_path, sssb, hs):
     go(tmp_path, sssb, hs, T0)
     hs.page = PAGE.replace('"district_name":"Stor-Stockholm"', '"district_name":"Stor-Malmö"', 1)

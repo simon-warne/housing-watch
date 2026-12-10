@@ -103,6 +103,7 @@ PAUSE_S = 5  # between SSSB requests
 DETAIL_CAP = 10  # detail requests per run
 LIVE_WINDOW = timedelta(hours=48)  # PRD §1: live top days this close to a deadline
 GUARD = timedelta(minutes=25)  # never two list fetches closer than this (plan M4)
+BACK_OFF_AFTER = 3  # failed fetches in a row (the heartbeat's 3rd) before a guarded source waits
 GUARD_SLACK = timedelta(minutes=5)  # runs drift: a longer source guard is its interval minus this
 # Only these fail the run (and so ping "run failed"): they send alerts. SBS, Heimstaden and the
 # digest only feed the weekly digest and rely on their own heartbeat (Simon, 2026-11-28).
@@ -457,11 +458,15 @@ def run(
 
             def part(name, meta_key, label, work, ok_guard=None):
                 """`ok_guard`: also wait this long after the last *successful* fetch; a
-                failed one is retried next run (SBS, Simon 2026-11-27)."""
+                failed one is retried next run (SBS, Simon 2026-11-27), until the heartbeat's
+                3rd failure in a row; then `ok_guard` after each attempt (Simon, 2026-12-10)."""
                 last = _meta(state, meta_key)
                 last_ok = _meta(state, f"{meta_key}_ok") if ok_guard else None
-                if (last and now - datetime.fromisoformat(last) < GUARD) or (
-                    last_ok and now - datetime.fromisoformat(last_ok) < ok_guard
+                fails = int(_meta(state, f"{meta_key}_fails") or 0) if ok_guard else 0
+                if (
+                    (last and now - datetime.fromisoformat(last) < GUARD)
+                    or (last_ok and now - datetime.fromisoformat(last_ok) < ok_guard)
+                    or (fails >= BACK_OFF_AFTER and now - datetime.fromisoformat(last) < ok_guard)
                 ):
                     parts.append(f"{label}skipped: recent fetch")
                     return
@@ -470,6 +475,7 @@ def run(
                     n, found = work()
                     if ok_guard:
                         _set_meta(state, f"{meta_key}_ok", now.astimezone(UTC).isoformat())
+                        _set_meta(state, f"{meta_key}_fails", "0")
                     run_ok(state, source=name)
                     alerts.extend(found)
                     parts.append(f"{label}ok: {n}" + ("" if name else " listings"))
@@ -478,6 +484,8 @@ def run(
                     alerts.append(setup_note(name, str(e)))
                     parts.append(f"{label}failed: ConfigError")
                 except Exception as e:  # noqa: BLE001 - every failure feeds the heartbeat
+                    if ok_guard:
+                        _set_meta(state, f"{meta_key}_fails", str(fails + 1))
                     if isinstance(e, PartialRun):
                         alerts.extend(e.alerts)
                         ok.append(name)  # recorded: the digest may use it
