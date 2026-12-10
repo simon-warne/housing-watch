@@ -1,5 +1,6 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-12-05 UTC. **`sssb-history-growth` merged into main.** SSSB's new `refid` on every list fetch made 90% of SSSB history rows link-only (4.6 MB after 9 days, ~100 MB in ~8 months). Now a refid-only change updates the latest row's link in place; real changes still add rows. 901 tests, check.sh green, review clean. Report: `docs/reports/sssb-history-growth.md`. Earlier: `hotfix-sssb-zero-days` merged 3 Dec.
+Updated: 2026-12-10 UTC. **`hotfix-hs-total` ready on its branch, not yet in main.** Heimstaden failed every run from 17:07 UTC 7 Dec (`ParseError(total_nr_of_objects)`): its page dropped the total and 46 fields per listing, `district_name` among them. Fixed: both page shapes parse, scope = `area_name` municipality in Stockholm County (22 today). Also: SBS/HS back off to their interval after 3 failed fetches in a row; the "run failed" ping now goes out on the 2nd failed run in a row (one-run blips stay quiet). 930 tests, check.sh green, review done. Report: `docs/reports/hotfix-hs-total.md`. Earlier: `sssb-history-growth` merged 5 Dec.
+
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
 - New: the watch workflow's last step "Alert on failure" (`scripts/alert-failure.sh`) posts "housing-watch: run failed" + run URL to ntfy, once per failure streak (first attempt only; skipped if the previous counted watch run failed; cancelled/skipped/test-alert runs don't count; also on timeout). Not yet seen firing live (tested with fakes).
@@ -10,7 +11,8 @@ Updated: 2026-12-05 UTC. **`sssb-history-growth` merged into main.** SSSB's new 
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-0. Done 5 Dec: `sssb-history-growth` merged. Check, a day later: SSSB rows per day on `data` should be ~100, not ~1,100 (command in the report).
+0. **Merge `hotfix-hs-total`** (Simon). Then check: the next Heimstaden-due main run logs `hs ok: ~22`. 7–10 Dec: 300 runs, only 2 red (SSSB TimeoutError 7 Dec 17:37, FV EmptyRun 10 Dec 11:07, one run each).
+0. Done 5 Dec: `sssb-history-growth` merged. Checked 5 Dec 18:07 UTC: SSSB history rows fell from 72/h (~1,700/day) before 10 UTC to ~5/h (~110/day) after. Optional: confirm one full day (6 Dec) is ~100.
 0. Done 3 Dec: `hotfix-sssb-zero-days` merged. Check: main runs show `ok: N listings` for SSSB while 7204-4701-106 is up, and the next Heimstaden-due run `hs ok: ~22`.
 0. "Run failed" ping confirmed live on 2 Dec: GitHub's Actions emails can go off now.
 0. Done 28 Nov: merged (d131d15), ci green, main run 12:07 UTC `bf ok: 617 · fv ok: 25`. Next: the first failure on main should reach the phone as "housing-watch: run failed"; once one has, GitHub's Actions emails can go off (Settings › Notifications › Actions: "Only notify for failed workflows" off, or keep it for ci only).
@@ -19,7 +21,7 @@ Updated: 2026-12-05 UTC. **`sssb-history-growth` merged into main.** SSSB's new 
 2. External trigger set up 17:04 UTC: check `gh run list -w watch` shows `workflow_dispatch` runs about every 30 min and `scripts/gaps.sh 1` has no gaps over 45 min after the start.
 3. Sunday 29 Nov digest: check the "SBS:" and "Heimstaden:" lines and the `sbs ok` / `hs ok` log parts.
 4. Check Mina sidor's number against the computed one, and when the daily +1 lands.
-5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports.
+5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports. 5 Dec 18:06 UTC: 351 runs since 28 Nov 20:06, 0 gaps over 45 min; 30 failed, all in the two known, fixed streaks (SSSB semi-basement 30 Nov 15:07–20:07, SSSB ParseError 2 Dec 14:37–3 Dec 09:37), every run green since. Left: false alerts (Simon) and ticking the reports.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
 7. M7 done 30 Nov: merged (3c2be84, ci green); Keychain set (4 items, no `BOOKED_IDS` until something is booked: add it then, and to GitHub); agent installed and run once by hand (exit 0, `2026-W48.md` real, 234 rows). **Sunday 6 Dec:** short push ~17:07, `2026-W49.md` by 17:20 (log `~/Library/Logs/housing-watch-digest.log`), then tick M7 acceptance. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
 8. Done 30 Nov: `digest-sent-log` merged into main, throwaway topic unsubscribed. **Sunday 6 Dec: the ~17:07 UTC main run's log line ends in `digest sent` and the push is on the phone.**
@@ -38,6 +40,8 @@ Updated: 2026-12-05 UTC. **`sssb-history-growth` merged into main.** SSSB's new 
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
 
 ## Gotchas learned
+- Heimstaden's page slimmed on 7 Dec 2026: `{"objects": [...]}` only, no `district_name`/`publish_status`/`restriction`/`available_from_date`. `area_name` = "Kommun - område" (Salem, Åkersberga and Bro under "Stockholm"). Scope list: `heimstaden.MUNICIPALITIES`.
+- The failure ping waits for the 2nd failed run in a row; a single red run in `gh run list` with no ping is expected.
 - SSSB shows applicants with 0 queue days: list "0 (1st)", detail "… har 0 ködagar" (first seen 3 Dec on 7204-4701-106). Only "0 (0st)"/empty means nobody.
 - Heimstaden ids aren't always `digits-digits`: `240111081101` (Ystad, no dash) and `690-11110809` were seen on 3 Dec. The run log shows `failed: ParseError(<field>)` now; the full text is in the heartbeat push (from the 3rd failure).
 - SSSB `vaning` can be "Sutterängvåning" (semi-basement, first seen 30 Nov on 7101-5102-013): read as -1; every source ranks floor ≤ 0 last (`rules.low_floor`). SSSB was red 15:07–20:07 UTC 30 Nov because of it; fixed on main 20:37 UTC (`ok: 38 listings`).
