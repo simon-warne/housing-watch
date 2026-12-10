@@ -3,9 +3,14 @@
 Digest only: Heimstaden shows no competition figure (Simon, 2026-11-26). One logged-out page
 carries every Swedish listing, both as HTML cards and as the embedded JSON
 `window.hose_objects_data = {"total_nr_of_objects": N, "objects": [...]}`; we read the JSON.
-Strict like `sssb.py`: anything unexpected in a district listing raises `ParseError`; the
-object count must equal the total and every id must be unique. Only listings whose
-`district_name` is the configured district (Stor-Stockholm, Simon 2026-11-27) are returned.
+Strict like `sssb.py`: anything unexpected in a district listing raises `ParseError`; every id
+must be unique. Only listings in the configured district (Stor-Stockholm, Simon 2026-11-27)
+are returned.
+
+Since 7 Dec 2026 the page is slimmer: no total, and no `district_name`, `publish_status`,
+`restriction` or `available_from_date` per listing. Each is checked where the page still has
+it; without `district_name`, the district is the municipality before " - " in `area_name`
+(Simon, 2026-12-10).
 """
 
 import json
@@ -17,6 +22,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Any
 
+from housing_watch.config import ConfigError
 from housing_watch.sbs import _MONTHS
 from housing_watch.sssb import TIMEOUT_S, USER_AGENT, ParseError
 
@@ -28,7 +34,19 @@ BY_AGREEMENT = "Nu / enligt överenskommelse"  # shown once the date has passed
 _MARK = "window.hose_objects_data = "
 _RENT = re.compile(r"[1-9]\d{0,2}(?:\xa0\d{3})*")
 _DATE = re.compile(r"(\d{1,2}) ([a-zåäö]+), (\d{4})")
-MAX_BYTES = 30_000_000  # the page is ~3.8 MB
+MAX_BYTES = 30_000_000  # the page is ~3.8 MB (~1.9 MB since 7 Dec 2026)
+# Municipalities by district, for pages without `district_name`. Stockholm County's 26
+# (Simon, 2026-12-10); Heimstaden files some under "Stockholm" (Salem, Åkersberga).
+MUNICIPALITIES = {
+    "Stor-Stockholm": frozenset(
+        {
+            "Botkyrka", "Danderyd", "Ekerö", "Haninge", "Huddinge", "Järfälla", "Lidingö",
+            "Nacka", "Norrtälje", "Nykvarn", "Nynäshamn", "Salem", "Sigtuna", "Sollentuna",
+            "Solna", "Stockholm", "Sundbyberg", "Södertälje", "Tyresö", "Täby",
+            "Upplands Väsby", "Upplands-Bro", "Vallentuna", "Vaxholm", "Värmdö", "Österåker",
+        }
+    )
+}  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -62,7 +80,7 @@ def _date(raw: str, nr: str) -> date:
         raise ParseError("available_from_date", raw, nr) from None
 
 
-def _id_district(o: Any) -> tuple[str, str]:
+def _id_in(o: Any, district: str) -> tuple[str, bool]:
     """Checked for every listing in Sweden; the rest only inside the district (M6 review)."""
     if not isinstance(o, dict):
         raise ParseError("object", type(o).__name__)
@@ -70,11 +88,19 @@ def _id_district(o: Any) -> tuple[str, str]:
     # Digits, optionally joined by dashes: `240111081101` (Ystad, 3 Dec 2026) has none.
     if not isinstance(nr, str) or not re.fullmatch(r"[0-9]+(?:-[0-9]+)*", nr):
         raise ParseError("rental_object_id", nr)
-    return nr, _text(o, "district_name", nr)
+    if "district_name" in o:
+        return nr, _text(o, "district_name", nr) == district
+    area = _text(o, "area_name", nr)
+    municipality, sep, _ = area.partition(" - ")
+    if not sep or not municipality.strip():
+        raise ParseError("area_name", area, nr, why="not 'Kommun - område'")
+    if district not in MUNICIPALITIES:
+        raise ConfigError(f"heimstaden.district: {district!r} can't be read from today's page")
+    return nr, municipality.strip() in MUNICIPALITIES[district]
 
 
 def _listing(o: dict, nr: str, seen_at: datetime) -> HsListing:
-    if o.get("publish_status") != "published":
+    if "publish_status" in o and o["publish_status"] != "published":
         raise ParseError("publish_status", o.get("publish_status"), nr)
     rent_raw = o.get("rental_cost")
     if not isinstance(rent_raw, str) or not _RENT.fullmatch(rent_raw):
@@ -82,13 +108,13 @@ def _listing(o: dict, nr: str, seen_at: datetime) -> HsListing:
     size = o.get("size_main")
     if type(size) is not int or size <= 0:
         raise ParseError("size_main", size, nr)
-    move_in = _date(_text(o, "available_from_date", nr), nr)
     shown = _text(o, "available_from_date_text", nr)
-    if shown == BY_AGREEMENT:
-        move_in = None
-    elif shown != o["available_from_date"].strip():
-        raise ParseError("available_from_date_text", shown, nr, why="≠ available_from_date")
-    restriction = o.get("restriction")
+    if "available_from_date" in o:
+        move_in = _date(_text(o, "available_from_date", nr), nr)
+        if shown != BY_AGREEMENT and shown != o["available_from_date"].strip():
+            raise ParseError("available_from_date_text", shown, nr, why="≠ available_from_date")
+    move_in = None if shown == BY_AGREEMENT else _date(shown, nr)
+    restriction = o.get("restriction", "0")  # gone since 7 Dec 2026: "0" on every listing before
     if not isinstance(restriction, str) or not restriction.isdigit():
         raise ParseError("restriction", restriction, nr)
     labels = o.get("labels")
@@ -121,14 +147,18 @@ def parse_hs_page(page: str, seen_at: datetime, district: str) -> list[HsListing
         raise ParseError("hose_objects_data", str(e), why="not JSON") from None
     if not isinstance(d, dict) or not isinstance(d.get("objects"), list):
         raise ParseError("hose_objects_data", type(d).__name__)
-    total, objs = d.get("total_nr_of_objects"), d["objects"]
-    if type(total) is not int or total <= 0 or len(objs) != total:
-        raise ParseError("total_nr_of_objects", (total, len(objs)), why="count ≠ total")
-    keys = [(o, *_id_district(o)) for o in objs]
+    objs = d["objects"]
+    if "total_nr_of_objects" in d:
+        total = d["total_nr_of_objects"]
+        if type(total) is not int or total <= 0 or len(objs) != total:
+            raise ParseError("total_nr_of_objects", (total, len(objs)), why="count ≠ total")
+    elif not objs:
+        raise ParseError("objects", 0, why="no listings in Sweden")
+    keys = [(o, *_id_in(o, district)) for o in objs]
     if len({nr for _, nr, _ in keys}) != len(keys):
         raise ParseError("rental_object_id", len(keys), why="duplicate ids")
     # An odd listing elsewhere in Sweden must not stop the source (M6 review, Claude).
-    return [_listing(o, nr, seen_at) for o, nr, dist in keys if dist == district]
+    return [_listing(o, nr, seen_at) for o, nr, inside in keys if inside]
 
 
 def allowed(url: str) -> bool:

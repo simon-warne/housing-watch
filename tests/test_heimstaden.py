@@ -149,7 +149,6 @@ def _broken(**changes):
         pytest.param(page_with(data()) + page_with(data()), id="twice"),
         pytest.param(page_with({**data(), "total_nr_of_objects": 424}), id="total mismatch"),
         pytest.param(page_with({**data(), "total_nr_of_objects": 0, "objects": []}), id="empty"),
-        pytest.param(page_with({"objects": data()["objects"]}), id="no total"),
         pytest.param(PAGE[: PAGE.index(_MARK) + 5000], id="truncated"),
         pytest.param(_broken(rental_object_id="6933111-1005"), id="duplicate id"),
         pytest.param(_broken(publish_status="draft"), id="unpublished"),
@@ -228,6 +227,124 @@ def test_an_odd_id_still_raises(oid):
     for page in (_malmo(rental_object_id=oid), edit("6937101-1210", rental_object_id=oid)):
         with pytest.raises(ParseError):
             parse_hs_page(page, SEEN, DISTRICT)
+
+
+def test_old_page_without_a_total_still_parses():
+    # The total is checked only where the page still carries it (7 Dec 2026 page has none).
+    assert len(parse_hs_page(page_with({"objects": data()["objects"]}), SEEN, DISTRICT)) == 20
+
+
+def test_old_page_without_district_names_keeps_the_same_listings(listings):
+    # Stockholm County by area_name picks exactly what Heimstaden's "Stor-Stockholm" did.
+    d = data()
+    for o in d["objects"]:
+        del o["district_name"]
+    assert {x.id for x in parse_hs_page(page_with(d), SEEN, DISTRICT)} == {x.id for x in listings}
+
+
+# --- the slimmed page of 7 Dec 2026 onwards (no total, district, publish_status, restriction,
+# available_from_date) ---
+
+NEW = FIX / "2026-12-10-sok-lagenhet.html.gz"
+NEW_PAGE = gzip.decompress(NEW.read_bytes()).decode("utf-8")
+NEW_SEEN = datetime(2026, 12, 10, 13, 10, tzinfo=UTC)
+
+
+def new_data() -> dict:
+    i = NEW_PAGE.index(_MARK) + len(_MARK)
+    return json.JSONDecoder().raw_decode(NEW_PAGE[i:])[0]
+
+
+def new_edit(oid: str, **changes) -> str:
+    d = new_data()
+    (o,) = [o for o in d["objects"] if o["rental_object_id"] == oid]
+    o.update(changes)
+    return page_with(d)
+
+
+def test_new_page_has_lost_the_fields_we_used():
+    d = new_data()
+    assert set(d) == {"objects"} and len(d["objects"]) == 422
+    gone = {"district_name", "publish_status", "restriction", "available_from_date"}
+    assert not gone & set().union(*d["objects"])
+
+
+def test_new_page_keeps_stockholm_county_by_municipality():
+    got = parse_hs_page(NEW_PAGE, NEW_SEEN, DISTRICT)
+    assert len(got) == len({x.id for x in got}) == 22
+    from collections import Counter
+
+    assert Counter(x.location.split(" - ")[0] for x in got) == {
+        "Stockholm": 11,  # Heimstaden files Salem and Åkersberga under Stockholm
+        "Täby": 6,
+        "Huddinge": 2,
+        "Haninge": 2,
+        "Vaxholm": 1,
+    }
+
+
+def test_new_page_listing():
+    by = {x.id: x for x in parse_hs_page(NEW_PAGE, NEW_SEEN, DISTRICT)}
+    assert by["6938117-0902"] == HsListing(
+        id="6938117-0902",
+        location="Stockholm - Skärholmen",
+        address="Ålgrytevägen 27 B",
+        rooms="1 rum och kök",
+        rent=6493,
+        size_m2=36,
+        move_in=date(2027, 3, 1),
+        restricted=False,
+        labels=(),
+        seen_at=NEW_SEEN,
+    )
+
+
+def test_new_page_by_agreement_reads_as_none():
+    page = new_edit("6938117-0902", available_from_date_text=BY_AGREEMENT)
+    by = {x.id: x for x in parse_hs_page(page, NEW_SEEN, DISTRICT)}
+    assert by["6938117-0902"].move_in is None
+
+
+@pytest.mark.parametrize(
+    ("area", "kept"),
+    [
+        ("Nacka - Sickla", True),
+        ("Upplands Väsby - Centrum", True),
+        ("Upplands-Bro - Kungsängen", True),
+        ("Österåker - Åkersberga", True),
+        ("Uppsala - Luthagen", False),
+        ("Stockholmsvägen - X", False),
+    ],
+)
+def test_new_page_scope_is_the_municipality_before_the_dash(area, kept):
+    page = new_edit("6853140-1504", area_name=area, location=area)  # a Malmö listing
+    ids = {x.id for x in parse_hs_page(page, NEW_SEEN, DISTRICT)}
+    assert ("6853140-1504" in ids) is kept
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        pytest.param(page_with({"objects": []}), id="no listings"),
+        pytest.param(new_edit("6853140-1504", area_name="Malmö"), id="area without dash"),
+        pytest.param(new_edit("6853140-1504", area_name=" - Limhamn"), id="no municipality"),
+        pytest.param(new_edit("6853140-1504", area_name=None), id="no area"),
+        pytest.param(new_edit("6938117-0902", available_from_date_text="Snart"), id="odd move-in"),
+        pytest.param(new_edit("6938117-0902", rental_cost=""), id="no rent"),
+        pytest.param(new_edit("6938117-0902", publish_status="draft"), id="unpublished if shown"),
+        pytest.param(new_edit("6938117-0902", restriction=None), id="odd restriction if shown"),
+    ],
+)
+def test_new_page_strict(page):
+    with pytest.raises(ParseError):
+        parse_hs_page(page, NEW_SEEN, DISTRICT)
+
+
+def test_new_page_with_an_unknown_district_is_a_config_error():
+    from housing_watch.config import ConfigError
+
+    with pytest.raises(ConfigError):
+        parse_hs_page(NEW_PAGE, NEW_SEEN, "Stor-Malmö")
 
 
 def test_seen_at_must_be_tz_aware():
