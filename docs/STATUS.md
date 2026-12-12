@@ -1,5 +1,12 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-12-10 UTC. **`hotfix-hs-total` merged into main.** Heimstaden failed every run from 17:07 UTC 7 Dec (`ParseError(total_nr_of_objects)`): its page dropped the total and 46 fields per listing, `district_name` among them. Fixed: both page shapes parse, scope = `area_name` municipality in Stockholm County (22 today). Also: SBS/HS back off to their interval after 3 failed fetches in a row; the "run failed" ping now goes out on the 2nd failed run in a row (one-run blips stay quiet). 930 tests, check.sh green, review done. Report: `docs/reports/hotfix-hs-total.md`. Earlier: `sssb-history-growth` merged 5 Dec.
+Updated: 2026-12-12 17:30 CET. **Session `history-research` paused (branch `history-research`, not merged; collection only, analysis is a later session).** Plan `docs/plans/history-research.md`, catalogue `research/history/SOURCES.md`.
+
+## history-research: resume here
+- Done: Wayback fetcher (`research/history/wayback.py`), SSSB archive parser for all formats (2007–14 HTML, 2015+ feed, detail, `omrade.kotid` area stats) with 21 tests, build script `build_sssb.py`, catalogue, FV avg points 2018–25 CSV.
+- Running overnight in the background (resumable, raw files in `~/Documents/Personal/Housing/history-raw/`): `run_queue.sh` (SSSB widgets → BF statistik → `cdx/bf_more_*`: AllaAnnonser + Lista/details), second stream `sssb_php` then `bf_details`, third `fv_ledigt` then `hs_ajax`. Progress: `wc -l <dir>/index.tsv`; logs `*.log` there. If anything stopped, rerun the same `wayback.py fetch <list> <dir>` (skips what exists).
+- Next: (1) check downloads finished; (2) `uv run python research/history/build_sssb.py $R/sssb_widgets $R/sssb_php research/history/` and check the 6 old pages without a table; (3) BF parsers with tests: `statistik/data/senaste-manaden` JSON, `Lista/details` HTML ("Kötid: <month year>", rent, m²), summering pages, histogram JSON; FV `/ledigt/lagenhet` (applicants), Heimstaden `hose_search` JSON; (4) summarise Svadola/sssb-stats + Nästet clones (`history-raw/github/`); (5) report `docs/reports/history-research.md`, review subagent, STATUS.
+- Open for Simon: BF per-flat API (1997–2026, ~30k requests at 10 rows/page) not pulled; offer a smaller slice (e.g. 1-room / student / Stockholms stad only, or histograms per area). Snapshot HomeQ "Kötider" quarterly from now on (it's overwritten)? Ask the koderik/henkejo authors for their databases?
+
 
 ## Where things stand
 - main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
