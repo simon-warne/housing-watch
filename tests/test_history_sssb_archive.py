@@ -1,5 +1,6 @@
 """history-research: parsing archived SSSB widget captures (Wayback Machine)."""
 
+import json
 import pathlib
 
 import pytest
@@ -146,3 +147,62 @@ def test_old_2012_page_has_other_column_order():
 def test_old_page_without_table_gives_nothing():
     page = sa.parse_old_page("<html><body>Sidan finns inte</body></html>")
     assert page.rows == [] and page.total is None
+
+
+def test_2019_html_cards_are_a_feed():
+    feed = sa.parse_feed(read("history/sssb-2019-07-14-cards.jsonp"))
+    assert feed.total == 64 and len(feed.rows) == 4
+    r = feed.rows[0]
+    assert r["objekt_nr"] == "7505-1402-030"
+    assert (r["area"], r["area_code"]) == ("Lappkärrsberget", "Lappis")
+    assert (r["address"], r["type"]) == ("Amanuensvägen 5 / 1011", "Enkelrum, (rum i korridor)")
+    assert (r["size_m2"], r["rent"], r["floor"]) == (18, 3828, None)  # no floor shown in 2019
+    assert r["move_in"] == "2019-08-01" and r["published"] is None
+    assert (r["top_days"], r["applicants"]) == (351, 12)
+    assert r["flags"] == "Möblerad|10 månaders hyra|Elström ingår"
+    assert r["detail_url"].startswith("https://www.sssb.se/") and "refid=" in r["detail_url"]
+    assert feed.rows[2]["type"] == "Lägenhet 2 rum & kök"
+    assert feed.rows[2]["flags"] == ""
+
+
+def test_2025_html_cards_have_floor():
+    feed = sa.parse_feed(read("history/sssb-2025-01-07-cards.jsonp"))
+    assert feed.total == 48 and len(feed.rows) == 3
+    r = feed.rows[1]
+    assert (r["objekt_nr"], r["type"], r["area_code"]) == (
+        "4210-0106-016",
+        "2 rum & pentry",
+        "Medici",
+    )
+    assert (r["size_m2"], r["rent"], r["floor"]) == (37, 5389, 3)
+    assert (r["move_in"], r["top_days"], r["applicants"]) == ("2025-02-16", 208, 2)
+
+
+def test_cards_without_listings_give_no_rows():
+    html = json.dumps({"objektlistabilder@lagenheter": '<div class="NoResult"><p>x</p></div>'})
+    assert sa.parse_feed('cb({"html": ' + html + ', "data": {}})').rows == []
+
+
+def test_area_queue_times_late_2022_markup():
+    rows = sa.parse_kotid(read("history/sssb-2022-10-22-kotid.jsonp"))  # "Min\n: 98  dagar\n"
+    assert len(rows) == 2
+    assert rows[1] == {
+        "type": "Enkelrum, (rum i korridor)",
+        "avg_days": 316,
+        "min_days": 98,
+        "max_days": 1733,
+        "period_from": "2021-10-22",
+        "period_to": "2022-10-22",
+    }
+
+
+def test_area_queue_times_english_page():
+    rows = sa.parse_kotid(read("history/sssb-2022-01-25-kotid-en.jsonp"))
+    assert rows[0] == {
+        "type": "Apartment, 2 room & kitchen",
+        "avg_days": 1207,
+        "min_days": 888,
+        "max_days": 2395,
+        "period_from": "2021-01-25",
+        "period_to": "2022-01-25",
+    }
