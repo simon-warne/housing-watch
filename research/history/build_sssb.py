@@ -12,6 +12,8 @@ Writes:
 import csv
 import pathlib
 import sys
+from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
@@ -21,8 +23,18 @@ from research.history import sssb_archive as sa  # noqa: E402
 SNAP_FIELDS = [
     "capture_ts", "capture_date", "kind", "objekt_nr", "area", "area_code", "address", "type",
     "type_group", "size_m2", "rent", "floor", "move_in", "published", "top_days", "applicants",
-    "flags", "deadline", "feed_total", "feed_rows",
+    "flags", "deadline", "hours_to_deadline", "feed_total", "feed_rows",
 ]  # fmt: skip
+STOCKHOLM = ZoneInfo("Europe/Stockholm")
+
+
+def hours_to_deadline(deadline: str | None, ts: str) -> float | None:
+    """Hours from a Wayback capture (timestamp in UTC) to SSSB's deadline (Stockholm time)."""
+    if not deadline or len(deadline) < 16:
+        return None
+    dl = datetime.strptime(deadline[:16], "%Y-%m-%d %H:%M").replace(tzinfo=STOCKHOLM)
+    at = datetime.strptime(ts[:14], "%Y%m%d%H%M%S").replace(tzinfo=UTC)
+    return round((dl - at).total_seconds() / 3600, 2)
 
 
 def captures(raw: pathlib.Path):
@@ -87,7 +99,17 @@ def build(raws: list[pathlib.Path], out: pathlib.Path) -> dict:
             continue
         stats["other"] += 1
 
-    snaps.sort(key=lambda r: (r["capture_ts"], r["objekt_nr"] or ""))
+    # the same capture can sit in two raw dirs (and a 2009 page repeats rows): count it once
+    seen, unique, before = set(), [], len(snaps)
+    for r in snaps:
+        key = (r["capture_ts"], r["objekt_nr"], r["kind"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(
+                {**r, "hours_to_deadline": hours_to_deadline(r["deadline"], r["capture_ts"])}
+            )
+    snaps = sorted(unique, key=lambda r: (r["capture_ts"], r["objekt_nr"] or ""))
+    stats["duplicates_dropped"] = before - len(snaps)
     write(out / "sssb_snapshots.csv", SNAP_FIELDS, snaps)
 
     # one row per listing: objekt_nr is reused over the years, so key on move-in too

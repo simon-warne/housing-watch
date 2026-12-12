@@ -65,7 +65,7 @@ Status: ✅ collected and parsed · ⬇ downloaded, not parsed yet · ⏸ found,
 | Source | Holds | Range | Value | Status |
 |---|---|---|---|---|
 | FV "Statistik över köpoäng" (Wayback + live) | **Average points needed and contracts, by area (8) and rooms (1–6)**, permanent contracts | data years 2018–2025 | **high** | ✅ `fv_avg_points_2018_2025.csv` (built by a subagent; 2018 and 2025 checked against the pages) |
-| Wayback: `/ledigt/lagenhet`, `/ledigt/sok/lagenhet` | Listings with rent, m², rooms, floor, move-in, deadline, tags, **applicant count at capture time** | 60 list captures 2016 → 2026 (8 with no hits); `/ledigt-just-nu` is an info page | med | ✅ `fv_captures.csv`, `fv_snapshots.csv` (336), `fv_listings.csv` (259) |
+| Wayback: `/ledigt/lagenhet`, `/ledigt/sok/lagenhet` | Listings with rent, m², rooms, floor, move-in, deadline, tags, **applicant count at capture time** | 60 list captures 2016 → 2026 (8 with no hits); `/ledigt-just-nu` is an info page | med | ✅ `fv_captures.csv`, `fv_snapshots.csv` (336), `fv_listings.csv` (254) |
 | FV annual reports 2017–2025; Lägenhetsfakta 2010/2013 | Queue size (55–75k), example rents per area | 2010–2025 | med | ⬇ partly |
 | FV AR/VB 2000–2009 (Wayback) | Probably queue size and lettings | 2000–2009 | low–med | ⏸ the Archive timed out |
 

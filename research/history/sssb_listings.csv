@@ -514,11 +514,11 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 3419-3605-011,2009-02-16,Kurland,,Kammakargatan 36 / 0305,Rum i kollektivlägenhet(12 mån),18,3936,,El ingår,,,2009-02-01,2009-02-12,3,496,9,497,9
 6202-1202-001,2009-03-16,Kungshamra,,Kungshamra 12 A / 0001,Lägenhet 3 rum & pentry,56,5141,,El ingår,,,2009-02-01,2009-02-12,3,780,36,898,42
 7303-3105-004,2009-03-16,Lappkärrsberget,,Professorsslingan 43 / 0304,Lägenhet 4 rum & kök,74,6909,,,,,2009-02-01,2009-02-12,3,781,20,795,24
-1106-2107-002,2009-04-01,Jerum,,Studentbacken 21 / 0510,2 rooms & kitchenette,41,4509,,Electricity included in rent,,,2009-02-11,2009-03-04,4,881,25,881,34
-1202-0902-003,2009-04-01,Hugin,,Öregrundsgatan 9 / 0003,Rum i kollektivlägenhet,12,2921,,10-månadershyra|El ingår,,,2009-02-11,2009-02-28,5,286,7,327,13
+1106-2107-002,2009-04-01,Jerum,,Studentbacken 21 / 0510,2 rooms & kitchenette,41,4509,,Electricity included in rent,,,2009-02-11,2009-03-04,3,881,25,881,34
+1202-0902-003,2009-04-01,Hugin,,Öregrundsgatan 9 / 0003,Rum i kollektivlägenhet,12,2921,,10-månadershyra|El ingår,,,2009-02-11,2009-02-28,4,286,7,327,13
 3213-6705-008,2009-04-01,Apeln,,Apelbergsgatan 54 / 0301,Lägenhet 3 rum & kök,83,9666,,,,,2009-02-11,2009-02-11,1,1025,10,1025,10
 4210-0105-006,2009-04-01,Flemingsberg,,Röntgenvägen 1 / 0206,Lägenhet 2 rum & pentry,42,4078,,El ingår,,,2009-02-11,2009-02-11,1,602,18,602,18
-6303-7303-004,2009-03-16,Kungshamra,,Kungshamra 73 B / 0101,Lägenhet 3 rum & pentry,64,5560,,El ingår,,,2009-02-11,2009-02-11,2,969,35,969,35
+6303-7303-004,2009-03-16,Kungshamra,,Kungshamra 73 B / 0101,Lägenhet 3 rum & pentry,64,5560,,El ingår,,,2009-02-11,2009-02-11,1,969,35,969,35
 7303-2602-003,2009-03-16,Lappkärrsberget,,Professorsslingan 33 / 0003,Lägenhet 4 rum & kök,87,8805,,,,,2009-02-11,2009-02-11,1,653,12,653,12
 7303-2803-004,2009-04-01,Lappkärrsberget,,Professorsslingan 37 / 0204,Lägenhet 4 rum & kök,74,6909,,,,,2009-02-11,2009-02-11,1,790,16,790,16
 3111-2407-007,2009-04-01,Lucidor,,Skomakargatan 24 A / 0404,Rum i kollektivlägenhet(12 mån),18,2941,,El ingår,,,2009-02-27,2009-02-28,3,1117,18,1117,18
@@ -2723,7 +2723,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 7505-1403-022,2019-11-16,Lappkärrsberget,Lappis,Amanuensvägen 5 / 1104,"Enkelrum, (rum i korridor)",18,3743,,10 mån hyra|Elström ingår,,,2019-10-02,2019-10-02,1,162,28,162,28
 7606-1704-028,2019-11-16,Lappkärrsberget,Lappis,Professorsslingan 9 / 1212,"Enkelrum, (rum i korridor)",18,3749,,10 mån hyra|Elström ingår,,,2019-10-02,2019-10-02,1,162,34,162,34
 7707-1102-013,2019-11-01,Lappkärrsberget,Lappis,Forskarbacken 6 / 1111,"Enkelrum, (rum i korridor)",18,3753,,10 mån hyra|Elström ingår,,,2019-10-02,2019-10-02,1,354,22,354,22
-1202-0906-008,2019-10-01,Hugin,Hugin,Öregrundsgatan  9 / 1408,Lägenhet 2 rum & kök,56,6531,,,2019-08-19,2019-08-22 13:00,2019-10-04,2019-10-04,1,,0,,0
+1202-0906-008,2019-10-01,Hugin,Hugin,Öregrundsgatan  9 / 1408,Lägenhet 2 rum & kök,56,6531,,,2019-08-19,2019-08-22 13:00,2019-10-04,2019-10-04,1,,,,0
 1106-2104-018,2019-12-01,Jerum,Jerum,Studentbacken 21 / 1209,"Enkelrum, (rum i korridor)",17,3757,,10 mån hyra|Elström ingår,,,2019-10-13,2019-10-13,1,365,14,365,14
 1106-2506-010,2019-12-01,Jerum,Jerum,Studentbacken 25 / 1406,"Enkelrum, (rum i korridor)",17,3767,,10 mån hyra|Elström ingår,,,2019-10-13,2019-10-13,1,284,15,284,15
 1407-6603-011,2019-12-01,Fyrtalet,Fyrtal,Värtavägen 66 / 1109,"Enkelrum, (rum i korridor)",18,3724,,10 mån hyra|Elström ingår,,,2019-10-13,2019-10-13,1,774,14,774,14
@@ -2795,7 +2795,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 5102-3205-032,2020-01-01,Strix,STRIX,Armégatan 32 A / 1314,"Enkelrum, (rum i korridor)",16,2962,,Möblerad|10 mån hyra|Elström ingår,,,2019-11-18,2019-11-18,2,184,6,184,6
 5201-0109-006,2020-01-01,Pax,Pax,Emmylundsvägen 1 / 1802,"Enkelrum, (rum i korridor)",18,3316,,10 mån hyra|Elström ingår,,,2019-11-18,2019-11-18,1,175,7,175,7
 5604-0407-005,2020-01-01,Frösunda,Frösun,Gustav III:s Boulevard 4 / 1510,Ett rum med pentry,19,3899,,Elström ingår,,,2019-11-18,2019-11-18,2,502,9,502,9
-5711-0801-006,2020-01-01,Freja,Freja,Gärdesvägen  8 / 1006,Ett rum med pentry,23,4426,,,2019-11-18,2019-11-21 13:00,2019-11-18,2019-12-21,4,,0,645,13
+5711-0801-006,2020-01-01,Freja,Freja,Gärdesvägen  8 / 1006,Ett rum med pentry,23,4426,,,2019-11-18,2019-11-21 13:00,2019-11-18,2019-12-21,4,,,645,13
 6202-2102-001,2020-01-01,Kungshamra,Kungsh,Kungshamra 21 / 1001,"Enkelrum, (rum i korridor)",18,3575,,10 mån hyra|Elström ingår,,,2019-11-18,2019-11-18,2,173,5,173,5
 6202-3102-009,2020-01-01,Kungshamra,Kungsh,Kungshamra 31 / 1008,"Enkelrum, (rum i korridor)",19,3393,,Möblerad|10 mån hyra|Elström ingår,,,2019-11-18,2019-11-18,2,181,4,181,4
 6202-4802-004,2020-01-01,Kungshamra,Kungsh,Kungshamra 48 / 1105,Ett rum med pentry,23,4376,,,,,2019-11-18,2019-11-18,2,781,12,781,12
@@ -2924,16 +2924,16 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 3622-9910-049,2020-08-16,Idun,Idun,Norra Stationsgatan 99 / 1707,Ett rum med pentry,17,4508,,Elström ingår,,,2020-07-16,2020-07-16,2,1136,6,1136,6
 6202-2502-005,2020-08-16,Kungshamra,Kungsh,Kungshamra 25 B / 1102,Lägenhet 3 rum & pentry,64,6613,,,,,2020-07-16,2020-07-16,2,921,11,921,11
 7101-5106-011,2020-08-01,Lappkärrsberget,Lappis,Professorsslingan 10 / 1318,Ett rum med pentry,25,5241,,Elström ingår,,,2020-07-16,2020-07-16,2,1135,8,1135,8
-1106-2105-013,2020-09-01,Jerum,Jerum,Studentbacken 21 / 1314,"Enkelrum, (rum i korridor)",17,3827,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,22,4,22,4
-1106-2109-019,2020-09-01,Jerum,Jerum,Studentbacken 21 / 1708,"Enkelrum, (rum i korridor)",17,3827,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,16,3,16,3
-1106-2303-011,2020-09-01,Jerum,Jerum,Studentbacken 23 / 1115,"Enkelrum, (rum i korridor)",17,4002,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,364,2,364,2
-1106-2309-014,2020-09-01,Jerum,Jerum,Studentbacken 23 / 1713,"Enkelrum, (rum i korridor)",17,3831,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,44,2,44,2
-1106-2506-011,2020-09-01,Jerum,Jerum,Studentbacken 25 / 1407,"Enkelrum, (rum i korridor)",17,3831,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,22,3,22,3
-2118-0404-007,2020-09-01,Forum,FORUM,Körsbärsvägen 4 B / 1105,"Enkelrum, (rum i korridor)",18,3783,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,318,2,318,2
-2118-0404-079,2020-09-01,Forum,FORUM,Körsbärsvägen 4 A / 1113,"Enkelrum, (rum i korridor)",18,3783,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,984,2,984,2
-2118-0408-034,2020-09-01,Forum,FORUM,Körsbärsvägen 4 C / 1509,"Enkelrum, (rum i korridor)",18,3961,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,318,3,318,3
-2405-0504-004,2020-09-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1203,"Enkelrum, (rum i korridor)",17,3635,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,44,2,44,2
-2405-0506-006,2020-09-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1405,"Enkelrum, (rum i korridor)",16,3457,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,8,376,3,376,3
+1106-2105-013,2020-09-01,Jerum,Jerum,Studentbacken 21 / 1314,"Enkelrum, (rum i korridor)",17,3827,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,22,4,22,4
+1106-2109-019,2020-09-01,Jerum,Jerum,Studentbacken 21 / 1708,"Enkelrum, (rum i korridor)",17,3827,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,16,3,16,3
+1106-2303-011,2020-09-01,Jerum,Jerum,Studentbacken 23 / 1115,"Enkelrum, (rum i korridor)",17,4002,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,364,2,364,2
+1106-2309-014,2020-09-01,Jerum,Jerum,Studentbacken 23 / 1713,"Enkelrum, (rum i korridor)",17,3831,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,44,2,44,2
+1106-2506-011,2020-09-01,Jerum,Jerum,Studentbacken 25 / 1407,"Enkelrum, (rum i korridor)",17,3831,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,22,3,22,3
+2118-0404-007,2020-09-01,Forum,FORUM,Körsbärsvägen 4 B / 1105,"Enkelrum, (rum i korridor)",18,3783,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,318,2,318,2
+2118-0404-079,2020-09-01,Forum,FORUM,Körsbärsvägen 4 A / 1113,"Enkelrum, (rum i korridor)",18,3783,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,984,2,984,2
+2118-0408-034,2020-09-01,Forum,FORUM,Körsbärsvägen 4 C / 1509,"Enkelrum, (rum i korridor)",18,3961,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,318,3,318,3
+2405-0504-004,2020-09-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1203,"Enkelrum, (rum i korridor)",17,3635,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,44,2,44,2
+2405-0506-006,2020-09-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1405,"Enkelrum, (rum i korridor)",16,3457,,10 månaders hyra|Elström ingår,,,2020-07-25,2020-07-25,7,376,3,376,3
 7202-5102-104,2020-08-19,Lappkärrsberget,Lappis,Professorsslingan 51 / 1204,Lägenhet 1 rum & kök,0,0,,,2020-08-19,2020-08-20 13:00,2020-08-19,2020-08-19,1,187,2,187,2
 1106-2503-002,2020-11-01,Jerum,Jerum,Studentbacken 25 / 1117,Lägenhet 2 rum & kök,41,6118,,Elström ingår,,,2020-09-22,2020-09-22,2,1111,14,1111,14
 1202-0907-003,2020-11-01,Hugin,Hugin,Öregrundsgatan 9 / 1503,Ett rum med pentry,27,4747,,,,,2020-09-22,2020-09-22,2,1515,19,1515,19
@@ -3124,16 +3124,16 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 7303-2606-001,2022-09-01,Lappkärrsberget,Lappis,Professorsslingan 33 / 1401,4 rum & kök,75,9878,,,,,2022-08-09,2022-08-09,4,1299,14,1299,14
 7505-0902-006,2022-09-01,Lappkärrsberget,Lappis,Forskarbacken 21 / 1114,1 rum & pentry,18,3498,,Elström ingår,,,2022-08-09,2022-08-09,4,739,11,739,11
 7606-1603-007,2022-09-01,Lappkärrsberget,Lappis,Amanuensvägen 2 / 1206,Rum i korridor,18,4152,,10 månaders hyra|Elström ingår,,,2022-08-09,2022-08-09,1,117,12,117,12
-1106-2307-015,2022-10-01,Jerum,Jerum,Studentbacken 23 / 1512,Rum i korridor,18,3967,,10 månaders hyra|Elström ingår|Max 4 år,,,2022-08-29,2022-08-29,5,96,11,96,11
-1106-2504-005,2022-10-01,Jerum,Jerum,Studentbacken 25 / 1202,Rum i korridor,17,4144,,10 månaders hyra|Elström ingår|Max 4 år,,,2022-08-29,2022-08-29,5,96,9,96,9
-1202-0902-008,2022-10-01,Hugin,Hugin,Öregrundsgatan 9 / 1008,Rum i kollektiv,13,3994,,10 månaders hyra|Elström ingår,,,2022-08-29,2022-08-29,5,92,5,92,5
-2303-0908-008,2022-10-01,Nyponet,Nypone,Körsbärsvägen 9 / 1408,2 rum & kök,60,8672,,,,,2022-08-29,2022-08-29,5,1956,13,1956,13
-2405-0509-012,2022-10-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1711,Rum i korridor,16,3777,,10 månaders hyra|Elström ingår,,,2022-08-29,2022-08-29,5,124,5,124,5
-4210-0117-008,2022-10-01,Flemingsberg,Medici,Röntgenvägen 1 / 2421,1 rum & pentry,28,3591,,Elström ingår,,,2022-08-29,2022-08-29,5,439,8,439,8
-5102-3210-011,2022-09-16,Strix,STRIX,Armégatan 32 A / 1818,Rum i korridor,16,3032,,10 månaders hyra|Elström ingår|Max 4 år,,,2022-08-29,2022-08-29,5,146,12,146,12
-5102-3511-001,2022-10-01,Strix,STRIX,Armégatan 32 B / 1901,2 rum & pentry,34,9892,,,,,2022-08-29,2022-08-29,5,105,2,105,2
-5201-0108-014,2022-09-16,Pax,Pax,Emmylundsvägen 1 / 1710,Rum i korridor,18,3674,,10 månaders hyra|Elström ingår,,,2022-08-29,2022-08-29,5,146,6,146,6
-5201-0503-019,2022-09-16,Pax,Pax,Emmylundsvägen 5 / 1003,1 rum & pentry,22,4475,,,,,2022-08-29,2022-08-29,5,421,10,421,10
+1106-2307-015,2022-10-01,Jerum,Jerum,Studentbacken 23 / 1512,Rum i korridor,18,3967,,10 månaders hyra|Elström ingår|Max 4 år,,,2022-08-29,2022-08-29,4,96,11,96,11
+1106-2504-005,2022-10-01,Jerum,Jerum,Studentbacken 25 / 1202,Rum i korridor,17,4144,,10 månaders hyra|Elström ingår|Max 4 år,,,2022-08-29,2022-08-29,4,96,9,96,9
+1202-0902-008,2022-10-01,Hugin,Hugin,Öregrundsgatan 9 / 1008,Rum i kollektiv,13,3994,,10 månaders hyra|Elström ingår,,,2022-08-29,2022-08-29,4,92,5,92,5
+2303-0908-008,2022-10-01,Nyponet,Nypone,Körsbärsvägen 9 / 1408,2 rum & kök,60,8672,,,,,2022-08-29,2022-08-29,4,1956,13,1956,13
+2405-0509-012,2022-10-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1711,Rum i korridor,16,3777,,10 månaders hyra|Elström ingår,,,2022-08-29,2022-08-29,4,124,5,124,5
+4210-0117-008,2022-10-01,Flemingsberg,Medici,Röntgenvägen 1 / 2421,1 rum & pentry,28,3591,,Elström ingår,,,2022-08-29,2022-08-29,4,439,8,439,8
+5102-3210-011,2022-09-16,Strix,STRIX,Armégatan 32 A / 1818,Rum i korridor,16,3032,,10 månaders hyra|Elström ingår|Max 4 år,,,2022-08-29,2022-08-29,4,146,12,146,12
+5102-3511-001,2022-10-01,Strix,STRIX,Armégatan 32 B / 1901,2 rum & pentry,34,9892,,,,,2022-08-29,2022-08-29,4,105,2,105,2
+5201-0108-014,2022-09-16,Pax,Pax,Emmylundsvägen 1 / 1710,Rum i korridor,18,3674,,10 månaders hyra|Elström ingår,,,2022-08-29,2022-08-29,4,146,6,146,6
+5201-0503-019,2022-09-16,Pax,Pax,Emmylundsvägen 5 / 1003,1 rum & pentry,22,4475,,,,,2022-08-29,2022-08-29,4,421,10,421,10
 1106-2305-016,2022-11-16,Jerum,Jerum,Studentbacken 23 / 1311,Rum i korridor,17,3967,3,10 månaders hyra|Elström ingår|Max 4 år,,,2022-10-30,2022-10-30,1,118,10,118,10
 2405-0506-005,2022-11-01,Roslagstull,Roslag,Roslagstullsbacken 5 / 1404,Rum i korridor,16,3772,4,10 månaders hyra|Elström ingår,,,2022-10-30,2022-10-30,1,150,13,150,13
 3111-2407-005,2022-11-01,Lucidor,Lucido,Skomakargatan 24 A / 1402,Rum i kollektiv,15,3472,4,Elström ingår|Max 4 år,,,2022-10-30,2022-10-30,1,446,13,446,13
@@ -3226,31 +3226,31 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 1202-0902-002,2023-05-16,Hugin,Hugin,Öregrundsgatan 9 / 1002,Rum i kollektiv,13,4176,0,10 månaders hyra|Elström ingår,,,2023-04-13,2023-04-13,3,203,1,203,1
 2118-0407-041,2023-05-16,Forum,FORUM,Körsbärsvägen 4 C / 1409,Rum i korridor,18,4096,4,10 månaders hyra|Elström ingår,,,2023-04-13,2023-04-13,3,311,13,311,13
 4210-0104-017,2023-05-16,Flemingsberg,Medici,Röntgenvägen 1 / 1108,2 rum & pentry,37,5116,1,Elström ingår,,,2023-04-13,2023-04-13,3,249,2,249,2
-5102-3204-010,2023-05-16,Strix,STRIX,Armégatan 32 A / 1217,Rum i korridor,16,3168,2,10 månaders hyra|Elström ingår|Max 4 år,,,2023-04-13,2023-05-02,7,291,3,291,10
+5102-3204-010,2023-05-16,Strix,STRIX,Armégatan 32 A / 1217,Rum i korridor,16,3168,2,10 månaders hyra|Elström ingår|Max 4 år,,,2023-04-13,2023-05-02,6,291,3,291,10
 5102-3606-003,2023-05-16,Strix,STRIX,Armégatan 32 C / 1503,1 rum & pentry,20,6321,5,,,,2023-04-13,2023-04-13,3,433,5,433,5
 6202-3102-002,2023-05-16,Kungshamra,Kungsh,Kungshamra 31 / 1002,Rum i korridor,19,3637,0,10 månaders hyra|Elström ingår,,,2023-04-13,2023-04-13,3,311,6,311,6
 6202-4801-004,2023-05-16,Kungshamra,Kungsh,Kungshamra 48 / 1005,1 rum & pentry,23,4785,0,,,,2023-04-13,2023-04-13,3,351,9,351,9
 6404-8202-020,2023-05-16,Kungshamra,Kungsh,Kungshamra 82 / 1115,1 rum & pentry,24,4781,1,,,,2023-04-13,2023-04-13,3,351,11,351,11
 7101-5103-001,2023-05-16,Lappkärrsberget,Lappis,Professorsslingan 10 / 1008,1 rum & pentry,25,5427,0,Elström ingår,,,2023-04-13,2023-04-13,3,594,8,594,8
 7303-2609-002,2023-05-16,Lappkärrsberget,Lappis,Professorsslingan 33 / 1702,3 rum & pentry,58,8547,7,,,,2023-04-13,2023-04-13,3,843,5,843,5
-1202-1111-005,2023-06-01,Munin,Munin,Öregrundsgatan 11 / 1905,2 rum & kök,53,8350,9,,,,2023-05-02,2023-05-02,6,1267,20,1267,20
+1202-1111-005,2023-06-01,Munin,Munin,Öregrundsgatan 11 / 1905,2 rum & kök,53,8350,9,,,,2023-05-02,2023-05-02,5,1267,20,1267,20
 1509-1107-025,2023-06-01,Mjölner,Mjölne,Löjtnantsgatan 15 / 1501,2 rum & kök,61,10538,5,,,,2023-05-02,2023-05-02,2,1850,26,1850,26
-3111-2404-007,2023-05-16,Lucidor,Lucido,Skomakargatan 24 A / 1104,Rum i kollektiv,18,4038,1,Elström ingår|Max 4 år,,,2023-05-02,2023-05-02,4,439,11,439,11
-3111-2406-012,2023-05-16,Lucidor,Lucido,Skomakargatan 24 B / 1301,2 rum & kök,52,7541,3,Max 4 år,,,2023-05-02,2023-05-02,4,1363,24,1363,24
+3111-2404-007,2023-05-16,Lucidor,Lucido,Skomakargatan 24 A / 1104,Rum i kollektiv,18,4038,1,Elström ingår|Max 4 år,,,2023-05-02,2023-05-02,3,439,11,439,11
+3111-2406-012,2023-05-16,Lucidor,Lucido,Skomakargatan 24 B / 1301,2 rum & kök,52,7541,3,Max 4 år,,,2023-05-02,2023-05-02,3,1363,24,1363,24
 3321-0606-002,2023-06-01,Vätan,Vätan,David Bagares Gata 6 / 1402,2 rum & pentry,41,8160,4,Elström ingår|Max 4 år,,,2023-05-02,2023-05-02,2,1408,26,1408,26
-3622-9906-017,2023-05-16,Idun,Idun,Norra Stationsgatan 99 / 1365,1 rum & pentry,19,4223,3,Elström ingår,,,2023-05-02,2023-05-02,4,621,16,621,16
-3622-9907-045,2023-05-16,Idun,Idun,Norra Stationsgatan 99 / 1432,1 rum & pentry,18,4388,4,Elström ingår,,,2023-05-02,2023-05-02,4,630,13,630,13
-3622-9907-072,2023-05-16,Idun,Idun,Norra Stationsgatan 99 / 1415,1 rum & pentry,19,3805,4,Elström ingår,,,2023-05-02,2023-05-02,4,630,17,630,17
+3622-9906-017,2023-05-16,Idun,Idun,Norra Stationsgatan 99 / 1365,1 rum & pentry,19,4223,3,Elström ingår,,,2023-05-02,2023-05-02,3,621,16,621,16
+3622-9907-045,2023-05-16,Idun,Idun,Norra Stationsgatan 99 / 1432,1 rum & pentry,18,4388,4,Elström ingår,,,2023-05-02,2023-05-02,3,630,13,630,13
+3622-9907-072,2023-05-16,Idun,Idun,Norra Stationsgatan 99 / 1415,1 rum & pentry,19,3805,4,Elström ingår,,,2023-05-02,2023-05-02,3,630,17,630,17
 4210-0109-006,2023-05-02,Flemingsberg,Medici,Röntgenvägen 1 / 1612,2 rum & pentry,42,5836,6,Elström ingår,,,2023-05-02,2023-05-02,2,249,11,249,11
-4210-0109-006,2023-05-03,Flemingsberg,Medici,Röntgenvägen 1 / 1612,2 rum & pentry,42,5836,6,Elström ingår,,,2023-05-02,2023-05-02,4,249,5,249,5
+4210-0109-006,2023-05-03,Flemingsberg,Medici,Röntgenvägen 1 / 1612,2 rum & pentry,42,5836,6,Elström ingår,,,2023-05-02,2023-05-02,3,249,5,249,5
 4210-0110-009,2023-06-01,Flemingsberg,Medici,Röntgenvägen 1 / 1720,1 rum & pentry,28,3856,7,Elström ingår,,,2023-05-02,2023-05-02,2,699,19,699,19
 4210-0111-013,2023-05-02,Flemingsberg,Medici,Röntgenvägen 1 / 1801,2 rum & pentry,37,5545,8,Elström ingår,,,2023-05-02,2023-05-02,2,249,13,249,13
 4210-0117-003,2023-06-01,Flemingsberg,Medici,Röntgenvägen 1 / 2418,1 rum & pentry,24,3258,14,Elström ingår,,,2023-05-02,2023-05-02,2,699,14,699,14
 4415-0105-007,2023-06-01,Embla,Embla,Maltgatan 8 / 1303,1 rum & pentry,29,6475,3,,,,2023-05-02,2023-05-02,2,792,15,792,15
 4602-2003-1203,2023-06-01,Birka,Birka,Understensvägen 20 / 1203,1 rum & kök,26,7633,2,,,,2023-05-02,2023-05-02,2,699,11,699,11
 5102-3206-003,2023-06-01,Strix,STRIX,Armégatan 32 A / 1430,2 rum & pentry,36,4787,4,Max 4 år,,,2023-05-02,2023-05-02,2,829,18,829,18
-6404-0201-003,2023-06-01,Kungshamra,Kungsh,Kungshamra 2 / 1003,1 rum & pentry,23,4785,0,,,,2023-05-02,2023-05-02,4,281,5,281,5
-6404-0302-021,2023-05-16,Kungshamra,Kungsh,Kungshamra 3 / 1128,1 rum & pentry,23,4785,1,,,,2023-05-02,2023-05-02,4,408,7,408,7
+6404-0201-003,2023-06-01,Kungshamra,Kungsh,Kungshamra 2 / 1003,1 rum & pentry,23,4785,0,,,,2023-05-02,2023-05-02,3,281,5,281,5
+6404-0302-021,2023-05-16,Kungshamra,Kungsh,Kungshamra 3 / 1128,1 rum & pentry,23,4785,1,,,,2023-05-02,2023-05-02,3,408,7,408,7
 1106-2106-001,2023-06-16,Jerum,Jerum,Studentbacken 21 / 1418,2 rum & kök,41,6615,4,Elström ingår|Max 4 år,,,2023-05-13,2023-05-13,3,1704,24,1704,24
 2303-0917-008,2023-06-16,Nyponet,Nypone,Körsbärsvägen 9 / 2308,2 rum & kök,60,9094,17,,,,2023-05-13,2023-05-13,3,1713,28,1713,28
 3622-9904-158,2023-06-01,Idun,Idun,Norra Stationsgatan 99 / 1152,1 rum & pentry,19,5445,1,Elström ingår,,,2023-05-13,2023-05-13,3,626,11,626,11
@@ -3915,7 +3915,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 4415-0107-007,2026-12-16,Embla,Embla,Maltgatan 8 / 1503,1 rum & pentry,29,7358,5,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,477,3,477,3
 4602-2004-1307,2026-12-16,Birka,Birka,Understensvägen 20 / 1307,2 rum & kök,45,12346,3,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,525,1,525,1
 4703-1507-1609,2026-12-16,Birka,Birka,Simrishamnsvägen 15 / 1609,1 rum & kök,23,8474,6,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,155,2,155,2
-5102-3607-007,2026-11-16,Strix,STRIX,Armégatan 32 C / 1607,2 rum & kök,34,11584,6,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,,0,,0
+5102-3607-007,2026-11-16,Strix,STRIX,Armégatan 32 C / 1607,2 rum & kök,34,11584,6,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,,,,0
 5102-3608-009,2026-11-16,Strix,STRIX,Armégatan 32 C / 1709,1 rum & kök,20.0,7158,7,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,227,4,227,4
 5201-0103-007,2026-12-16,Pax,Pax,Emmylundsvägen 1 / 1203,Rum i korridor,18,4181,2,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,105,6,105,6
 5201-0106-045,2026-12-16,Pax,Pax,Emmylundsvägen 3 / 1519,Rum i korridor,18,4181,5,,2026-10-29,2026-11-02 16:00,2026-10-30,2026-10-30,1,277,7,277,7
@@ -3939,7 +3939,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 3622-9906-012,2026-12-16,Idun,Idun,Norra Stationsgatan 99 / 1351,1 rum & pentry,18,4537,3,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,799,11,799,11
 3622-9908-019,2026-12-16,Idun,Idun,Norra Stationsgatan 99 / 1566,1 rum & pentry,18,5034,5,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,799,9,799,9
 3622-9909-001,2026-12-16,Idun,Idun,Norra Stationsgatan 99 / 1658,1 rum & pentry,19,4852,6,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,799,11,799,11
-4415-0107-010,2026-12-16,Embla,Embla,Maltgatan 4 / 1515,2 rum & kök,47,11397,5,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,,0,,0
+4415-0107-010,2026-12-16,Embla,Embla,Maltgatan 4 / 1515,2 rum & kök,47,11397,5,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,,,,0
 4415-0107-024,2026-12-16,Embla,Embla,Maltgatan 4 / 1508,1 rum & pentry,28,7259,5,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,481,3,481,3
 5102-3208-013,2026-12-16,Strix,STRIX,Armégatan 32 A / 1620,Rum i korridor,16,3622,6,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,133,7,133,7
 5102-3208-016,2026-12-16,Strix,STRIX,Armégatan 32 A / 1625,Rum i korridor,16,3622,6,,2026-11-02,2026-11-05 10:00,2026-11-03,2026-11-03,1,128,5,128,5
@@ -3963,7 +3963,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 1106-2105-001,2026-12-16,Jerum,Jerum,Studentbacken 21 / 1318,2 rum & kök,41,7594,3,,2026-11-05,2026-11-09 16:00,2026-11-06,2026-11-06,1,684,13,684,13
 1106-2304-013,2026-12-16,Jerum,Jerum,Studentbacken 23 / 1214,Rum i korridor,17,4968,2,,2026-11-05,2026-11-09 16:00,2026-11-06,2026-11-06,1,136,4,136,4
 1106-2507-012,2026-12-16,Jerum,Jerum,Studentbacken 25 / 1515,Rum i korridor,17,4757,5,,2026-11-05,2026-11-09 16:00,2026-11-06,2026-11-06,1,131,5,131,5
-3111-2406-014,2026-11-01,Lucidor,Lucido,Skomakargatan 24 B / 1302,Rum i kollektiv,21,6764,3,,2026-10-08,2026-10-12 16:00,2026-11-06,2026-11-06,1,,0,,0
+3111-2406-014,2026-11-01,Lucidor,Lucido,Skomakargatan 24 B / 1302,Rum i kollektiv,21,6764,3,,2026-10-08,2026-10-12 16:00,2026-11-06,2026-11-06,1,,,,0
 3321-0606-006,2026-12-16,Vätan,Vätan,David Bagares Gata 6 / 1406,1 rum & pentry,33,7998,4,,2026-11-05,2026-11-09 16:00,2026-11-06,2026-11-06,1,1614,16,1614,16
 3419-3704-001,2026-12-16,Kurland,Kurlan,Kammakargatan 36 B / 1301,Rum i kollektiv,13,5995,3,,2026-11-05,2026-11-09 16:00,2026-11-06,2026-11-06,1,233,4,233,4
 3622-9110-182,2026-12-01,Idun,Idun,Norra Stationsgatan 99 / 1776,1 rum & pentry,20.0,6057,7,,2026-10-22,2026-10-26 16:00,2026-11-06,2026-11-06,1,1206,7,1206,7
@@ -4027,7 +4027,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 3622-9909-065,2026-12-16,Idun,Idun,Norra Stationsgatan 99 / 1620,1 rum & pentry,20.0,5128,6,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,626,8,626,8
 5102-3210-030,2026-12-16,Strix,STRIX,Armégatan 32 A / 1812,Rum i korridor,16,3622,8,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,143,5,143,5
 5201-0506-010,2026-12-16,Pax,Pax,Emmylundsvägen 5 / 1317,1 rum & pentry,22,5266,3,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,428,8,428,8
-6202-2202-005,2026-12-01,Kungshamra,Kungsh,Kungshamra 22 B / 1102,3 rum & kök,56,13406,1,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,,0,,0
+6202-2202-005,2026-12-01,Kungshamra,Kungsh,Kungshamra 22 B / 1102,3 rum & kök,56,13406,1,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,,,,0
 6202-4103-026,2026-12-16,Kungshamra,Kungsh,Kungshamra 41 / 1112,Rum i korridor,19,3947,1,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,143,3,143,3
 7202-6503-109,2026-12-16,Lappkärrsberget,Lappis,Professorsslingan 65 / 1109,1 rum & kök,23,8527,1,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,47,2,47,2
 7303-3005-003,2026-12-16,Lappkärrsberget,Lappis,Professorsslingan 41 / 1303,3 rum & pentry,58,9694,3,,2026-11-12,2026-11-16 16:00,2026-11-13,2026-11-13,1,742,5,742,5
@@ -4041,9 +4041,9 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 3622-9905-002,2027-01-01,Idun,Idun,Norra Stationsgatan 99 / 1257,1 rum & pentry,19,4841,2,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,551,11,551,11
 3622-9910-069,2027-01-01,Idun,Idun,Norra Stationsgatan 99 / 1720,1 rum & pentry,19,6370,7,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,551,8,551,8
 4415-0104-011,2027-01-01,Embla,Embla,Maltgatan 8 / 1205,1 rum & pentry,29,7358,2,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,352,5,352,5
-4602-2003-1203,2027-01-01,Birka,Birka,Understensvägen 20 / 1203,1 rum & kök,26,8664,2,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,,0,,0
+4602-2003-1203,2027-01-01,Birka,Birka,Understensvägen 20 / 1203,1 rum & kök,26,8664,2,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,,,,0
 5102-3503-004,2027-01-01,Strix,STRIX,Armégatan 32 B / 1104,1 rum & kök,20.0,6864,1,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,147,2,147,2
-5102-3604-012,2027-01-01,Strix,STRIX,Armégatan 32 C / 1312,1 rum & kök,20.0,7172,3,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,,0,,0
+5102-3604-012,2027-01-01,Strix,STRIX,Armégatan 32 C / 1312,1 rum & kök,20.0,7172,3,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,,,,0
 5201-0108-051,2027-01-01,Pax,Pax,Emmylundsvägen 3 / 1705,Rum i korridor,18,4181,7,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,220,7,220,7
 5201-0110-024,2027-01-01,Pax,Pax,Emmylundsvägen 1 / 1920,Rum i korridor,18,4400,9,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,173,5,173,5
 6202-1102-1001,2027-01-01,Kungshamra,Kungsh,Kungshamra 11 / 1001,1 rum & kök,18,6907,0,,2026-11-16,2026-11-19 10:00,2026-11-17,2026-11-17,1,147,2,147,2
@@ -4128,7 +4128,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 3622-9905-020,2026-12-01,Idun,Idun,Norra Stationsgatan 99 / 1247,1 rum & pentry,19,4818,2,,2026-11-30,2026-12-01 10:00,2026-12-01,2026-12-01,1,1194,14,1194,14
 3622-9908-061,2027-01-01,Idun,Idun,Norra Stationsgatan 99 / 1511,1 rum & pentry,19,4537,5,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,547,12,547,12
 4415-0107-023,2027-01-16,Embla,Embla,Maltgatan 4 / 1505,1 rum & pentry,28,7209,5,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,511,3,511,3
-4602-2002-1111,2027-01-16,Birka,Birka,Understensvägen 20 / 1111,1 rum & kök,26,8664,1,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,,0,,0
+4602-2002-1111,2027-01-16,Birka,Birka,Understensvägen 20 / 1111,1 rum & kök,26,8664,1,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,,,,0
 4703-1506-1506,2027-01-16,Birka,Birka,Simrishamnsvägen 15 / 1506,1 rum & kök,25,8676,5,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,89,1,89,1
 5102-3208-022,2027-01-01,Strix,STRIX,Armégatan 32 A / 1602,Rum i korridor,16,3622,6,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,178,9,178,9
 5102-3210-026,2026-12-16,Strix,STRIX,Armégatan 32 A / 1806,Rum i korridor,16,3622,8,,2026-11-30,2026-12-03 10:00,2026-12-01,2026-12-01,1,175,6,175,6
@@ -4165,7 +4165,7 @@ objekt_nr,move_in,area,area_code,address,type,size_m2,rent,floor,flags,published
 6202-1103-1122,2026-12-16,Kungshamra,Kungsh,Kungshamra 11 / 1122,1 rum & kök,18,6907,1,,2026-12-04,2026-12-07 16:00,2026-12-05,2026-12-05,1,548,4,548,4
 1106-2104-009,2027-01-16,Jerum,Jerum,Studentbacken 21 / 1205,Rum i korridor,17,4743,2,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,135,4,135,4
 1106-2307-013,2027-01-16,Jerum,Jerum,Studentbacken 23 / 1514,Rum i korridor,17,4975,5,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,356,3,356,3
-1202-0902-003,2027-01-16,Hugin,Hugin,Öregrundsgatan 9 / 1003,Rum i kollektiv,13,4782,0,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,,0,,0
+1202-0902-003,2027-01-16,Hugin,Hugin,Öregrundsgatan 9 / 1003,Rum i kollektiv,13,4782,0,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,,,,0
 1407-6604-018,2027-01-16,Fyrtalet,Fyrtal,Värtavägen 66 / 1216,Rum i korridor,19,4929,2,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,126,1,126,1
 2303-0910-007,2027-01-16,Nyponet,Nypone,Körsbärsvägen 9 / 1607,2 rum & kök,34,8262,10,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,1286,7,1286,7
 3622-9908-065,2027-01-16,Idun,Idun,Norra Stationsgatan 99 / 1512,1 rum & pentry,18,4852,5,,2026-12-07,2026-12-10 10:00,2026-12-08,2026-12-08,1,1100,10,1100,10

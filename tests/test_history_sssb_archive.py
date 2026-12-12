@@ -229,3 +229,9 @@ def test_old_page_total_from_just_nu_when_no_av_totalt():
         '<table><tbody id="dtLediga:tbody_element"></tbody>'
     )
     assert sa.parse_old_page(text).total == 7
+
+
+def test_detail_without_status_line_has_unknown_applicants_not_zero():
+    text = read("2026-11-26-detail-5102-3203-028.jsonp").replace("bokats av", "XX")
+    d = sa.parse_detail(text)
+    assert (d["applicants"], d["top_days"]) == (None, None)

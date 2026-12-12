@@ -4,7 +4,8 @@
 
 Reads `bf_details/`, `bf_alla/` and `bf_statistik/` under the raw dir. Writes:
 - bf_details.csv: one row per archived listing page (`aid`), 2014–2022; a let listing has
-  the winner's queue start, and `winner_queue_years` = published − queue start;
+  the winner's queue start, and `winner_years_at_publish` = published − queue start
+  (a lower bound: the winner's queue time when the flat was let is longer);
 - bf_ads.csv: one row per ad in the archived `/AllaAnnonser/` lists (2021–2026), with
   BF's queue-time quartiles for similar flats (`similar_q1_years`, `similar_q3_years`);
 - bf_let.csv: flats let in the past month (`statistik/data/senaste-manaden`), exact
@@ -56,7 +57,7 @@ def details(raw: pathlib.Path) -> list[dict]:
         if d is None or not aid:
             continue
         d.update(aid=aid, capture_ts=ts, capture_date=_date(ts))
-        d["winner_queue_years"] = _years(d["winner_queue_start"], d["published"])
+        d["winner_years_at_publish"] = _years(d["winner_queue_start"], d["published"])
         old = by.get(aid)
         # keep the most informative capture: let > closed > open, then the latest
         rank = {"let": 2, "closed": 1, "open": 0}

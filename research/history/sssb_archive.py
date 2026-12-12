@@ -245,7 +245,7 @@ def parse_detail(text: str) -> dict | None:
     return {
         "objekt_nr": m.group(1),
         "deadline": (f"{dl.group(1)} {dl.group(2) or ''}".strip() if dl else None),
-        "applicants": int(st.group(1)) if st else 0,
+        "applicants": int(st.group(1)) if st else None,  # no status line: unknown
         "top_days": int(st.group(2)) if st else None,
         "listing": _row(obj) if isinstance(obj, dict) else None,
     }

@@ -1,4 +1,4 @@
-aid,capture_date,address,municipality,area,tags,rooms,size_m2,size_m2_max,rent,rent_max,floor,move_in,published,deadline,n_flats,status,winner_queue_start,winner_queue_precision,flat_nr,capture_ts,winner_queue_years
+aid,capture_date,address,municipality,area,tags,rooms,size_m2,size_m2_max,rent,rent_max,floor,move_in,published,deadline,n_flats,status,winner_queue_start,winner_queue_precision,flat_nr,capture_ts,winner_years_at_publish
 103807,2014-07-16,Vartoftagatan 47,,Södermalm,Student,1,23,,4606,,5,2014-09-01,2014-06-30,2014-07-02,1,closed,,,593473501,20140716001550,
 103809,2014-07-16,Fyrspannsgatan 55,,Hässelby Strand,,1,42,,4134,,0,2014-10-01,2014-06-30,2014-07-02,1,closed,,,06420204,20140716003157,
 103810,2014-07-16,Sockenvägen 609,,Bagarmossen,,4,94,,10890,,1,2014-10-01,2014-06-30,2014-07-02,1,closed,,,31184216,20140716000707,

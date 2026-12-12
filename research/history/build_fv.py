@@ -68,9 +68,14 @@ def collect(raw: pathlib.Path) -> tuple[list[dict], list[dict]]:
 def listings(snaps: list[dict]) -> list[dict]:
     by: dict[tuple, dict] = {}
     for s in snaps:  # sorted by capture time
-        k = (s["fv_id"], s["deadline"] or "Nu", s["move_in"] or "Nu")
-        old = by.get(k)
+        mv = s["move_in"] or "Nu"
+        k = (s["fv_id"], s["deadline"] or "Nu", mv)
         row = {k2: v for k2, v in s.items() if k2 not in SNAPSHOT_ONLY}
+        if s["deadline_now"] and (s["fv_id"], s["capture_date"], mv) in by:
+            # "Nu" on the deadline day: the same ad seen earlier with its date
+            k = (s["fv_id"], s["capture_date"], mv)
+            row["deadline"] = s["capture_date"]
+        old = by.get(k)
         row["applicants_last"] = s["applicants"]
         row["last_days_to_deadline"] = s["days_to_deadline"]
         if old is None:
