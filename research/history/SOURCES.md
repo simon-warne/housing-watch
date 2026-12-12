@@ -13,9 +13,9 @@ Status: ✅ collected and parsed · ⬇ downloaded, not parsed yet · ⏸ found,
 | Wayback: detail widgets (`objektinformation` + `objektintresse`/`objektintressestatus`) | Live status ("booked by N, the one with the most days has D"), the full listing, and the deadline from 2025 onward | ~475 captures, mostly 2025–26 | med | ✅ (in snapshots, `kind=detail`) |
 | Wayback: `objektsummering` | Number of vacant flats and rooms at the time | 2015 → 2026 | low | ✅ `sssb_vacancies.csv` |
 | Wayback: SSSB's 2007–2014 site `www.sssb.se/index.php?page=sok_ledigt` | Server-rendered page 1 (10 of N rows): area, address, type, m², rent, move-in, **queue days (applicants)** | 462 captures 2007-03 → 2014 | high | ✅ (in snapshots, `kind=old_page`) |
-| Svadola/sssb-stats (GitHub, public) | Per listing, hourly: final leader days, applicants, deadline, booked status | 2026-06-10 → now | high | ⬇ cloned (730 MB) |
-| ivarhak/Nastet… `data` branch (GitHub) | Closed SSSB and BF listings with observation history; daily medians | 2026-10 → now | high | ⬇ cloned |
-| koderik/SSSB-Scraper; GarboHe/Swedish-Apartment-Scraper; adrianthees/sssb-lediga-bostader; decentninja/Sssb-watcher | One-off snapshots (2022-11-02, ~2025-08, 2026-06-12, 2015-12-20) | single days | low–med | ⬇ cloned (first two) |
+| Svadola/sssb-stats (GitHub, public) | Per listing, hourly: final leader days, applicants, deadline, booked status | 2026-06-10 → now | high | ✅ summarised in `repos.md` (2,882 listings; data unlicensed, kept out of git) |
+| ivarhak/Nastet… `data` branch (GitHub) | Closed SSSB and BF listings with observation history; daily medians | 2026-10 → now | high | ✅ summarised in `repos.md` (agrees with sssb-stats for 484 SSSB listings) |
+| koderik/SSSB-Scraper; GarboHe/Swedish-Apartment-Scraper; adrianthees/sssb-lediga-bostader; decentninja/Sssb-watcher | One-off snapshots (2022-11-02, ~2025-08, 2026-06-12, 2015-12-20) | single days | low | ✅ first two summarised in `repos.md` |
 | koderik/SSSB-Data, henkejo/sssbpp | Databases of past listings | ~2021–2024 | low unless shared | ⏸ data is not public (the authors could be asked) |
 | SSSB annual reports 2002–2013 (Wayback) | Queue size; average wait by type; monthly charts 2000–2006 | 2000–2013 | med | ⬇ `sources/sssb/wayback/` (the charts need reading by hand; 2012–16 and 2019 are cut off at 1 MiB in the Archive) |
 | SSSB annual reports 2023–2025 | Unit counts per property, rent changes; no queue figures | 2021–2025 | med | ⬇ |
