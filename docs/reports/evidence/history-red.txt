@@ -1,0 +1,5 @@
+E   ImportError: cannot import name 'sssb_archive' from 'research.history' (/Users/simonwarne/Developer/housing-watch/research/history/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_history_sssb_archive.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.05s
