@@ -13,6 +13,7 @@ import json
 import pathlib
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -26,7 +27,13 @@ def get(url: str, tries: int = 4) -> bytes:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=90) as r:
                 return r.read()
-        except Exception as e:  # noqa: BLE001 - retry anything, report the last
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 410):  # permanent: the archive has no such capture
+                raise RuntimeError(f"{url}: {e}") from e
+            err = e
+            time.sleep(PAUSE * (4 * (i + 1)))
+            continue
+        except Exception as e:  # noqa: BLE001 - retry timeouts and the like
             err = e
             time.sleep(PAUSE * (4 * (i + 1)))
     raise RuntimeError(f"{url}: {err}")
