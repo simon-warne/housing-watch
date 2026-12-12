@@ -65,7 +65,7 @@ Status: ✅ collected and parsed · ⬇ downloaded, not parsed yet · ⏸ found,
 | Source | Holds | Range | Value | Status |
 |---|---|---|---|---|
 | FV "Statistik över köpoäng" (Wayback + live) | **Average points needed and contracts, by area (8) and rooms (1–6)**, permanent contracts | data years 2018–2025 | **high** | ✅ `fv_avg_points_2018_2025.csv` (built by a subagent; 2018 and 2025 checked against the pages) |
-| Wayback: `/ledigt/lagenhet`, `/ledigt/sok/lagenhet`, `/ledigt-just-nu` | Listings with rent, m², rooms, floor, **applicant count** | ~77 captures 2016 → 2026 | med | ⬇ queued |
+| Wayback: `/ledigt/lagenhet`, `/ledigt/sok/lagenhet` | Listings with rent, m², rooms, floor, move-in, deadline, tags, **applicant count at capture time** | 60 list captures 2016 → 2026 (8 with no hits); `/ledigt-just-nu` is an info page | med | ✅ `fv_captures.csv`, `fv_snapshots.csv` (336), `fv_listings.csv` (259) |
 | FV annual reports 2017–2025; Lägenhetsfakta 2010/2013 | Queue size (55–75k), example rents per area | 2010–2025 | med | ⬇ partly |
 | FV AR/VB 2000–2009 (Wayback) | Probably queue size and lettings | 2000–2009 | low–med | ⏸ the Archive timed out |
 
@@ -77,7 +77,7 @@ Notes: the 2024 statistics only list 112 contracts, and the page says its Lilla 
 |---|---|---|---|---|
 | SBS: annual reports (mfn.se) | Queue size (75k at the end of 2024, 145k at the end of 2025), Stockholm stock (1,516 flats) | 2018–2025 | med | ⬇ 2024–25 |
 | SBS: Wayback listing detail pages | Rent, m², rooms, floor, move-in; no queue figures | 2026 only (2020–23 went through a HomeQ widget, an empty JS page in the Archive) | low | ⏸ our own data covers late 2026 |
-| Heimstaden: Wayback `admin-ajax.php?action=hose_search` | All listings in Sweden with every field (rent, m², rooms, floor, area, build year) | 30 captures 2022-05 → 2023-03 | high (for Heimstaden) | ⬇ queued |
+| Heimstaden: Wayback `admin-ajax.php?action=hose_search` | Listings in Sweden with every field (rent, m², rooms, floor, area, build year, student, available from, import counters); no applicants | 30 captures 2022-05 → 2023-03; one (15 Oct 2022, map mode) holds all 376 flats | high (for Heimstaden) | ✅ `hs_captures.csv`, `hs_listings.csv` (557 flats, 27 in the Stockholm region) |
 | Heimstaden: Wayback detail pages (Stockholm region) | Rent, m², rooms | 261 captures 2021 → 2026 | med | ⏸ |
 | Wallenstam: annual and interim reports | Queue size (230k in 2022 → 330k+ in 2025); no queue-time figures | many years | low–med | ⬇ 2023, 2025 |
 | HomeQ: "Kötider" page | Average points and years in Stockholm, by rooms, for the latest quarter vs a year earlier (overwritten every quarter) | Wayback 2025-04/05; live Q2 2026 | high | ⬇ (no history unless snapshotted from now on) |
