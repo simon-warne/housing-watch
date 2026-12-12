@@ -11,7 +11,7 @@ Updated: 2026-12-10 UTC. **`hotfix-hs-total` merged into main.** Heimstaden fail
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-0. Done 10 Dec: `hotfix-hs-total` merged. Check: the next Heimstaden-due main run logs `hs ok: ~22`. 7–10 Dec: 300 runs, only 2 red (SSSB TimeoutError 7 Dec 17:37, FV EmptyRun 10 Dec 11:07, one run each).
+0. Done 10 Dec: `hotfix-hs-total` merged. Verified 12 Dec 01:31 UTC: 73 main runs since 14:07 UTC 10 Dec, all green, 0 gaps; Heimstaden every 6 h (`hs ok: 20–22`), SBS every 6 h. 7–10 Dec: 300 runs, only 2 red (SSSB TimeoutError 7 Dec 17:37, FV EmptyRun 10 Dec 11:07, one run each).
 0. Done 5 Dec: `sssb-history-growth` merged. Checked 5 Dec 18:07 UTC: SSSB history rows fell from 72/h (~1,700/day) before 10 UTC to ~5/h (~110/day) after. Optional: confirm one full day (6 Dec) is ~100.
 0. Done 3 Dec: `hotfix-sssb-zero-days` merged. Check: main runs show `ok: N listings` for SSSB while 7204-4701-106 is up, and the next Heimstaden-due run `hs ok: ~22`.
 0. "Run failed" ping confirmed live on 2 Dec: GitHub's Actions emails can go off now.
