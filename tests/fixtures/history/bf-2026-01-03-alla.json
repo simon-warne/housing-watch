@@ -1,0 +1,132 @@
+[
+{
+"LägenhetId": 202507422,
+"AnnonsId": 278897,
+"ProjektId": 1223,
+"Stadsdel": "Vega",
+"Gatuadress": "Kronometergränd 14",
+"Kommun": "Haninge",
+"Vaning": 1,
+"AntalRum": 4,
+"Yta": 92,
+"Hyra": 19406,
+"AnnonseradTill": "2026-01-06",
+"AnnonseradFran": "2025-12-11",
+"KoordinatLongitud": 18.138223886489868,
+"KoordinatLatitud": 59.18615206136156,
+"Url": "/bostad/202507422",
+"Antal": 1,
+"Balkong": true,
+"Hiss": true,
+"Nyproduktion": true,
+"Ungdom": false,
+"Student": false,
+"Senior": false,
+"Korttid": false,
+"Vanlig": true,
+"Bostadssnabben": false,
+"BostadSnabbt": false,
+"KompisUngdom": false,
+"Ko": "Bostadskön",
+"KoNamn": "Bostadskön",
+"Lagenhetstyp": "Hyresrätt",
+"HarAnmaltIntresse": false,
+"KanAnmalaIntresse": false,
+"HarBraChans": false,
+"HarInternko": false,
+"Internko": false,
+"Externko": false,
+"Omraden": [
+{
+"Id": 431,
+"Platstyp": 2
+},
+{
+"Id": 8,
+"Platstyp": 1
+},
+{
+"Id": 68,
+"Platstyp": 0
+}
+],
+"ArInloggad": false,
+"LiknadeLagenhetStatistik": {
+"KotidFordelningQ1": 2,
+"KotidFordelningQ3": 3
+},
+"LägstaHyran": null,
+"HögstaHyran": null,
+"LägstaYtan": null,
+"HögstaYtan": null,
+"LägstaAntalRum": null,
+"HögstaAntalRum": null,
+"TillgangligNedsattOrienteringsformaga": false,
+"TillgangligNedsattRorelseformaga": false
+},
+{
+"LägenhetId": 202521493,
+"AnnonsId": 279184,
+"ProjektId": 1276,
+"Stadsdel": "Vega",
+"Gatuadress": "Vega allé 43",
+"Kommun": "Haninge",
+"Vaning": null,
+"AntalRum": 4,
+"Yta": null,
+"Hyra": null,
+"AnnonseradTill": "2026-01-06",
+"AnnonseradFran": "2025-12-16",
+"KoordinatLongitud": 18.1377768514358,
+"KoordinatLatitud": 59.1851463058034,
+"Url": "/bostad/202521493",
+"Antal": 5,
+"Balkong": true,
+"Hiss": true,
+"Nyproduktion": true,
+"Ungdom": false,
+"Student": false,
+"Senior": false,
+"Korttid": false,
+"Vanlig": true,
+"Bostadssnabben": false,
+"BostadSnabbt": false,
+"KompisUngdom": false,
+"Ko": "Bostadskön",
+"KoNamn": "Bostadskön",
+"Lagenhetstyp": "Hyresrätt",
+"HarAnmaltIntresse": false,
+"KanAnmalaIntresse": false,
+"HarBraChans": false,
+"HarInternko": false,
+"Internko": false,
+"Externko": false,
+"Omraden": [
+{
+"Id": 431,
+"Platstyp": 2
+},
+{
+"Id": 8,
+"Platstyp": 1
+},
+{
+"Id": 68,
+"Platstyp": 0
+}
+],
+"ArInloggad": false,
+"LiknadeLagenhetStatistik": {
+"KotidFordelningQ1": 2,
+"KotidFordelningQ3": 3
+},
+"LägstaHyran": 19212,
+"HögstaHyran": 19212,
+"LägstaYtan": 91,
+"HögstaYtan": 91,
+"LägstaAntalRum": 4,
+"HögstaAntalRum": 4,
+"TillgangligNedsattOrienteringsformaga": false,
+"TillgangligNedsattRorelseformaga": false
+}
+]

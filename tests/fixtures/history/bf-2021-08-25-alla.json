@@ -1,0 +1,105 @@
+[
+{
+"AnnonsId": 189238,
+"Stadsdel": "Handen",
+"Gatuadress": "Midgårdsvägen 11",
+"Kommun": "Haninge",
+"Vaning": 2.5,
+"AntalRum": 2,
+"Yta": 53,
+"Hyra": 7794,
+"AnnonseradTill": "2021-08-26",
+"AnnonseradFran": "2021-08-25",
+"KoordinatLongitud": 18.143893595142647,
+"KoordinatLatitud": 59.169320430358425,
+"Url": "/Lista/Details?aid=189238",
+"Antal": 1,
+"Balkong": true,
+"Hiss": false,
+"Nyproduktion": false,
+"Ungdom": false,
+"Student": false,
+"Senior": false,
+"Korttid": false,
+"Vanlig": true,
+"Bostadssnabben": false,
+"Ko": "Bostadskön",
+"KoNamn": "Bostadskön",
+"Lagenhetstyp": "Hyresrätt",
+"HarAnmaltIntresse": false,
+"KanAnmalaIntresse": false,
+"HarBraChans": false,
+"HarInternko": false,
+"Internko": false,
+"Externko": false,
+"Omraden": [
+{
+"Id": 761,
+"PlatsTyp": 2
+},
+{
+"Id": 8,
+"PlatsTyp": 1
+},
+{
+"Id": 68,
+"PlatsTyp": 0
+}
+],
+"ArInloggad": false,
+"LiknadeLagenhetStatistik": null
+},
+{
+"AnnonsId": 189246,
+"Stadsdel": "Bandhagen",
+"Gatuadress": "Trollesundsvägen 58C",
+"Kommun": "Stockholm",
+"Vaning": 2,
+"AntalRum": 2,
+"Yta": 49,
+"Hyra": 10565,
+"AnnonseradTill": "2021-08-26",
+"AnnonseradFran": "2021-08-25",
+"KoordinatLongitud": 18.05651307106018,
+"KoordinatLatitud": 59.265200726513626,
+"Url": "/Lista/Details?aid=189246",
+"Antal": 1,
+"Balkong": true,
+"Hiss": true,
+"Nyproduktion": false,
+"Ungdom": false,
+"Student": false,
+"Senior": false,
+"Korttid": false,
+"Vanlig": true,
+"Bostadssnabben": false,
+"Ko": "Bostadskön",
+"KoNamn": "Bostadskön",
+"Lagenhetstyp": "Hyresrätt",
+"HarAnmaltIntresse": false,
+"KanAnmalaIntresse": false,
+"HarBraChans": false,
+"HarInternko": false,
+"Internko": false,
+"Externko": false,
+"Omraden": [
+{
+"Id": 6,
+"PlatsTyp": 2
+},
+{
+"Id": 4,
+"PlatsTyp": 1
+},
+{
+"Id": 206,
+"PlatsTyp": 0
+}
+],
+"ArInloggad": false,
+"LiknadeLagenhetStatistik": {
+"KotidFordelningQ1": 12,
+"KotidFordelningQ3": 14
+}
+}
+]

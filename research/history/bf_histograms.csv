@@ -1,0 +1,67 @@
+capture_ts,kind,year,queue,bin_order,bin,count,source
+20210929142441,rent,2021,Bostadskön,0,0-2,3,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,1,2-4,76,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,2,4-6,781,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,3,6-8,2080,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,4,8-10,2303,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,5,10-12,1131,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,6,12-14,569,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,7,14-16,315,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,8,16-18,107,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,9,18-20,14,hyra-per-omrade
+20210929142441,rent,2021,Bostadskön,10,20 <,12,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,0,0-2,0,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,1,2-4,86,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,2,4-6,1087,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,3,6-8,2504,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,4,8-10,2588,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,5,10-12,1286,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,6,12-14,627,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,7,14-16,268,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,8,16-18,75,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,9,18-20,19,hyra-per-omrade
+20221102114846,rent,2022,Bostadskön,10,20 <,8,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,0,0-2,0,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,1,2-4,101,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,2,4-6,1006,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,3,6-8,3312,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,4,8-10,3247,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,5,10-12,2161,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,6,12-14,831,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,7,14-16,551,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,8,16-18,246,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,9,18-20,147,hyra-per-omrade
+20260519075001,rent,2023,Bostadskön,10,20 <,70,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,0,0-2,2,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,1,2-4,41,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,2,4-6,565,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,3,6-8,2353,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,4,8-10,3144,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,5,10-12,2704,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,6,12-14,1364,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,7,14-16,697,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,8,16-18,358,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,9,18-20,206,hyra-per-omrade
+20260519074110,rent,2025,Bostadskön,10,20 <,121,hyra-per-omrade
+20250607083204,queue_years,2023,Bostadskön,0,0-2,1164,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,1,2-4,1253,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,2,4-6,1443,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,3,6-8,1590,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,4,8-10,1518,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,5,10-12,1365,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,6,12-14,1201,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,7,14-16,877,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,8,16-18,693,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,9,18-20,203,kotid-per-omrade
+20250607083204,queue_years,2023,Bostadskön,10,20 <,365,kotid-per-omrade
+20210413174020,queue_years,,,0,2,306,allocatedapartments
+20210413174020,queue_years,,,1,4,575,allocatedapartments
+20210413174020,queue_years,,,2,6,1146,allocatedapartments
+20210413174020,queue_years,,,3,8,1466,allocatedapartments
+20210413174020,queue_years,,,4,10,1797,allocatedapartments
+20210413174020,queue_years,,,5,12,1545,allocatedapartments
+20210413174020,queue_years,,,6,14,1083,allocatedapartments
+20210413174020,queue_years,,,7,16,475,allocatedapartments
+20210413174020,queue_years,,,8,18,155,allocatedapartments
+20210413174020,queue_years,,,9,20,100,allocatedapartments
+20210413174020,queue_years,,,10,21,211,allocatedapartments
