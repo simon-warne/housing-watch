@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 FEED_KEYS = ("objektlistabilder@lagenheter", "objektlista@lagenheter")
 _JSONP = re.compile(r"^\s*[\w$.]*\s*\((.*)\)\s*;?\s*$", re.S)
-_INTEREST = re.compile(r"([\d \xa0]+?)\s*\((\d+)\s*st\)")
+_INTEREST = re.compile(r"([\d \xa0]+?)\s*\((\d+)\s*(?:st)?\)")  # "438 (31st)", English "438 (31)"
 _TOTAL = re.compile(r"<strong>\s*(\d+)\s*</strong>")
 _KOTID_PERIOD = re.compile(
     r"(?:perioden|period)\s+(\d{4}-\d{2}-\d{2})\s+(?:till|to)\s+(\d{4}-\d{2}-\d{2})"
@@ -269,7 +269,9 @@ def parse_old_page(text: str) -> Feed:
         return Feed(total=None)
     body = text[start : text.find("</tbody>", start)]
     flat = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)))
-    m = re.search(r"(?:av totalt|of total|out of)\s+(\d+)", flat)
+    m = re.search(r"(?:av totalt|of total|out of)\s+(\d+)", flat) or re.search(
+        r"(?:Just nu|Right now):\s*(\d+)", flat
+    )  # "Just nu: N lediga" equals "av totalt N" on every page that has both
     total = int(m.group(1)) if m else None
     rows = []
     for tr in body.split("<tr")[1:]:
@@ -303,9 +305,9 @@ def parse_old_page(text: str) -> Feed:
                 r["top_days"], r["applicants"] = interest(c)
             elif _ISO.fullmatch(c):
                 r["move_in"] = c
-            elif re.fullmatch(r"[\d \xa0]+(?:kr.*)?", c) and c:
+            elif re.fullmatch(r"[\d \xa0]+(?:(?:kr|SEK).*)?", c) and c:
                 n = _num(c)
-                if "kr" in c or (n is not None and n >= 300):
+                if "kr" in c or "SEK" in c or (n is not None and n >= 300):
                     r["rent"] = n
                 else:
                     r["size_m2"] = n

@@ -206,3 +206,26 @@ def test_area_queue_times_english_page():
         "period_from": "2021-01-25",
         "period_to": "2022-01-25",
     }
+
+
+def test_old_english_page_rent_queue_days_and_total():
+    page = sa.parse_old_page(read("history/sssb-2012-06-18-sok_ledigt-en.html"))
+    assert page.total == 40 and len(page.rows) == 10  # "Right now: 40 vacant"
+    r = page.rows[0]
+    assert (r["objekt_nr"], r["area"], r["type"]) == ("2118-0403-035", "Forum", "Room in corridor")
+    assert (r["size_m2"], r["rent"], r["move_in"]) == (17, 3336, "2012-08-01")  # "3 336 SEK/month"
+    assert (r["top_days"], r["applicants"]) == (665, 11)  # "665 (11)", no "st"
+    assert all(x["rent"] and x["top_days"] for x in page.rows)
+
+
+def test_interest_without_st():
+    assert sa.interest("410 (19)") == (410, 19)
+    assert sa.interest("0 (0)") == (None, 0)
+
+
+def test_old_page_total_from_just_nu_when_no_av_totalt():
+    text = (
+        '<p>Just nu: </div><div class="x"> 7 lediga</p>'
+        '<table><tbody id="dtLediga:tbody_element"></tbody>'
+    )
+    assert sa.parse_old_page(text).total == 7
