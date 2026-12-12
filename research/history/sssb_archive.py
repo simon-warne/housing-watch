@@ -14,7 +14,7 @@ import re
 import urllib.parse
 from dataclasses import dataclass, field
 
-FEED_KEY = "objektlistabilder@lagenheter"
+FEED_KEYS = ("objektlistabilder@lagenheter", "objektlista@lagenheter")
 _JSONP = re.compile(r"^\s*[\w$.]*\s*\((.*)\)\s*;?\s*$", re.S)
 _INTEREST = re.compile(r"([\d \xa0]+?)\s*\((\d+)\s*st\)")
 _TOTAL = re.compile(r"<strong>\s*(\d+)\s*</strong>")
@@ -30,7 +30,8 @@ _DEADLINE = re.compile(
     r"(?:bokas|anmäla intresse)[^0-9]{0,40}(\d{4}-\d{2}-\d{2})(?:\s+klockan\s+(\d{2}:\d{2}))?"
 )
 _STATUS = re.compile(
-    r"bokats av (\d+) person(?:er)?, varav den med flest ködagar just nu har (\d+) ködagar"
+    r"bokats av (\d+) person(?:er)?, varav den (?:med flest ködagar just nu|som just nu har"
+    r" flest ködagar) har (\d+) ködagar"
 )
 
 
@@ -74,7 +75,7 @@ def floor(raw) -> int | None:
     s = str(raw or "").strip()
     if not s:
         return None
-    if s.startswith("Botten"):
+    if s.startswith("Botten") or s.upper() == "BV":
         return 0
     if s.startswith("Sutter"):
         return -1
@@ -120,21 +121,28 @@ def _row(o: dict) -> dict:
 def parse_feed(text: str) -> Feed:
     d = load(text)
     data = d.get("data") if isinstance(d.get("data"), dict) else {}
-    items = data.get(FEED_KEY)
+    items = next((data[k] for k in FEED_KEYS if k in data), None)
     if isinstance(items, dict):  # 2015-era: {"config": ..., "objekt": [...]}
         items = items.get("objekt")
     if not isinstance(items, list):
         return Feed(total=None)
+    return Feed(total=_count(d), rows=[_row(o) for o in items if isinstance(o, dict)])
+
+
+def _count(d: dict) -> int | None:
     h = d.get("html") if isinstance(d.get("html"), dict) else {}
-    total = None
-    for k in ("objektsummering@lagenheter", "objektsummering", "TOTAL@lagenheter"):
+    for k in ("TOTAL@lagenheter", "objektsummering@lagenheter", "objektsummering"):
         v = h.get(k)
         if isinstance(v, str):
             m = _TOTAL.search(v) or re.fullmatch(r"\s*(\d+)\s*", v)
             if m:
-                total = int(m.group(1))
-                break
-    return Feed(total=total, rows=[_row(o) for o in items if isinstance(o, dict)])
+                return int(m.group(1))
+    return None
+
+
+def vacancy_count(text: str) -> int | None:
+    """Number of vacant SSSB flats/rooms a capture shows (any widget set with a summary)."""
+    return _count(load(text))
 
 
 def area_code(url: str) -> str | None:
@@ -176,9 +184,12 @@ def parse_detail(text: str) -> dict | None:
     dl = _DEADLINE.search(intresse if isinstance(intresse, str) else "")
     status = h.get("objektintressestatus") or ""
     st = _STATUS.search(status if isinstance(status, str) else "")
+    data = load(text).get("data")
+    obj = data.get("objektinformation@lagenheter") if isinstance(data, dict) else None
     return {
         "objekt_nr": m.group(1),
         "deadline": (f"{dl.group(1)} {dl.group(2) or ''}".strip() if dl else None),
         "applicants": int(st.group(1)) if st else 0,
         "top_days": int(st.group(2)) if st else None,
+        "listing": _row(obj) if isinstance(obj, dict) else None,
     }

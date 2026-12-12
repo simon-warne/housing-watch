@@ -94,3 +94,28 @@ def test_detail_2026():
 def test_jsonp_garbage_raises():
     with pytest.raises(sa.NotJsonp):
         sa.load("<html>Wayback error</html>")
+
+
+def test_objektlista_widget_is_a_feed_too():
+    feed = sa.parse_feed(read("history/sssb-2015-12-25-objektlista.jsonp"))
+    assert feed.total == 49 and len(feed.rows) == 49
+    r = next(x for x in feed.rows if x["objekt_nr"] == "8303-010060664")
+    assert (r["area"], r["rent"], r["size_m2"]) == ("Marieberg", 2323, 18)
+    assert (r["top_days"], r["applicants"]) == (863, 18)
+
+
+def test_2016_detail_has_status_and_listing_but_no_deadline():
+    d = sa.parse_detail(read("history/sssb-2016-05-22-detail.jsonp"))
+    assert d["objekt_nr"] == "6202-2601-004"
+    assert d["deadline"] is None
+    assert (d["applicants"], d["top_days"]) == (34, 1049)
+    assert d["listing"]["area"] == "Kungshamra"
+    assert d["listing"]["rent"] == 5723
+    assert d["listing"]["floor"] == 0  # "BV"
+
+
+def test_summary_only_capture_gives_a_count():
+    html = '{"objektsummering@lagenheter": "<strong>58</strong> st lediga"}'
+    text = 'cb({"html": ' + html + ', "data": {}})'
+    assert sa.vacancy_count(text) == 58
+    assert sa.vacancy_count('cb({"html": {"alert": ""}, "data": {}})') is None

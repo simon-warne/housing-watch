@@ -70,6 +70,7 @@ def fetch(listfile: str, outdir: str, grep: str = "") -> None:
         fn = out / name(ts, orig)
         if fn.exists():
             continue
+        t0 = time.monotonic()
         try:
             body = get(f"https://web.archive.org/web/{ts}id_/{orig}")
         except RuntimeError as e:
@@ -83,7 +84,7 @@ def fetch(listfile: str, outdir: str, grep: str = "") -> None:
         done += 1
         if done % 25 == 0:
             print(f"{done} fetched, {skipped} dup, {failed} failed", flush=True)
-        time.sleep(PAUSE)
+        time.sleep(max(0.0, PAUSE - (time.monotonic() - t0)))  # >= PAUSE between starts
     print(f"DONE {listfile}: {done} fetched, {skipped} dup, {failed} failed", flush=True)
 
 
