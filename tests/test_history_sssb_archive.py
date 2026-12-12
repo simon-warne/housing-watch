@@ -119,3 +119,30 @@ def test_summary_only_capture_gives_a_count():
     text = 'cb({"html": ' + html + ', "data": {}})'
     assert sa.vacancy_count(text) == 58
     assert sa.vacancy_count('cb({"html": {"alert": ""}, "data": {}})') is None
+
+
+def test_old_2007_page_rows_and_total():
+    page = sa.parse_old_page(read("history/sssb-2007-03-07-sok_ledigt.html"))
+    assert page.total == 33 and len(page.rows) == 10
+    r = page.rows[0]
+    assert r["objekt_nr"] == "6601-0010-0421"
+    assert (r["area"], r["address"]) == ("Flemingsberg", "Röntgenvägen 1 / 0421")
+    assert r["type"] == "Lägenhet 2 rum & pentry"
+    assert (r["size_m2"], r["rent"], r["move_in"]) == (38, 3715, "2007-04-16")
+    assert (r["top_days"], r["applicants"]) == (150, 3)
+    assert r["flags"] == "El ingår"
+
+
+def test_old_2012_page_has_other_column_order():
+    page = sa.parse_old_page(read("history/sssb-2012-11-17-sok_ledigt.html"))
+    assert page.total == 25 and len(page.rows) == 10
+    r = page.rows[0]
+    assert (r["objekt_nr"], r["area"]) == ("1106-2304-019", "Jerum")
+    assert (r["size_m2"], r["rent"], r["move_in"]) == (17, 3111, "2013-01-01")
+    assert (r["top_days"], r["applicants"]) == (286, 12)
+    assert r["flags"] == "Möblerad|10-månadershyra|El ingår"
+
+
+def test_old_page_without_table_gives_nothing():
+    page = sa.parse_old_page("<html><body>Sidan finns inte</body></html>")
+    assert page.rows == [] and page.total is None

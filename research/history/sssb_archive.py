@@ -193,3 +193,68 @@ def parse_detail(text: str) -> dict | None:
         "top_days": int(st.group(2)) if st else None,
         "listing": _row(obj) if isinstance(obj, dict) else None,
     }
+
+
+_OLD_NR = re.compile(r"objektnr'?\]?\s*[,.]?\s*(?:value\s*=\s*)?\[?'([0-9][0-9A-Za-z-]{6,})'")
+
+
+def _cell(c: str) -> str:
+    c = c.split(">", 1)[1] if ">" in c else c
+    return htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+
+
+def parse_old_page(text: str) -> Feed:
+    """SSSB's 2007–2014 server-rendered list (`index.php?page=sok_ledigt`), one page (10 rows).
+
+    Columns moved between versions, so each value is recognised by its content.
+    """
+    start = text.find("dtLediga:tbody_element")
+    if start < 0:
+        return Feed(total=None)
+    body = text[start : text.find("</tbody>", start)]
+    flat = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)))
+    m = re.search(r"(?:av totalt|of total|out of)\s+(\d+)", flat)
+    total = int(m.group(1)) if m else None
+    rows = []
+    for tr in body.split("<tr")[1:]:
+        cells = [_cell(c) for c in tr.split("<td")[1:]]
+        if len(cells) < 8:
+            continue
+        nr = _OLD_NR.search(tr)
+        r = {
+            "objekt_nr": nr.group(1) if nr else None,
+            "area": cells[2] or None,
+            "area_code": None,
+            "address": cells[3] or None,
+            "type": cells[4] or None,
+            "type_group": None,
+            "size_m2": None,
+            "rent": None,
+            "floor": None,
+            "move_in": None,
+            "published": None,
+            "top_days": None,
+            "applicants": 0,
+            "flags": "|".join(
+                htmllib.unescape(a)
+                for a in re.findall(r'alt="([^"]+)"', tr)
+                if "karta" not in a and "map" not in a.lower()
+            ),
+            "detail_url": None,
+        }
+        for c in cells[5:]:
+            if _INTEREST.search(c) or c.startswith("0 ("):
+                r["top_days"], r["applicants"] = interest(c)
+            elif _ISO.fullmatch(c):
+                r["move_in"] = c
+            elif re.fullmatch(r"[\d \xa0]+(?:kr.*)?", c) and c:
+                n = _num(c)
+                if "kr" in c or (n is not None and n >= 300):
+                    r["rent"] = n
+                else:
+                    r["size_m2"] = n
+        rows.append(r)
+    return Feed(total=total, rows=rows)
+
+
+_ISO = re.compile(r"\d{4}-\d{2}-\d{2}")

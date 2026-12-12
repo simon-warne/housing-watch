@@ -1,6 +1,6 @@
 """Build the SSSB history CSVs from the raw Wayback captures.
 
-    uv run python research/history/build_sssb.py <raw sssb_widgets dir> <out dir>
+    uv run python research/history/build_sssb.py <raw dir>... <out dir>
 
 Writes:
 - sssb_snapshots.csv: one row per listing per capture (feed or detail page);
@@ -31,12 +31,26 @@ def captures(raw: pathlib.Path):
         yield ts, url, (raw / fn).read_text(encoding="utf-8", errors="replace")
 
 
-def build(raw: pathlib.Path, out: pathlib.Path) -> dict:
+def build(raws: list[pathlib.Path], out: pathlib.Path) -> dict:
     snaps, kotid, vac = [], {}, {}
     stats = {"captures": 0, "not_jsonp": 0, "feed": 0, "detail": 0, "kotid": 0, "other": 0}
-    for ts, url, text in captures(raw):
+    for ts, url, text in (c for raw in raws for c in captures(raw)):
         stats["captures"] += 1
         date = f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"
+        if "dtLediga" in text:  # 2007–2014 server-rendered page
+            feed = sa.parse_old_page(text)
+            if feed.rows:
+                stats["old_page"] = stats.get("old_page", 0) + 1
+                if feed.total is not None:
+                    vac[ts] = feed.total
+                for r in feed.rows:
+                    snaps.append(
+                        {**r, "capture_ts": ts, "capture_date": date, "kind": "old_page",
+                         "deadline": None, "feed_total": feed.total, "feed_rows": len(feed.rows)}
+                    )  # fmt: skip
+            else:
+                stats["other"] += 1
+            continue
         try:
             feed = sa.parse_feed(text)
         except sa.NotJsonp:
@@ -129,4 +143,5 @@ def write(path: pathlib.Path, fields: list[str], rows: list[dict]) -> None:
 
 
 if __name__ == "__main__":
-    print(build(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])))
+    *raws, out = sys.argv[1:]
+    print(build([pathlib.Path(r) for r in raws], pathlib.Path(out)))
