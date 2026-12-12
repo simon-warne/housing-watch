@@ -120,7 +120,7 @@ def test_build_tracks_listings_across_captures(tmp_path):
 
 
 def test_deadline_now_means_closing_at_capture(tmp_path):
-    """"Sista anmälan: Nu" = the last day to apply is now (Simon, 12 Dec 2026)."""
+    """Sista anmälan "Nu" = the last day to apply is now (Simon, 12 Dec 2026)."""
     from research.history import build_fv
 
     url = "https://www.forvaltaren.se/ledigt/lagenhet"
