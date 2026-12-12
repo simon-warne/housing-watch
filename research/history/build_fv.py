@@ -6,7 +6,8 @@ Reads `fv_ledigt/` under the raw dir. Writes:
 - fv_captures.csv: one row per list capture (2016–2026), `n_listings` 0 for "no hits";
   `scope` is `all` for the full list, else the filter in the path (bolotto, an area);
 - fv_snapshots.csv: one row per listing per capture, with applicants at that moment and
-  `days_to_deadline` (capture date to "Sista anmälan");
+  `days_to_deadline` (capture date to "Sista anmälan"; 0 when it says "Nu", i.e. the
+  last day to apply is now);
 - fv_listings.csv: one row per listing (`fv_id` + deadline + move-in), with the first and
   last snapshot; `applicants_max` is the highest count seen (a lower bound on the final),
   `last_days_to_deadline` how close to the deadline the last snapshot was.
@@ -53,8 +54,10 @@ def collect(raw: pathlib.Path) -> tuple[list[dict], list[dict]]:
         caps.append({"capture_ts": ts, "capture_date": d, "scope": sc, "url": url,
                      "n_listings": len(rows)})  # fmt: skip
         for r in rows:
-            left = (date.fromisoformat(r["deadline"]) - date.fromisoformat(d)).days \
-                if r["deadline"] else None  # fmt: skip
+            if r["deadline_now"]:  # "Nu": the last day to apply is now
+                left = 0
+            else:
+                left = (date.fromisoformat(r["deadline"]) - date.fromisoformat(d)).days
             snaps.append({"capture_ts": ts, "capture_date": d, "scope": sc, **r,
                           "days_to_deadline": left})  # fmt: skip
     caps.sort(key=lambda r: r["capture_ts"])

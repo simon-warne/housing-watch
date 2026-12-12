@@ -5,7 +5,8 @@ up to ~2019, then "Adress, Område") plus a hidden block view with labelled fiel
 ("Område", "Antal rum", "Yta", "Våning", "Hyra", "Inflyttning", "Sista anmälan", "Antal").
 The block view also has the move-in date, so rows come from it; the table is only used to
 check the count. "Antal" is the number of applicants at capture time. "Sista anmälan" and
-"Inflyttning" can be "Nu". Tags are icon titles (Korttidskontrakt, Ungdomsboende, 55Plus, 65+).
+"Inflyttning" can be "Nu": for the deadline that means the last day to apply is now.
+Tags are icon titles (Korttidskontrakt, Ungdomsboende, 55Plus, 65+).
 Pages from 2016 are cp1252, later ones UTF-8.
 """
 

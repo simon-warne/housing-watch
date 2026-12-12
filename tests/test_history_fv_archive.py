@@ -117,3 +117,15 @@ def test_build_tracks_listings_across_captures(tmp_path):
     assert r["last_days_to_deadline"] == -1 and "applicants" not in r
     build_fv.build(raw, tmp_path / "out")
     assert (tmp_path / "out" / "fv_listings.csv").read_text().count("\n") == 8
+
+
+def test_deadline_now_means_closing_at_capture(tmp_path):
+    """"Sista anmälan: Nu" = the last day to apply is now (Simon, 12 Dec 2026)."""
+    from research.history import build_fv
+
+    url = "https://www.forvaltaren.se/ledigt/lagenhet"
+    raw = _raw(tmp_path, [("20241006140659", url, "fv-2024-10-06-lagenhet.html")])
+    _, snaps = build_fv.collect(raw / "fv_ledigt")
+    by = {s["fv_id"]: s for s in snaps}
+    assert (by["41-18-2-403"]["deadline_now"], by["41-18-2-403"]["days_to_deadline"]) == (True, 0)
+    assert by["41-32-1-401"]["days_to_deadline"] == 2  # dated deadline 2024-10-08
