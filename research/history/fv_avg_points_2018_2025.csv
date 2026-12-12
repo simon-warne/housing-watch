@@ -1,0 +1,277 @@
+data_year,omrade,antal_rum,antal_kontrakt,snittpoang,source_file
+2018,Centrala Sundbyberg,1,3,6723,fv_statistik_kopoang_wb_20190823043626.html
+2018,Centrala Sundbyberg,2,18,9399,fv_statistik_kopoang_wb_20190823043626.html
+2018,Centrala Sundbyberg,3,5,12484,fv_statistik_kopoang_wb_20190823043626.html
+2018,Duvbo,1,6,5015,fv_statistik_kopoang_wb_20190823043626.html
+2018,Duvbo,2,2,7932,fv_statistik_kopoang_wb_20190823043626.html
+2018,Duvbo,3,1,6266,fv_statistik_kopoang_wb_20190823043626.html
+2018,Duvbo,4,2,9414,fv_statistik_kopoang_wb_20190823043626.html
+2018,Hallonbergen,1,12,3718,fv_statistik_kopoang_wb_20190823043626.html
+2018,Hallonbergen,2,8,3972,fv_statistik_kopoang_wb_20190823043626.html
+2018,Hallonbergen,3,13,5773,fv_statistik_kopoang_wb_20190823043626.html
+2018,Hallonbergen,4,3,8859,fv_statistik_kopoang_wb_20190823043626.html
+2018,Lilla Alby,1,2,6726,fv_statistik_kopoang_wb_20190823043626.html
+2018,Lilla Alby,2,3,8641,fv_statistik_kopoang_wb_20190823043626.html
+2018,Lilla Alby,3,1,26956,fv_statistik_kopoang_wb_20190823043626.html
+2018,Rissne,1,6,3575,fv_statistik_kopoang_wb_20190823043626.html
+2018,Rissne,2,58,4393,fv_statistik_kopoang_wb_20190823043626.html
+2018,Rissne,3,26,4624,fv_statistik_kopoang_wb_20190823043626.html
+2018,Rissne,4,11,6907,fv_statistik_kopoang_wb_20190823043626.html
+2018,Rissne,5,2,5868,fv_statistik_kopoang_wb_20190823043626.html
+2018,Storskogen,1,2,7060,fv_statistik_kopoang_wb_20190823043626.html
+2018,Storskogen,2,20,10328,fv_statistik_kopoang_wb_20190823043626.html
+2018,Storskogen,3,8,10839,fv_statistik_kopoang_wb_20190823043626.html
+2018,Storskogen,4,1,8401,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ursvik,2,10,5988,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ursvik,3,8,3817,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ursvik,4,3,3853,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ör,1,6,5027,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ör,2,4,13191,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ör,3,12,5758,fv_statistik_kopoang_wb_20190823043626.html
+2018,Ör,4,3,14426,fv_statistik_kopoang_wb_20190823043626.html
+2019,Centrala Sundbyberg,1,7,4865,fv_statistik_kopoang_wb_20200805155405.html
+2019,Centrala Sundbyberg,2,15,7695,fv_statistik_kopoang_wb_20200805155405.html
+2019,Centrala Sundbyberg,3,6,7518,fv_statistik_kopoang_wb_20200805155405.html
+2019,Centrala Sundbyberg,4,3,12338,fv_statistik_kopoang_wb_20200805155405.html
+2019,Duvbo,1,5,4442,fv_statistik_kopoang_wb_20200805155405.html
+2019,Duvbo,2,1,3549,fv_statistik_kopoang_wb_20200805155405.html
+2019,Duvbo,3,2,6540,fv_statistik_kopoang_wb_20200805155405.html
+2019,Hallonbergen,1,38,3244,fv_statistik_kopoang_wb_20200805155405.html
+2019,Hallonbergen,2,16,4625,fv_statistik_kopoang_wb_20200805155405.html
+2019,Hallonbergen,3,27,5417,fv_statistik_kopoang_wb_20200805155405.html
+2019,Hallonbergen,4,2,8984,fv_statistik_kopoang_wb_20200805155405.html
+2019,Lilla Alby,1,1,6972,fv_statistik_kopoang_wb_20200805155405.html
+2019,Lilla Alby,2,1,7071,fv_statistik_kopoang_wb_20200805155405.html
+2019,Rissne,1,4,3776,fv_statistik_kopoang_wb_20200805155405.html
+2019,Rissne,2,46,4024,fv_statistik_kopoang_wb_20200805155405.html
+2019,Rissne,3,21,4344,fv_statistik_kopoang_wb_20200805155405.html
+2019,Rissne,4,11,6001,fv_statistik_kopoang_wb_20200805155405.html
+2019,Rissne,5,1,5968,fv_statistik_kopoang_wb_20200805155405.html
+2019,Storskogen,1,9,4898,fv_statistik_kopoang_wb_20200805155405.html
+2019,Storskogen,2,17,8648,fv_statistik_kopoang_wb_20200805155405.html
+2019,Storskogen,3,14,9134,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ursvik,2,12,4137,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ursvik,3,6,4588,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ursvik,4,2,3680,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ör,1,5,3961,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ör,2,15,6678,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ör,3,9,5003,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ör,4,1,9888,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ör,5,1,4277,fv_statistik_kopoang_wb_20200805155405.html
+2019,Ör,6,1,12798,fv_statistik_kopoang_wb_20200805155405.html
+2020,Centrala Sundbyberg,1,9,5429,fv_statistik_kopoang_wb_20210410110644.html
+2020,Centrala Sundbyberg,2,18,6155,fv_statistik_kopoang_wb_20210410110644.html
+2020,Centrala Sundbyberg,3,4,11175,fv_statistik_kopoang_wb_20210410110644.html
+2020,Centrala Sundbyberg,4,1,3660,fv_statistik_kopoang_wb_20210410110644.html
+2020,Duvbo,1,4,4023,fv_statistik_kopoang_wb_20210410110644.html
+2020,Duvbo,2,4,3907,fv_statistik_kopoang_wb_20210410110644.html
+2020,Hallonbergen,1,25,2921,fv_statistik_kopoang_wb_20210410110644.html
+2020,Hallonbergen,2,14,3701,fv_statistik_kopoang_wb_20210410110644.html
+2020,Hallonbergen,3,27,5127,fv_statistik_kopoang_wb_20210410110644.html
+2020,Hallonbergen,4,2,9840,fv_statistik_kopoang_wb_20210410110644.html
+2020,Hallonbergen,5,1,6033,fv_statistik_kopoang_wb_20210410110644.html
+2020,Lilla Alby,1,3,5423,fv_statistik_kopoang_wb_20210410110644.html
+2020,Lilla Alby,2,13,5946,fv_statistik_kopoang_wb_20210410110644.html
+2020,Lilla Alby,3,4,5977,fv_statistik_kopoang_wb_20210410110644.html
+2020,Rissne,1,8,3736,fv_statistik_kopoang_wb_20210410110644.html
+2020,Rissne,2,73,4715,fv_statistik_kopoang_wb_20210410110644.html
+2020,Rissne,3,35,4469,fv_statistik_kopoang_wb_20210410110644.html
+2020,Rissne,4,15,6066,fv_statistik_kopoang_wb_20210410110644.html
+2020,Storskogen,1,4,4861,fv_statistik_kopoang_wb_20210410110644.html
+2020,Storskogen,2,49,7268,fv_statistik_kopoang_wb_20210410110644.html
+2020,Storskogen,3,11,8427,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ursvik,2,10,3840,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ursvik,3,16,4043,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ursvik,4,1,3907,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ör,1,7,4113,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ör,2,9,6920,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ör,3,12,5659,fv_statistik_kopoang_wb_20210410110644.html
+2020,Ör,4,2,6684,fv_statistik_kopoang_wb_20210410110644.html
+2021,Centrala Sundbyberg,1,16,4091,fv_statistik_kopoang_wb_20220816123529.html
+2021,Centrala Sundbyberg,2,18,4632,fv_statistik_kopoang_wb_20220816123529.html
+2021,Centrala Sundbyberg,3,4,5573,fv_statistik_kopoang_wb_20220816123529.html
+2021,Centrala Sundbyberg,4,5,7650,fv_statistik_kopoang_wb_20220816123529.html
+2021,Duvbo,1,4,3524,fv_statistik_kopoang_wb_20220816123529.html
+2021,Duvbo,2,6,3857,fv_statistik_kopoang_wb_20220816123529.html
+2021,Duvbo,3,2,2397,fv_statistik_kopoang_wb_20220816123529.html
+2021,Duvbo,4,6,3903,fv_statistik_kopoang_wb_20220816123529.html
+2021,Hallonbergen,1,35,2593,fv_statistik_kopoang_wb_20220816123529.html
+2021,Hallonbergen,2,38,3678,fv_statistik_kopoang_wb_20220816123529.html
+2021,Hallonbergen,3,43,5181,fv_statistik_kopoang_wb_20220816123529.html
+2021,Hallonbergen,4,6,5706,fv_statistik_kopoang_wb_20220816123529.html
+2021,Hallonbergen,5,1,4983,fv_statistik_kopoang_wb_20220816123529.html
+2021,Lilla Alby,1,13,4477,fv_statistik_kopoang_wb_20220816123529.html
+2021,Lilla Alby,2,24,5059,fv_statistik_kopoang_wb_20220816123529.html
+2021,Lilla Alby,3,16,7249,fv_statistik_kopoang_wb_20220816123529.html
+2021,Rissne,1,9,4892,fv_statistik_kopoang_wb_20220816123529.html
+2021,Rissne,2,77,4264,fv_statistik_kopoang_wb_20220816123529.html
+2021,Rissne,3,43,4666,fv_statistik_kopoang_wb_20220816123529.html
+2021,Rissne,4,20,6531,fv_statistik_kopoang_wb_20220816123529.html
+2021,Storskogen,1,12,4166,fv_statistik_kopoang_wb_20220816123529.html
+2021,Storskogen,2,84,5363,fv_statistik_kopoang_wb_20220816123529.html
+2021,Storskogen,3,13,11430,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ursvik,2,21,4140,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ursvik,3,16,3955,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ursvik,4,4,6119,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ör,1,7,4123,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ör,2,12,4249,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ör,3,14,5767,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ör,4,3,9349,fv_statistik_kopoang_wb_20220816123529.html
+2021,Ör,5,3,4950,fv_statistik_kopoang_wb_20220816123529.html
+2022,Centrala Sundbyberg,1,31,4875,fv_statistik_kopoang_wb_20230326015407.html
+2022,Centrala Sundbyberg,2,41,6100,fv_statistik_kopoang_wb_20230326015407.html
+2022,Centrala Sundbyberg,3,19,5982,fv_statistik_kopoang_wb_20230326015407.html
+2022,Centrala Sundbyberg,4,12,6050,fv_statistik_kopoang_wb_20230326015407.html
+2022,Duvbo,1,10,2690,fv_statistik_kopoang_wb_20230326015407.html
+2022,Duvbo,2,6,2195,fv_statistik_kopoang_wb_20230326015407.html
+2022,Duvbo,3,5,2737,fv_statistik_kopoang_wb_20230326015407.html
+2022,Duvbo,4,3,2273,fv_statistik_kopoang_wb_20230326015407.html
+2022,Hallonbergen,1,31,2451,fv_statistik_kopoang_wb_20230326015407.html
+2022,Hallonbergen,2,28,3387,fv_statistik_kopoang_wb_20230326015407.html
+2022,Hallonbergen,3,44,4531,fv_statistik_kopoang_wb_20230326015407.html
+2022,Hallonbergen,4,2,5855,fv_statistik_kopoang_wb_20230326015407.html
+2022,Lilla Alby,1,6,4278,fv_statistik_kopoang_wb_20230326015407.html
+2022,Lilla Alby,2,9,6706,fv_statistik_kopoang_wb_20230326015407.html
+2022,Lilla Alby,3,3,10090,fv_statistik_kopoang_wb_20230326015407.html
+2022,Rissne,1,6,4278,fv_statistik_kopoang_wb_20230326015407.html
+2022,Rissne,2,87,4108,fv_statistik_kopoang_wb_20230326015407.html
+2022,Rissne,3,52,4569,fv_statistik_kopoang_wb_20230326015407.html
+2022,Rissne,4,17,5812,fv_statistik_kopoang_wb_20230326015407.html
+2022,Rissne,5,1,7663,fv_statistik_kopoang_wb_20230326015407.html
+2022,Storskogen,1,12,5004,fv_statistik_kopoang_wb_20230326015407.html
+2022,Storskogen,2,83,5208,fv_statistik_kopoang_wb_20230326015407.html
+2022,Storskogen,3,19,5822,fv_statistik_kopoang_wb_20230326015407.html
+2022,Storskogen,4,1,8283,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ursvik,2,13,4024,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ursvik,3,14,3937,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ursvik,4,5,4639,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ör,1,9,3982,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ör,2,14,4949,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ör,3,8,4420,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ör,4,1,4608,fv_statistik_kopoang_wb_20230326015407.html
+2022,Ör,5,1,12502,fv_statistik_kopoang_wb_20230326015407.html
+2023,Centrala Sundbyberg,1,25,4583,fv_statistik_kopoang_wb_20240422120151.html
+2023,Centrala Sundbyberg,2,34,4943,fv_statistik_kopoang_wb_20240422120151.html
+2023,Centrala Sundbyberg,3,24,6605,fv_statistik_kopoang_wb_20240422120151.html
+2023,Centrala Sundbyberg,4,11,8012,fv_statistik_kopoang_wb_20240422120151.html
+2023,Duvbo,1,7,2357,fv_statistik_kopoang_wb_20240422120151.html
+2023,Duvbo,3,6,1827,fv_statistik_kopoang_wb_20240422120151.html
+2023,Hallonbergen,1,40,2367,fv_statistik_kopoang_wb_20240422120151.html
+2023,Hallonbergen,2,33,3130,fv_statistik_kopoang_wb_20240422120151.html
+2023,Hallonbergen,3,51,3620,fv_statistik_kopoang_wb_20240422120151.html
+2023,Hallonbergen,4,5,8196,fv_statistik_kopoang_wb_20240422120151.html
+2023,Hallonbergen,5,3,3464,fv_statistik_kopoang_wb_20240422120151.html
+2023,Lilla Alby,1,1,4908,fv_statistik_kopoang_wb_20240422120151.html
+2023,Lilla Alby,2,7,7241,fv_statistik_kopoang_wb_20240422120151.html
+2023,Lilla Alby,3,4,7080,fv_statistik_kopoang_wb_20240422120151.html
+2023,Lilla Alby,4,1,8809,fv_statistik_kopoang_wb_20240422120151.html
+2023,Rissne,1,9,3375,fv_statistik_kopoang_wb_20240422120151.html
+2023,Rissne,2,91,3962,fv_statistik_kopoang_wb_20240422120151.html
+2023,Rissne,3,45,4626,fv_statistik_kopoang_wb_20240422120151.html
+2023,Rissne,4,25,5129,fv_statistik_kopoang_wb_20240422120151.html
+2023,Rissne,5,8,8178,fv_statistik_kopoang_wb_20240422120151.html
+2023,Storskogen,1,12,4217,fv_statistik_kopoang_wb_20240422120151.html
+2023,Storskogen,2,79,4169,fv_statistik_kopoang_wb_20240422120151.html
+2023,Storskogen,3,8,7658,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ursvik,2,16,3735,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ursvik,3,11,3934,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ursvik,4,7,4804,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ör,1,10,4014,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ör,2,11,3776,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ör,3,16,6095,fv_statistik_kopoang_wb_20240422120151.html
+2023,Ör,6,1,8212,fv_statistik_kopoang_wb_20240422120151.html
+2024,Centrala Sundbyberg,1,1,5569,fv_statistik_kopoang_wb_20250316022704.html
+2024,Centrala Sundbyberg,2,5,7299,fv_statistik_kopoang_wb_20250316022704.html
+2024,Centrala Sundbyberg,3,1,6624,fv_statistik_kopoang_wb_20250316022704.html
+2024,Centrala Sundbyberg,4,1,10117,fv_statistik_kopoang_wb_20250316022704.html
+2024,Duvbo,1,1,5167,fv_statistik_kopoang_wb_20250316022704.html
+2024,Duvbo,2,2,3444,fv_statistik_kopoang_wb_20250316022704.html
+2024,Duvbo,4,2,3212,fv_statistik_kopoang_wb_20250316022704.html
+2024,Hallonbergen,1,4,866,fv_statistik_kopoang_wb_20250316022704.html
+2024,Hallonbergen,2,6,2718,fv_statistik_kopoang_wb_20250316022704.html
+2024,Hallonbergen,3,10,4791,fv_statistik_kopoang_wb_20250316022704.html
+2024,Lilla Alby,1,1,4908,fv_statistik_kopoang_wb_20250316022704.html
+2024,Lilla Alby,2,7,7241,fv_statistik_kopoang_wb_20250316022704.html
+2024,Lilla Alby,3,4,7080,fv_statistik_kopoang_wb_20250316022704.html
+2024,Lilla Alby,4,1,8809,fv_statistik_kopoang_wb_20250316022704.html
+2024,Rissne,1,2,1971,fv_statistik_kopoang_wb_20250316022704.html
+2024,Rissne,2,22,3932,fv_statistik_kopoang_wb_20250316022704.html
+2024,Rissne,3,11,4428,fv_statistik_kopoang_wb_20250316022704.html
+2024,Rissne,4,4,6376,fv_statistik_kopoang_wb_20250316022704.html
+2024,Storskogen,1,3,4114,fv_statistik_kopoang_wb_20250316022704.html
+2024,Storskogen,2,6,8661,fv_statistik_kopoang_wb_20250316022704.html
+2024,Storskogen,3,2,6621,fv_statistik_kopoang_wb_20250316022704.html
+2024,Ursvik,2,3,3381,fv_statistik_kopoang_wb_20250316022704.html
+2024,Ursvik,3,3,3744,fv_statistik_kopoang_wb_20250316022704.html
+2024,Ursvik,4,1,5319,fv_statistik_kopoang_wb_20250316022704.html
+2024,Ör,1,2,3590,fv_statistik_kopoang_wb_20250316022704.html
+2024,Ör,2,3,3570,fv_statistik_kopoang_wb_20250316022704.html
+2024,Ör,3,4,4843,fv_statistik_kopoang_wb_20250316022704.html
+2025,Centrala Sundbyberg,1,18,6487,fv_statistik_kopoang_wb_20260207190005.html
+2025,Centrala Sundbyberg,2,22,6637,fv_statistik_kopoang_wb_20260207190005.html
+2025,Centrala Sundbyberg,3,7,8420,fv_statistik_kopoang_wb_20260207190005.html
+2025,Centrala Sundbyberg,4,6,8953,fv_statistik_kopoang_wb_20260207190005.html
+2025,Duvbo,1,6,6042,fv_statistik_kopoang_wb_20260207190005.html
+2025,Duvbo,2,5,4308,fv_statistik_kopoang_wb_20260207190005.html
+2025,Duvbo,3,7,4962,fv_statistik_kopoang_wb_20260207190005.html
+2025,Duvbo,4,7,3799,fv_statistik_kopoang_wb_20260207190005.html
+2025,Hallonbergen,1,39,2243,fv_statistik_kopoang_wb_20260207190005.html
+2025,Hallonbergen,2,31,4008,fv_statistik_kopoang_wb_20260207190005.html
+2025,Hallonbergen,3,61,3571,fv_statistik_kopoang_wb_20260207190005.html
+2025,Hallonbergen,4,5,4875,fv_statistik_kopoang_wb_20260207190005.html
+2025,Hallonbergen,5,1,2422,fv_statistik_kopoang_wb_20260207190005.html
+2025,Lilla Alby,1,2,7131,fv_statistik_kopoang_wb_20260207190005.html
+2025,Lilla Alby,2,8,7516,fv_statistik_kopoang_wb_20260207190005.html
+2025,Lilla Alby,3,5,7648,fv_statistik_kopoang_wb_20260207190005.html
+2025,Rissne,1,7,2193,fv_statistik_kopoang_wb_20260207190005.html
+2025,Rissne,2,77,4062,fv_statistik_kopoang_wb_20260207190005.html
+2025,Rissne,3,47,4359,fv_statistik_kopoang_wb_20260207190005.html
+2025,Rissne,4,15,5403,fv_statistik_kopoang_wb_20260207190005.html
+2025,Rissne,5,1,7710,fv_statistik_kopoang_wb_20260207190005.html
+2025,Storskogen,1,11,5659,fv_statistik_kopoang_wb_20260207190005.html
+2025,Storskogen,2,52,6984,fv_statistik_kopoang_wb_20260207190005.html
+2025,Storskogen,3,12,10580,fv_statistik_kopoang_wb_20260207190005.html
+2025,Storskogen,4,4,6090,fv_statistik_kopoang_wb_20260207190005.html
+2025,Storskogen,5,1,7935,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ursvik,2,15,3158,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ursvik,3,11,3948,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ursvik,4,3,4892,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ör,1,9,3646,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ör,2,14,4279,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ör,3,23,5227,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ör,5,1,8823,fv_statistik_kopoang_wb_20260207190005.html
+2025,Ör,6,1,7837,fv_statistik_kopoang_wb_20260207190005.html
+2025,Centrala Sundbyberg,1,18,6487,fv_statistik_kopoang_live_20261212.html
+2025,Centrala Sundbyberg,2,22,6637,fv_statistik_kopoang_live_20261212.html
+2025,Centrala Sundbyberg,3,7,8420,fv_statistik_kopoang_live_20261212.html
+2025,Centrala Sundbyberg,4,6,8953,fv_statistik_kopoang_live_20261212.html
+2025,Duvbo,1,6,6042,fv_statistik_kopoang_live_20261212.html
+2025,Duvbo,2,5,4308,fv_statistik_kopoang_live_20261212.html
+2025,Duvbo,3,7,4962,fv_statistik_kopoang_live_20261212.html
+2025,Duvbo,4,7,3799,fv_statistik_kopoang_live_20261212.html
+2025,Hallonbergen,1,39,2243,fv_statistik_kopoang_live_20261212.html
+2025,Hallonbergen,2,31,4008,fv_statistik_kopoang_live_20261212.html
+2025,Hallonbergen,3,61,3571,fv_statistik_kopoang_live_20261212.html
+2025,Hallonbergen,4,5,4875,fv_statistik_kopoang_live_20261212.html
+2025,Hallonbergen,5,1,2422,fv_statistik_kopoang_live_20261212.html
+2025,Lilla Alby,1,2,7131,fv_statistik_kopoang_live_20261212.html
+2025,Lilla Alby,2,8,7516,fv_statistik_kopoang_live_20261212.html
+2025,Lilla Alby,3,5,7648,fv_statistik_kopoang_live_20261212.html
+2025,Rissne,1,7,2193,fv_statistik_kopoang_live_20261212.html
+2025,Rissne,2,77,4062,fv_statistik_kopoang_live_20261212.html
+2025,Rissne,3,47,4359,fv_statistik_kopoang_live_20261212.html
+2025,Rissne,4,15,5403,fv_statistik_kopoang_live_20261212.html
+2025,Rissne,5,1,7710,fv_statistik_kopoang_live_20261212.html
+2025,Storskogen,1,11,5659,fv_statistik_kopoang_live_20261212.html
+2025,Storskogen,2,52,6984,fv_statistik_kopoang_live_20261212.html
+2025,Storskogen,3,12,10580,fv_statistik_kopoang_live_20261212.html
+2025,Storskogen,4,4,6090,fv_statistik_kopoang_live_20261212.html
+2025,Storskogen,5,1,7935,fv_statistik_kopoang_live_20261212.html
+2025,Ursvik,2,15,3158,fv_statistik_kopoang_live_20261212.html
+2025,Ursvik,3,11,3948,fv_statistik_kopoang_live_20261212.html
+2025,Ursvik,4,3,4892,fv_statistik_kopoang_live_20261212.html
+2025,Ör,1,9,3646,fv_statistik_kopoang_live_20261212.html
+2025,Ör,2,14,4279,fv_statistik_kopoang_live_20261212.html
+2025,Ör,3,23,5227,fv_statistik_kopoang_live_20261212.html
+2025,Ör,5,1,8823,fv_statistik_kopoang_live_20261212.html
+2025,Ör,6,1,7837,fv_statistik_kopoang_live_20261212.html
