@@ -124,3 +124,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-13 · Approved pushing and merging the Heimstaden scope milestone into main (Simon).
 - 2026-12-13 · Approved the six watch reliability fixes and offline evidence checks in an isolated worktree while BF downloads continue · (Simon)
 - 2026-12-13 · Push and merge the six watch reliability fixes after checks pass · (Simon)
+- 2026-12-13 · Simon approved refreshing the backlog and identifying deferred items that fit one milestone in this chat. Implementation scope awaits plan approval.
