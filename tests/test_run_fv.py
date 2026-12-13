@@ -221,6 +221,15 @@ def test_bad_points_stop_only_fv_and_leave_a_note(tmp_path, sssb, fv, bad, capsy
     assert not any(a.kind == "heartbeat" for a in later.got)  # the note is enough
 
 
+def test_setup_note_recurs_after_source_recovers(tmp_path, sssb, fv):
+    bad = {**ENV_FV, "FV_POINTS_AT": "invalid"}
+    for hour, env, expected in [(0, bad, 1), (1, bad, 0), (2, ENV_FV, 0), (3, bad, 1)]:
+        rc, phone, _ = go(tmp_path, sssb, fv, T0 + timedelta(hours=hour), env=env)
+        assert rc == 0
+        assert sum(a.kind == "setup" for a in phone.got) == expected
+    assert state_rows(tmp_path, "SELECT count(*) FROM alerts WHERE kind='setup'") == [(2,)]
+
+
 def test_digest_has_this_runs_fv(tmp_path, sssb, fv):
     sunday = datetime(2026, 11, 29, 18, 7, tzinfo=STHLM)
     _, phone, _ = go(tmp_path, sssb, fv, sunday)

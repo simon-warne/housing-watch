@@ -476,6 +476,7 @@ def run(
                     if ok_guard:
                         _set_meta(state, f"{meta_key}_ok", now.astimezone(UTC).isoformat())
                         _set_meta(state, f"{meta_key}_fails", "0")
+                    _set_meta(state, f"{meta_key}_last_good", now.astimezone(UTC).isoformat())
                     run_ok(state, source=name)
                     alerts.extend(found)
                     parts.append(f"{label}ok: {n}" + ("" if name else " listings"))
@@ -483,7 +484,7 @@ def run(
                 except ConfigError as e:  # a bad secret: one note (the signal), run stays green
                     if ok_guard:  # a bad setting fails every run: back off too (review 12-10)
                         _set_meta(state, f"{meta_key}_fails", str(fails + 1))
-                    alerts.append(setup_note(name, str(e)))
+                    alerts.append(setup_note(name, str(e), _meta(state, f"{meta_key}_last_good")))
                     parts.append(f"{label}failed: ConfigError")
                 except Exception as e:  # noqa: BLE001 - every failure feeds the heartbeat
                     if ok_guard:

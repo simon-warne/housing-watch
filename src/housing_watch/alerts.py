@@ -960,15 +960,15 @@ def run_failed(
     )
 
 
-def setup_note(source: str, error: str) -> Alert:
+def setup_note(source: str, error: str, last_good: str | None = None) -> Alert:
     """A configuration error for one source: that source is skipped until it is fixed.
-    Sent once per distinct problem (the message never holds the secret's value)."""
+    Sent once per distinct problem since the source last succeeded."""
     name = SOURCE_NAMES.get(source, "housing-watch")
     fix = "Check heimstaden.district in config.yaml" if source == "hs" else "Fix the GitHub secret"
     return Alert(
         kind="setup",
         listing_id=None,
-        state_key=f"{source}:{error}",
+        state_key=f"{source}:{error}" + (f"@{last_good}" if last_good else ""),
         priority="high",
         title=f"{name}: setup problem, not watching",
         body=f"{error}. {fix}; {name} is skipped until then (the other sources still run).",
