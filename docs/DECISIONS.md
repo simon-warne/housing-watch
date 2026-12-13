@@ -124,3 +124,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-13 · Approved pushing and merging the Heimstaden scope milestone into main (Simon).
 - 2026-12-13 · Approved the six watch reliability fixes and offline evidence checks in an isolated worktree while BF downloads continue · (Simon)
 - 2026-12-13 · Push and merge the six watch reliability fixes after checks pass · (Simon)
+
+- Simon, 2026-12-13: Approved display-only Swedish application conditions in BF phone alerts, tested offline. Preserve queue information, deadline and link. Simon judges eligibility and approves the push.

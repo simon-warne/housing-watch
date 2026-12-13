@@ -1,4 +1,7 @@
 # Status (overwritten at the end of every session)
+
+**Resume BF alert conditions** in worktree `/private/tmp/hw-bf-alert-conditions`, branch `bf-alert-conditions`. Plan approved, push requires Simon. See `docs/plans/bf-alert-conditions.md`. Next: offline regression tests, implementation, full check and review.
+
 Updated: 2026-12-13 ~01:25 CET. **Session: Simon's three answers on the history research, all done; `homeq-kotider` and `bf-perflat` merged into main (aff4698).** The BF pull runs on its own.
 
 ## This session: resume here
