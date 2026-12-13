@@ -2,7 +2,7 @@
 Updated: 2026-12-13 ~01:25 CET. **Session: Simon's three answers on the history research, all done; `homeq-kotider` and `bf-perflat` merged into main (aff4698).** The BF pull runs on its own.
 
 ## This session: resume here
-- 13 Dec: [watch reliability](reports/watch-reliability.md) ready on the feature branch with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
+- 13 Dec: [watch reliability](reports/watch-reliability.md) approved for merge with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
 - 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) approved for merge. Check the first scheduled Heimstaden fetch after merge.
 - **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.
 - **2. HomeQ Kötider: live on main.** Action `homeq.yml`, 3rd of each month 05:17 UTC, one GET; commits to main only when the statistics period changes. `research/history/homeq_kotider/` holds Q1 2025 and Q2 2026. First scheduled run 3 Jan 2027: check it ran green (`gh run list -w homeq-kotider`). Next HomeQ quarter (Q3 2026) is still unpublished as of 13 Dec.

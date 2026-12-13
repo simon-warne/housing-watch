@@ -123,3 +123,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-13 · Approved the Heimstaden scope and setup-message plan, including a source error for genuinely ambiguous geography · avoid silently missing Stockholm flats (Simon).
 - 2026-12-13 · Approved pushing and merging the Heimstaden scope milestone into main (Simon).
 - 2026-12-13 · Approved the six watch reliability fixes and offline evidence checks in an isolated worktree while BF downloads continue · (Simon)
+- 2026-12-13 · Push and merge the six watch reliability fixes after checks pass · (Simon)
