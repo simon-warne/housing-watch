@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time
 from typing import Any
 
+from housing_watch.http import open_without_redirects
 from housing_watch.sssb import STOCKHOLM, TIMEOUT_S, USER_AGENT, ParseError
 
 BASE = "https://bostad.stockholm.se"
@@ -245,7 +246,7 @@ def detail_url(listing: BfListing) -> str:
     return url
 
 
-def bf_get(url: str, *, opener=urllib.request.urlopen) -> str:
+def bf_get(url: str, *, opener=open_without_redirects) -> str:
     """A plain GET to BF's list or a detail page (never anything else), decoded as text."""
     if not _ALLOWED.fullmatch(url):
         raise ValueError("bf_get only fetches BF's listing pages")

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time
 from typing import Any
 
+from housing_watch.http import open_without_redirects
 from housing_watch.sssb import STOCKHOLM, TIMEOUT_S, USER_AGENT, ParseError
 
 BASE = "https://www.forvaltaren.se"
@@ -191,7 +192,7 @@ def detail_url(listing: FvListing) -> str:
     return url
 
 
-def fv_get(url: str, *, opener=urllib.request.urlopen) -> str:
+def fv_get(url: str, *, opener=open_without_redirects) -> str:
     """A plain GET to Förvaltaren's flat list or a detail page (never anything else)."""
     if url != LIST_URL and not _DETAIL.fullmatch(url):
         raise ValueError("fv_get only fetches Förvaltaren's flat list and detail pages")

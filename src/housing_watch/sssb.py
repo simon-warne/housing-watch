@@ -15,6 +15,8 @@ from datetime import date, datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from housing_watch.http import open_without_redirects
+
 LISTINGS_KEY = "objektlistabilder@lagenheter"
 TOTAL_KEY = "objektsummering-TOTAL@lagenheter"
 STOCKHOLM = ZoneInfo("Europe/Stockholm")
@@ -297,7 +299,7 @@ def detail_url(listing: Listing) -> str:
     )
 
 
-def http_get(url: str, *, opener=urllib.request.urlopen) -> str:
+def http_get(url: str, *, opener=open_without_redirects) -> str:
     """A plain GET to SSSB's widget endpoint (never anything else), decoded as text."""
     if not url.startswith(WIDGETS + "?"):
         raise ValueError("http_get only fetches SSSB's widget endpoint")
