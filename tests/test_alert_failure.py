@@ -18,12 +18,25 @@ RUN_URL = "https://github.com/owner/housing-watch/actions/runs/500"
 pytestmark = pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
 
 
-def run(tmp_path, runs, *, gh_fails=False, topic=TOPIC):
+def run(tmp_path, runs, *, gh_fails=False, topic=TOPIC, jobs=None):
     bin_ = tmp_path / "bin"
     bin_.mkdir(exist_ok=True)
     (tmp_path / "curl.args").unlink(missing_ok=True)
     (tmp_path / "runs.json").write_text(json.dumps(runs))
-    gh = "exit 1" if gh_fails else f'echo "$@" > {tmp_path}/gh.args; cat {tmp_path}/runs.json'
+    for i, rows in (jobs or {}).items():
+        (tmp_path / f"jobs-{i}.json").write_text(json.dumps({"jobs": rows}))
+    gh = f'''echo "$@" >> {tmp_path}/gh.args
+if [[ "$1 $2" == "run view" ]]; then
+    if [[ -f "{tmp_path}/jobs-$3.json" ]]; then
+        cat "{tmp_path}/jobs-$3.json"
+    else
+        echo '{{"jobs":[]}}'
+    fi
+else
+    cat "{tmp_path}/runs.json"
+fi'''
+    if gh_fails:
+        gh = "exit 1"
     (bin_ / "gh").write_text(f"#!/usr/bin/env bash\n{gh}\n")
     (bin_ / "curl").write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > {tmp_path}/curl.args\n')
     for f in bin_.iterdir():
@@ -134,11 +147,12 @@ def test_cancelled_or_skipped_runs_do_not_split_a_streak(tmp_path):
 
 def test_a_timed_out_run_counts_as_failed(tmp_path):
     # timeout-minutes 15 ends a run as cancelled; a run that hangs every time must still ping.
-    runs = [r(RUN_ID, ""), r(499, "cancelled", minutes=15), r(498, "success")]
-    _, curl = run(tmp_path, runs)
+    runs = [r(RUN_ID, ""), r(499, "cancelled", minutes=14), r(498, "success")]
+    jobs = {i: [{"name": "watch", "conclusion": "timed_out"}] for i in (498, 499)}
+    _, curl = run(tmp_path, runs, jobs=jobs)
     assert curl is not None
     runs = [r(RUN_ID, ""), r(499, "cancelled", minutes=15), r(498, "cancelled", minutes=15)]
-    p, curl = run(tmp_path, runs)
+    p, curl = run(tmp_path, runs, jobs=jobs)
     assert curl is None and "already alerted" in p.stdout
 
 
@@ -155,3 +169,24 @@ def test_test_alert_runs_do_not_count(tmp_path):
 def test_other_failed_conclusions_count_as_failed(tmp_path, odd):
     _, curl = run(tmp_path, [r(RUN_ID, ""), r(499, odd), r(498, "success")])
     assert curl is not None
+
+
+@pytest.mark.parametrize("jobs", [[], [{"name": "watch", "conclusion": "cancelled", "steps": []}]])
+def test_long_pending_cancellation_does_not_count(tmp_path, jobs):
+    runs = [r(499, "cancelled", minutes=17), r(498, "success")]
+    _, curl = run(tmp_path, runs, jobs={499: jobs})
+    assert curl is None
+
+
+@pytest.mark.parametrize(("end", "counts"), [("11:24:08", True), ("11:21:08", False)])
+def test_cancelled_job_that_executed_for_timeout_counts(tmp_path, end, counts):
+    runs = [r(499, "cancelled", minutes=17), r(498, "success")]
+    job = {
+        "name": "watch",
+        "conclusion": "cancelled",
+        "startedAt": "2026-12-10T11:09:08Z",
+        "steps": [{"startedAt": "2026-12-10T11:09:13Z", "conclusion": "success"}],
+        "completedAt": f"2026-12-10T{end}Z",
+    }
+    _, curl = run(tmp_path, runs, jobs={499: [job]})
+    assert (curl is not None) == counts
