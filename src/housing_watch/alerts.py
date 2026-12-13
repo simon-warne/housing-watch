@@ -28,7 +28,7 @@ from housing_watch.history import (
     fv_seen_since,
     hs_seen_since,
     sbs_seen_since,
-    seen_since,
+    sssb_periods_since,
 )
 from housing_watch.rules import (
     CHANCE,
@@ -317,19 +317,23 @@ def build_digest(
 ) -> Digest:
     """The whole weekly digest for the week ending at `moment` (default: the latest digest
     time at or before now). An earlier week only has listings first seen by its end, and
-    removals after it don't count; listings show their latest known state (M7)."""
+    removals after it don't count. SSSB uses each period's last state by the cutoff."""
     latest = _digest_moment(cfg, now)
     moment = moment or latest
     until = None if moment == latest else moment
     at = until or now
     since = datetime.combine(moment.date() - timedelta(days=7), cfg.digest_time, STOCKHOLM)
-    mine = _mine(queue, at)
-    rows = [(classify(x, cfg, mine), removed) for x, _, removed in seen_since(hist, since, until)]
-
+    mine = _mine(queue, moment)
+    # All closures contribute to the range; each ID contributes only its latest
+    # period to the listing count and the Markdown rows.
+    latest_by_id = {}
     winning: dict[str, list[int]] = defaultdict(list)
-    for v, removed in rows:
-        if removed and v.category == "alert" and v.listing.top_days is not None:
-            winning[v.listing.area].append(v.listing.top_days)
+    for listing, removed in sssb_periods_since(hist, since, moment):
+        verdict = classify(listing, cfg, mine)
+        latest_by_id[listing.id] = (verdict, removed)
+        if removed and verdict.category == "alert" and listing.top_days is not None:
+            winning[listing.area].append(listing.top_days)
+    rows = list(latest_by_id.values())
     ranges = [
         f"{a} {min(d)}–{max(d)}" if min(d) != max(d) else f"{a} {d[0]}"
         for a, d in sorted(winning.items(), key=lambda p: (cfg.tier(p[0]), p[0]))

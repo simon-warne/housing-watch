@@ -153,13 +153,14 @@ def _set_meta(state: sqlite3.Connection, key: str, value: str) -> None:
         )
 
 
-def _observations(hist: sqlite3.Connection) -> tuple[int, ...]:
-    """Rows per observation table, compared one by one: growth in one source must not hide
+def _history_counts(hist: sqlite3.Connection) -> tuple[int, ...]:
+    """Rows per append-only history table, compared one by one: growth in one source must not hide
     a loss in the other (M5 review)."""
     return tuple(
         hist.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
         for t in (
             "observations",
+            "sssb_periods",
             "bf_observations",
             "fv_observations",
             "sbs_observations",
@@ -450,7 +451,7 @@ def run(
             state_p.write_bytes(decrypt(enc_p.read_bytes(), key))
         hist, state = open_db(hist_p), open_state(state_p)
         try:
-            before = _observations(hist)
+            before = _history_counts(hist)
             alerts: list = []
             failures: list[Exception] = []  # only ALERTING sources: these fail the run
             parts: list[str] = []
@@ -547,7 +548,7 @@ def run(
                         run_failed(state, now, f"{type(e).__name__}: {e}", source="digest")
                     )
                     parts.append(f"digest failed: {error_label(e)}")
-            if any(n < b for n, b in zip(_observations(hist), before, strict=True)):
+            if any(n < b for n, b in zip(_history_counts(hist), before, strict=True)):
                 raise RuntimeError("history shrank; not saving")
             # A failed send is retried next run, but fails this one (Simon, 2026-11-28).
             done = dispatch(state, alerts, send, now)

@@ -2,7 +2,7 @@
 Updated: 2026-12-13 ~01:25 CET. **Session: Simon's three answers on the history research, all done; `homeq-kotider` and `bf-perflat` merged into main (aff4698).** The BF pull runs on its own.
 
 ## This session: resume here
-- 13 Dec: backlog reconciled against main at `01c651b`. The [SSSB relisting plan](plans/sssb-relisting-digest.md) pairs period history with weekly winning-day ranges and awaits Simon’s scope decision.
+- 13 Dec: backlog reconciled against main at `01c651b`. The approved [SSSB relisting milestone](reports/sssb-relisting-digest.md) is implemented on `backlog-review`. Merge pending. Update the Mac digest LaunchAgent’s checkout to the merged revision before it reads the first v6 history file.
 - 13 Dec: [watch reliability](reports/watch-reliability.md) approved for merge with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
 - 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) approved for merge. Check the first scheduled Heimstaden fetch after merge.
 - **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.

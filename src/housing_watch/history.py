@@ -8,7 +8,7 @@ byte-identical.
 This DB is committed to the public `data` branch: it holds only public listing data.
 Schema v2 (M5) adds the `bf_*` tables, v3 (M6) the `fv_*` tables (Förvaltaren), v4 the
 `sbs_*` tables (SBS), v5 the `hs_*` tables (Heimstaden); an older DB gains them in place,
-existing rows untouched.
+existing rows untouched. Schema v6 records observed SSSB availability periods.
 """
 
 import json
@@ -24,7 +24,7 @@ from housing_watch.heimstaden import HsListing
 from housing_watch.sbs import SbsListing
 from housing_watch.sssb import Detail, Listing
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS listings (
@@ -156,8 +156,21 @@ CREATE TABLE IF NOT EXISTS hs_observations (
 );
 CREATE INDEX IF NOT EXISTS hs_observations_by_listing ON hs_observations (listing_id, id);
 """
-# Applied in order from the DB's version: v0 → all, v1 → BF onwards, … v4 → Heimstaden.
-MIGRATIONS = (SCHEMA, BF_SCHEMA, FV_SCHEMA, SBS_SCHEMA, HS_SCHEMA)
+# v5 kept only the first sighting and most recent removal for each ID. Seed those
+# known bounds; publication-date changes alone cannot establish earlier absences.
+SSSB_PERIOD_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sssb_periods (
+    listing_id TEXT NOT NULL REFERENCES listings(id),
+    first_seen TEXT NOT NULL,
+    removed_at TEXT,
+    PRIMARY KEY (listing_id, first_seen)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS sssb_open_period ON sssb_periods (listing_id)
+    WHERE removed_at IS NULL;
+INSERT OR IGNORE INTO sssb_periods SELECT id, first_seen, removed_at FROM listings;
+CREATE INDEX IF NOT EXISTS observations_by_time ON observations (listing_id, seen_at, id);
+"""
+MIGRATIONS = (SCHEMA, BF_SCHEMA, FV_SCHEMA, SBS_SCHEMA, HS_SCHEMA, SSSB_PERIOD_SCHEMA)
 
 # Columns compared to decide "changed" (everything but id, listing_id, seen_at, detail_url).
 STATE_COLS = (
@@ -185,8 +198,12 @@ def open_db(path: str | Path) -> sqlite3.Connection:
         conn.close()
         raise RuntimeError(f"DB schema v{version} is newer than this code (v{SCHEMA_VERSION})")
     if version < SCHEMA_VERSION:
-        conn.executescript("".join(MIGRATIONS[version:]))
-        conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+        with conn:
+            conn.executescript(
+                "BEGIN;\n"
+                + "".join(MIGRATIONS[version:])
+                + f"PRAGMA user_version = {SCHEMA_VERSION};"
+            )
     return conn
 
 
@@ -286,15 +303,24 @@ def _removed(row: sqlite3.Row, until: datetime | None) -> datetime | None:
     return None if at is None or (until is not None and at > until) else at
 
 
-def seen_since(
-    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
-) -> list[tuple[Listing, datetime | None, datetime | None]]:
-    """Listings on SSSB at any point since `since`: (latest state, deadline, removed_at).
-
-    A removed listing's latest state is its last one before removal (its winning days).
-    """
-    rows = _active_rows(conn, *_window(since, until))
-    return [(_listing(r), _dl(r), _removed(r, until)) for r in rows]
+def sssb_periods_since(
+    conn: sqlite3.Connection, since: datetime, until: datetime
+) -> list[tuple[Listing, datetime | None]]:
+    """Final state per period overlapping (since, until], oldest period first per ID."""
+    cutoff = _ts(until)
+    rows = conn.execute(
+        """SELECT o.*, p.removed_at FROM sssb_periods p
+           JOIN observations o ON o.id = (
+               SELECT id FROM observations
+               WHERE listing_id = p.listing_id AND seen_at >= p.first_seen
+                 AND seen_at <= MIN(COALESCE(p.removed_at, ?), ?)
+               ORDER BY seen_at DESC, id DESC LIMIT 1
+           )
+           WHERE (p.removed_at IS NULL OR p.removed_at > ?) AND p.first_seen <= ?
+           ORDER BY p.listing_id, p.first_seen""",
+        (cutoff, cutoff, _ts(since), cutoff),
+    )
+    return [(_listing(r), _removed(r, until)) for r in rows]
 
 
 def _insert(conn: sqlite3.Connection, id_: str, seen: str, state: dict) -> None:
@@ -349,6 +375,9 @@ def record(
                     "ON CONFLICT(id) DO UPDATE SET removed_at = NULL",
                     (x.id, seen),
                 )
+                conn.execute(
+                    "INSERT INTO sssb_periods (listing_id, first_seen) VALUES (?, ?)", (x.id, seen)
+                )
                 _insert(conn, x.id, seen, state)
                 new.append(x)
             elif prev is None:
@@ -364,8 +393,11 @@ def record(
                     )
                 unchanged += 1
         removed = sorted(active - set(ids))
+        closures = [(seen, i) for i in removed]
+        conn.executemany("UPDATE listings SET removed_at = ? WHERE id = ?", closures)
         conn.executemany(
-            "UPDATE listings SET removed_at = ? WHERE id = ?", [(seen, i) for i in removed]
+            "UPDATE sssb_periods SET removed_at = ? WHERE listing_id = ? AND removed_at IS NULL",
+            closures,
         )
     return Changes(new=new, changed=changed, removed=removed, unchanged=unchanged)
 

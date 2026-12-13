@@ -423,7 +423,7 @@ def test_wrong_key_stops_without_ready(tmp_path, sssb):
 
 
 def test_shrinking_history_aborts_without_ready(tmp_path, sssb, monkeypatch):
-    original = runmod._observations
+    original = runmod._history_counts
     before = True
 
     def inflated_before(hist):
@@ -434,7 +434,7 @@ def test_shrinking_history_aborts_without_ready(tmp_path, sssb, monkeypatch):
             return (10**6, *counts[1:])
         return counts
 
-    monkeypatch.setattr(runmod, "_observations", inflated_before)
+    monkeypatch.setattr(runmod, "_history_counts", inflated_before)
     phone = Phone()
     with pytest.raises(RuntimeError, match="shrank"):
         go(tmp_path, sssb, T0, phone=phone)
@@ -567,3 +567,21 @@ def test_the_log_names_a_parse_errors_field_only_if_it_looks_like_a_name(field, 
     constants (FV's are page labels), never raw values."""
     assert runmod.error_label(ParseError(field, "secret-ish raw value", "nr-1")) == shown
     assert runmod.error_label(OSError("timed out")) == "OSError"
+
+
+def test_period_loss_stops_the_run_before_dispatch(tmp_path, sssb, monkeypatch):
+    go(tmp_path, sssb, T0)
+    original = runmod.record
+
+    def lose_period(hist, *args):
+        changes = original(hist, *args)
+        with hist:
+            hist.execute("DELETE FROM sssb_periods WHERE listing_id = ?", (STRIX,))
+        return changes
+
+    monkeypatch.setattr(runmod, "record", lose_period)
+    phone = Phone()
+    with pytest.raises(RuntimeError, match="shrank"):
+        go(tmp_path, sssb, T0 + timedelta(days=3), phone=phone)
+    assert phone.got == []
+    assert not (tmp_path / "ready").exists()

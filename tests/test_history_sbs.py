@@ -143,6 +143,8 @@ def test_v3_db_migrates_in_place_and_keeps_other_rows(tmp_path):
     record(c, sssb, {}, T0)
     bf_record(c, bf, {}, T0)
     fv_record(c, fv, {}, T0)
+    c.execute("DROP TABLE sssb_periods")
+    c.execute("DROP INDEX observations_by_time")
     c.execute("DROP TABLE sbs_observations")
     c.execute("DROP TABLE sbs_listings")
     c.execute("PRAGMA user_version = 3")

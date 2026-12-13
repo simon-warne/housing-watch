@@ -239,6 +239,7 @@ def test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild(tmp_path):
     path = tmp_path / "history.sqlite"
     conn = open_db(path)
     base = next(x for x in fixture_listings(T0) if x.id == STRIX)
+    base = replace(base, id="9999-0000-002")
     anchor = replace(base, id="9999-0000-001", area="Pax", rent=9999)
 
     def poll(when, top):

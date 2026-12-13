@@ -441,6 +441,7 @@ def test_history_db_holds_no_alerts(hist, state, tmp_path):
     dispatch(state, alerts, phone, T0)
     tables = {r[0] for r in hist.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert tables == {
+        "sssb_periods",
         "listings",
         "observations",
         "bf_listings",
@@ -466,3 +467,19 @@ def test_tied_then_winnable_both_sent(tmp_path, state):
         now = T0 + timedelta(days=day)
         dispatch(state, listing_alerts(hist, CFG, Q, frozenset(), now), phone, now)
     assert [a.title.split(":")[0] for a in phone.got] == ["Winnable (tied)", "Winnable"]
+
+
+def test_sssb_monday_catchup_uses_sunday_queue_days(tmp_path):
+    hist = open_db(tmp_path / "history.sqlite")
+    strix = next(x for x in fixture_listings() if x.id == STRIX)
+    record(hist, [replace(strix, top_days=184)], {}, T0)  # behind on Sunday, tied on Monday
+    monday = SUNDAY_17 + timedelta(hours=12)
+    push = digest_alert(hist, CFG, Q, frozenset(), monday)
+    assert "1 seen, 0 winnable" in push.title
+    assert (
+        push.title
+        == build_digest(
+            hist, CFG, Q, frozenset(), monday + timedelta(days=7), moment=SUNDAY_17
+        ).title
+    )
+    hist.close()

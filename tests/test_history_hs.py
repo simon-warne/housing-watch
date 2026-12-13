@@ -157,6 +157,8 @@ def test_v4_db_migrates_in_place_and_keeps_other_rows(tmp_path):
     bf_record(c, bf, {}, T0)
     fv_record(c, fv, {}, T0)
     sbs_record(c, sbs, T0)
+    c.execute("DROP TABLE sssb_periods")
+    c.execute("DROP INDEX observations_by_time")
     c.execute("DROP TABLE hs_observations")
     c.execute("DROP TABLE hs_listings")
     c.execute("PRAGMA user_version = 4")
@@ -175,7 +177,7 @@ def test_v4_db_migrates_in_place_and_keeps_other_rows(tmp_path):
     c.close()
 
     c = open_db(path)
-    assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION == 5
+    assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
     for t, rows in dump.items():
         assert [tuple(r) for r in c.execute(f"SELECT * FROM {t} ORDER BY id")] == rows
     assert [tuple(r) for r in c.execute("SELECT * FROM sbs_listings ORDER BY id")] == sbs_l

@@ -8,7 +8,15 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from housing_watch.history import SCHEMA_VERSION, Changes, deadline, latest, open_db, record
+from housing_watch.history import (
+    SCHEMA_VERSION,
+    Changes,
+    deadline,
+    latest,
+    open_db,
+    record,
+    sssb_periods_since,
+)
 from housing_watch.sssb import Detail, load_jsonp, parse_detail, parse_list
 
 FIX = Path(__file__).parent / "fixtures"
@@ -263,6 +271,7 @@ def test_history_db_has_no_alerts_table(db):
     _, conn = db
     tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert tables == {
+        "sssb_periods",
         "listings",
         "observations",
         "bf_listings",
@@ -322,3 +331,37 @@ def test_error_mid_run_rolls_back(db, listings, monkeypatch):
     with pytest.raises(sqlite3.IntegrityError):
         record(conn, nxt, {}, T1)
     assert path.read_bytes() == before and latest(conn, listings[0].id) == listings[0]
+
+
+def test_v5_migration_keeps_known_bounds_and_tracks_future_periods(tmp_path, listings):
+    path = tmp_path / "history.sqlite"
+    conn = open_db(path)
+    room, anchor = listings[:2]
+    record(conn, [room, anchor], {}, T0)
+    record(conn, at([anchor], T1), {}, T1)
+    conn.executescript(
+        "DROP TABLE sssb_periods; DROP INDEX observations_by_time; PRAGMA user_version=5;"
+    )
+    conn.close()
+
+    conn = open_db(path)
+    assert sorted(tuple(r) for r in conn.execute("SELECT * FROM sssb_periods")) == sorted(
+        [
+            (room.id, T0.isoformat(), T1.isoformat()),
+            (anchor.id, T0.isoformat(), None),
+        ]
+    )
+    record(conn, at([room, anchor], T2), {}, T2)
+    periods = sssb_periods_since(conn, T0, T2)
+    assert [(x.seen_at, closed) for x, closed in periods if x.id == room.id] == [
+        (T0, T1),
+        (T2, None),
+    ]
+    # A removal exactly at the cutoff belongs only to the week ending there.
+    assert [
+        (x.seen_at, closed) for x, closed in sssb_periods_since(conn, T0, T1) if x.id == room.id
+    ] == [(T0, T1)]
+    assert [
+        (x.seen_at, closed) for x, closed in sssb_periods_since(conn, T1, T2) if x.id == room.id
+    ] == [(T2, None)]
+    conn.close()

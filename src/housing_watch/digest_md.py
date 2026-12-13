@@ -84,8 +84,8 @@ def render(d: Digest, built: datetime) -> str:
     out = [
         f"# Housing digest, week {int(week)} ({year})",
         "",
-        f"{_at(d.since)} – {_at(d.moment)} (Stockholm). Built {_at(built)}. Each listing shows"
-        " its latest known state; Heimstaden links go to its list page.",
+        f"{_at(d.since)} – {_at(d.moment)} (Stockholm). Built {_at(built)}. "
+        "SSSB rows show the state at the weekly cutoff. Heimstaden links go to its list page.",
         "",
         f"**{d.title}**",
         "",

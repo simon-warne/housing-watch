@@ -144,6 +144,8 @@ def test_v2_db_migrates_in_place_and_keeps_sssb_and_bf_rows(tmp_path):
     c = open_db(path)
     record(c, sssb, {}, T0)
     bf_record(c, bf, {}, T0)
+    c.execute("DROP TABLE sssb_periods")
+    c.execute("DROP INDEX observations_by_time")
     c.execute("DROP TABLE sbs_observations")
     c.execute("DROP TABLE sbs_listings")
     c.execute("DROP TABLE fv_observations")
