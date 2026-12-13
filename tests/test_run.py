@@ -423,14 +423,23 @@ def test_wrong_key_stops_without_ready(tmp_path, sssb):
 
 
 def test_shrinking_history_aborts_without_ready(tmp_path, sssb, monkeypatch):
-    go(tmp_path, sssb, T0)
-    import housing_watch.run as r
+    original = runmod._observations
+    before = True
 
-    real = r._observations
-    calls = iter([(10**6, 0)])
-    monkeypatch.setattr(r, "_observations", lambda c: next(calls, None) or real(c))
+    def inflated_before(hist):
+        nonlocal before
+        counts = original(hist)
+        if before:
+            before = False
+            return (10**6, *counts[1:])
+        return counts
+
+    monkeypatch.setattr(runmod, "_observations", inflated_before)
+    phone = Phone()
     with pytest.raises(RuntimeError, match="shrank"):
-        go(tmp_path, sssb, T0 + timedelta(hours=1))
+        go(tmp_path, sssb, T0, phone=phone)
+    assert phone.got == []
+    assert not (tmp_path / "state.db.enc").exists()
     assert not (tmp_path / "ready").exists()
 
 

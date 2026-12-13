@@ -546,6 +546,8 @@ def run(
                         run_failed(state, now, f"{type(e).__name__}: {e}", source="digest")
                     )
                     parts.append(f"digest failed: {error_label(e)}")
+            if any(n < b for n, b in zip(_observations(hist), before, strict=True)):
+                raise RuntimeError("history shrank; not saving")
             # A failed send is retried next run, but fails this one (Simon, 2026-11-28).
             done = dispatch(state, alerts, send, now)
             unsent = bool(done.failed)
@@ -555,8 +557,6 @@ def run(
                 parts.append("send failed")  # no count: alert counts are private
             line = " · ".join(parts)
             failed = bool(failures) or unsent
-            if any(n < b for n, b in zip(_observations(hist), before, strict=True)):
-                raise RuntimeError("history shrank; not saving")
         finally:
             hist.close()
             state.close()
