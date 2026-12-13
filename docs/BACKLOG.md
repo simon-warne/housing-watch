@@ -4,17 +4,10 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 ## Next (Simon, 2026-11-30: before Wallenstam; the Markdown digest is done as M7)
 1. Done 2026-11-30: week 48 digest bug. Cause: the iPhone ntfy app drops ~4 KB pushes (DECISIONS.md, branch `digest-sent-log`).
 
-## Review 2026-12-03 (minor, Simon: backlog)
-- run.py: the "history shrank" check runs after `dispatch()`; if it ever fired, alerts are sent but state.db isn't saved, so they repeat every run. Move the check before dispatch.
-- run.py: the three `pick_*_details` sort unknowns by `floor == 0`, ranking uses `low_floor` (≤ 0): a semi-basement gets detail priority. Use `low_floor` there too.
-- alerts.py: a setup note is sent once per error text, ever; the same broken secret months later only shows in the log line. Key it per streak (e.g. clear on the source's next good run).
-- sssb/bf/fv fetchers use plain `urlopen`, which follows a redirect to any host (only the first URL is checked). SBS and Heimstaden have their own handlers; do the same (GET-only either way).
-- watch.yml: the weekly backup and keep-alive steps fire on both Sunday 03 UTC runs (:07 and :37): two backup artifacts a week. Harmless; check the minute too, or skip if one exists.
+## December reviews
 
-## Review 2026-12-10 hotfix-hs-total (minor, open)
-- Failure ping: a *pending* run cancelled by concurrency after waiting ≥ 10 min would count as a timed-out (failed) run. Rare (needs a run over 10 min plus two queued triggers).
-
-Completed 13 December 2026: the [Heimstaden scope milestone](reports/heimstaden-scope.md) covers the four Heimstaden parser and setup-message items from these reviews.
+- The [watch reliability milestone](reports/watch-reliability.md) implements the six December review items on its feature branch. Its report also records the flag-order, relisting and BF landlord-condition evidence for the later items below.
+- The [Heimstaden scope milestone](reports/heimstaden-scope.md) covers the four Heimstaden parser and setup-message items.
 
 ## Later
 - History: compact the ~9,600 SSSB rows (26 Nov–5 Dec 2026) that differ only by `detail_url` refid; needs a one-off script past the shrink guard (Simon, 2026-12-05: not now).
