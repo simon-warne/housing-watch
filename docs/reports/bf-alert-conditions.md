@@ -10,4 +10,4 @@ Examples from the saved pages:
 
 Missing or unrecognized conditions give “Alla villkor i annonsen.” Review found a near-limit payload where adding Swedish text cut the queue date and deadline. A regression now checks the encoded request. If the summary would exceed the 2,000-byte limit, the sender uses the original body and clickable listing URL.
 
-[Initial failing tests](evidence/bf-alert-conditions-red.txt) · [Full check](evidence/bf-alert-conditions-check.txt). Fixture-based verification only. Push awaits Simon’s approval. Live delivery remains unverified.
+[Initial failing tests](evidence/bf-alert-conditions-red.txt) · [Full check](evidence/bf-alert-conditions-check.txt). Fixture-based verification only. Simon approved the feature branch push on 13 December. Live delivery remains unverified.

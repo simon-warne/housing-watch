@@ -1,6 +1,6 @@
 # Status (overwritten at the end of every session)
 
-**Resume BF alert conditions** in worktree `/private/tmp/hw-bf-alert-conditions`, branch `bf-alert-conditions`. Plan approved, push requires Simon. See `docs/plans/bf-alert-conditions.md`. Implementation and review fix complete. Full local check passed (1,071 tests). See `docs/reports/bf-alert-conditions.md`. Next: obtain Simon’s approval to push the feature branch.
+**Resume BF alert conditions** in worktree `/private/tmp/hw-bf-alert-conditions`, branch `bf-alert-conditions`. Simon approved the feature branch push on 13 December. See `docs/plans/bf-alert-conditions.md`. Implementation and review fix complete. Full local check passed (1,071 tests). See `docs/reports/bf-alert-conditions.md`. After push, check branch CI before considering a merge.
 
 Updated: 2026-12-13 ~01:25 CET. **Session: Simon's three answers on the history research, all done; `homeq-kotider` and `bf-perflat` merged into main (aff4698).** The BF pull runs on its own.
 
