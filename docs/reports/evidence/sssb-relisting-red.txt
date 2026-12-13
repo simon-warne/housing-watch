@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild _______
+
+tmp_path = PosixPath('/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-137/test_sssb_relisting_keeps_clos0')
+
+    def test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild(tmp_path):
+        path = tmp_path / "history.sqlite"
+        conn = open_db(path)
+        base = next(x for x in fixture_listings(T0) if x.id == STRIX)
+        anchor = replace(base, id="9999-0000-001", area="Pax", rent=9999)
+    
+        def poll(when, top):
+            listings = [replace(anchor, seen_at=when)]
+            if top is not None:
+                listings.append(replace(base, seen_at=when, top_days=top))
+            record(conn, listings, {}, when)
+    
+        for hour, top in enumerate([20, 23, None, 23, None, 75, None, 32]):
+            when = T0 + timedelta(hours=hour)
+            poll(when, top)
+            poll(when, top)  # repeating a successful run is harmless
+        expected = "Winning days by area: Strix 23–75"
+        push = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_1720)
+>       assert expected in push.body
+E       AssertionError: assert 'Winning days by area: Strix 23–75' in 'Winning days by area: none closed this week\nFull list: Housing/_claude/digests/2026-W48.md'
+E        +  where 'Winning days by area: none closed this week\nFull list: Housing/_claude/digests/2026-W48.md' = Alert(kind='digest', listing_id=None, state_key='2026-W48', priority='low', title='Weekly digest, week 48: 2 seen, 1 winnable', body='Winning days by area: none closed this week\nFull list: Housing/_claude/digests/2026-W48.md', url=None).body
+
+tests/test_digest_md.py:256: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_digest_md.py::test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild
+1 failed, 17 deselected in 0.42s

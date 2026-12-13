@@ -97,3 +97,5 @@ Size **S** under `~/Documents/_hub/skills/code-setup/SKILL.md` (Rotunda retrospe
 4. ~~How I mark a listing as "booked"~~ **GitHub secret `BOOKED_IDS`, comma-separated objektNr (Simon, 2026-11-26; a secret instead of a variable since 2026-11-28, variables show in the public logs).**
 
 The [watch reliability plan](plans/watch-reliability.md) covers history protection, detail priority, setup messages, source redirects, weekly maintenance and failure streaks (Simon, 2026-12-13).
+
+For SSSB, the weekly digest counts each listing ID once and includes the last observed top queue days from each qualifying offer removed during the week. The phone summary and Mac rebuild use the same Sunday cutoff. [Relisting plan](plans/sssb-relisting-digest.md) (Simon, 2026-12-13).

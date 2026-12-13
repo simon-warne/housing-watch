@@ -3,14 +3,14 @@
 import io
 import subprocess
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
 
 from housing_watch import digest_md
-from housing_watch.alerts import build_digest
+from housing_watch.alerts import build_digest, digest_alert
 from housing_watch.bf import BfDetail
 from housing_watch.config import load_config, load_queue_days
 from housing_watch.fv import FvDetail
@@ -233,3 +233,37 @@ def test_failed_fetch_writes_nothing(tmp_path):
     rc, out = cli(tmp_path, [], run=run)
     assert rc == 1 and "fetch" in out
     assert not (tmp_path / "digests").exists() or not list((tmp_path / "digests").iterdir())
+
+
+def test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild(tmp_path):
+    path = tmp_path / "history.sqlite"
+    conn = open_db(path)
+    base = next(x for x in fixture_listings(T0) if x.id == STRIX)
+    anchor = replace(base, id="9999-0000-001", area="Pax", rent=9999)
+
+    def poll(when, top):
+        listings = [replace(anchor, seen_at=when)]
+        if top is not None:
+            listings.append(replace(base, seen_at=when, top_days=top))
+        record(conn, listings, {}, when)
+
+    for hour, top in enumerate([20, 23, None, 23, None, 75, None, 32]):
+        when = T0 + timedelta(hours=hour)
+        poll(when, top)
+        poll(when, top)  # repeating a successful run is harmless
+    expected = "Winning days by area: Strix 23–75"
+    push = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_1720)
+    assert expected in push.body
+    assert "2 seen, 1 winnable" in push.title
+
+    cutoff = SUNDAY_1720.replace(minute=0)
+    poll(cutoff + timedelta(minutes=5), 260)
+    poll(cutoff + timedelta(minutes=10), None)
+    poll(cutoff + timedelta(minutes=15), 299)
+    for now in (SUNDAY_1720, SUNDAY_1720 + timedelta(days=8)):
+        rc, _ = cli(tmp_path, ["--history", str(path), "--week", "2026-W48"], now=now)
+        assert rc == 0
+        text = (tmp_path / "digests" / "2026-W48.md").read_text()
+        assert expected in text and "2 seen, 1 winnable" in text
+        assert text.count("- [Strix,") == 1 and "top 32" in text
+    conn.close()
