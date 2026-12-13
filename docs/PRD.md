@@ -78,6 +78,8 @@ Out: Stena Fastigheter (Stockholm goes through BF; Simon, 2026-11-26), SKB (not 
 
 **M7: Full weekly digest on the Mac** (Simon, 2026-11-30). One Markdown file per week in `~/Documents/Personal/Housing/_claude/digests/<YYYY>-W<NN>.md` with every listing per source, links, and the rows the push only counts. Built only on the Mac (launchd, Sundays 17:20): the public `history.sqlite` from the `data` branch plus my queue days, BF date, FV points and booked ids from the macOS Keychain, so nothing private reaches the repo, logs or Actions. `uv run python -m housing_watch.digest_md --week YYYY-Www` rebuilds any week. Plan: `docs/plans/M7.md`.
 
+For SSSB, the weekly digest counts each listing ID once and includes the last observed top queue days from each qualifying offer removed during the week. The phone summary and Mac rebuild use the same Sunday cutoff. [Relisting plan](plans/sssb-relisting-digest.md) (Simon, 2026-12-13).
+
 **Later (backlog):** a small history dashboard.
 
 ## 7. Principles (never broken)
@@ -97,5 +99,3 @@ Size **S** under `~/Documents/_hub/skills/code-setup/SKILL.md` (Rotunda retrospe
 4. ~~How I mark a listing as "booked"~~ **GitHub secret `BOOKED_IDS`, comma-separated objektNr (Simon, 2026-11-26; a secret instead of a variable since 2026-11-28, variables show in the public logs).**
 
 The [watch reliability plan](plans/watch-reliability.md) covers history protection, detail priority, setup messages, source redirects, weekly maintenance and failure streaks (Simon, 2026-12-13).
-
-For SSSB, the weekly digest counts each listing ID once and includes the last observed top queue days from each qualifying offer removed during the week. The phone summary and Mac rebuild use the same Sunday cutoff. [Relisting plan](plans/sssb-relisting-digest.md) (Simon, 2026-12-13).

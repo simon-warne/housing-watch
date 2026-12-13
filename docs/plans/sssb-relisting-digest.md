@@ -12,6 +12,6 @@ Saved snapshots confirm eight removal-and-return events across digest boundaries
 2. Record observed SSSB availability periods in the same transaction as the observations. Cover repeat polls, retries, unchanged listing details on return, and multiple removals. Migrate a copy of the previous schema using only known dates. Preserve existing digest behavior where earlier boundaries cannot be recovered.
 3. Exercise the phone summary and Mac Markdown rebuild, including removal and return on opposite sides of the weekly cutoff. Verify later observations cannot change an earlier week’s range. Run the full offline project check.
 
-## Needs your call
+## Outcome of the plan
 
-Approve these two items for SSSB in this chat? My default is to reproduce the bug first, then implement both together if it reproduces.
+Simon approved the plan on 13 December 2026. The regression reproduced, both changes merged in `6fe83eb`, and the [milestone report](../reports/sssb-relisting-digest.md) records verification and rollout.

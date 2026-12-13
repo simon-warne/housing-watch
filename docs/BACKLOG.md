@@ -5,10 +5,9 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 - Fixed the week 48 digest delivery bug on 30 November. The iPhone ntfy app dropped large pushes. See the [decision log](DECISIONS.md).
 - Merged the six December [watch reliability fixes](reports/watch-reliability.md) and four [Heimstaden parser and setup-message fixes](reports/heimstaden-scope.md). The reliability report records the evidence on flag order and relistings.
+- Merged [SSSB relisting history and weekly digest ranges](reports/sssb-relisting-digest.md) on 13 December. Each observed closure contributes to its area’s range, and each listing ID counts once.
 
 ## Awaiting merge
-
-- SSSB listing periods and weekly winning-day ranges are covered by the [relisting milestone](reports/sssb-relisting-digest.md).
 
 - BF alerts show application conditions on the feature branch. Simon approved display only. [BF milestone report](https://github.com/simon-warne/housing-watch/blob/d12f3ec/docs/reports/bf-alert-conditions.md)
 

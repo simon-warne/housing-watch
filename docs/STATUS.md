@@ -1,10 +1,10 @@
 # Status (overwritten at the end of every session)
-Updated: 2026-12-13 ~01:25 CET. **Session: Simon's three answers on the history research, all done; `homeq-kotider` and `bf-perflat` merged into main (aff4698).** The BF pull runs on its own.
+Updated 13 December 2026. The SSSB relisting milestone is on main at `6fe83eb`. The Mac digest checkout supports history schema v6.
 
 ## This session: resume here
-- 13 Dec: backlog reconciled against main at `01c651b`. The approved [SSSB relisting milestone](reports/sssb-relisting-digest.md) is implemented on `backlog-review`. Merge pending. Update the Mac digest LaunchAgent’s checkout to the merged revision before it reads the first v6 history file.
-- 13 Dec: [watch reliability](reports/watch-reliability.md) approved for merge with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
-- 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) approved for merge. Check the first scheduled Heimstaden fetch after merge.
+- 13 Dec: [SSSB relisting milestone](reports/sssb-relisting-digest.md) merged. Verified a week 48 Markdown rebuild from the installed LaunchAgent’s checkout using a temporary copy of public history and synthetic settings. The next regular watch run and scheduled Mac digest are the live checks.
+- 13 Dec: [watch reliability](reports/watch-reliability.md) merged with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
+- 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) merged. Check the first scheduled Heimstaden fetch after merge.
 - **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.
 - **2. HomeQ Kötider: live on main.** Action `homeq.yml`, 3rd of each month 05:17 UTC, one GET; commits to main only when the statistics period changes. `research/history/homeq_kotider/` holds Q1 2025 and Q2 2026. First scheduled run 3 Jan 2027: check it ran green (`gh run list -w homeq-kotider`). Next HomeQ quarter (Q3 2026) is still unpublished as of 13 Dec.
 - **1. BF per-flat pull: running on its own** as LaunchAgent `se.housing-watch.bf-perflat` (`~/Library/LaunchAgents/`, not in git), since 00:07 UTC 13 Dec. Output `~/Library/Application Support/housing-watch/bf_perflat/` (`raw/`, `requests.log`), log `~/Library/Logs/housing-watch-bf-perflat.log`. Not in `~/Documents`: macOS blocks background agents there (exit 78). ~20–25k GETs ≈ 20–24 h, newest year first; the Mac must not sleep with the lid shut (it resumes on wake, and after a restart at login).
@@ -14,11 +14,11 @@ Updated: 2026-12-13 ~01:25 CET. **Session: Simon's three answers on the history 
 - After that: the analysis session (compare our data from 26 Nov with the history).
 
 ## Where things stand
-- main = 231e911 (BOOKED_IDS secret), every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
+- 28 Nov snapshot at 231e911 (BOOKED_IDS secret): every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
 - New: the watch workflow's last step "Alert on failure" (`scripts/alert-failure.sh`) posts "housing-watch: run failed" + run URL to ntfy, once per failure streak (first attempt only; skipped if the previous counted watch run failed; cancelled/skipped/test-alert runs don't count; also on timeout). Not yet seen firing live (tested with fakes).
 - Claude can push feature branches now (worked 28 Nov); main still needs Simon's yes.
 - Five sources in one scheduled run, each with its own guard, heartbeat and failure isolation: SSSB and BF (alerts), FV (alerts, "FV ·"), SBS and Heimstaden (digest only, every 6 h).
-- M6 Heimstaden: parses the page's `hose_objects_data` JSON (count = total), keeps `Stor-Stockholm` (20 today), watches "1 rum och kök/kokvrå" ≤ 6,000. Digest section "Heimstaden:" between SBS and BF. History schema v5. 792 tests pass. Report: `docs/reports/M6.md` part D.
+- M6 Heimstaden: parses the page's `hose_objects_data` JSON (count = total), keeps `Stor-Stockholm` (20 today), watches "1 rum och kök/kokvrå" ≤ 6,000. Digest section "Heimstaden:" between SBS and BF. M6 introduced history schema v5 and passed 792 tests. Report: `docs/reports/M6.md` part D.
 - Scheduling: GitHub's schedule ran twice in ~19 h and not at all 11:39–15:55 UTC on 27 Nov (config fine, GitHub best-effort cron). Fix decided: cron-job.org calls `workflow_dispatch` at :07/:37 UTC; `schedule` stays as a backup. Repo side done, the job is Simon's to set up (below). Only the 4 manual runs of 26 Nov remain in run history (today's were deleted).
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 

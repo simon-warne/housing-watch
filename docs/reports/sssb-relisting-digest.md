@@ -8,4 +8,4 @@ A temporary copy of public data snapshot `9811f46` migrated from schema v5 to v6
 
 [Original failing test](evidence/sssb-relisting-red.txt) · [Full offline check](evidence/sssb-relisting-check.txt)
 
-**Rollout.** After merge, update the checkout used by the Mac digest LaunchAgent before it reads a v6 file. Earlier code rejects newer history schemas. The first scheduled watch run and Mac digest using v6 still need live verification.
+**Rollout on 13 December.** Main fast-forwarded to `6fe83eb` after [feature CI passed](https://github.com/simon-warne/housing-watch/actions/runs/49149051120). The installed Mac digest LaunchAgent’s working directory now runs v6. Its checkout successfully rebuilt week 48 using a temporary copy of public history and synthetic settings. Scheduled watch and Mac execution remain to be verified.

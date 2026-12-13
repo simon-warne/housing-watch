@@ -126,3 +126,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-13 · Push and merge the six watch reliability fixes after checks pass · (Simon)
 - 2026-12-13 · Simon approved refreshing the backlog and identifying deferred items that fit one milestone in this chat. Implementation scope awaits plan approval.
 - 2026-12-13 · Simon approved the SSSB relisting milestone: reproduce the lost weekly range and preserve observed listing periods for the phone and Mac digests.
+- 2026-12-13 · Simon approved merging the SSSB relisting milestone, updating the Mac digest checkout and bringing the relevant project documentation up to date.
