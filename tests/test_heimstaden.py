@@ -193,6 +193,7 @@ def _malmo(**changes) -> str:
 @pytest.mark.parametrize(
     "changes",
     [
+        {"rental_object_id": "SE/123A"},
         {"rental_cost": ""},
         {"labels": [{"name": "Nyproduktion"}]},
         {"publish_status": "draft"},
@@ -207,7 +208,12 @@ def test_an_odd_listing_outside_the_district_is_ignored(changes):
 
 @pytest.mark.parametrize(
     "changes",
-    [{"rental_object_id": None}, {"rental_object_id": "6937101-1210"}, {"district_name": ""}],
+    [
+        {"rental_object_id": " "},
+        {"rental_object_id": None},
+        {"rental_object_id": "6937101-1210"},
+        {"district_name": ""},
+    ],
 )
 def test_outside_the_district_id_and_district_must_still_be_there(changes):
     with pytest.raises(ParseError):
@@ -224,9 +230,8 @@ def test_an_id_may_have_no_dash_or_several(oid):
 
 @pytest.mark.parametrize("oid", ["", "12-", "-12", "12--34", "12 34", "ab-12", "١٢", 12])
 def test_an_odd_id_still_raises(oid):
-    for page in (_malmo(rental_object_id=oid), edit("6937101-1210", rental_object_id=oid)):
-        with pytest.raises(ParseError):
-            parse_hs_page(page, SEEN, DISTRICT)
+    with pytest.raises(ParseError):
+        parse_hs_page(edit("6937101-1210", rental_object_id=oid), SEEN, DISTRICT)
 
 
 def test_old_page_without_a_total_still_parses():
@@ -306,18 +311,25 @@ def test_new_page_by_agreement_reads_as_none():
 
 
 @pytest.mark.parametrize(
-    ("area", "kept"),
+    ("area", "city", "kept"),
     [
-        ("Nacka - Sickla", True),
-        ("Upplands Väsby - Centrum", True),
-        ("Upplands-Bro - Kungsängen", True),
-        ("Österåker - Åkersberga", True),
-        ("Uppsala - Luthagen", False),
-        ("Stockholmsvägen - X", False),
+        ("Nacka - Sickla", "Nacka", True),
+        ("Upplands Väsby - Centrum", "Upplands Väsby", True),
+        ("Upplands-Bro - Kungsängen", "Upplands-Bro", True),
+        ("Österåker - Åkersberga", "Österåker", True),
+        ("Uppsala - Luthagen", "Uppsala", False),
+        ("Stockholmsvägen - X", "Malmö", False),
+        ("Märsta – Centrum", "Märsta", True),
+        ("Tumba", None, True),
+        ("Upplands  Väsby - Centrum", None, True),
+        ("Centrum", "Märsta", True),
+        (" - Limhamn", "Malmö", False),
+        (None, "Malmö", False),
+        ("Upplands-Bro – Centrum", None, True),
     ],
 )
-def test_new_page_scope_is_the_municipality_before_the_dash(area, kept):
-    page = new_edit("6853140-1504", area_name=area, location=area)  # a Malmö listing
+def test_new_page_scope_from_area_and_city(area, city, kept):
+    page = new_edit("6853140-1504", area_name=area, city=city)  # a Malmö listing
     ids = {x.id for x in parse_hs_page(page, NEW_SEEN, DISTRICT)}
     assert ("6853140-1504" in ids) is kept
 
@@ -326,9 +338,8 @@ def test_new_page_scope_is_the_municipality_before_the_dash(area, kept):
     "page",
     [
         pytest.param(page_with({"objects": []}), id="no listings"),
-        pytest.param(new_edit("6853140-1504", area_name="Malmö"), id="area without dash"),
-        pytest.param(new_edit("6853140-1504", area_name=" - Limhamn"), id="no municipality"),
-        pytest.param(new_edit("6853140-1504", area_name=None), id="no area"),
+        pytest.param(new_edit("6853140-1504", area_name="Nacka - X"), id="conflicting city"),
+        pytest.param(new_edit("6853140-1504", area_name="X - Y", city="X"), id="unknown place"),
         pytest.param(new_edit("6938117-0902", available_from_date_text="Snart"), id="odd move-in"),
         pytest.param(new_edit("6938117-0902", rental_cost=""), id="no rent"),
         pytest.param(new_edit("6938117-0902", publish_status="draft"), id="unpublished if shown"),

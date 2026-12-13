@@ -7,16 +7,14 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 ## Review 2026-12-03 (minor, Simon: backlog)
 - run.py: the "history shrank" check runs after `dispatch()`; if it ever fired, alerts are sent but state.db isn't saved, so they repeat every run. Move the check before dispatch.
 - run.py: the three `pick_*_details` sort unknowns by `floor == 0`, ranking uses `low_floor` (≤ 0): a semi-basement gets detail priority. Use `low_floor` there too.
-- heimstaden.py: the id format is checked for every listing in Sweden (two 3 Dec failures came from outside Stockholm). Outside the district, a non-empty unique id would be enough.
 - alerts.py: a setup note is sent once per error text, ever; the same broken secret months later only shows in the log line. Key it per streak (e.g. clear on the source's next good run).
 - sssb/bf/fv fetchers use plain `urlopen`, which follows a redirect to any host (only the first URL is checked). SBS and Heimstaden have their own handlers; do the same (GET-only either way).
 - watch.yml: the weekly backup and keep-alive steps fire on both Sunday 03 UTC runs (:07 and :37): two backup artifacts a week. Harmless; check the minute too, or skip if one exists.
 
 ## Review 2026-12-10 hotfix-hs-total (minor, open)
-- Heimstaden scope: `area_name`'s prefix is a municipality in every Stockholm listing seen, but elsewhere it can be a locality ("Myresjö", "Skede"). A Stockholm-county listing filed as "Märsta - …" or "Tumba - …" would be dropped silently. Possible check: log prefixes not in any known list, or cross-check `city`.
-- Heimstaden: every listing in Sweden now needs `area_name` as "X - Y". One odd listing anywhere (en dash, missing area) stops the source (stricter than the old `district_name` check).
 - Failure ping: a *pending* run cancelled by concurrency after waiting ≥ 10 min would count as a timed-out (failed) run. Rare (needs a run over 10 min plus two queued triggers).
-- Setup note for a Heimstaden ConfigError says "fix the GitHub secret"; the district is in `config.yaml`.
+
+Completed 13 December 2026: the [Heimstaden scope milestone](reports/heimstaden-scope.md) covers the four Heimstaden parser and setup-message items from these reviews.
 
 ## Later
 - History: compact the ~9,600 SSSB rows (26 Nov–5 Dec 2026) that differ only by `detail_url` refid; needs a one-off script past the shrink guard (Simon, 2026-12-05: not now).

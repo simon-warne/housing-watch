@@ -961,17 +961,17 @@ def run_failed(
 
 
 def setup_note(source: str, error: str) -> Alert:
-    """A bad or half-set secret for one source: that source is skipped until it is fixed.
+    """A configuration error for one source: that source is skipped until it is fixed.
     Sent once per distinct problem (the message never holds the secret's value)."""
     name = SOURCE_NAMES.get(source, "housing-watch")
+    fix = "Check heimstaden.district in config.yaml" if source == "hs" else "Fix the GitHub secret"
     return Alert(
         kind="setup",
         listing_id=None,
         state_key=f"{source}:{error}",
         priority="high",
         title=f"{name}: setup problem, not watching",
-        body=f"{error}. Fix the GitHub secret; {name} is skipped until then "
-        "(the other sources still run).",
+        body=f"{error}. {fix}; {name} is skipped until then (the other sources still run).",
         url=None,
     )
 

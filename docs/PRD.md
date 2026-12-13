@@ -71,7 +71,7 @@ Each ends with its acceptance tests green, a short report with evidence in `docs
 **M6: My other queues** (Simon, 2026-11-26). Part A (reconnaissance, `docs/reports/M6.md`) is done. Then one source per session, in this order (Simon, 2026-11-26, after part A):
 1. **Förvaltaren (Sundbyberg).** Top queue points are shown logged out, so it gets the same alerts as SSSB. Points are in GitHub secrets.
 2. **Studentbostäder i Norden (SBS), Stockholm.** No competition figure: **digest only** for now (Simon, 2026-11-26).
-3. **Heimstaden directly.** No competition figure: **digest only** for now (Simon, 2026-11-26).
+3. **Heimstaden directly.** No competition figure: **digest only** for now (Simon, 2026-11-26). Use the explicit district when supplied. Otherwise use known area prefixes and cities to identify Stockholm County and surface unknown or conflicting geography as a source error. Require unique, non-empty IDs nationwide and validate the numeric ID format within the watched district (Simon, 2026-12-13).
 4. **Wallenstam.** Re-check after its new website launches (1 Dec 2026), then decide.
 5. **HomeQ.** Its search is POST-only: **one read-only POST search per run is allowed for HomeQ only** (Simon, 2026-11-26), after checking HomeQ's user terms. Never login, apply or any other POST.
 Out: Stena Fastigheter (Stockholm goes through BF; Simon, 2026-11-26), SKB (not joined; add if Simon joins), Rikshem (Stockholm goes through BF). Same rules as SSSB/BF: GET only (except the HomeQ search above), logged out, ≤ every 30 min, own guard and heartbeat per source, and a source's failure never stops the others.

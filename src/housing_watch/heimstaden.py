@@ -9,8 +9,7 @@ are returned.
 
 Since 7 Dec 2026 the page is slimmer: no total, and no `district_name`, `publish_status`,
 `restriction` or `available_from_date` per listing. Each is checked where the page still has
-it; without `district_name`, the district is the municipality before " - " in `area_name`
-(Simon, 2026-12-10).
+it; without `district_name`, classify the area prefix and city using known place names.
 """
 
 import json
@@ -49,6 +48,83 @@ MUNICIPALITIES = {
 }  # fmt: skip
 
 
+# Place names used in the saved pages, plus Märsta (Sigtuna) and Tumba (Botkyrka).
+_STOCKHOLM_PLACES = MUNICIPALITIES["Stor-Stockholm"] | {
+    "Bandhagen",
+    "Bro",
+    "Märsta",
+    "Rönninge",
+    "Skogås",
+    "Skärholmen",
+    "Spånga",
+    "Tumba",
+    "Vällingby",
+    "Västerhaninge",
+    "Åkersberga",
+}
+# Outside area prefixes and cities seen on the November and December pages. New
+# names alone cannot prove that a listing is outside the watched district.
+_OUTSIDE_PLACES = {
+    "Arlöv",
+    "Burlöv",
+    "Ekenässjön",
+    "Eskilstuna",
+    "Falköping",
+    "Forsheda",
+    "Gävle",
+    "Göteborg",
+    "Helsingborg",
+    "Hovås",
+    "Jönköping",
+    "Karlskrona",
+    "Katrineholm",
+    "Landskrona",
+    "Linköping",
+    "Ljungsbro",
+    "Ljungby",
+    "Luleå",
+    "Lund",
+    "Malmö",
+    "Myresjö",
+    "Mölndal",
+    "Norrköping",
+    "Partille",
+    "Sandviken",
+    "Skede",
+    "Skellefteå",
+    "Strängnäs",
+    "Trelleborg",
+    "Umeå",
+    "Uppsala",
+    "Vetlanda",
+    "Värnamo",
+    "Växjö",
+    "Ystad",
+    "Örebro",
+}
+
+
+def _in_district(o: dict, nr: str, district: str) -> bool:
+    if "district_name" in o:
+        return _text(o, "district_name", nr) == district
+    if district != "Stor-Stockholm":
+        raise ConfigError(f"heimstaden.district: {district!r} can't be read from today's page")
+    area, city = o.get("area_name"), o.get("city")
+    places = set()
+    if isinstance(area, str):
+        # Split only at a spaced dash to preserve municipality names like Upplands-Bro.
+        prefix = re.split(r"\s+[-–—]\s+", area, maxsplit=1)[0]
+        places.add(" ".join(prefix.split()))
+    if isinstance(city, str):
+        places.add(" ".join(city.split()))
+    inside = bool(places & _STOCKHOLM_PLACES)
+    outside = bool(places & _OUTSIDE_PLACES)
+    if inside == outside:
+        reason = "conflicting area and city" if inside else "unrecognised area and city"
+        raise ParseError("area_name", (area, city), nr, why=reason)
+    return inside
+
+
 @dataclass(frozen=True)
 class HsListing:
     id: str  # rental_object_id, e.g. 6937101-1210 or 240111081101
@@ -85,18 +161,12 @@ def _id_in(o: Any, district: str) -> tuple[str, bool]:
     if not isinstance(o, dict):
         raise ParseError("object", type(o).__name__)
     nr = o.get("rental_object_id")
-    # Digits, optionally joined by dashes: `240111081101` (Ystad, 3 Dec 2026) has none.
-    if not isinstance(nr, str) or not re.fullmatch(r"[0-9]+(?:-[0-9]+)*", nr):
+    if not isinstance(nr, str) or not nr.strip():
         raise ParseError("rental_object_id", nr)
-    if "district_name" in o:
-        return nr, _text(o, "district_name", nr) == district
-    area = _text(o, "area_name", nr)
-    municipality, sep, _ = area.partition(" - ")
-    if not sep or not municipality.strip():
-        raise ParseError("area_name", area, nr, why="not 'Kommun - område'")
-    if district not in MUNICIPALITIES:
-        raise ConfigError(f"heimstaden.district: {district!r} can't be read from today's page")
-    return nr, municipality.strip() in MUNICIPALITIES[district]
+    inside = _in_district(o, nr, district)
+    if inside and not re.fullmatch(r"[0-9]+(?:-[0-9]+)*", nr):
+        raise ParseError("rental_object_id", nr)
+    return nr, inside
 
 
 def _listing(o: dict, nr: str, seen_at: datetime) -> HsListing:

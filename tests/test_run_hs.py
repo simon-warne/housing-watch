@@ -229,8 +229,12 @@ def test_a_config_error_backs_off_too(tmp_path, sssb, hs, monkeypatch):
     # Review 2026-12-10: a district the page can't scope raises ConfigError every run.
     monkeypatch.setattr(runmod, "load_config", _district(runmod.load_config, "Stor-Göteborg"))
     hs.page = gzip.decompress((FIX / "2026-12-10-sok-lagenhet.html.gz").read_bytes()).decode()
+    notes = []
     for i in range(8):
-        go(tmp_path, sssb, hs, T0 + timedelta(minutes=30 * i))
+        _, phone = go(tmp_path, sssb, hs, T0 + timedelta(minutes=30 * i))
+        notes.extend(a for a in phone.got if a.kind == "setup")
+    (note,) = notes
+    assert "config.yaml" in note.body and "GitHub secret" not in note.body
     assert len(hs.calls) == 3
 
 
