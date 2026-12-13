@@ -194,18 +194,27 @@ def test_corridor_detail(listings):
     assert d == BfDetail(
         move_in=date(2027, 1, 1),
         top_dates=(date(2021, 11, 27), date(2026, 6, 4), date(2026, 11, 9)),
+        conditions=("Studentvillkor",),
     )
 
 
 def test_youth_detail(listings):
     d = parse_bf_detail(text(YOUTH), listings["202618022"])
+    assert d.conditions == (
+        "Lägsta tillåtna ålder: 18 år",
+        "Högsta tillåtna ålder: 25 år",
+        "Lägsta årsinkomst: 285000 kronor",
+        "Max antal hushållsmedlemmar: 2",
+    )
     assert d.move_in == date(2026, 12, 1)
     assert d.top_dates == (date(2020, 1, 17), date(2020, 6, 21), date(2021, 7, 4))
 
 
 def test_bostad_snabbt_has_no_queue_block(listings):
     d = parse_bf_detail(text(SNABBT), listings["202601471"])
-    assert d == BfDetail(move_in=date(2027, 1, 1), top_dates=())
+    assert d == BfDetail(
+        move_in=date(2027, 1, 1), top_dates=(), conditions=("Max antal hushållsmedlemmar: 5",)
+    )
 
 
 def test_detail_of_another_listing_raises(listings):

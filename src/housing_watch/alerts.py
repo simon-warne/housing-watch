@@ -9,13 +9,13 @@ Sending is a callable (`send(alert)`), so M4 plugs in ntfy and tests plug in a f
 
 import sqlite3
 from collections import defaultdict
-from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from housing_watch.bf import BASE as BF_BASE
-from housing_watch.bf import BfListing, bf_deadline
+from housing_watch.bf import BfDetail, BfListing, bf_deadline
 from housing_watch.config import Config, FvPoints, QueueDays
 from housing_watch.fv import FvListing, fv_deadline
 from housing_watch.fv import detail_url as fv_url
@@ -518,11 +518,25 @@ def _bf_alert(v: BfVerdict, since: date, now: datetime, window: timedelta) -> Al
     )
 
 
+def _bf_conditions_line(conditions: tuple[str, ...]) -> str:
+    link_hint = "Alla villkor i annonsen."
+    shown = []
+    for condition in conditions:
+        summary = " · ".join([*shown, condition])
+        if len(summary.encode("utf-8")) > 240:
+            break
+        if condition:
+            shown.append(condition)
+    if shown:
+        return "Anmälningsvillkor: " + " · ".join(shown) + ". " + link_hint
+    return link_hint
+
+
 def bf_listing_alerts(
     hist: sqlite3.Connection,
     cfg: Config,
     since: date | None,
-    fresh: frozenset[str],
+    fresh: Mapping[str, BfDetail] | frozenset[str],
     now: datetime,
 ) -> list[Alert]:
     """BF winnable, last call and first come, urgent first, then by rank.
@@ -538,11 +552,14 @@ def bf_listing_alerts(
     for x, d in bf_active(hist):
         if x.id not in fresh or d is None:
             continue
+        if isinstance(fresh, Mapping):
+            d = fresh[x.id]
         v = bf_classify(x, d, cfg, since)
         if not (v.eligible and v.status in CHANCE):
             continue
         a = _bf_alert(v, since, now, window)
         if a:
+            a = replace(a, body=a.body + "\n" + _bf_conditions_line(d.conditions))
             out.append((bf_rank_key(v), a))
     out.sort(key=lambda p: (ORDER[p[1].kind], p[0]))
     return [a for _, a in out]
