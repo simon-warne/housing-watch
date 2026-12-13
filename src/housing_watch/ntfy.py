@@ -53,6 +53,9 @@ def make_send(topic: str, post: Post = http_post) -> Callable[[Alert], None]:
         if a.url:
             msg["click"] = a.url
         data = _encode(msg)
+        if len(data) > PUSH_MAX and a.compact_body is not None:
+            msg["message"] = a.compact_body
+            data = _encode(msg)
         # Cut rather than lose it silently; stop at an empty body (the title is ours).
         while len(data) > PUSH_MAX and msg["message"] not in ("", "…"):
             over = len(data) - PUSH_MAX

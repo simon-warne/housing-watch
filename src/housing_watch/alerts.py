@@ -93,6 +93,7 @@ class Alert:
     title: str
     body: str
     url: str | None
+    compact_body: str | None = None  # core message if optional text exceeds the push limit
 
 
 @dataclass(frozen=True)
@@ -559,7 +560,9 @@ def bf_listing_alerts(
             continue
         a = _bf_alert(v, since, now, window)
         if a:
-            a = replace(a, body=a.body + "\n" + _bf_conditions_line(d.conditions))
+            a = replace(
+                a, body=a.body + "\n" + _bf_conditions_line(d.conditions), compact_body=a.body
+            )
             out.append((bf_rank_key(v), a))
     out.sort(key=lambda p: (ORDER[p[1].kind], p[0]))
     return [a for _, a in out]

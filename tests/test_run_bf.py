@@ -377,3 +377,19 @@ def test_a_network_error_on_one_detail_page_keeps_the_others(tmp_path, sssb):
     rc, phone, _ = go(tmp_path, sssb, bf, T0)
     assert f"https://bostad.stockholm.se/bostad/{bad}/" in bf.detail_calls()
     assert rc == 1 and bf_ids(phone) == [("winnable", "bf:" + CORRIDOR)]
+
+
+def test_conditions_yield_to_queue_and_deadline_at_push_limit(tmp_path, sssb, bf):
+    item = next(i for i in bf.items if str(i["LagenhetId"]) == CORRIDOR)
+    item["Gatuadress"] = "A" * 1550
+    bf.page = bf.page.replace("<li>Studentvillkor</li>", "<li>" + "å" * 120 + "</li>")
+    _, phone, _ = go(tmp_path, sssb, bf, T0)
+    [alert] = [a for a in phone.got if a.listing_id == "bf:" + CORRIDOR]
+    core = alert.body.split("\nAnmälningsvillkor:")[0]
+    assert "Apply by" in core and "Top queue since" in core
+    payloads = []
+    make_send("example-topic", lambda url, data, headers: payloads.append(data))(alert)
+    [payload] = payloads
+    assert len(payload) <= PUSH_MAX
+    assert json.loads(payload)["message"].startswith(core)
+    assert json.loads(payload)["click"] == alert.url

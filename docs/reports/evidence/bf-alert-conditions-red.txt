@@ -1,0 +1,10 @@
+=========================== short test summary info ============================
+FAILED tests/test_bf.py::test_corridor_detail - TypeError: BfDetail.__init__(...
+FAILED tests/test_bf.py::test_youth_detail - AttributeError: 'BfDetail' objec...
+FAILED tests/test_bf.py::test_bostad_snabbt_has_no_queue_block - TypeError: B...
+FAILED tests/test_run_bf.py::test_phone_shows_application_conditions[winnable]
+FAILED tests/test_run_bf.py::test_phone_shows_application_conditions[last_call]
+FAILED tests/test_run_bf.py::test_phone_shows_application_conditions[first_come]
+FAILED tests/test_run_bf.py::test_long_or_missing_conditions_preserve_phone_payload[True]
+FAILED tests/test_run_bf.py::test_long_or_missing_conditions_preserve_phone_payload[False]
+8 failed, 91 passed in 1.60s
