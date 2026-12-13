@@ -37,6 +37,8 @@ MAX_REQUESTS = 32_000  # approved: ~30k
 SERVER_RETRIES = 2
 RETRY_WAIT_S = 60.0
 MIN_CELL = 5
+REFUSED_MARKER = "REFUSED"  # written on a 403/429; while it exists, pull never starts
+DONE_MARKER = "DONE"
 FIELDS = [
     "let_year",
     "queue_group",
@@ -133,6 +135,8 @@ def pull(
     raw = out / "raw"
     log = out / "requests.log"
     made = 0
+    if (out / REFUSED_MARKER).exists():
+        raise Refused(f"BF refused earlier: {(out / REFUSED_MARKER).read_text().strip()}")
 
     def fetch(year: int, group: int, page: int) -> tuple[list[dict], int]:
         nonlocal made
@@ -152,6 +156,7 @@ def pull(
                 stamp = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
                 f.write(f"{stamp} {status} {len(data)} {u}\n")
             if status in (403, 429):
+                (out / REFUSED_MARKER).write_text(f"{stamp} {status} {u}\n", encoding="utf-8")
                 raise Refused(f"{status} on {u}")
             if status == 200:
                 break
@@ -163,7 +168,9 @@ def pull(
         if offset != (page - 1) * PER_PAGE or (page > 1 and not rows):
             raise ParseError(f"{u}: offset {offset}, {len(rows)} rows")
         raw.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
+        tmp = path.with_suffix(".part")
+        tmp.write_bytes(data)
+        tmp.replace(path)  # atomic: a stopped run never leaves half a page
         return rows, total
 
     for year in sorted(years, reverse=True):
@@ -171,6 +178,8 @@ def pull(
             _, total = fetch(year, group, 1)
             for page in range(2, pages(total) + 1):
                 fetch(year, group, page)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / DONE_MARKER).write_text(f"{made} requests this run\n", encoding="utf-8")
     return made
 
 
@@ -269,9 +278,12 @@ def main(argv: list[str]) -> int:
         years = range(int(argv[2]), int(argv[3]) + 1) if len(argv) == 4 else YEARS
         try:
             n = pull(http_get, pathlib.Path(argv[1]), years=years)
-        except (Refused, Failed, CapReached, ParseError) as e:
-            print(f"STOPPED: {type(e).__name__}: {e}", flush=True)
+        except Failed as e:  # network or server trouble: launchd may start it again later
+            print(f"FAILED: {e}", flush=True)
             return 1
+        except (Refused, CapReached, ParseError) as e:  # needs a person: exit 0, no restart
+            print(f"STOPPED: {type(e).__name__}: {e}", flush=True)
+            return 0
         print(f"done: {n} requests", flush=True)
         return 0
     if len(argv) == 3 and argv[0] == "build":

@@ -204,3 +204,27 @@ def test_aggregate_hides_small_cells(tmp_path):
 def test_page_count():
     assert bp.pages(0) == 1 and bp.pages(10) == 1 and bp.pages(11) == 2
     assert bp.pages(1779) == math.ceil(1779 / 10)
+
+
+def test_a_refusal_leaves_a_marker_that_blocks_every_later_start(tmp_path):
+    bf = FakeBF({(2025, 0): 40}, fail={(2025, 0, 2): 429})
+    with pytest.raises(bp.Refused):
+        bp.pull(bf, tmp_path, years=[2025], groups=[0], sleep=lambda s: None)
+    assert "429" in (tmp_path / bp.REFUSED_MARKER).read_text()
+    later = FakeBF({(2025, 0): 40})
+    with pytest.raises(bp.Refused):
+        bp.pull(later, tmp_path, years=[2025], groups=[0], sleep=lambda s: None)
+    assert later.calls == []
+
+
+def test_a_finished_pull_leaves_a_done_marker(tmp_path):
+    bp.pull(FakeBF({(2025, 0): 3}), tmp_path, years=[2025], groups=[0], sleep=lambda s: None)
+    assert (tmp_path / bp.DONE_MARKER).exists()
+
+
+def test_only_a_transient_failure_exits_nonzero(tmp_path, monkeypatch):
+    monkeypatch.setattr(bp, "pull", lambda *a, **k: (_ for _ in ()).throw(bp.Failed("503")))
+    assert bp.main(["pull", str(tmp_path)]) == 1
+    for exc in (bp.Refused("403"), bp.CapReached("cap"), bp.ParseError("odd")):
+        monkeypatch.setattr(bp, "pull", lambda *a, e=exc, **k: (_ for _ in ()).throw(e))
+        assert bp.main(["pull", str(tmp_path)]) == 0
