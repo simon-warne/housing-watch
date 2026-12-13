@@ -1,8 +1,13 @@
 """The watch workflow's must-always rules, as tests (plan M4, code-setup §7)."""
 
+import json
 import re
+import runpy
+import subprocess
+import time
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).parent.parent
@@ -85,7 +90,7 @@ def test_keep_alive_on_every_watch_run_and_never_fails_the_run():
     assert k["continue-on-error"] is True
     assert "workflows/watch.yml/enable" in k["run"]
     # Weekly only (Simon, 2026-11-27): re-enabling every run may re-register the schedule.
-    assert '"703"' in k["run"] and "exit 0" in k["run"]
+    assert "steps.maintenance.outputs.keep_alive" in k["if"]
 
 
 def test_backup_is_weekly_and_keeps_state_encrypted():
@@ -93,7 +98,8 @@ def test_backup_is_weekly_and_keeps_state_encrypted():
     paths = b["with"]["path"].split()
     assert paths == ["data/history.sqlite", "data/state.db.enc"]
     assert b["with"]["retention-days"] == 90
-    assert '"703"' in _step("Weekly backup due?")["run"]  # Sunday, 03 UTC
+    assert "steps.maintenance.outputs.backup" in b["if"]
+    assert "steps.maintenance.outputs.week" in b["with"]["name"]
 
 
 def test_watch_step_gets_the_bf_queue_date():
@@ -134,3 +140,70 @@ def test_actions_run_on_node_24():
     old = {"actions/checkout@v4", "astral-sh/setup-uv@v6", "actions/upload-artifact@v4"}
     old |= {"gitleaks/gitleaks-action@v2"}
     assert uses and not old & set(uses)
+
+
+@pytest.mark.parametrize(
+    ("created", "ready", "completed", "attempt", "expected"),
+    [
+        ("03:07", True, [], 1, (True, True)),
+        ("03:23", False, [], 1, (True, False)),
+        ("03:37", True, [], 1, (False, False)),
+        ("03:07", True, ["Confirm schedule renewal", "Weekly backup"], 1, (False, False)),
+        ("03:07", True, ["Confirm schedule renewal"], 2, (False, True)),
+        ("03:07", True, ["Weekly backup"], 2, (True, False)),
+    ],
+)
+def test_weekly_maintenance_window(
+    tmp_path, monkeypatch, created, ready, completed, attempt, expected
+):
+    # The runner starts late, or a previous attempt is retried the following day.
+    runner_clock = "2026-12-13 04" if attempt == 1 else "2026-12-14 08"
+    monkeypatch.setattr(time, "gmtime", lambda: time.strptime(runner_clock, "%Y-%m-%d %H"))
+    calls = []
+
+    def fake_gh(cmd, **kwargs):
+        endpoint = cmd[-1]
+        calls.append(endpoint)
+        if endpoint.endswith("/runs/500"):
+            return json.dumps({"created_at": f"2026-12-13T{created}:08Z"})
+        if "/watch.yml/runs?" in endpoint:
+            assert "branch=main" in endpoint
+            assert "2026-12-13T03:00:00Z..2026-12-13T03:29:59Z" in endpoint
+            ids = [499, 500] if attempt == 1 and completed else [500]
+            return json.dumps([{"workflow_runs": [{"id": i} for i in ids]}])
+        run_id = 499 if attempt == 1 else 500
+        assert endpoint.endswith(f"/runs/{run_id}/jobs?filter=all&per_page=100")
+        steps = [{"name": s, "conclusion": "success"} for s in completed]
+        return json.dumps([{"jobs": [{"name": "watch", "steps": steps}]}])
+
+    monkeypatch.setattr(subprocess, "check_output", fake_gh)
+    monkeypatch.chdir(tmp_path)
+    for k, v in {
+        "GITHUB_REPOSITORY": "owner/housing-watch",
+        "GITHUB_RUN_ID": "500",
+        "GITHUB_RUN_ATTEMPT": str(attempt),
+        "GITHUB_OUTPUT": str(tmp_path / "output"),
+    }.items():
+        monkeypatch.setenv(k, v)
+    if ready:
+        (tmp_path / "data").mkdir()
+        (tmp_path / "data/ready").touch()
+    assert _step("Weekly maintenance due?")["run"] == "python3 scripts/weekly-maintenance.py"
+    runpy.run_path(str(ROOT / "scripts/weekly-maintenance.py"), run_name="__main__")
+    values = dict(line.split("=") for line in (tmp_path / "output").read_text().splitlines())
+    assert (values["keep_alive"] == "true", values["backup"] == "true") == expected
+    if created == "03:37":
+        assert len(calls) == 1
+    else:
+        assert values["week"] == "2026-W50"
+
+
+def test_regular_weekday_run_needs_no_github_lookups(tmp_path, monkeypatch):
+    monkeypatch.setattr(time, "gmtime", lambda: time.strptime("2026-12-14", "%Y-%m-%d"))
+    monkeypatch.setattr(subprocess, "check_output", lambda *args: pytest.fail("unexpected lookup"))
+    output = tmp_path / "output"
+    monkeypatch.setenv("GITHUB_RUN_ID", "501")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    runpy.run_path(str(ROOT / "scripts/weekly-maintenance.py"), run_name="__main__")
+    assert output.read_text().splitlines() == ["keep_alive=false", "backup=false", "week="]

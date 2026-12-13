@@ -58,33 +58,37 @@ jobs:
         if: ${{ always() && !inputs.test_alert }}
         run: scripts/push-data.sh data
 
+      - name: Weekly maintenance due?
+        id: maintenance
+        if: ${{ always() && !inputs.test_alert && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/weekly-maintenance.py
+
       - name: Keep the schedule alive
+        id: renew
         # GitHub pauses schedules after 60 days without repo activity (M0). On every watch run, not
         # only `schedule`: most runs come from an external workflow_dispatch trigger (Simon, 2026-11-27).
-        if: ${{ always() && !inputs.test_alert }}
+        if: ${{ always() && !inputs.test_alert && steps.maintenance.outputs.keep_alive == 'true' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         # Weekly only (Simon, 2026-11-27): re-enabling every run may re-register the schedule.
         run: |
-          [ "$(date -u +%u%H)" = "703" ] || exit 0
           gh api -X PUT "repos/$REPO/actions/workflows/watch.yml/enable" --silent
           gh api -X PUT "repos/$REPO/actions/workflows/homeq.yml/enable" --silent
 
-      - name: Weekly backup due?
-        id: backup
-        if: ${{ always() && !inputs.test_alert }}
-        run: |
-          due=false
-          if [ "$(date -u +%u%H)" = "703" ] && [ -f data/ready ]; then due=true; fi
-          echo "due=$due" >> "$GITHUB_OUTPUT"
+      # A failed continue-on-error step can show success in job history. Record actual success.
+      - name: Confirm schedule renewal
+        if: ${{ always() && steps.renew.outcome == 'success' }}
+        run: echo "Both schedules renewed"
 
       - name: Weekly backup
-        if: ${{ always() && steps.backup.outputs.due == 'true' }}
+        if: ${{ always() && steps.maintenance.outputs.backup == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: data-${{ github.run_id }}
+          name: data-${{ steps.maintenance.outputs.week }}
           path: |
             data/history.sqlite
             data/state.db.enc
