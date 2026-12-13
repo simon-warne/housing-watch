@@ -82,7 +82,7 @@ from housing_watch.history import (
     sbs_record,
 )
 from housing_watch.ntfy import make_send
-from housing_watch.rules import bf_worth_details, fv_worth_details
+from housing_watch.rules import bf_worth_details, fv_worth_details, low_floor
 from housing_watch.sbs import fetch_sbs, sbs_get
 from housing_watch.sssb import (
     STOCKHOLM,
@@ -224,7 +224,7 @@ def pick_details(
             urgent.append(x)
         elif now < dl <= now + LIVE_WINDOW:
             near.append(x)
-    unknown.sort(key=lambda x: (cfg.tier(x.area), x.floor == 0, x.rent, x.id))
+    unknown.sort(key=lambda x: (cfg.tier(x.area), low_floor(x.floor), x.rent, x.id))
     return (_rotate(urgent, now) + _rotate(near, now) + unknown)[:DETAIL_CAP]
 
 
@@ -253,7 +253,7 @@ def pick_bf_details(
         elif d is None:
             unknown.append(x)
     tier = cfg.bf.tier
-    unknown.sort(key=lambda x: (tier(x.municipality, x.district), x.floor == 0, x.rent, x.id))
+    unknown.sort(key=lambda x: (tier(x.municipality, x.district), low_floor(x.floor), x.rent, x.id))
     return (_rotate(urgent, now) + _rotate(near, now) + unknown)[:DETAIL_CAP]
 
 
@@ -300,7 +300,7 @@ def pick_fv_details(
             near.append(x)
         elif d is None:
             unknown.append(x)
-    unknown.sort(key=lambda x: (x.floor == 0, x.rent, x.id))
+    unknown.sort(key=lambda x: (low_floor(x.floor), x.rent, x.id))
     return (_rotate(urgent, now) + _rotate(near, now) + unknown)[:DETAIL_CAP]
 
 
