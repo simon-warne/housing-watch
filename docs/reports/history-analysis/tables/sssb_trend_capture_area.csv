@@ -7,52 +7,52 @@ year,area,type,n,median,p25,p75
 2007,Balder,3 rum & kök,1,,,
 2007,Balder,Rum i korridor,2,,,
 2007,Domus,1 rum & pentry,3,,,
-2007,Domus,2 rum & kök,5,1536,1365,1583
+2007,Domus,2 rum & kök,5,1365,1363,1536
 2007,Domus,2 rum & pentry,2,,,
-2007,Embla,1 rum & pentry,6,572,478.75,882
+2007,Embla,1 rum & pentry,6,572,478.75,857.25
 2007,Embla,2 rum & kök,9,832,409,1470
 2007,Flemingsberg,1 rum & pentry,15,357,296,379
-2007,Flemingsberg,2 rum & pentry,23,371,321.5,470
+2007,Flemingsberg,2 rum & pentry,23,334,218.5,385
 2007,Forum,2 rum & pentry,3,,,
 2007,Forum,3 rum & kök,1,,,
 2007,Forum,Rum i korridor,3,,,
-2007,Freja,1 rum & pentry,7,311,205,436
-2007,Frigg Sickla,1 rum & pentry,47,275,208.5,364
-2007,Frösunda,1 rum & pentry,8,823.5,581,1386.25
+2007,Freja,1 rum & pentry,7,287,205,324
+2007,Frigg Sickla,1 rum & pentry,47,260,208.5,337
+2007,Frösunda,1 rum & pentry,8,747,581,1095
 2007,Fyrtalet,Rum i korridor,1,,,
-2007,Hugin,1 rum & kök,10,1207,508.25,1554
+2007,Hugin,1 rum & kök,10,1109,508.25,1259
 2007,Hugin,2 rum & kök,2,,,
-2007,Hugin,Rum i kollektiv,6,244.5,187,290.75
+2007,Hugin,Rum i kollektiv,6,215,172.5,254.5
 2007,Idun,1 rum & pentry,39,837,590,1081
 2007,Jerum,1 rum & pentry,2,,,
-2007,Jerum,2 rum & pentry,14,876.5,758.25,1052.75
+2007,Jerum,2 rum & pentry,14,865,664.5,1052.75
 2007,Jerum,Rum i korridor,2,,,
-2007,Kungshamra,1 rum & pentry,21,459,376,678
-2007,Kungshamra,2 rum & kök,13,287,183,303
+2007,Kungshamra,1 rum & pentry,21,452,376,622
+2007,Kungshamra,2 rum & kök,13,251,168,303
 2007,Kungshamra,2 rum & pentry,2,,,
-2007,Kungshamra,3 rum & pentry,39,666,519,890.5
+2007,Kungshamra,3 rum & pentry,39,646,500,858.5
 2007,Kungshamra,Rum i korridor,5,225,221,350
 2007,Kurland,1 rum & kök,1,,,
-2007,Kurland,Rum i kollektiv,8,417,380.25,484.5
+2007,Kurland,Rum i kollektiv,8,417,377,484.5
 2007,Lappkärrsberget,1 rum & kök,1,,,
-2007,Lappkärrsberget,1 rum & pentry,16,434,376,517.75
+2007,Lappkärrsberget,1 rum & pentry,16,430,376,483.75
 2007,Lappkärrsberget,2 rum & kök,3,,,
 2007,Lappkärrsberget,2 rum & pentry,3,,,
-2007,Lappkärrsberget,3 rum & pentry,12,737.5,551,878.25
-2007,Lappkärrsberget,4 rum & kök,17,884,573,952
+2007,Lappkärrsberget,3 rum & pentry,12,737.5,551,802.5
+2007,Lappkärrsberget,4 rum & kök,17,861,559,933
 2007,Lappkärrsberget,Rum i korridor,3,,,
 2007,Lucidor,Rum i kollektiv,1,,,
 2007,Marieberg,1 rum utan pentry,1,,,
 2007,Marieberg,2 rum & pentry,5,1783,1634,1960
 2007,Mjölner,1 rum & kök,5,393,382,563
 2007,Mjölner,2 rum & kök,3,,,
-2007,Munin,1 rum & kök,7,476,378.5,569.5
+2007,Munin,1 rum & kök,7,425,274.5,565
 2007,Munin,2 rum & kök,9,677,539,1007
 2007,Nyponet,2 rum & kök,4,,,
-2007,Nyponet,2 rum & pentry,8,1000,905,1156
+2007,Nyponet,2 rum & pentry,8,935.5,875.75,1072.5
 2007,Nyponet,3 rum & kök,2,,,
 2007,Pax,1 rum & pentry,3,,,
-2007,Pax,2 rum & pentry,10,458,429.75,578
+2007,Pax,2 rum & pentry,10,458,321.75,578
 2007,Pax,3 rum & kök,1,,,
 2007,Roslagstull,1 rum i dubblettlägenhet,3,,,
 2007,Skärmarbrink,Rum i korridor,1,,,
@@ -94,23 +94,23 @@ year,area,type,n,median,p25,p75
 2009,Apeln,3 rum & kök,3,,,
 2009,Balder,1 rum & pentry,5,792,707,858
 2009,Balder,3 rum & kök,1,,,
-2009,Balder,Rum i korridor,5,404,387,410
+2009,Balder,Rum i korridor,5,388,387,410
 2009,Domus,1 rum & pentry,6,1074,1014,1387.5
 2009,Domus,2 rum & kök,3,,,
 2009,Domus,2 rum & pentry,4,,,
 2009,Embla,1 rum & pentry,23,772,689,901.5
-2009,Embla,2 rum & kök,16,813.5,767,911
+2009,Embla,2 rum & kök,16,801,744.5,911
 2009,Embla,3 rum & kök,2,,,
 2009,Flemingsberg,1 rum & pentry,26,483,441.75,589.5
 2009,Flemingsberg,2 rum & kök,1,,,
-2009,Flemingsberg,2 rum & pentry,25,602,518,706
+2009,Flemingsberg,2 rum & pentry,25,576,472,706
 2009,Flemingsberg,4 rum & kök,5,548,548,548
 2009,Flemingsberg,Rum i korridor,1,,,
 2009,Forum,1 rum & kök,1,,,
 2009,Forum,2 rum & pentry,3,,,
 2009,Forum,Rum i korridor,7,768,755,881
-2009,Freja,1 rum & pentry,13,395,388,561
-2009,Frigg Sickla,1 rum & pentry,43,510,429.5,596.5
+2009,Freja,1 rum & pentry,13,395,388,547
+2009,Frigg Sickla,1 rum & pentry,43,505,429.5,596.5
 2009,Fruängen,1 rum & pentry,2,,,
 2009,Frösunda,1 rum & pentry,5,880,636,1752
 2009,Fyrtalet,3 rum & kök,1,,,
@@ -118,68 +118,68 @@ year,area,type,n,median,p25,p75
 2009,Hugin,1 rum & kök,1,,,
 2009,Hugin,1 rum & pentry,2,,,
 2009,Hugin,2 rum & kök,3,,,
-2009,Hugin,Rum i kollektiv,6,366.5,331.75,412.5
+2009,Hugin,Rum i kollektiv,6,366.5,301,408.75
 2009,Idun,1 rum & pentry,30,769,657.5,874.75
 2009,Idun,3 rum & kök,1,,,
-2009,Jerum,2 rum & pentry,12,864,764.75,914.25
+2009,Jerum,2 rum & pentry,12,864,763,914.25
 2009,Jerum,3 rum & kök,1,,,
 2009,Jerum,Rum i korridor,4,,,
-2009,Kungshamra,1 rum & pentry,23,538,458,590
-2009,Kungshamra,2 rum & kök,13,703,617,747
+2009,Kungshamra,1 rum & pentry,23,535,458,575.5
+2009,Kungshamra,2 rum & kök,13,691,617,707
 2009,Kungshamra,2 rum & pentry,1,,,
-2009,Kungshamra,3 rum & pentry,48,800.5,748.75,881.5
-2009,Kungshamra,Rum i korridor,9,581,509,739
+2009,Kungshamra,3 rum & pentry,48,783,748,862
+2009,Kungshamra,Rum i korridor,9,581,478,739
 2009,Kurland,1 rum & kök,2,,,
-2009,Kurland,Rum i kollektiv,8,651,506.75,875
+2009,Kurland,Rum i kollektiv,8,623.5,493.5,875
 2009,Lappkärrsberget,1 rum & kök,1,,,
-2009,Lappkärrsberget,1 rum & pentry,19,549,485.5,688
+2009,Lappkärrsberget,1 rum & pentry,19,549,485.5,676
 2009,Lappkärrsberget,2 rum & kök,2,,,
 2009,Lappkärrsberget,2 rum & pentry,3,,,
-2009,Lappkärrsberget,3 rum & pentry,14,858.5,794,945.5
-2009,Lappkärrsberget,4 rum & kök,21,756,690,813
+2009,Lappkärrsberget,3 rum & pentry,14,849.5,794,934
+2009,Lappkärrsberget,4 rum & kök,21,746,678,789
 2009,Lappkärrsberget,Rum i korridor,14,490,434,621
 2009,Lucidor,2 rum & pentry,1,,,
 2009,Lucidor,Rum i kollektiv,5,1100,1099,1108
-2009,Marieberg,1 rum & pentry,1,,,
+2009,Marieberg,1 rum utan pentry,1,,,
 2009,Marieberg,2 rum & pentry,10,1420.5,1155.5,1632
-2009,Mjölner,1 rum & kök,5,865,856,892
+2009,Mjölner,1 rum & kök,5,856,856,865
 2009,Mjölner,2 rum & kök,3,,,
 2009,Munin,1 rum & pentry,1,,,
 2009,Munin,2 rum & kök,9,792,775,980
 2009,Nyponet,2 rum & kök,5,1147,1145,1426
-2009,Nyponet,2 rum & pentry,10,1141.5,1038,1209.5
+2009,Nyponet,2 rum & pentry,10,1110,1033,1160.25
 2009,Nyponet,3 rum & kök,2,,,
 2009,Pax,1 rum & pentry,3,,,
-2009,Pax,2 rum & pentry,9,683,535,802
+2009,Pax,2 rum & pentry,9,545,535,802
 2009,Pax,3 rum & kök,1,,,
 2009,Pax,Rum i korridor,6,464,439,480
 2009,Roslagstull,1 rum i dubblettlägenhet,4,,,
 2009,Strix,2 rum & pentry,3,,,
-2009,Strix,3 rum & kök,7,1143,1113.5,1391
+2009,Strix,3 rum & kök,7,1131,992.5,1163.5
 2009,Strix,Rum i korridor,8,467,463.25,513
 2009,Tanto,1 rum & pentry,1,,,
-2009,Vidar,1 rum & pentry,12,478.5,467.5,515.5
+2009,Vidar,1 rum & pentry,12,476,458.25,490.75
 2009,Vätan,2 rum & pentry,1,,,
 2010,Balder,1 rum & pentry,4,,,
-2010,Balder,Rum i korridor,15,463,425.5,626
+2010,Balder,Rum i korridor,15,452,419,547
 2010,Domus,1 rum & pentry,3,,,
-2010,Embla,1 rum & pentry,10,864,818.5,1117.75
-2010,Flemingsberg,1 rum & pentry,11,665,551,728.5
+2010,Embla,1 rum & pentry,10,847.5,806.75,1117.75
+2010,Flemingsberg,1 rum & pentry,11,610,551,677
 2010,Flemingsberg,2 rum & pentry,1,,,
 2010,Flemingsberg,Rum i korridor,2,,,
 2010,Forum,Rum i korridor,48,627,564.75,764
 2010,Freja,1 rum & pentry,4,,,
-2010,Frigg Sickla,1 rum & pentry,25,526,488,566
+2010,Frigg Sickla,1 rum & pentry,25,526,480,566
 2010,Fruängen,1 rum & pentry,4,,,
 2010,Frösunda,1 rum & pentry,9,722,692,792
-2010,Fyrtalet,Rum i korridor,14,573.5,529.25,611.25
+2010,Fyrtalet,Rum i korridor,14,570,523.75,611.25
 2010,Hugin,1 rum & pentry,2,,,
-2010,Idun,1 rum & pentry,23,787,704,873.5
+2010,Idun,1 rum & pentry,23,780,704,845
 2010,Jerum,Rum i korridor,32,615.5,517.25,718.75
 2010,Kungshamra,1 rum & pentry,19,650,594,794
-2010,Kungshamra,Rum i korridor,49,516,450,596
-2010,Lappkärrsberget,1 rum & pentry,15,815,729,954.5
-2010,Lappkärrsberget,Rum i korridor,77,458,431,633
+2010,Kungshamra,Rum i korridor,49,511,450,594
+2010,Lappkärrsberget,1 rum & pentry,15,787,728,949.5
+2010,Lappkärrsberget,Rum i korridor,77,457,430,614
 2010,Munin,1 rum & pentry,2,,,
 2010,Pax,1 rum & pentry,5,636,601,671
 2010,Pax,Rum i korridor,12,452.5,424,582
@@ -190,15 +190,15 @@ year,area,type,n,median,p25,p75
 2010,Vidar,1 rum & pentry,2,,,
 2011,Balder,Rum i korridor,3,,,
 2011,Flemingsberg,Rum i korridor,2,,,
-2011,Forum,Rum i korridor,6,815.5,670.75,1065.25
+2011,Forum,Rum i korridor,6,699,614,1049.5
 2011,Freja,1 rum & pentry,1,,,
 2011,Frigg Sickla,1 rum & pentry,5,919,798,929
-2011,Fyrtalet,Rum i korridor,10,568,542,667
+2011,Fyrtalet,Rum i korridor,10,566.5,542,667
 2011,Idun,1 rum & pentry,2,,,
 2011,Jerum,Rum i korridor,16,581.5,543,682.25
 2011,Kungshamra,1 rum & pentry,1,,,
 2011,Kungshamra,Rum i korridor,18,545,484.5,655
-2011,Lappkärrsberget,Rum i korridor,24,500,488.25,516.75
+2011,Lappkärrsberget,Rum i korridor,24,499,487.5,516
 2011,Pax,Rum i korridor,3,,,
 2011,Roslagstull,Rum i korridor,1,,,
 2011,Strix,Rum i korridor,3,,,
@@ -209,20 +209,20 @@ year,area,type,n,median,p25,p75
 2012,Domus,1 rum & pentry,1,,,
 2012,Embla,1 rum & pentry,2,,,
 2012,Flemingsberg,1 rum & pentry,5,505,505,1057
-2012,Flemingsberg,Rum i korridor,7,342,243,431
-2012,Forum,Rum i korridor,34,752.5,641.75,945.5
+2012,Flemingsberg,Rum i korridor,7,342,243,415.5
+2012,Forum,Rum i korridor,34,744.5,641.75,905.5
 2012,Freja,1 rum & pentry,1,,,
 2012,Frigg Sickla,1 rum & pentry,4,,,
 2012,Frösunda,1 rum & pentry,3,,,
-2012,Fyrtalet,Rum i korridor,14,667.5,560,735.5
+2012,Fyrtalet,Rum i korridor,14,653.5,560,728.75
 2012,Idun,1 rum & pentry,5,1098,1001,1244
 2012,Jerum,Rum i korridor,53,619,475,787
 2012,Kungshamra,1 rum & pentry,4,,,
-2012,Kungshamra,Rum i korridor,54,579,424,736.75
+2012,Kungshamra,Rum i korridor,54,550.5,391,673.75
 2012,Lappkärrsberget,1 rum & pentry,3,,,
 2012,Lappkärrsberget,Rum i korridor,71,483,355.5,606.5
 2012,Pax,1 rum & pentry,2,,,
-2012,Pax,Rum i korridor,10,443.5,375.25,967
+2012,Pax,Rum i korridor,10,411,367.25,890.25
 2012,Roslagstull,Rum i korridor,1,,,
 2012,Skärmarbrink,Rum i korridor,3,,,
 2012,Strix,Rum i korridor,10,571,391.5,783
@@ -239,7 +239,7 @@ year,area,type,n,median,p25,p75
 2013,Fyrtalet,Rum i korridor,15,255,197.5,495
 2013,Hugin,1 rum & pentry,1,,,
 2013,Idun,1 rum & pentry,3,,,
-2013,Jerum,Rum i korridor,12,365.5,278.5,439
+2013,Jerum,Rum i korridor,12,365.5,274,439
 2013,Kungshamra,1 rum & pentry,6,929,857,1004.75
 2013,Kungshamra,Rum i korridor,13,381,282,432
 2013,Lappkärrsberget,1 rum & pentry,2,,,
@@ -317,11 +317,11 @@ year,area,type,n,median,p25,p75
 2016,Nyponet,2 rum & kök,1,,,
 2016,Nyponet,2 rum & pentry,3,,,
 2016,Pax,2 rum & pentry,1,,,
-2016,Pax,Rum i korridor,9,347,296,400
+2016,Pax,Rum i korridor,9,344,296,394
 2016,Roslagstull,Rum i korridor,1,,,
 2016,Strix,1 rum & kök,1,,,
 2016,Strix,2 rum & pentry,1,,,
-2016,Strix,Rum i korridor,10,400,378.25,407.5
+2016,Strix,Rum i korridor,10,397,373,407.5
 2016,Tanto,1 rum & pentry,1,,,
 2017,Apeln,1 rum & kök,1,,,
 2017,Balder,Rum i korridor,1,,,
@@ -335,7 +335,7 @@ year,area,type,n,median,p25,p75
 2017,Freja,1 rum & pentry,1,,,
 2017,Frigg Sickla,1 rum & pentry,1,,,
 2017,Frösunda,1 rum & pentry,2,,,
-2017,Idun,1 rum & pentry,6,583,582.25,733.75
+2017,Idun,1 rum & pentry,6,583,574,733.75
 2017,Idun,3 rum & kök,1,,,
 2017,Jerum,2 rum & kök,1,,,
 2017,Jerum,Rum i korridor,3,,,
@@ -363,7 +363,7 @@ year,area,type,n,median,p25,p75
 2018,Forum,Rum i korridor,7,376,303,499.5
 2018,Freja,1 rum & pentry,1,,,
 2018,Frigg Sickla,1 rum & pentry,10,374.5,283.5,445.25
-2018,Frösunda,1 rum & pentry,5,1040,785,1160
+2018,Frösunda,1 rum & pentry,5,1040,785,1040
 2018,Fyrtalet,2 rum & kök,1,,,
 2018,Fyrtalet,Rum i korridor,3,,,
 2018,Hugin,2 rum & kök,2,,,
@@ -392,7 +392,7 @@ year,area,type,n,median,p25,p75
 2018,Nyponet,2 rum & kök,2,,,
 2018,Nyponet,3 rum & kök,1,,,
 2018,Pax,1 rum & pentry,5,677,620,851
-2018,Pax,Rum i korridor,8,168,162.5,200.5
+2018,Pax,Rum i korridor,8,168,161.75,200.5
 2018,Roslagstull,1 rum i dubblettlägenhet,1,,,
 2018,Roslagstull,2 rum & kök,1,,,
 2018,Roslagstull,Rum i korridor,2,,,
@@ -414,7 +414,6 @@ year,area,type,n,median,p25,p75
 2019,Forum,1 rum & pentry,1,,,
 2019,Forum,2 rum & pentry,1,,,
 2019,Forum,Rum i korridor,9,494,338,891
-2019,Freja,1 rum & pentry,1,,,
 2019,Frigg Sickla,1 rum & pentry,4,,,
 2019,Frösunda,1 rum & pentry,1,,,
 2019,Fyrtalet,Rum i korridor,9,385,365,509
@@ -625,7 +624,7 @@ year,area,type,n,median,p25,p75
 2024,Jerum,1 rum & pentry,1,,,
 2024,Jerum,2 rum & kök,2,,,
 2024,Jerum,2 rum & pentry,1,,,
-2024,Jerum,Rum i korridor,5,123,108,233
+2024,Jerum,Rum i korridor,5,123,108,123
 2024,Kungshamra,1 rum & kök,5,130,120,289
 2024,Kungshamra,1 rum & pentry,6,462.5,435.75,466
 2024,Kungshamra,Rum i korridor,5,284,121,289

@@ -96,11 +96,11 @@ def sssb_level_type(tables: Tables, meta: Mapping):
         offset = (i - (len(series) - 1) / 2) * 0.32
         _ranges(ax, [by_type.get(t, {"type": t}) for t in order], "type", color, offset)
         ax.plot([], [], "o", color=color, label=f"{source}, {meta.get(source, '')}".strip(", "))
-    ax.set_xlabel("leader's queue days in the last sample before the deadline")
+    ax.set_xlabel("leader's queue days")
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1), ncols=2, fontsize=8, borderaxespad=0.2)
-    _head(fig, "SSSB: queue days of the leading applicant at the deadline, by type",
-          "Dot = median, bar = middle half of the listings. Types with fewer than 5 listings "
-          "are left out.")  # fmt: skip
+    _head(fig, "SSSB: the leading applicant's queue days in the last sample before the deadline",
+          "By type, all months pooled. Dot = median, bar = middle half of the listings. Types "
+          "with fewer than 5 listings are left out.")  # fmt: skip
     fig.subplots_adjust(left=0.24, right=0.97, top=1 - 1.05 / fig.get_figheight(), bottom=0.12)
     return fig
 
@@ -122,9 +122,10 @@ def sssb_level_area(tables: Tables, meta: Mapping):
         _ranges(ax, rs, "area", BLUE)
         ax.set_title(type_)
         ax.set_xlabel("queue days")
-    _head(fig, "SSSB: queue days of the leading applicant at the deadline, by area",
-          f"{source}, {meta.get(source, '')}. Dot = median, bar = middle half. Area × type "
-          "cells with fewer than 5 listings are left out.")  # fmt: skip
+    _head(fig, "SSSB: the leading applicant's queue days in the last sample before the deadline, "
+          "by area",
+          f"{source}, {meta.get(source, '')}, all months pooled. Dot = median, bar = middle "
+          "half. Area × type cells with fewer than 5 listings are left out.")  # fmt: skip
     fig.subplots_adjust(left=0.1, right=0.98, top=1 - 0.95 / height, bottom=0.6 / height,
                         wspace=0.55)  # fmt: skip
     return fig
@@ -167,18 +168,19 @@ def _lines(
 
 def sssb_trend_area_avg(tables: Tables, meta: Mapping):
     rows = tables.get("sssb_trend_area_avg", [])
-    panels = []
+    panels, captures = [], 0
     for type_ in TREND_TYPES:
-        series = defaultdict(list)
+        series, counts = defaultdict(list), defaultdict(int)
         for r in rows:
             if r["type"] == type_:
                 series[r["area"]].append((int(r["year"]), r["avg_days"]))
+                counts[r["area"]] += r["captures"]
         series = {a: pts for a, pts in series.items() if len(pts) >= 4}
         if series:
             panels.append((type_, series))
+            captures += sum(counts[a] for a in series)
     if not panels:
         return None
-    captures = sum(r["captures"] for r in rows)
     colors = _colors({area for _, series in panels for area in series})
     fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels), 3.8), squeeze=False)
     for ax, (type_, series) in zip(axes[0], panels, strict=True):
@@ -187,8 +189,8 @@ def sssb_trend_area_avg(tables: Tables, meta: Mapping):
         ax.set_xlabel("year the 12-month period ends")
     axes[0][0].set_ylabel("SSSB's average winning queue days")
     _head(fig, "SSSB's own 12-month average of winning queue days, by area",
-          f"From archived area pages (n = {_n(captures)} area × type captures; SSSB gives no "
-          "count of lettings). Areas with at least 4 years.")  # fmt: skip
+          f"From archived area pages (n = {_n(captures)} captures behind the points shown; "
+          "SSSB gives no count of lettings). Areas with at least 4 years.")  # fmt: skip
     fig.subplots_adjust(left=0.08, right=0.97, top=0.78, bottom=0.14, wspace=0.3)
     return fig
 
@@ -221,10 +223,10 @@ def sssb_trend_capture(tables: Tables, meta: Mapping):
     if not series:
         return None
     return _with_counts(
-        "SSSB 2007–2026: leader's queue days when the listing was archived (a lower bound)",
-        "Median over listings of the highest leader days in any Wayback capture, taken at an "
-        "unknown time before the deadline.\nYears with fewer than 5 listings have no point; "
-        "n = archived listings with a leader.",
+        "SSSB 2007–2026: leader's queue days in the last archived capture of each listing",
+        "Captured at an unknown time before the deadline, so usually below the final value. "
+        "Not adjusted for area or season:\nnot a trend estimate on its own. Years with fewer "
+        "than 5 listings have no point; n = archived listings with a leader.",
         "queue days (median)", series, counts, "year first archived",
     )  # fmt: skip
 
@@ -232,9 +234,9 @@ def sssb_trend_capture(tables: Tables, meta: Mapping):
 def bf_trend(tables: Tables, meta: Mapping):
     series, total = defaultdict(list), 0
     for r in tables.get("bf_trend_year_type", []):
-        total += r["n"]
         if r["type"] in BF_TYPES and r["median"] is not None and r["let_year"] >= 1997:
             series[r["type"]].append((r["let_year"], r["median"]))
+            total += r["n"]
     mix = [
         (r["year"], r["index"], r["cells"], r["n"])
         for r in tables.get("bf_trend_fixed_mix", [])
@@ -294,8 +296,8 @@ def fv_trend(tables: Tables, meta: Mapping):
     _lines(ax, series)
     years = sorted(contracts)
     ax.set_xticks(years, [f"{y}\nn = {_n(contracts[y])}" for y in years])
-    ax.set_ylabel("average points of the winning applicants")
-    _head(fig, "Förvaltaren: average points needed, by number of rooms",
+    ax.set_ylabel("average points")
+    _head(fig, "Förvaltaren: average points of those who got a contract, by number of rooms",
           "Förvaltaren's own yearly statistics, weighted by contracts over its areas "
           "(1 point = 1 day; n = contracts, 1–4 rooms).")  # fmt: skip
     fig.subplots_adjust(left=0.1, right=0.95, top=0.84, bottom=0.14)
@@ -322,7 +324,8 @@ def validity_diff(tables: Tables, meta: Mapping):
         ax.set_xlabel("our days − theirs")
     axes[0][0].set_ylabel("listings")
     _head(fig, "Validity: our final leader days against two other collectors, per listing",
-          f"SSSB listings that closed {meta.get('own', '')} and were seen by both.")  # fmt: skip
+          f"SSSB listings with a deadline {meta.get('validity', '')} that both saw with a "
+          "leader.")  # fmt: skip
     fig.subplots_adjust(left=0.08, right=0.98, top=0.74, bottom=0.3, wspace=0.12)
     return fig
 

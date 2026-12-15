@@ -76,8 +76,20 @@ def test_winning_days_are_the_last_observation_before_the_removal():
     assert p["final_seen_at"] == "2026-12-04T08:37:00+00:00"
     assert p["first_days"] == 120
     assert p["ended_at"] == "2026-12-04T09:07:00+00:00"
+    assert p["ended_before"] == "2026-12-04T09:07:00+00:00"
     assert p["closed"] is True
     assert p["area"] == "Testberget"
+
+
+def test_winning_days_are_the_last_value_even_when_the_leader_left():
+    periods = [period("A", "2026-12-01T10:07:00+00:00", "2026-12-04T09:07:00+00:00")]
+    observations = [
+        obs("A", "2026-12-01T10:07:00+00:00", 1500, 3),
+        obs("A", "2026-12-04T08:37:00+00:00", 212, 2),  # the leader withdrew
+    ]
+    (p,) = agg.listing_periods(periods, observations)
+    assert (p["final_days"], p["first_days"]) == (212, 1500)
+    assert agg.growth(p["first_days"], p["final_days"]) == -1288
 
 
 def test_a_relisting_is_two_periods_each_with_its_own_final_value():
@@ -106,7 +118,8 @@ def test_a_new_publication_date_inside_one_period_splits_it():
     ]
     first, second = agg.listing_periods(periods, observations)
     assert first["final_days"] == 640
-    assert first["ended_at"] == "2026-12-04T09:07:00+00:00"  # first sighting of the relisting
+    assert first["ended_at"] is None  # no removal was recorded: when it closed is unknown
+    assert first["ended_before"] == "2026-12-04T09:07:00+00:00"  # the relisting's first sighting
     assert first["closed"] is True
     assert second["final_days"] == 95
     assert second["first_seen"] == "2026-12-04T09:07:00+00:00"
@@ -147,6 +160,11 @@ def test_hours_before_reads_the_deadline_as_stockholm_time():
     # 10:00 CEST = 08:00 UTC; a sample after the deadline is negative
     assert agg.hours_before("2026-06-15T10:00", "2026-06-15T09:00:00+00:00") == -1.0
     assert agg.hours_before("2026-06-15T10:00", "2026-06-15T09:30:00+02:00") == 0.5
+
+
+def test_hours_before_counts_the_extra_hour_when_summer_time_ends():
+    # 22:00 CEST on 24 Oct to 10:00 CET on 25 Oct 2026 is 13 hours, not 12
+    assert agg.hours_before("2026-10-25T10:00", "2026-10-24T22:00") == 13.0
 
 
 def test_month_is_counted_in_stockholm_time():
@@ -195,6 +213,7 @@ def test_bf_queue_years_between_queue_start_and_a_later_date():
         ("Rum i dubblett, dubblettlght", "1 rum i dubblettlägenhet"),
         ("Room in twin apartment", "1 rum i dubblettlägenhet"),
         ("Ett rum utan pentry", "1 rum utan pentry"),
+        ("1 room no kitchenette", "1 rum utan pentry"),
     ],
 )
 def test_sssb_type_names_from_twenty_years_map_to_todays(name, expected):
@@ -235,6 +254,23 @@ def test_fixed_mix_uses_only_cells_present_every_year_with_fixed_weights():
     ]
 
 
+def test_fixed_mix_needs_every_named_year_not_only_the_years_that_happen_to_be_there():
+    cells = [
+        {"year": 2024, "area": "X", "n": 10, "median": 4.0},
+        {"year": 2026, "area": "X", "n": 10, "median": 6.0},
+    ]
+    assert agg.fixed_mix(cells, ["area"], "year", "median", "n", years=[2024, 2025, 2026]) == []
+    assert len(agg.fixed_mix(cells, ["area"], "year", "median", "n", years=[2024, 2026])) == 2
+    only = agg.fixed_mix(cells, ["area"], "year", "median", "n", years=[2026])
+    assert only == [{"year": 2026, "index": 6, "cells": 1, "n": 10, "n_all": 10}]
+
+
+def test_summarise_rounds_once():
+    # 4.215008 must not become 4.215 and then 4.21
+    rows = [{"v": v} for v in (4.215008, 4.215008, 4.215008, 4.215008, 4.215008)]
+    assert agg.summarise(rows, [], "v", digits=2)[0]["median"] == 4.22
+
+
 def test_fixed_mix_with_no_common_cell_is_empty():
     cells = [
         {"year": 2024, "area": "X", "n": 10, "median": 4.0},
@@ -246,29 +282,33 @@ def test_fixed_mix_with_no_common_cell_is_empty():
 # --- validity: pairing our final values with another collector's -----------------------------
 
 
-def test_pairs_match_on_key_and_the_nearest_time_within_the_window():
+def test_pairs_share_a_key_and_fall_inside_our_window():
     ours = [
-        {"key": "A", "at": "2026-12-04T09:07:00+00:00", "days": 431},
-        {"key": "A", "at": "2026-12-11T09:07:00+00:00", "days": 210},
-        {"key": "B", "at": "2026-12-04T09:07:00+00:00", "days": 50},
-    ]
+        {"key": "A", "after": "2026-12-04T08:37:00+00:00", "before": "2026-12-04T09:07:00+00:00",
+         "days": 431},
+        {"key": "A", "after": "2026-12-10T22:07:00+00:00", "before": "2026-12-11T09:07:00+00:00",
+         "days": 210},
+        {"key": "B", "after": "2026-12-04T08:37:00+00:00", "before": "2026-12-04T09:07:00+00:00",
+         "days": 50},
+    ]  # fmt: skip
     theirs = [
-        {"key": "A", "at": "2026-12-11T09:00:00+00:00", "days": 209},
-        {"key": "A", "at": "2026-12-04T09:00:00+00:00", "days": 431},
-        {"key": "B", "at": "2026-11-20T09:00:00+00:00", "days": 77},  # another listing period
-        {"key": "C", "at": "2026-12-04T09:00:00+00:00", "days": 1},
+        {"key": "A", "at": "2026-12-11T09:19:00+00:00", "days": 209},
+        {"key": "A", "at": "2026-12-04T09:19:00+00:00", "days": 431},  # 12 min after our removal
+        {"key": "B", "at": "2026-11-20T09:19:00+00:00", "days": 77},  # another listing period
+        {"key": "C", "at": "2026-12-04T09:19:00+00:00", "days": 1},
     ]
-    pairs = agg.pair(ours, theirs, max_hours=12)
+    pairs = agg.pair_window(ours, theirs, slack_hours=12)
     assert [(a["days"], b["days"]) for a, b in pairs] == [(431, 431), (210, 209)]
+    assert agg.pair_window(ours, theirs, slack_hours=0.1) == []
 
 
 def test_one_of_theirs_is_never_paired_twice():
     ours = [
-        {"key": "A", "at": "2026-12-04T09:07:00+00:00", "days": 1},
-        {"key": "A", "at": "2026-12-04T10:07:00+00:00", "days": 2},
+        {"key": "A", "after": "2026-12-04T08:00:00+00:00", "before": "2026-12-04T09:07:00+00:00"},
+        {"key": "A", "after": "2026-12-04T08:30:00+00:00", "before": "2026-12-04T10:07:00+00:00"},
     ]
-    theirs = [{"key": "A", "at": "2026-12-04T09:00:00+00:00", "days": 1}]
-    assert len(agg.pair(ours, theirs, max_hours=12)) == 1
+    theirs = [{"key": "A", "at": "2026-12-04T09:19:00+00:00"}]
+    assert len(agg.pair_window(ours, theirs, slack_hours=12)) == 1
 
 
 def test_agreement_counts_identical_values_and_summarises_the_differences():

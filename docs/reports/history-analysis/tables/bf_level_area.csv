@@ -38,7 +38,7 @@ Familjelägenhet,Stockholm,3.5,1,,,
 Familjelägenhet,Stockholm,4,22,13.62,10.1,19.91
 Familjelägenhet,Stockholm,5,7,16.31,13.19,17.89
 Hyresrätt,Botkyrka,1,128,5.7,2.68,8.06
-Hyresrätt,Botkyrka,1.5,11,3.16,1.0,5.26
+Hyresrätt,Botkyrka,1.5,11,3.16,1,5.26
 Hyresrätt,Botkyrka,2,236,6.42,2.82,9.14
 Hyresrätt,Botkyrka,3,248,7.68,5.65,10.03
 Hyresrätt,Botkyrka,4,36,9.89,7.85,13.88
@@ -47,7 +47,7 @@ Hyresrätt,Botkyrka,6,1,,,
 Hyresrätt,Danderyd,1,14,7.99,2.57,10.84
 Hyresrätt,Danderyd,2,30,3.65,1.64,8.97
 Hyresrätt,Danderyd,3,32,10.02,7.1,15.01
-Hyresrätt,Danderyd,4,21,6.69,3.82,11.11
+Hyresrätt,Danderyd,4,21,6.69,3.82,11.1
 Hyresrätt,Danderyd,5,5,12.85,6.78,18.06
 Hyresrätt,Danderyd,6,1,,,
 Hyresrätt,Ekerö,3,1,,,
@@ -105,9 +105,9 @@ Hyresrätt,Sigtuna,3,240,3.41,1.61,6.36
 Hyresrätt,Sigtuna,4,32,5.92,2.95,8.7
 Hyresrätt,Sollentuna,1,322,2.5,0.95,4.93
 Hyresrätt,Sollentuna,1.5,88,2.61,0.87,4.11
-Hyresrätt,Sollentuna,2,176,4.0,2.04,7.57
+Hyresrätt,Sollentuna,2,176,4,2.04,7.57
 Hyresrätt,Sollentuna,2.5,1,,,
-Hyresrätt,Sollentuna,3,76,9.0,4.91,13.03
+Hyresrätt,Sollentuna,3,76,9,4.91,13.03
 Hyresrätt,Sollentuna,4,17,11.83,8.76,15.08
 Hyresrätt,Solna,1,120,9.81,6.89,12.19
 Hyresrätt,Solna,1.5,15,8.86,6.6,9.98
@@ -134,7 +134,7 @@ Hyresrätt,Sundbyberg,1,305,2.75,1.16,5.22
 Hyresrätt,Sundbyberg,1.5,1,,,
 Hyresrätt,Sundbyberg,2,382,4.38,2.07,7.49
 Hyresrätt,Sundbyberg,2.5,3,,,
-Hyresrätt,Sundbyberg,3,198,4.0,1.86,8.38
+Hyresrätt,Sundbyberg,3,198,4,1.86,8.38
 Hyresrätt,Sundbyberg,3.5,2,,,
 Hyresrätt,Sundbyberg,4,67,5.26,2.57,10.07
 Hyresrätt,Sundbyberg,5,6,7.94,2.74,11.62
@@ -147,7 +147,7 @@ Hyresrätt,Södertälje,6,1,,,
 Hyresrätt,Tyresö,1,188,2.89,0.71,5.81
 Hyresrätt,Tyresö,2,175,3.28,1.67,6.82
 Hyresrätt,Tyresö,3,40,3.68,1.37,9.76
-Hyresrätt,Tyresö,4,5,4.29,4.0,13.79
+Hyresrätt,Tyresö,4,5,4.29,4,13.79
 Hyresrätt,Täby,1,95,3.52,1.43,6.58
 Hyresrätt,Täby,1.5,15,3.73,2.05,8.61
 Hyresrätt,Täby,2,132,4.84,1.61,7.84
@@ -159,11 +159,11 @@ Hyresrätt,Täby,6,1,,,
 Hyresrätt,Upplands Väsby,1,32,5.25,2.08,8.08
 Hyresrätt,Upplands Väsby,2,117,3.93,2.26,6.59
 Hyresrätt,Upplands Väsby,3,72,5.74,3.45,8.44
-Hyresrätt,Upplands Väsby,4,11,9.91,8.0,12.57
+Hyresrätt,Upplands Väsby,4,11,9.91,8,12.57
 Hyresrätt,Upplands Väsby,5,1,,,
 Hyresrätt,Upplands-Bro,1,130,2.6,0.91,4.89
 Hyresrätt,Upplands-Bro,2,214,3.12,1.76,6.04
-Hyresrätt,Upplands-Bro,3,134,5.39,3.14,8.45
+Hyresrätt,Upplands-Bro,3,134,5.4,3.14,8.45
 Hyresrätt,Upplands-Bro,3.5,2,,,
 Hyresrätt,Upplands-Bro,4,41,5.01,2.02,9.12
 Hyresrätt,Upplands-Bro,5,4,,,
@@ -175,7 +175,7 @@ Hyresrätt,Värmdö,1,89,5.59,3.16,8.73
 Hyresrätt,Värmdö,1.5,3,,,
 Hyresrätt,Värmdö,2,194,7.06,4.29,10.59
 Hyresrätt,Värmdö,2.5,8,3.12,2.38,4.57
-Hyresrätt,Värmdö,3,72,9.5,6.9,13.0
+Hyresrätt,Värmdö,3,72,9.5,6.9,13
 Hyresrätt,Värmdö,3.5,3,,,
 Hyresrätt,Värmdö,4,3,,,
 Hyresrätt,Österåker,1,44,1.85,0.69,3.14
@@ -223,7 +223,7 @@ Korttid,Solna,1,32,9.82,6.4,13.32
 Korttid,Solna,2,19,12.42,1.5,15.44
 Korttid,Solna,3,10,17.97,17.16,19.18
 Korttid,Solna,4,1,,,
-Korttid,Stockholm,1,423,12.72,6.16,19.0
+Korttid,Stockholm,1,423,12.72,6.16,19
 Korttid,Stockholm,1.5,1,,,
 Korttid,Stockholm,2,384,17.9,12.61,20.32
 Korttid,Stockholm,3,359,18.26,13.34,21.69
@@ -271,7 +271,7 @@ Studentlägenhet,Solna,1,6,5.48,4.97,5.99
 Studentlägenhet,Stockholm,1,4642,4.17,1.71,6.63
 Studentlägenhet,Stockholm,1.5,2,,,
 Studentlägenhet,Stockholm,2,520,6.81,5.05,9.06
-Studentlägenhet,Stockholm,3,135,7.63,6.0,9.6
+Studentlägenhet,Stockholm,3,135,7.63,6,9.59
 Studentlägenhet,Stockholm,4,2,,,
 Studentlägenhet,Sundbyberg,1,62,1.23,0.33,2.74
 Ungdom,Botkyrka,1.5,1,,,
@@ -283,7 +283,7 @@ Ungdom,Huddinge,2,13,6.91,5.8,7.99
 Ungdom,Huddinge,3,4,,,
 Ungdom,Järfälla,1,28,4.21,1.25,5.83
 Ungdom,Järfälla,2,1,,,
-Ungdom,Lidingö,1,7,6.9,3.9,7.37
+Ungdom,Lidingö,1,7,6.9,3.9,7.36
 Ungdom,Nacka,1,26,4.34,2.77,6.14
 Ungdom,Nacka,2,8,1.58,1.44,4.49
 Ungdom,Sollentuna,1,3,,,
@@ -295,7 +295,7 @@ Ungdom,Stockholm,2,100,5.47,2.99,7.9
 Ungdom,Stockholm,3,2,,,
 Ungdom,Sundbyberg,1,14,5.26,2.52,7.75
 Ungdom,Södertälje,1,1,,,
-Ungdom,Tyresö,1,10,3.1,1.11,6.0
+Ungdom,Tyresö,1,10,3.1,1.11,6
 Ungdom,Täby,1,2,,,
 Ungdom,Upplands Väsby,1,12,1.81,0.75,3.39
 Ungdom,Upplands Väsby,2,7,1.18,0.87,5.33
@@ -305,7 +305,7 @@ Ungdom,Värmdö,2,13,3.34,2.86,6.04
 Ungdom korttid,Botkyrka,1,12,2.93,2.25,5.12
 Ungdom korttid,Botkyrka,1.5,50,4.96,3.21,5.94
 Ungdom korttid,Botkyrka,2,1,,,
-Ungdom korttid,Haninge,1,90,3.0,1.45,5.09
+Ungdom korttid,Haninge,1,90,3,1.45,5.09
 Ungdom korttid,Haninge,2,12,4.81,4.11,6.8
 Ungdom korttid,Huddinge,1,87,4.85,3.42,6.39
 Ungdom korttid,Huddinge,2,27,4.87,3.93,6.65

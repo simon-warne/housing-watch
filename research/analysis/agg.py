@@ -11,7 +11,7 @@ import math
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from datetime import date, datetime
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 MIN_CELL = 5
@@ -19,9 +19,9 @@ STOCKHOLM = ZoneInfo("Europe/Stockholm")
 DAYS_PER_YEAR = 365.2425  # Bostadsförmedlingen's own queue-years figures use this
 
 
-def _num(x: float) -> float | int:
-    """Rounded for output; a whole number stays an int, so tables read 125, not 125.0."""
-    x = round(x, 4)
+def num(x: float, digits: int = 4) -> float | int:
+    """Rounded once for output; a whole number stays an int, so tables read 125, not 125.0."""
+    x = round(x, digits)
     return int(x) if x == int(x) else x
 
 
@@ -37,7 +37,11 @@ def quantile(values: Iterable[float], q: float) -> float:
 
 
 def summarise(
-    rows: Iterable[Mapping], by: Sequence[str], value: str, min_n: int = MIN_CELL
+    rows: Iterable[Mapping],
+    by: Sequence[str],
+    value: str,
+    min_n: int = MIN_CELL,
+    digits: int = 4,
 ) -> list[dict]:
     """Per group: n, median and quartiles of `value`; under `min_n` values only n is kept."""
     groups: dict[tuple, list[float]] = defaultdict(list)
@@ -52,9 +56,9 @@ def summarise(
             {
                 **dict(zip(by, key, strict=True)),
                 "n": len(xs),
-                "median": _num(quantile(xs, 0.5)) if shown else None,
-                "p25": _num(quantile(xs, 0.25)) if shown else None,
-                "p75": _num(quantile(xs, 0.75)) if shown else None,
+                "median": num(quantile(xs, 0.5), digits) if shown else None,
+                "p25": num(quantile(xs, 0.25), digits) if shown else None,
+                "p75": num(quantile(xs, 0.75), digits) if shown else None,
             }
         )
     return out
@@ -64,8 +68,11 @@ def listing_periods(periods: Iterable[Mapping], observations: Iterable[Mapping])
     """One row per listing period with its final (winning) and first leader days.
 
     `periods` are the feed's presence periods (listing_id, first_seen, removed_at);
-    `observations` hold one row per distinct state. A new `published` date inside a presence
-    period starts a new listing period: SSSB relisted before the feed showed the flat as gone.
+    `observations` hold one row per distinct state, so `final_seen_at` is when the final state
+    was first seen, not the last look. A new `published` date inside a presence period starts a
+    new listing period: the flat was relisted and no removal was recorded in between. Such a
+    period is closed, but when it ended is unknown (`ended_at` None); it was before
+    `ended_before`, the first sighting of the relisting.
     """
     by_listing: dict[str, list[Mapping]] = defaultdict(list)
     for o in observations:
@@ -89,7 +96,8 @@ def listing_periods(periods: Iterable[Mapping], observations: Iterable[Mapping])
                 runs.append([o])
         for i, run in enumerate(runs):
             last = run[-1]
-            ended = runs[i + 1][0]["seen_at"] if i + 1 < len(runs) else p["removed_at"]
+            relisted = i + 1 < len(runs)
+            ended = None if relisted else p["removed_at"]
             led = [o for o in run if o["applicants"] > 0 and o["top_days"] is not None]
             out.append(
                 {
@@ -99,7 +107,8 @@ def listing_periods(periods: Iterable[Mapping], observations: Iterable[Mapping])
                     "type": last["type"],
                     "first_seen": run[0]["seen_at"],
                     "ended_at": ended,
-                    "closed": ended is not None,
+                    "ended_before": runs[i + 1][0]["seen_at"] if relisted else ended,
+                    "closed": relisted or ended is not None,
                     "final_days": last["top_days"] if last["applicants"] > 0 else None,
                     "final_applicants": last["applicants"],
                     "final_seen_at": last["seen_at"],
@@ -125,7 +134,8 @@ def _aware(ts: str | datetime) -> datetime:
 
 def hours_before(deadline: str | datetime, ts: str | datetime) -> float:
     """Hours from `ts` to the deadline (Stockholm time when it has no offset); negative = after."""
-    return (_aware(deadline) - _aware(ts)).total_seconds() / 3600
+    # in UTC: two times in the same zone are subtracted as wall-clock time, wrong across DST
+    return (_aware(deadline).astimezone(UTC) - _aware(ts).astimezone(UTC)).total_seconds() / 3600
 
 
 def stockholm_month(ts: str | datetime) -> str:
@@ -168,7 +178,7 @@ def sssb_type(name: str) -> str:
         return "Rum i kollektiv"
     if "dubblett" in s or "twin apartment" in s:
         return "1 rum i dubblettlägenhet"
-    if s == "ett rum utan pentry":
+    if s == "ett rum utan pentry" or "no kitchenette" in s:
         return "1 rum utan pentry"
     s = s.replace("ett rum", "1 rum")
     m = _ROOMS.search(s)
@@ -212,16 +222,24 @@ def sssb_area(code: str) -> str:
 
 
 def fixed_mix(
-    cells: Iterable[Mapping], by: Sequence[str], year: str, value: str, weight: str
+    cells: Iterable[Mapping],
+    by: Sequence[str],
+    year: str,
+    value: str,
+    weight: str,
+    years: Sequence | None = None,
+    digits: int = 4,
 ) -> list[dict]:
     """A yearly index that holds the mix of cells constant.
 
     Only cells with a value in every year count; each keeps one weight (its total `weight`
     over all years), so a year's index moves only when the cells' own values move, not when
     easier or harder cells are let more often. `n_all` is the year's total over every cell.
+    `years` names the years that must all be there (default: every year found in `cells`).
     """
     cells = list(cells)
-    years = sorted({c[year] for c in cells})
+    years = sorted({c[year] for c in cells}) if years is None else list(years)
+    cells = [c for c in cells if c[year] in years]
     values: dict[tuple, dict] = defaultdict(dict)
     weights: dict[tuple, dict] = defaultdict(dict)
     for c in cells:
@@ -238,7 +256,9 @@ def fixed_mix(
         out.append(
             {
                 year: y,
-                "index": _num(sum(values[k][y] * total[k] for k in common) / sum(total.values())),
+                "index": num(
+                    sum(values[k][y] * total[k] for k in common) / sum(total.values()), digits
+                ),
                 "cells": len(common),
                 "n": sum(weights[k][y] for k in common),
                 "n_all": sum(w.get(y, 0) for w in weights.values()),
@@ -247,30 +267,24 @@ def fixed_mix(
     return out
 
 
-def pair(
-    ours: Sequence[Mapping], theirs: Sequence[Mapping], max_hours: float
+def pair_window(
+    ours: Sequence[Mapping], theirs: Sequence[Mapping], slack_hours: float
 ) -> list[tuple[Mapping, Mapping]]:
-    """Pair rows sharing a `key` whose `at` times are closest, within `max_hours`; one-to-one."""
-    by_key: dict[str, list[Mapping]] = defaultdict(list)
-    for t in theirs:
-        by_key[t["key"]].append(t)
-    candidates = []
-    for i, o in enumerate(ours):
-        for j, t in enumerate(by_key.get(o["key"], [])):
-            gap = abs(hours_before(o["at"], t["at"]))
-            if gap <= max_hours:
-                candidates.append((gap, i, j))
-    used_ours: set[int] = set()
-    used_theirs: set[tuple[str, int]] = set()
-    pairs = {}
-    for _gap, i, j in sorted(candidates):
-        key = ours[i]["key"]
-        if i in used_ours or (key, j) in used_theirs:
-            continue
-        used_ours.add(i)
-        used_theirs.add((key, j))
-        pairs[i] = (ours[i], by_key[key][j])
-    return [pairs[i] for i in sorted(pairs)]
+    """Pair each of ours with one of theirs sharing its `key` whose `at` lies between ours'
+    `after` and `before` + `slack_hours`; one-to-one, the earliest such time first."""
+    by_key: dict[str, list[tuple[datetime, int, Mapping]]] = defaultdict(list)
+    for j, t in enumerate(theirs):
+        by_key[t["key"]].append((_aware(t["at"]), j, t))
+    used: set[int] = set()
+    pairs = []
+    for o in ours:
+        lo, hi = _aware(o["after"]), _aware(o["before"]) + timedelta(hours=slack_hours)
+        for at, j, t in sorted(by_key.get(o["key"], []), key=lambda c: c[:2]):
+            if j not in used and lo <= at <= hi:
+                used.add(j)
+                pairs.append((o, t))
+                break
+    return pairs
 
 
 def agreement(diffs: Sequence[float], min_n: int = MIN_CELL) -> dict:
@@ -284,7 +298,7 @@ def agreement(diffs: Sequence[float], min_n: int = MIN_CELL) -> dict:
         "identical": sum(d == 0 for d in diffs),
         "within_1": sum(abs(d) <= 1 for d in diffs),
         "within_7": sum(abs(d) <= 7 for d in diffs),
-        "median_diff": _num(quantile(diffs, 0.5)),
-        "p10_diff": _num(quantile(diffs, 0.1)),
-        "p90_diff": _num(quantile(diffs, 0.9)),
+        "median_diff": num(quantile(diffs, 0.5)),
+        "p10_diff": num(quantile(diffs, 0.1)),
+        "p90_diff": num(quantile(diffs, 0.9)),
     }

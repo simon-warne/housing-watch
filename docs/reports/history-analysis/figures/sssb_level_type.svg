@@ -163,7 +163,7 @@ L 538.935925 75.6
      </g>
     </g>
     <g id="text_9">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle" x="348.48" y="445.014594" transform="rotate(-0 348.48 445.014594)">leader's queue days in the last sample before the deadline</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle" x="348.48" y="445.014594" transform="rotate(-0 348.48 445.014594)">leader's queue days</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -565,10 +565,10 @@ z
    </g>
   </g>
   <g id="text_38">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="5.76" y="10.734281" transform="rotate(-0 5.76 10.734281)">SSSB: queue days of the leading applicant at the deadline, by type</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="5.76" y="10.734281" transform="rotate(-0 5.76 10.734281)">SSSB: the leading applicant's queue days in the last sample before the deadline</text>
   </g>
   <g id="text_39">
-   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #4a5568" x="5.76" y="27.842672" transform="rotate(-0 5.76 27.842672)">Dot = median, bar = middle half of the listings. Types with fewer than 5 listings are left out.</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #4a5568" x="5.76" y="27.842672" transform="rotate(-0 5.76 27.842672)">By type, all months pooled. Dot = median, bar = middle half of the listings. Types with fewer than 5 listings are left out.</text>
   </g>
  </g>
  <defs>

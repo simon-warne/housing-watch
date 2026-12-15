@@ -7,7 +7,7 @@ Inputs: the cleaned CSVs in `research/history/`, a copy of our public `history.s
 `data` branch at `--data-commit`) and, when `--raw` is given, three sources kept outside git:
 `github/sssb-stats`, `github/nastet-data` (both unlicensed) and `bf_perflat/bf_perflat.csv`.
 Only aggregates leave this script; a cell under five observations keeps only its n.
-Nothing private is read: no queue days, no Keychain, no network.
+Nothing private is read: no queue days, no stored secret, no network.
 """
 
 import argparse
@@ -25,8 +25,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 HISTORY_DIR = ROOT / "research" / "history"
 OUT = ROOT / "docs" / "reports" / "history-analysis"
 
-PAIR_HOURS = 12  # our removal is detected up to ~6 h after a deadline (30 Nov outage)
+PAIR_HOURS = 12  # Nästet notices a closing within hours of the last time we saw the listing
 FIXED_MIX_FROM = 2010  # BF: cells must have a median in every year from here on
+CAPTURE_PERIODS = ((2007, 2010), (2011, 2014), (2015, 2018), (2019, 2022), (2023, 2026))
 LAGS = (("≤ 1 h", float("-inf"), 1), ("1–12 h", 1, 12), ("> 12 h", 12, float("inf")))
 DIFF_BINS = (
     ("≤ −31", float("-inf"), -31),
@@ -42,6 +43,7 @@ DIFF_BINS = (
 _CAPTURE_DATE = re.compile(r"\d{8}")
 STATS = ["n", "median", "p25", "p75"]
 AGREEMENT = ["n", "identical", "within_1", "within_7", "median_diff", "p10_diff", "p90_diff"]
+VALIDITY = ["other", "lag", *AGREEMENT, "only_we_saw_a_leader", "only_they_saw_a_leader"]
 
 
 def write_table(out: pathlib.Path, name: str, fields: Sequence[str], rows: Iterable[Mapping]):
@@ -90,14 +92,6 @@ def _float(s: str) -> float | None:
     return float(s) if s not in ("", None) else None
 
 
-def _rounded(rows: Iterable[Mapping], cols: Sequence[str], digits: int = 2) -> list[dict]:
-    """Queue years to two decimals (under four days): the tables are for reading."""
-    return [
-        {k: round(v, digits) if k in cols and isinstance(v, float) else v for k, v in r.items()}
-        for r in rows
-    ]
-
-
 def _with(rows: Iterable[Mapping], **fixed) -> list[dict]:
     return [{**fixed, **r} for r in rows]
 
@@ -105,24 +99,33 @@ def _with(rows: Iterable[Mapping], **fixed) -> list[dict]:
 # --- SSSB --------------------------------------------------------------------------------------
 
 
-def sssb_level(own: list[dict], stats: list[dict] | None) -> tuple[list[dict], list[dict]]:
-    """Winning days by type and by area × type, per source and measure."""
-    sets = [("own", "leader_before", [p for p in own if p["closed"]], "final_days")]
+def sssb_level(own: list[dict], stats: list[dict] | None) -> tuple[list[dict], ...]:
+    """Leader's days by type, by area × type and by month × type, per source and measure.
+
+    The month is the deadline's (sssb-stats) or the one our last look before the removal fell
+    in (own; a relisted period with no recorded removal counts by its last state's month).
+    """
+    own_closed = [
+        {**p, "month": agg.stockholm_month(p["ended_at"] or p["final_seen_at"])}
+        for p in own
+        if p["closed"]
+    ]
+    sets = [("own", "leader_before", own_closed, "final_days")]
     if stats is not None:
-        closed = [s for s in stats if s["closed"]]
+        closed = [{**s, "month": s["deadline"][:7]} for s in stats if s["closed"]]
         near = [s for s in closed if 0 <= agg.hours_before(s["deadline"], s["final_ts"]) <= 1]
         sets += [
             ("sssb-stats", "leader_before", closed, "final_days"),
             ("sssb-stats", "leader_before_1h", near, "final_days"),
             ("sssb-stats", "status_after", closed, "status_days"),
         ]
-    by_type, by_area = [], []
+    by_type, by_area, by_month = [], [], []
     for source, measure, rows, value in sets:
-        by_type += _with(agg.summarise(rows, ["type"], value), source=source, measure=measure)
-        by_area += _with(
-            agg.summarise(rows, ["area", "type"], value), source=source, measure=measure
-        )
-    return by_type, by_area
+        fixed = {"source": source, "measure": measure}
+        by_type += _with(agg.summarise(rows, ["type"], value), **fixed)
+        by_area += _with(agg.summarise(rows, ["area", "type"], value), **fixed)
+        by_month += _with(agg.summarise(rows, ["month", "type"], value), **fixed)
+    return by_type, by_area, by_month
 
 
 def sssb_trend_area_avg(kotid: list[dict]) -> list[dict]:
@@ -145,21 +148,43 @@ def sssb_trend_area_avg(kotid: list[dict]) -> list[dict]:
     ]
 
 
-def sssb_trend_capture(listings: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Archived listings: the highest leader days seen in any capture (a lower bound)."""
+def sssb_trend_capture(listings: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Archived listings 2007–2026: the leader's days in the last capture of each listing.
+
+    The capture was taken at an unknown time before the deadline, so the value is usually below
+    the final one. By year × type (with the share first archived in June–August, since summer
+    listings need fewer days), by year × area × type, and as a fixed-area index over periods of
+    years: only areas with at least five listings in every period, at fixed weights.
+    """
     rows = [
         {
             "year": r["first_seen"][:4],
+            "summer": r["first_seen"][5:7] in ("06", "07", "08"),
             "area": r["area"],
             "type": agg.sssb_type(r["type"]),
-            "days": _int(r["max_top_days"]),
+            "days": _int(r["last_top_days"]),
         }
         for r in listings
     ]
-    return (
-        agg.summarise(rows, ["year", "type"], "days"),
-        agg.summarise(rows, ["year", "area", "type"], "days"),
-    )
+    by_year = agg.summarise(rows, ["year", "type"], "days")
+    for cell in by_year:
+        led = [
+            r["summer"]
+            for r in rows
+            if (r["year"], r["type"]) == (cell["year"], cell["type"]) and r["days"] is not None
+        ]
+        shown = cell["median"] is not None
+        cell["summer_share"] = agg.num(sum(led) / len(led), 2) if shown else None
+    labels = {str(y): f"{lo}–{hi}" for lo, hi in CAPTURE_PERIODS for y in range(lo, hi + 1)}
+    in_period = [{**r, "period": labels[r["year"]]} for r in rows if r["year"] in labels]
+    fixed = []
+    for type_ in sorted({r["type"] for r in in_period}):
+        cells = agg.summarise(
+            [r for r in in_period if r["type"] == type_], ["period", "area"], "days"
+        )
+        index = agg.fixed_mix(cells, ["area"], "period", "median", "n", digits=1)
+        fixed += _with(index, type=type_)
+    return by_year, agg.summarise(rows, ["year", "area", "type"], "days"), fixed
 
 
 # --- BF ----------------------------------------------------------------------------------------
@@ -179,14 +204,15 @@ def bf_fixed_mix(cells: list[dict]) -> list[dict]:
         for c in cells
         if int(c["let_year"]) >= FIXED_MIX_FROM
     ]
+    years = range(FIXED_MIX_FROM, max(c["year"] for c in parsed) + 1)
     out = []
     for type_ in sorted({c["type"] for c in parsed}):
         for rooms in ("all", "1"):
             subset = [
                 c for c in parsed if c["type"] == type_ and (rooms == "all" or c["rooms"] == "1")
             ]
-            index = agg.fixed_mix(subset, ["cell"], "year", "median", "n")
-            out += _with(_rounded(index, ["index"]), type=type_, rooms=rooms)
+            index = agg.fixed_mix(subset, ["cell"], "year", "median", "n", years, digits=2)
+            out += _with(index, type=type_, rooms=rooms)
     return out
 
 
@@ -197,7 +223,7 @@ def bf_own_level(listings: list[dict]) -> list[dict]:
         for r in listings
         if r["removed_at"] and r["top_dates"]
     ]
-    return _rounded(agg.summarise(rows, ["type"], "years"), STATS)
+    return agg.summarise(rows, ["type"], "years", digits=2)
 
 
 # --- FV ----------------------------------------------------------------------------------------
@@ -260,59 +286,85 @@ def fv_own_applicants(listings: list[dict]) -> list[dict]:
 
 
 def validity(own: list[dict], stats: list[dict], nastet: list[dict] | None) -> dict:
-    """Our final leader days against the two other collectors', listing by listing."""
-    ours = [
-        {**p, "key": p["listing_id"], "at": p["ended_at"]}
-        for p in own
-        if p["closed"] and p["final_days"] is not None
-    ]
-    theirs = [{**s, "key": s["objekt_nr"], "at": s["deadline"]} for s in stats if s["closed"]]
-    pairs = agg.pair(ours, theirs, PAIR_HOURS)
-    table, hist, timing = [], [], []
+    """Our final leader days against the two other collectors', listing by listing.
 
-    def add(other: str, lag: str, diffs: list[int]) -> None:
-        table.append({"other": other, "lag": lag, **agg.agreement(diffs)})
+    sssb-stats is joined on objektNr + publication date, which names one listing period in both.
+    Nästet has no publication date: its closing must fall between our last state and the end of
+    our period (plus PAIR_HOURS, since it polls hourly and we every half hour).
+    """
+    ours = [p for p in own if p["closed"]]
+    theirs = {(s["objekt_nr"], s["published"]): s for s in stats if s["closed"]}
+    by_listing = {(p["listing_id"], p["published"]): p for p in ours}  # the last such period
+    pairs = [(p, theirs[key]) for key, p in by_listing.items() if key in theirs]
+    table, hist = [], []
+
+    def add(other: str, lag: str, both: list[tuple[int | None, int | None]]) -> None:
+        diffs = [a - b for a, b in both if a is not None and b is not None]
+        table.append(
+            {
+                "other": other,
+                "lag": lag,
+                **agg.agreement(diffs),
+                "only_we_saw_a_leader": sum(a is not None and b is None for a, b in both),
+                "only_they_saw_a_leader": sum(a is None and b is not None for a, b in both),
+            }
+        )
         if lag == "all":
             for label, lo, hi in DIFF_BINS:
                 hist.append({"other": other, "bin": label, "n": sum(lo <= d <= hi for d in diffs)})
 
     last = [(o, t, agg.hours_before(t["deadline"], t["final_ts"])) for o, t in pairs]
-    last = [(o, t, h) for o, t, h in last if t["final_days"] is not None]
-    add("sssb-stats last sample", "all", [o["final_days"] - t["final_days"] for o, t, _ in last])
+    add("sssb-stats last sample", "all", [(o["final_days"], t["final_days"]) for o, t, _ in last])
     for label, lo, hi in LAGS:
-        diffs = [o["final_days"] - t["final_days"] for o, t, h in last if lo < h <= hi]
-        add("sssb-stats last sample", label, diffs)
-    status = [(o, t) for o, t in pairs if t["status_days"] is not None]
+        add(
+            "sssb-stats last sample",
+            label,
+            [(o["final_days"], t["final_days"]) for o, t, h in last if lo < h <= hi],
+        )
+    # "not booked" in the status line means nobody; a line never read says nothing
+    status = [(o, t) for o, t in pairs if t["status_applicants"] is not None]
     add(
         "sssb-stats status after deadline",
         "all",
-        [o["final_days"] - t["status_days"] for o, t in status],
+        [(o["final_days"], t["status_days"]) for o, t in status],
     )
-    timing.append(
+    timing = [
         {
             "measure": "our removal detected after the deadline (h)",
-            **_spread([-agg.hours_before(t["deadline"], o["ended_at"]) for o, t in pairs]),
-        }
-    )
-    timing.append(
+            **_spread(
+                [-agg.hours_before(t["deadline"], o["ended_at"]) for o, t in pairs if o["ended_at"]]
+            ),
+        },
         {
             "measure": "sssb-stats last sample before the deadline (h)",
             **_spread([h for _, _, h in last]),
-        }
-    )
+        },
+    ]
     if nastet is not None:
-        ours_n = [{**o, "key": load.nastet_unit(o["area"], o["address"])} for o in ours]
-        theirs_n = [
-            {**n, "key": n["unit"], "at": n["closed_at"]}
-            for n in nastet
-            if n["final_days"] is not None
+        ours_n = [
+            {
+                **o,
+                "key": load.nastet_unit(o["area"], o["address"]),
+                "after": o["final_seen_at"],
+                "before": o["ended_before"],
+            }
+            for o in ours
         ]
+        theirs_n = [{**n, "key": n["unit"], "at": n["closed_at"]} for n in nastet]
         add(
             "Nästet",
             "all",
-            [o["final_days"] - n["final_days"] for o, n in agg.pair(ours_n, theirs_n, PAIR_HOURS)],
+            [
+                (o["final_days"], n["final_days"])
+                for o, n in agg.pair_window(ours_n, theirs_n, PAIR_HOURS)
+            ],
         )
-    return {"table": table, "hist": hist, "timing": timing, "own_closed": len(ours)}
+    return {
+        "table": table,
+        "hist": hist,
+        "timing": timing,
+        "span": _span(t["deadline"] for _, t in pairs),
+    }
 
 
 def _spread(values: list[float]) -> dict:
@@ -397,17 +449,23 @@ def build(
             }
         )
 
-    by_type, by_area = sssb_level(own, stats)
+    by_type, by_area, by_month = sssb_level(own, stats)
     table("sssb_level_type", ["source", "measure", "type", *STATS], by_type)
     table("sssb_level_area_type", ["source", "measure", "area", "type", *STATS], by_area)
+    table("sssb_level_month_type", ["source", "measure", "month", "type", *STATS], by_month)
     table(
         "sssb_trend_area_avg",
         ["area", "type", "year", "captures", "avg_days", "min_days", "max_days"],
         sssb_trend_area_avg(history_csv("sssb_area_kotid.csv")),
     )
-    cap, cap_area = sssb_trend_capture(history_csv("sssb_listings.csv"))
-    table("sssb_trend_capture", ["year", "type", *STATS], cap)
+    cap, cap_area, cap_fixed = sssb_trend_capture(history_csv("sssb_listings.csv"))
+    table("sssb_trend_capture", ["year", "type", *STATS, "summer_share"], cap)
     table("sssb_trend_capture_area", ["year", "area", "type", *STATS], cap_area)
+    table(
+        "sssb_trend_capture_fixed_mix",
+        ["type", "period", "index", "cells", "n", "n_all"],
+        cap_fixed,
+    )
 
     table(
         "bf_trend_fixed_mix",
@@ -428,7 +486,7 @@ def build(
         table(
             "bf_trend_year_type",
             ["let_year", "type", *STATS],
-            _rounded(agg.summarise(flats, ["let_year", "type"], "queue_years"), STATS),
+            agg.summarise(flats, ["let_year", "type"], "queue_years", digits=2),
         )
         last_year = max(f["let_year"] for f in flats)
         meta["bf_level"] = f"{last_year - 1}–{last_year}"
@@ -436,12 +494,12 @@ def build(
         table(
             "bf_level",
             ["type", "rooms", *STATS],
-            _rounded(agg.summarise(recent, ["type", "rooms"], "queue_years"), STATS),
+            agg.summarise(recent, ["type", "rooms"], "queue_years", digits=2),
         )
         table(
             "bf_level_area",
             ["type", "kommun", "rooms", *STATS],
-            _rounded(agg.summarise(recent, ["type", "kommun", "rooms"], "queue_years"), STATS),
+            agg.summarise(recent, ["type", "kommun", "rooms"], "queue_years", digits=2),
         )
     table("bf_level_own", ["type", *STATS], bf_own_level(load.own_bf(db)))
 
@@ -452,7 +510,8 @@ def build(
 
     if stats is not None:
         v = validity(own, stats, closings)
-        table("validity_sssb", ["other", "lag", *AGREEMENT], v["table"])
+        meta["validity"] = v["span"]
+        table("validity_sssb", VALIDITY, v["table"])
         table("validity_diff_hist", ["other", "bin", "n"], v["hist"])
         table("validity_timing", ["measure", *STATS], v["timing"])
 

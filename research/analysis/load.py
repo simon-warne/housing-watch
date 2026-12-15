@@ -78,8 +78,9 @@ def own_fv(db: pathlib.Path) -> list[dict]:
 def sssb_stats(root: pathlib.Path) -> list[dict]:
     """Svadola/sssb-stats: one row per listing (objektNr + publication date).
 
-    `final_*` is its last sample before the deadline; `status_*` is SSSB's status line read at
-    the first poll after the deadline. Nobody applying gives None days, as in our own data.
+    `final_*` is its last sample before the deadline. `status_*` is SSSB's status line read at
+    a poll after the deadline (retried for some days while it says "not booked"; the time of
+    the read is not stored). Nobody applying gives None days, as in our own data.
     """
     out = []
     for path in sorted((pathlib.Path(root) / "data" / "listings").glob("*.json")):

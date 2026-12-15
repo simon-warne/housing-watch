@@ -934,10 +934,10 @@ L 846.72 331.2
    </g>
   </g>
   <g id="text_72">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="8.64" y="10.230281" transform="rotate(-0 8.64 10.230281)">SSSB: queue days of the leading applicant at the deadline, by area</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="8.64" y="10.230281" transform="rotate(-0 8.64 10.230281)">SSSB: the leading applicant's queue days in the last sample before the deadline, by area</text>
   </g>
   <g id="text_73">
-   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #4a5568" x="8.64" y="23.306672" transform="rotate(-0 8.64 23.306672)">sssb-stats, 2026-06-11 to 2026-12-10. Dot = median, bar = middle half. Area × type cells with fewer than 5 listings are left out.</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #4a5568" x="8.64" y="23.306672" transform="rotate(-0 8.64 23.306672)">sssb-stats, 2026-06-11 to 2026-12-10, all months pooled. Dot = median, bar = middle half. Area × type cells with fewer than 5 listings are left out.</text>
   </g>
  </g>
  <defs>

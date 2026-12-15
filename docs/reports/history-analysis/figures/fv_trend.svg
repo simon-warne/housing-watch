@@ -313,7 +313,7 @@ L 547.2 55.450827
      </g>
     </g>
     <g id="text_18">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle" x="21.532891" y="154.224" transform="rotate(-90 21.532891 154.224)">average points of the winning applicants</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle" x="21.532891" y="154.224" transform="rotate(-90 21.532891 154.224)">average points</text>
     </g>
    </g>
    <g id="line2d_35">
@@ -476,7 +476,7 @@ L 547.2 260.064
    </g>
   </g>
   <g id="text_23">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="5.76" y="10.024969" transform="rotate(-0 5.76 10.024969)">Förvaltaren: average points needed, by number of rooms</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="5.76" y="10.024969" transform="rotate(-0 5.76 10.024969)">Förvaltaren: average points of those who got a contract, by number of rooms</text>
   </g>
   <g id="text_24">
    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #4a5568" x="5.76" y="20.066672" transform="rotate(-0 5.76 20.066672)">Förvaltaren's own yearly statistics, weighted by contracts over its areas (1 point = 1 day; n = contracts, 1–4 rooms).</text>

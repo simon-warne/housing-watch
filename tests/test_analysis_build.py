@@ -13,6 +13,7 @@ from tests.test_analysis_load import OBS_COLS
 
 DAYS = [100, 110, 120, 130, 140, 150]  # our final leader days, six corridor rooms
 REMOVED = "2026-12-04T09:07:00+00:00"  # seven minutes after a 10:00 Stockholm deadline
+REMOVED_LATER = "2026-12-10T09:07:00+00:00"
 
 
 def write_csv(path: pathlib.Path, header: str, rows: list[str]) -> None:
@@ -41,6 +42,11 @@ def make_history(d: pathlib.Path) -> pathlib.Path:
         f"{210 + 10 * i},4"
         for i in range(6)
     ]
+    rows += [  # the last capture is what counts, also when an earlier one was higher
+        f"0002-0001-{i:04d},2024-08-01,Testberget,,Provvägen 1 / {i:04d},Rum i korridor,18,4000,"
+        f",,,,2024-07-01,2024-07-0{i + 1},2,{100 + i},3,{900 + i},4"
+        for i in range(6)
+    ]
     rows = [r.replace("Enkelrum, (rum i korridor)", '"Enkelrum, (rum i korridor)"') for r in rows]
     rows.append(  # a listing nobody had applied for when it was captured
         "0001-0001-0099,2009-04-01,Testberget,,Provvägen 1 / 0099,Ett rum med pentry,23,3500,,,,,"
@@ -60,10 +66,12 @@ def make_history(d: pathlib.Path) -> pathlib.Path:
         ],
     )
     cells = []
-    for year, a, b in ((2024, 4.0, 10.0), (2025, 5.0, 12.0)):
+    for year in range(2010, 2026):  # the fixed mix needs every year since 2010
+        a, b = (5.0, 12.0) if year == 2025 else (4.0, 10.0)
         cells.append(f"{year},Stockholm,Provstaden,1,Hyresrätt,20,{a},{a - 1},{a + 1},7000")
         cells.append(f"{year},Stockholm,Provdalen,1,Hyresrätt,20,{b},{b - 1},{b + 1},7000")
     cells.append("2025,Stockholm,Nybygget,1,Hyresrätt,3,,,,")
+    cells.append("2025,Stockholm,Nyast,1,Hyresrätt,90,1.0,0.5,1.5,9000")  # let in one year only
     write_csv(
         d / "bf_perflat_agg.csv",
         "let_year,kommun,stadsdel,rooms,type,n,median_years,p25_years,p75_years,median_rent",
@@ -89,6 +97,18 @@ def make_db(path: pathlib.Path) -> pathlib.Path:
                 conn.execute(
                     f"INSERT INTO observations ({', '.join(OBS_COLS)}) VALUES ({marks})", row
                 )
+        # one flat relisted with no removal recorded in between: two listing periods
+        id_, first = "3000-0000-000", "2026-11-26T10:07:00+00:00"
+        conn.execute("INSERT INTO listings VALUES (?, ?, ?)", (id_, first, REMOVED_LATER))
+        conn.execute("INSERT INTO sssb_periods VALUES (?, ?, ?)", (id_, first, REMOVED_LATER))
+        for seen, published, top in (
+            (first, "2026-11-26", 880),
+            ("2026-11-30T08:37:00+00:00", "2026-11-26", 900),
+            ("2026-12-07T10:07:00+00:00", "2026-12-07", 300),
+        ):
+            row = [id_, seen, "Relistan", "X", "Omvägen 2 / 000", "1 rum & pentry", 23.0, 5200,
+                   2, "[]", "2027-01-01", published, top, 3, "https://x.invalid", None]  # fmt: skip
+            conn.execute(f"INSERT INTO observations ({', '.join(OBS_COLS)}) VALUES ({marks})", row)
         for i in range(5):
             conn.execute(
                 "INSERT INTO bf_listings VALUES (?, '2026-12-01T10:07:00+00:00', "
@@ -124,17 +144,30 @@ def make_stats(root: pathlib.Path) -> pathlib.Path:
     d = root / "data" / "listings"
     d.mkdir(parents=True)
 
-    def listing(key, deadline, days, sample_ts, status_days):
+    def listing(key, deadline, days, sample_ts, status_days, typ="Rum i korridor"):
         objekt_nr, published = key.split("__")
+        booked = (
+            "Detta objekt har ännu inte bokats."
+            if status_days is None
+            else "Denna bostad har bokats av 4 personer, varav den med flest ködagar just nu "
+            f"har {status_days} ködagar."
+        )
         doc = {
             "key": key, "objektNr": objekt_nr, "publiceratDatum": published,
-            "omrade": "Testberget", "typ": "Rum i korridor", "typOvergripande": "Studentrum",
+            "omrade": "Testberget", "typ": typ, "typOvergripande": "Studentrum",
             "adress": f"Provvägen 1 / {objekt_nr[-3:]}", "deadline": deadline,
-            "slutresultat": {"antal_sokande": 4, "kodagar": days, "ts": sample_ts},
-            "bokadStatus": f"Denna bostad har bokats av 4 personer, varav den med flest ködagar "
-            f"just nu har {status_days} ködagar.",
+            "slutresultat": {"antal_sokande": 4 if days else 0, "kodagar": days, "ts": sample_ts},
+            "bokadStatus": booked,
         }  # fmt: skip
         (d / f"{key}.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    # both periods of the relisted flat, and one listing it last sampled before anyone applied
+    listing("3000-0000-000__2026-11-26", "2026-11-30T10:00", 900, "2026-11-30T09:59:00+01:00",
+            900, "1 rum & pentry")  # fmt: skip
+    listing("3000-0000-000__2026-12-07", "2026-12-10T10:00", 300, "2026-12-10T09:59:00+01:00",
+            300, "1 rum & pentry")  # fmt: skip
+    listing("2000-0000-000__2026-12-01", "2026-12-04T10:00", 0, "2026-12-03T12:00:00+01:00",
+            None, "1 rum & kök")  # fmt: skip
 
     for i, days in enumerate(DAYS):  # the same six listings as ours; two sampled a day early
         early = i < 2
@@ -161,6 +194,12 @@ def make_nastet(root: pathlib.Path) -> pathlib.Path:
         ]
         for i, days in enumerate(DAYS)
     }  # fmt: skip
+    units["sssb-Relistan-Omvägen 2-000"] = [
+        {"closed_at": "2026-11-30T09:19:00+00:00", "final_days": 900,
+         "first_seen": "2026-11-26T10:19:00+00:00", "id": "x"},
+        {"closed_at": "2026-12-10T09:19:00+00:00", "final_days": 300,
+         "first_seen": "2026-12-07T10:19:00+00:00", "id": "x"},
+    ]  # fmt: skip
     (d / "units.json").write_text(json.dumps(units), encoding="utf-8")
     return root
 
@@ -244,8 +283,26 @@ def test_sssb_trend_tables(world, tmp_path):
     assert pick(avg, area="Kungshamra", year="2025")["avg_days"] == "700"
     cap = table(tmp_path / "out", "sssb_trend_capture")
     row = pick(cap, year="2009", type="Rum i korridor")
-    assert (row["n"], row["median"]) == ("6", "235")  # max top days 210 … 260
+    # the last capture's 200 … 205, not the highest ever seen; archived in March
+    assert (row["n"], row["median"], row["summer_share"]) == ("6", "202.5", "0")
+    assert pick(cap, year="2024", type="Rum i korridor")["summer_share"] == "1"
     assert not [r for r in cap if r["type"] == "1 rum & pentry"]  # nobody had applied yet
+    fixed = table(tmp_path / "out", "sssb_trend_capture_fixed_mix")
+    assert [(r["type"], r["period"], r["index"], r["cells"], r["n"]) for r in fixed] == [
+        ("Rum i korridor", "2007–2010", "202.5", "1", "6"),
+        ("Rum i korridor", "2023–2026", "102.5", "1", "6"),
+    ]
+
+
+def test_sssb_level_by_month(world, tmp_path):
+    build_report.build(out=tmp_path / "out", figures=False, **world)
+    rows = table(tmp_path / "out", "sssb_level_month_type")
+    own = pick(rows, source="own", month="2026-12", type="Rum i korridor")
+    assert (own["n"], own["median"]) == ("6", "125")
+    july = pick(rows, source="sssb-stats", measure="leader_before", month="2026-07")
+    assert (july["type"], july["n"], july["median"]) == ("Rum i korridor", "5", "320")
+    # the relisted flat's first period has no recorded removal: counted where we last saw it
+    assert pick(rows, source="own", month="2026-11")["n"] == "1"
 
 
 def test_bf_tables_from_per_flat_rows_and_the_committed_cells(world, tmp_path):
@@ -260,10 +317,12 @@ def test_bf_tables_from_per_flat_rows_and_the_committed_cells(world, tmp_path):
     assert (row["n"], row["median"]) == ("12", "4.25")
     mix = table(tmp_path / "out", "bf_trend_fixed_mix")
     series = [r for r in mix if (r["type"], r["rooms"]) == ("Hyresrätt", "all")]
-    assert [(r["year"], r["index"], r["cells"]) for r in series] == [
-        ("2024", "7", "2"),
-        ("2025", "8.5", "2"),
+    assert [r["year"] for r in series] == [str(y) for y in range(2010, 2026)]
+    assert [(r["year"], r["index"], r["cells"], r["n"]) for r in series[-2:]] == [
+        ("2024", "7", "2", "40"),
+        ("2025", "8.5", "2", "40"),
     ]
+    assert series[-1]["n_all"] == "133"  # with the small cell and the area let in one year only
 
 
 def test_own_bf_and_fv_levels(world, tmp_path):
@@ -289,15 +348,37 @@ def test_own_bf_and_fv_levels(world, tmp_path):
 def test_validity_compares_our_finals_with_both_collectors(world, tmp_path):
     build_report.build(out=tmp_path / "out", figures=False, **world)
     rows = table(tmp_path / "out", "validity_sssb")
+    # six corridor rooms (two sampled a day early) and both periods of the relisted flat
     last = pick(rows, other="sssb-stats last sample", lag="all")
     assert (last["n"], last["identical"], last["within_1"], last["median_diff"]) == (
-        "6", "4", "6", "0",
+        "8", "6", "8", "0",
     )  # fmt: skip
-    assert pick(rows, other="sssb-stats last sample", lag="> 12 h")["n"] == "2"
+    # the ninth pair: they last looked before anyone had applied
+    assert (last["only_we_saw_a_leader"], last["only_they_saw_a_leader"]) == ("1", "0")
+    near = pick(rows, other="sssb-stats last sample", lag="≤ 1 h")
+    assert (near["n"], near["identical"]) == ("6", "6")
+    assert pick(rows, other="sssb-stats last sample", lag="1–12 h")["n"] == "0"
+    late = pick(rows, other="sssb-stats last sample", lag="> 12 h")
+    assert (late["n"], late["identical"], late["only_we_saw_a_leader"]) == ("2", "", "1")
     status = pick(rows, other="sssb-stats status after deadline", lag="all")
-    assert (status["n"], status["identical"]) == ("6", "5")
+    assert (status["n"], status["identical"], status["only_we_saw_a_leader"]) == ("8", "7", "1")
     nastet = pick(rows, other="Nästet", lag="all")
-    assert (nastet["n"], nastet["identical"]) == ("6", "6")
+    assert (nastet["n"], nastet["identical"]) == ("8", "8")
+
+
+def test_validity_histogram_and_timing(world, tmp_path):
+    build_report.build(out=tmp_path / "out", figures=False, **world)
+    hist = table(tmp_path / "out", "validity_diff_hist")
+    last = {r["bin"]: r["n"] for r in hist if r["other"] == "sssb-stats last sample"}
+    assert (last["0"], last["+1"], sum(int(n) for n in last.values())) == ("6", "2", 8)
+    status = {r["bin"]: r["n"] for r in hist if r["other"] == "sssb-stats status after deadline"}
+    assert (status["0"], status["≥ +31"]) == ("7", "1")  # 100 against 31
+    timing = table(tmp_path / "out", "validity_timing")
+    # seven minutes after the deadline; the period closed by a relisting has no removal time
+    removal = pick(timing, measure="our removal detected after the deadline (h)")
+    assert (removal["n"], removal["median"]) == ("8", "0.1167")
+    sample = pick(timing, measure="sssb-stats last sample before the deadline (h)")
+    assert (sample["n"], sample["median"]) == ("9", "0.0333")  # two minutes before
 
 
 def test_inputs_record_the_data_commit_and_file_hashes(world, tmp_path):
@@ -307,7 +388,7 @@ def test_inputs_record_the_data_commit_and_file_hashes(world, tmp_path):
     own = pick(rows, source="own history.sqlite")
     assert own["version"] == "data commit 0123abc"
     assert len(own["sha256"]) == 64
-    assert pick(rows, source="research/history/bf_perflat_agg.csv")["rows"] == "5"
+    assert pick(rows, source="research/history/bf_perflat_agg.csv")["rows"] == "34"
 
 
 def test_optional_sources_can_be_missing(world, tmp_path):
@@ -328,6 +409,7 @@ def test_no_per_listing_value_of_an_unlicensed_or_private_source_is_published(wo
     assert "1949-01-01" not in text
     assert "Provvägen" not in text
     assert "1000-0000" not in text  # objektNr
+    assert "Omvägen" not in text
 
 
 def test_public_output_is_the_same_whatever_my_queue_days_are(world, tmp_path, monkeypatch):
@@ -353,13 +435,26 @@ def test_the_build_never_reads_the_keychain_or_the_network(world, tmp_path, monk
     import socket
     import subprocess
 
+    pytest.importorskip("matplotlib")
+    from research.analysis import figures  # noqa: F401  (matplotlib lists fonts on first import)
+
     def refuse(*a, **k):
         raise AssertionError("the public build must not start a process or open a socket")
 
     monkeypatch.setattr(subprocess, "run", refuse)
     monkeypatch.setattr(subprocess, "Popen", refuse)
     monkeypatch.setattr(socket, "socket", refuse)
-    build_report.build(out=tmp_path / "out", figures=False, **world)
+    done = build_report.build(out=tmp_path / "out", **world)
+    assert done["figures"]
+
+
+def test_the_analysis_code_has_no_way_to_private_values():
+    # byte-identical output is only worth something if nothing private can be read at all
+    private = ("environ", "getenv", "keychain", "security", "state.db", "housing_watch.config",
+               "digest_md", "crypto", "subprocess", "urllib", "socket", "http")  # fmt: skip
+    for path in sorted(pathlib.Path(build_report.__file__).parent.glob("*.py")):
+        text = path.read_text(encoding="utf-8").lower()
+        assert not [word for word in private if word in text], path.name
 
 
 def test_figures_are_svg_with_text_kept_as_text(world, tmp_path):
