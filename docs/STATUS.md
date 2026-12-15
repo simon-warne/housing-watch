@@ -1,14 +1,17 @@
 # Status (overwritten at the end of every session)
-Updated 15 December 2026. BF per-flat history is built and its aggregate is on main; `bf-alert-conditions` is merged into main. The Mac digest checkout (`mac-digest-main` in this folder) supports history schema v6.
+Updated 15 December 2026, ~23:00 CET. Main's last code change is `7e737f9` (CI green, 1,076 tests; only this STATUS update follows): BF per-flat aggregate committed and `bf-alert-conditions` merged. This folder is on branch `mac-digest-main`, fast-forwarded to `7e737f9`; it runs the Sunday Mac digest, so do new work in a separate worktree. Branches `bf-alert-conditions` and `bf-perflat-build` are deleted (local and remote); no open feature branches of this session remain. Watch runs were green through 21:37 UTC.
+
+## Next session: start here
+1. **Analysis session** (plan mode first): compare our data since 26 Nov with the history in `research/history/`, now including `bf_perflat_agg.csv` (BF winners' queue years by let year × area × rooms × type, 1994–2026). Per-flat rows for deeper checks: `~/Library/Application Support/housing-watch/bf_perflat/bf_perflat.csv` (outside git, never commit). The small history dashboard from `BACKLOG.md` could fold in here.
+2. Other backlog items Simon may pick: outside "no run in 2 h" check (healthchecks.io; needs his account), repeated-state alerts / "lead regained". The flag-order item can be closed (no variation in ~12k observations, `reports/watch-reliability.md`); ask Simon before removing it.
 
 ## This session: resume here
 - 15 Dec: **BF per-flat pull finished** (`DONE`, 28,218 pages, no 403/429, one timeout retried). Verified complete: every page present, each year × band holds exactly BF's total. LaunchAgent `se.housing-watch.bf-perflat` booted out and its plist deleted. `build` fixed first (it dropped ~15,000 real flats: one ad lets many flats under the same ids); 280,440 flats in `~/Library/Application Support/housing-watch/bf_perflat/bf_perflat.csv` (outside git), aggregate `research/history/bf_perflat_agg.csv` (25,624 cells) committed. Optional: move the raw folder to `~/Documents/Personal/Housing/history-raw/`.
 - 15 Dec: [BF application conditions in alerts](reports/bf-alert-conditions.md) merged. Live check: the next BF winnable/last-call/first-come push shows an "Anmälningsvillkor: …" line and still the queue date, deadline and link.
-- Next: the analysis session (compare our data from 26 Nov with the history, now including BF per flat).
 - 13 Dec: [SSSB relisting milestone](reports/sssb-relisting-digest.md) merged. Verified a week 48 Markdown rebuild from the installed LaunchAgent’s checkout using a temporary copy of public history and synthetic settings. The next regular watch run and scheduled Mac digest are the live checks.
 - 13 Dec: [watch reliability](reports/watch-reliability.md) merged with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
 - 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) merged. Check the first scheduled Heimstaden fetch after merge.
-- **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.
+- **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2; no replies as of 15 Dec. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.
 - **2. HomeQ Kötider: live on main.** Action `homeq.yml`, 3rd of each month 05:17 UTC, one GET; commits to main only when the statistics period changes. `research/history/homeq_kotider/` holds Q1 2025 and Q2 2026. First scheduled run 3 Jan 2027: check it ran green (`gh run list -w homeq-kotider`). Next HomeQ quarter (Q3 2026) is still unpublished as of 13 Dec.
 
 ## Where things stand
