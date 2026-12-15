@@ -177,6 +177,19 @@ def test_build_dedupes_and_reports_shortfall(tmp_path):
     assert report == {"rows": 15, "expected": 15, "short_buckets": []}
 
 
+def test_build_keeps_every_flat_of_one_ad(tmp_path):
+    # BF lists a new-build ad once per flat: same annons_id, lagenhet_id and let date
+    a = flat(1)
+    b = flat(1) | {"adress": "Exempelgatan 3", "rum": 2, "yta": 55, "kotid": 4.5}
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "2025_00_0001.json").write_bytes(body([a, b, dict(a)], 3))
+    report = bp.build(tmp_path, tmp_path / "t.csv")
+    rows = list(csv.DictReader(open(tmp_path / "t.csv", encoding="utf-8")))
+    assert [r["rooms"] for r in rows] == ["1", "2"]
+    assert report == {"rows": 2, "expected": 3, "short_buckets": [(2025, 0, 2, 3)]}
+
+
 def test_build_lists_buckets_with_missing_rows(tmp_path):
     bp.pull(FakeBF({(2025, 0): 12}), tmp_path, years=[2025], groups=[0], sleep=lambda s: None)
     (tmp_path / "raw" / "2025_00_0002.json").unlink()

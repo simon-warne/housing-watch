@@ -83,7 +83,7 @@ def url(year: int, group: int, page: int) -> str:
         "rooms": "",
         "year": str(year),
         "page": str(page),
-        "sort": "15",  # longest queue time first: near-unique, so paging is stable
+        "sort": "15",  # earliest queue start first; paging proved stable over the Dec 2026 pull
         "group": str(group),
     }
     return f"{BASE}?{urllib.parse.urlencode(q)}"
@@ -189,7 +189,7 @@ def _date(s: str | None) -> str:
 
 def build(out: pathlib.Path, csv_path: pathlib.Path) -> dict:
     """Raw pages → one CSV row per let flat (deduplicated). Reports buckets with rows missing."""
-    seen: set[tuple] = set()
+    seen: set[tuple[int, int, str]] = set()
     expected: dict[tuple[int, int], int] = {}
     got: dict[tuple[int, int], int] = defaultdict(int)
     rows_out = []
@@ -198,7 +198,9 @@ def build(out: pathlib.Path, csv_path: pathlib.Path) -> dict:
         rows, total, _ = parse_page(path.read_bytes())
         expected[(year, group)] = total
         for r in rows:
-            key = (r.get("annons_id"), r.get("lagenhet_id"), r.get("avregistreringsdatum"))
+            # one ad can let many flats under the same annons_id, lagenhet_id and date:
+            # only a fully identical row is a duplicate
+            key = (year, group, json.dumps(r, sort_keys=True))
             if key in seen:
                 continue
             seen.add(key)

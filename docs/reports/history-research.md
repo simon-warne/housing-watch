@@ -26,6 +26,7 @@ Collection only: what existed before our watcher started on 26 Nov 2026, cleaned
   - SSSB: new column `hours_to_deadline`, reading Wayback's UTC timestamp against SSSB's Stockholm-time deadline.
   - BF: `winner_queue_years` is renamed `winner_years_at_publish` and documented as a lower bound.
   - Report: deadline figures and the vacancy range corrected; two 2012 fixtures had their JSF `ViewState` redacted.
+- **BF per-flat statistics (added 15 Dec):** full pull 13–14 Dec, 28,218 pages, no refusals. Every page is present, and each year × band holds exactly BF's total (280,454 rows). 280,440 flats remain after dropping 14 identical rows. `research/history/bf_perflat_agg.csv` has 25,624 cells (let year × kommun × stadsdel × rooms × type; median and quartile queue years, median rent; cells under 5 flats keep only n). Per-flat rows stay outside git.
 - **Other people's collectors** (`research/history/repos.md`): sssb-stats has final leader days for 2,845 SSSB listings since 10 Jun 2026 (corridor-room median 152 days); Nästet agrees with it (353 of 484 identical, median diff 0). No licence, so only our summaries are in git.
 
 ## Decided by Simon
