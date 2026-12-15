@@ -42,6 +42,8 @@ Never miss an SSSB room I can win, and build my own data on how many queue days 
 
 Each alert: area, address, rent, move-in, top days vs mine, applicants, deadline, link. No duplicates for the same listing and state.
 
+BF alerts show a short Swedish summary of the listing's application conditions and link to the full terms. Simon judges eligibility (Simon, 2026-12-13).
+
 ## 5. How it works
 - Python. Fetch the listings at most every 30 min, one request for all of them (detail requests only for listings that match, for their deadline, and every run within 48 h of it for live top days, using the higher figure; Simon, 2026-11-26), with a clear user-agent and pauses between requests.
 - Parse into `Listing` (id, area, address, type, size, rent, flags, move-in, deadline, top_days, applicants, seen_at).

@@ -271,7 +271,7 @@ def _watch_bf(hist, cfg, since, now, get, sleep) -> tuple[int, list]:
         except (ParseError, OSError) as e:  # one odd or missing page must not block the others
             errors.append(e)
     bf_record(hist, listings, details, now)
-    alerts = bf_listing_alerts(hist, cfg, since, frozenset(details), now)
+    alerts = bf_listing_alerts(hist, cfg, since, details, now)
     if errors:
         raise PartialRun(errors[0], len(listings), alerts)
     return len(listings), alerts

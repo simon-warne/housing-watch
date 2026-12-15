@@ -12,6 +12,7 @@ import pytest
 
 from housing_watch import run as runmod
 from housing_watch.bf import LIST_URL
+from housing_watch.ntfy import PUSH_MAX, make_send
 from housing_watch.run import DETAIL_CAP, PAUSE_S, run
 from tests.test_run import ENV, Clock, FakeSSSB, Phone, state_rows
 
@@ -110,6 +111,38 @@ def test_first_run_fetches_list_and_only_worthwhile_details(tmp_path, sssb, bf, 
     conn = sqlite3.connect(tmp_path / "history.sqlite")
     assert conn.execute("SELECT COUNT(*) FROM bf_listings").fetchone()[0] == 4
     conn.close()
+
+
+@pytest.mark.parametrize("kind", ["winnable", "last_call", "first_come"])
+def test_phone_shows_application_conditions(tmp_path, sssb, bf, kind):
+    if kind == "first_come":
+        item = next(i for i in bf.items if str(i["LagenhetId"]) == CORRIDOR)
+        item.update(BostadSnabbt=True, Hyra=5000)
+    when = CLOSE - timedelta(hours=4) if kind == "last_call" else T0
+    _, phone, _ = go(tmp_path, sssb, bf, when)
+    [alert] = [a for a in phone.got if a.listing_id == "bf:" + CORRIDOR]
+    assert alert.kind == kind
+    assert "Studentvillkor" in alert.body
+    assert "Alla villkor i annonsen" in alert.body
+
+
+@pytest.mark.parametrize("long_terms", [True, False])
+def test_long_or_missing_conditions_preserve_phone_payload(tmp_path, sssb, bf, long_terms):
+    if long_terms:
+        bf.page = bf.page.replace("<li>Studentvillkor</li>", "<li>" + "å" * 3000 + "</li>")
+    else:
+        bf.page = bf.page.replace('id="villkor"', 'id="other"')
+    _, phone, _ = go(tmp_path, sssb, bf, T0)
+    [alert] = [a for a in phone.got if a.listing_id == "bf:" + CORRIDOR]
+    payloads = []
+    make_send("example-topic", lambda url, data, headers: payloads.append(data))(alert)
+    [payload] = payloads
+    msg = json.loads(payload)
+    assert len(payload) <= PUSH_MAX
+    assert "Top queue since" in msg["message"] and "Apply by" in msg["message"]
+    assert "Alla villkor i annonsen" in msg["message"]
+    assert "åå" not in msg["message"]
+    assert msg["click"].endswith("/bostad/" + CORRIDOR + "/")
 
 
 def test_detail_once_then_every_run_near_close(tmp_path, sssb, bf):
@@ -344,3 +377,19 @@ def test_a_network_error_on_one_detail_page_keeps_the_others(tmp_path, sssb):
     rc, phone, _ = go(tmp_path, sssb, bf, T0)
     assert f"https://bostad.stockholm.se/bostad/{bad}/" in bf.detail_calls()
     assert rc == 1 and bf_ids(phone) == [("winnable", "bf:" + CORRIDOR)]
+
+
+def test_conditions_yield_to_queue_and_deadline_at_push_limit(tmp_path, sssb, bf):
+    item = next(i for i in bf.items if str(i["LagenhetId"]) == CORRIDOR)
+    item["Gatuadress"] = "A" * 1550
+    bf.page = bf.page.replace("<li>Studentvillkor</li>", "<li>" + "å" * 120 + "</li>")
+    _, phone, _ = go(tmp_path, sssb, bf, T0)
+    [alert] = [a for a in phone.got if a.listing_id == "bf:" + CORRIDOR]
+    core = alert.body.split("\nAnmälningsvillkor:")[0]
+    assert "Apply by" in core and "Top queue since" in core
+    payloads = []
+    make_send("example-topic", lambda url, data, headers: payloads.append(data))(alert)
+    [payload] = payloads
+    assert len(payload) <= PUSH_MAX
+    assert json.loads(payload)["message"].startswith(core)
+    assert json.loads(payload)["click"] == alert.url

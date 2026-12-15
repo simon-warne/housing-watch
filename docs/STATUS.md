@@ -1,17 +1,15 @@
 # Status (overwritten at the end of every session)
-Updated 13 December 2026. The SSSB relisting milestone is on main at `6fe83eb`. The Mac digest checkout supports history schema v6.
+Updated 15 December 2026. BF per-flat history is built and its aggregate is on main; `bf-alert-conditions` is merged into main. The Mac digest checkout (`mac-digest-main` in this folder) supports history schema v6.
 
 ## This session: resume here
+- 15 Dec: **BF per-flat pull finished** (`DONE`, 28,218 pages, no 403/429, one timeout retried). Verified complete: every page present, each year × band holds exactly BF's total. LaunchAgent `se.housing-watch.bf-perflat` booted out and its plist deleted. `build` fixed first (it dropped ~15,000 real flats: one ad lets many flats under the same ids); 280,440 flats in `~/Library/Application Support/housing-watch/bf_perflat/bf_perflat.csv` (outside git), aggregate `research/history/bf_perflat_agg.csv` (25,624 cells) committed. Optional: move the raw folder to `~/Documents/Personal/Housing/history-raw/`.
+- 15 Dec: [BF application conditions in alerts](reports/bf-alert-conditions.md) merged. Live check: the next BF winnable/last-call/first-come push shows an "Anmälningsvillkor: …" line and still the queue date, deadline and link.
+- Next: the analysis session (compare our data from 26 Nov with the history, now including BF per flat).
 - 13 Dec: [SSSB relisting milestone](reports/sssb-relisting-digest.md) merged. Verified a week 48 Markdown rebuild from the installed LaunchAgent’s checkout using a temporary copy of public history and synthetic settings. The next regular watch run and scheduled Mac digest are the live checks.
 - 13 Dec: [watch reliability](reports/watch-reliability.md) merged with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
 - 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) merged. Check the first scheduled Heimstaden fetch after merge.
 - **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.
 - **2. HomeQ Kötider: live on main.** Action `homeq.yml`, 3rd of each month 05:17 UTC, one GET; commits to main only when the statistics period changes. `research/history/homeq_kotider/` holds Q1 2025 and Q2 2026. First scheduled run 3 Jan 2027: check it ran green (`gh run list -w homeq-kotider`). Next HomeQ quarter (Q3 2026) is still unpublished as of 13 Dec.
-- **1. BF per-flat pull: running on its own** as LaunchAgent `se.housing-watch.bf-perflat` (`~/Library/LaunchAgents/`, not in git), since 00:07 UTC 13 Dec. Output `~/Library/Application Support/housing-watch/bf_perflat/` (`raw/`, `requests.log`), log `~/Library/Logs/housing-watch-bf-perflat.log`. Not in `~/Documents`: macOS blocks background agents there (exit 78). ~20–25k GETs ≈ 20–24 h, newest year first; the Mac must not sleep with the lid shut (it resumes on wake, and after a restart at login).
-- Ends with `DONE` (finished) or `REFUSED` (BF said 403/429: never restart without Simon) in the output folder; log ends `done: N requests` / `STOPPED: …`. launchd restarts only after a network/server failure (`FAILED:` in the log), at most every 10 min.
-- Check: `wc -l "<out>/requests.log"`, `awk '{print $2}' "<out>/requests.log" | sort | uniq -c`, `launchctl print gui/$(id -u)/se.housing-watch.bf-perflat | grep state`, `tail ~/Library/Logs/housing-watch-bf-perflat.log`.
-- When `DONE`: `launchctl bootout gui/$(id -u)/se.housing-watch.bf-perflat` and delete the plist; `uv run python -m research.history.bf_perflat build "<out>" "<out>/bf_perflat.csv"` (reports rows, expected, short buckets: BF's "longest queue first" sort isn't strict, so paging may skip rows), then `... aggregate "<out>/bf_perflat.csv" research/history/bf_perflat_agg.csv`; commit only the aggregate; a line in the report and SOURCES. Optionally move the raw folder to `~/Documents/Personal/Housing/history-raw/`.
-- After that: the analysis session (compare our data from 26 Nov with the history).
 
 ## Where things stand
 - 28 Nov snapshot at 231e911 (BOOKED_IDS secret): every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
@@ -52,6 +50,7 @@ Updated 13 December 2026. The SSSB relisting milestone is on main at `6fe83eb`. 
 - Detail cap of 10 (per source): raise it? BF listings closing tonight take most of the 10 slots until they close.
 
 ## Gotchas learned
+- BF per-flat statistics: one ad lets many flats under the same `annons_id`, `lagenhet_id` and let date (new builds), so neither id identifies a flat. `sort=15` is earliest queue start first, not by `kotid`.
 - Heimstaden's page slimmed on 7 Dec 2026: `{"objects": [...]}` only, no `district_name`/`publish_status`/`restriction`/`available_from_date`. `area_name` = "Kommun - område" (Salem, Åkersberga and Bro under "Stockholm"). Scope list: `heimstaden.MUNICIPALITIES`.
 - The failure ping waits for the 2nd failed run in a row; a single red run in `gh run list` with no ping is expected.
 - SSSB shows applicants with 0 queue days: list "0 (1st)", detail "… har 0 ködagar" (first seen 3 Dec on 7204-4701-106). Only "0 (0st)"/empty means nobody.

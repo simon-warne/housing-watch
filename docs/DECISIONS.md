@@ -124,6 +124,8 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-13 · Approved pushing and merging the Heimstaden scope milestone into main (Simon).
 - 2026-12-13 · Approved the six watch reliability fixes and offline evidence checks in an isolated worktree while BF downloads continue · (Simon)
 - 2026-12-13 · Push and merge the six watch reliability fixes after checks pass · (Simon)
+- 2026-12-13 · Approved display-only Swedish application conditions in BF phone alerts, tested offline. Preserve queue information, deadline and link. Simon judges eligibility and approves the push · (Simon)
+- 2026-12-13 · Approved pushing the reviewed `bf-alert-conditions` feature branch to origin · (Simon)
 - 2026-12-13 · Simon approved refreshing the backlog and identifying deferred items that fit one milestone in this chat. Implementation scope awaits plan approval.
 - 2026-12-13 · Simon approved the SSSB relisting milestone: reproduce the lost weekly range and preserve observed listing periods for the phone and Mac digests.
 - 2026-12-13 · Simon approved merging the SSSB relisting milestone, updating the Mac digest checkout and bringing the relevant project documentation up to date.

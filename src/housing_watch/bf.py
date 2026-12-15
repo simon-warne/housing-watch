@@ -43,6 +43,21 @@ _QUEUE = re.compile(
 _LI = re.compile(r"<li>\s*([^<]*?)\s*</li>")
 
 
+# Match only BF's application list. The following contract list has a different scope.
+_APPLICATION_LIST = re.compile(
+    r'<h3\b[^>]*\bid="villkor"[^>]*>\s*Villkor för att anmäla intresse\s*</h3>'
+    r'\s*(?:<p\b[^>]*>[^<]*</p>\s*)?<ul class="villkor-list">(.*?)</ul>',
+    re.DOTALL,
+)
+
+
+def _application_conditions(page: str) -> tuple[str, ...]:
+    match = _APPLICATION_LIST.search(page)
+    if not match or _LI.sub("", match[1]).strip():
+        return ()
+    return tuple(" ".join(htmllib.unescape(item).split()) for item in _LI.findall(match[1]))
+
+
 @dataclass(frozen=True)
 class BfListing:
     id: str  # LagenhetId
@@ -67,6 +82,7 @@ class BfListing:
 class BfDetail:
     move_in: date
     top_dates: tuple[date, ...]  # queue start dates of the top 3; () = no block shown
+    conditions: tuple[str, ...] = ()  # display only, from this fetch
 
 
 def bf_deadline(d: date) -> datetime:
@@ -224,11 +240,12 @@ def parse_bf_detail(page: str, listing: BfListing) -> BfDetail:
         move_in = parse_move_in(facts["Inflytt"], listing.deadline)
     except ParseError as e:
         raise ParseError("Inflytt", e.raw, listing.id) from e
+    conditions = _application_conditions(page)
     q = _QUEUE.search(page)
     if q is None:
-        return BfDetail(move_in=move_in, top_dates=())
+        return BfDetail(move_in=move_in, top_dates=(), conditions=conditions)
     if not q.group(1).strip():  # nobody has applied yet: BF's live shape (Simon, 2026-11-27)
-        return BfDetail(move_in=move_in, top_dates=())
+        return BfDetail(move_in=move_in, top_dates=(), conditions=conditions)
     raw = _LI.findall(q.group(1))
     if not 1 <= len(raw) <= 3 or not all(_ISO.fullmatch(r) for r in raw):
         raise ParseError("kötider", raw, listing.id)
@@ -236,7 +253,7 @@ def parse_bf_detail(page: str, listing: BfListing) -> BfDetail:
         dates = tuple(date.fromisoformat(r) for r in raw)
     except ValueError:
         raise ParseError("kötider", raw, listing.id) from None
-    return BfDetail(move_in=move_in, top_dates=dates)
+    return BfDetail(move_in=move_in, top_dates=dates, conditions=conditions)
 
 
 def detail_url(listing: BfListing) -> str:
