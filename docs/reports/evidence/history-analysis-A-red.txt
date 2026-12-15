@@ -1,0 +1,25 @@
+ImportError while importing test module '/Users/simonwarne/Developer/housing-watch-analysis/tests/test_analysis_load.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_analysis_load.py:7: in <module>
+    from research.analysis import load
+E   ModuleNotFoundError: No module named 'research.analysis'
+________________ ERROR collecting tests/test_analysis_build.py _________________
+ImportError while importing test module '/Users/simonwarne/Developer/housing-watch-analysis/tests/test_analysis_build.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_analysis_build.py:11: in <module>
+    from research.analysis import build_report
+E   ModuleNotFoundError: No module named 'research.analysis'
+=========================== short test summary info ============================
+ERROR tests/test_analysis_agg.py
+ERROR tests/test_analysis_load.py
+ERROR tests/test_analysis_build.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.42s

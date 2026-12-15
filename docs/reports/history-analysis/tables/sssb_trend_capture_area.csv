@@ -1,0 +1,753 @@
+year,area,type,n,median,p25,p75
+2007,,1 rum & pentry,1,,,
+2007,Apeln,1 rum & pentry,1,,,
+2007,Apeln,2 rum & kök,1,,,
+2007,Apeln,3 rum & kök,2,,,
+2007,Balder,1 rum & pentry,2,,,
+2007,Balder,3 rum & kök,1,,,
+2007,Balder,Rum i korridor,2,,,
+2007,Domus,1 rum & pentry,3,,,
+2007,Domus,2 rum & kök,5,1536,1365,1583
+2007,Domus,2 rum & pentry,2,,,
+2007,Embla,1 rum & pentry,6,572,478.75,882
+2007,Embla,2 rum & kök,9,832,409,1470
+2007,Flemingsberg,1 rum & pentry,15,357,296,379
+2007,Flemingsberg,2 rum & pentry,23,371,321.5,470
+2007,Forum,2 rum & pentry,3,,,
+2007,Forum,3 rum & kök,1,,,
+2007,Forum,Rum i korridor,3,,,
+2007,Freja,1 rum & pentry,7,311,205,436
+2007,Frigg Sickla,1 rum & pentry,47,275,208.5,364
+2007,Frösunda,1 rum & pentry,8,823.5,581,1386.25
+2007,Fyrtalet,Rum i korridor,1,,,
+2007,Hugin,1 rum & kök,10,1207,508.25,1554
+2007,Hugin,2 rum & kök,2,,,
+2007,Hugin,Rum i kollektiv,6,244.5,187,290.75
+2007,Idun,1 rum & pentry,39,837,590,1081
+2007,Jerum,1 rum & pentry,2,,,
+2007,Jerum,2 rum & pentry,14,876.5,758.25,1052.75
+2007,Jerum,Rum i korridor,2,,,
+2007,Kungshamra,1 rum & pentry,21,459,376,678
+2007,Kungshamra,2 rum & kök,13,287,183,303
+2007,Kungshamra,2 rum & pentry,2,,,
+2007,Kungshamra,3 rum & pentry,39,666,519,890.5
+2007,Kungshamra,Rum i korridor,5,225,221,350
+2007,Kurland,1 rum & kök,1,,,
+2007,Kurland,Rum i kollektiv,8,417,380.25,484.5
+2007,Lappkärrsberget,1 rum & kök,1,,,
+2007,Lappkärrsberget,1 rum & pentry,16,434,376,517.75
+2007,Lappkärrsberget,2 rum & kök,3,,,
+2007,Lappkärrsberget,2 rum & pentry,3,,,
+2007,Lappkärrsberget,3 rum & pentry,12,737.5,551,878.25
+2007,Lappkärrsberget,4 rum & kök,17,884,573,952
+2007,Lappkärrsberget,Rum i korridor,3,,,
+2007,Lucidor,Rum i kollektiv,1,,,
+2007,Marieberg,1 rum utan pentry,1,,,
+2007,Marieberg,2 rum & pentry,5,1783,1634,1960
+2007,Mjölner,1 rum & kök,5,393,382,563
+2007,Mjölner,2 rum & kök,3,,,
+2007,Munin,1 rum & kök,7,476,378.5,569.5
+2007,Munin,2 rum & kök,9,677,539,1007
+2007,Nyponet,2 rum & kök,4,,,
+2007,Nyponet,2 rum & pentry,8,1000,905,1156
+2007,Nyponet,3 rum & kök,2,,,
+2007,Pax,1 rum & pentry,3,,,
+2007,Pax,2 rum & pentry,10,458,429.75,578
+2007,Pax,3 rum & kök,1,,,
+2007,Roslagstull,1 rum i dubblettlägenhet,3,,,
+2007,Skärmarbrink,Rum i korridor,1,,,
+2007,Strix,1 rum & kök,4,,,
+2007,Strix,3 rum & kök,3,,,
+2007,Vidar,1 rum & pentry,12,266,226.25,312
+2007,Vätan,2 rum & pentry,1,,,
+2008,Domus,1 rum & pentry,1,,,
+2008,Embla,1 rum & pentry,1,,,
+2008,Embla,2 rum & kök,2,,,
+2008,Flemingsberg,1 rum & pentry,4,,,
+2008,Flemingsberg,2 rum & pentry,2,,,
+2008,Forum,2 rum & pentry,1,,,
+2008,Freja,1 rum & pentry,1,,,
+2008,Frigg Sickla,1 rum & pentry,4,,,
+2008,Hugin,1 rum & kök,1,,,
+2008,Hugin,2 rum & kök,2,,,
+2008,Hugin,Rum i kollektiv,1,,,
+2008,Idun,1 rum & pentry,1,,,
+2008,Jerum,2 rum & kök,1,,,
+2008,Kungshamra,2 rum & kök,1,,,
+2008,Kungshamra,3 rum & pentry,3,,,
+2008,Kurland,1 rum & kök,1,,,
+2008,Kurland,Rum i kollektiv,1,,,
+2008,Lappkärrsberget,1 rum & pentry,2,,,
+2008,Lappkärrsberget,2 rum & pentry,1,,,
+2008,Lappkärrsberget,3 rum & pentry,2,,,
+2008,Lappkärrsberget,4 rum & kök,2,,,
+2008,Mjölner,1 rum & kök,1,,,
+2008,Munin,1 rum & kök,1,,,
+2008,Munin,2 rum & kök,1,,,
+2008,Nyponet,2 rum & pentry,1,,,
+2008,Nyponet,3 rum & kök,1,,,
+2008,Pax,2 rum & pentry,2,,,
+2008,Skärmarbrink,1 rum & kök,1,,,
+2008,Strix,2 rum & pentry,1,,,
+2008,Strix,3 rum & kök,1,,,
+2008,Vidar,1 rum & pentry,1,,,
+2009,Apeln,3 rum & kök,3,,,
+2009,Balder,1 rum & pentry,5,792,707,858
+2009,Balder,3 rum & kök,1,,,
+2009,Balder,Rum i korridor,5,404,387,410
+2009,Domus,1 rum & pentry,6,1074,1014,1387.5
+2009,Domus,2 rum & kök,3,,,
+2009,Domus,2 rum & pentry,4,,,
+2009,Embla,1 rum & pentry,23,772,689,901.5
+2009,Embla,2 rum & kök,16,813.5,767,911
+2009,Embla,3 rum & kök,2,,,
+2009,Flemingsberg,1 rum & pentry,26,483,441.75,589.5
+2009,Flemingsberg,2 rum & kök,1,,,
+2009,Flemingsberg,2 rum & pentry,25,602,518,706
+2009,Flemingsberg,4 rum & kök,5,548,548,548
+2009,Flemingsberg,Rum i korridor,1,,,
+2009,Forum,1 rum & kök,1,,,
+2009,Forum,2 rum & pentry,3,,,
+2009,Forum,Rum i korridor,7,768,755,881
+2009,Freja,1 rum & pentry,13,395,388,561
+2009,Frigg Sickla,1 rum & pentry,43,510,429.5,596.5
+2009,Fruängen,1 rum & pentry,2,,,
+2009,Frösunda,1 rum & pentry,5,880,636,1752
+2009,Fyrtalet,3 rum & kök,1,,,
+2009,Fyrtalet,Rum i korridor,3,,,
+2009,Hugin,1 rum & kök,1,,,
+2009,Hugin,1 rum & pentry,2,,,
+2009,Hugin,2 rum & kök,3,,,
+2009,Hugin,Rum i kollektiv,6,366.5,331.75,412.5
+2009,Idun,1 rum & pentry,30,769,657.5,874.75
+2009,Idun,3 rum & kök,1,,,
+2009,Jerum,2 rum & pentry,12,864,764.75,914.25
+2009,Jerum,3 rum & kök,1,,,
+2009,Jerum,Rum i korridor,4,,,
+2009,Kungshamra,1 rum & pentry,23,538,458,590
+2009,Kungshamra,2 rum & kök,13,703,617,747
+2009,Kungshamra,2 rum & pentry,1,,,
+2009,Kungshamra,3 rum & pentry,48,800.5,748.75,881.5
+2009,Kungshamra,Rum i korridor,9,581,509,739
+2009,Kurland,1 rum & kök,2,,,
+2009,Kurland,Rum i kollektiv,8,651,506.75,875
+2009,Lappkärrsberget,1 rum & kök,1,,,
+2009,Lappkärrsberget,1 rum & pentry,19,549,485.5,688
+2009,Lappkärrsberget,2 rum & kök,2,,,
+2009,Lappkärrsberget,2 rum & pentry,3,,,
+2009,Lappkärrsberget,3 rum & pentry,14,858.5,794,945.5
+2009,Lappkärrsberget,4 rum & kök,21,756,690,813
+2009,Lappkärrsberget,Rum i korridor,14,490,434,621
+2009,Lucidor,2 rum & pentry,1,,,
+2009,Lucidor,Rum i kollektiv,5,1100,1099,1108
+2009,Marieberg,1 rum & pentry,1,,,
+2009,Marieberg,2 rum & pentry,10,1420.5,1155.5,1632
+2009,Mjölner,1 rum & kök,5,865,856,892
+2009,Mjölner,2 rum & kök,3,,,
+2009,Munin,1 rum & pentry,1,,,
+2009,Munin,2 rum & kök,9,792,775,980
+2009,Nyponet,2 rum & kök,5,1147,1145,1426
+2009,Nyponet,2 rum & pentry,10,1141.5,1038,1209.5
+2009,Nyponet,3 rum & kök,2,,,
+2009,Pax,1 rum & pentry,3,,,
+2009,Pax,2 rum & pentry,9,683,535,802
+2009,Pax,3 rum & kök,1,,,
+2009,Pax,Rum i korridor,6,464,439,480
+2009,Roslagstull,1 rum i dubblettlägenhet,4,,,
+2009,Strix,2 rum & pentry,3,,,
+2009,Strix,3 rum & kök,7,1143,1113.5,1391
+2009,Strix,Rum i korridor,8,467,463.25,513
+2009,Tanto,1 rum & pentry,1,,,
+2009,Vidar,1 rum & pentry,12,478.5,467.5,515.5
+2009,Vätan,2 rum & pentry,1,,,
+2010,Balder,1 rum & pentry,4,,,
+2010,Balder,Rum i korridor,15,463,425.5,626
+2010,Domus,1 rum & pentry,3,,,
+2010,Embla,1 rum & pentry,10,864,818.5,1117.75
+2010,Flemingsberg,1 rum & pentry,11,665,551,728.5
+2010,Flemingsberg,2 rum & pentry,1,,,
+2010,Flemingsberg,Rum i korridor,2,,,
+2010,Forum,Rum i korridor,48,627,564.75,764
+2010,Freja,1 rum & pentry,4,,,
+2010,Frigg Sickla,1 rum & pentry,25,526,488,566
+2010,Fruängen,1 rum & pentry,4,,,
+2010,Frösunda,1 rum & pentry,9,722,692,792
+2010,Fyrtalet,Rum i korridor,14,573.5,529.25,611.25
+2010,Hugin,1 rum & pentry,2,,,
+2010,Idun,1 rum & pentry,23,787,704,873.5
+2010,Jerum,Rum i korridor,32,615.5,517.25,718.75
+2010,Kungshamra,1 rum & pentry,19,650,594,794
+2010,Kungshamra,Rum i korridor,49,516,450,596
+2010,Lappkärrsberget,1 rum & pentry,15,815,729,954.5
+2010,Lappkärrsberget,Rum i korridor,77,458,431,633
+2010,Munin,1 rum & pentry,2,,,
+2010,Pax,1 rum & pentry,5,636,601,671
+2010,Pax,Rum i korridor,12,452.5,424,582
+2010,Roslagstull,Rum i korridor,2,,,
+2010,Skärmarbrink,Rum i korridor,1,,,
+2010,Strix,Rum i korridor,9,579,485,635
+2010,Tanto,1 rum & pentry,1,,,
+2010,Vidar,1 rum & pentry,2,,,
+2011,Balder,Rum i korridor,3,,,
+2011,Flemingsberg,Rum i korridor,2,,,
+2011,Forum,Rum i korridor,6,815.5,670.75,1065.25
+2011,Freja,1 rum & pentry,1,,,
+2011,Frigg Sickla,1 rum & pentry,5,919,798,929
+2011,Fyrtalet,Rum i korridor,10,568,542,667
+2011,Idun,1 rum & pentry,2,,,
+2011,Jerum,Rum i korridor,16,581.5,543,682.25
+2011,Kungshamra,1 rum & pentry,1,,,
+2011,Kungshamra,Rum i korridor,18,545,484.5,655
+2011,Lappkärrsberget,Rum i korridor,24,500,488.25,516.75
+2011,Pax,Rum i korridor,3,,,
+2011,Roslagstull,Rum i korridor,1,,,
+2011,Strix,Rum i korridor,3,,,
+2011,Vätan,1 rum & pentry,1,,,
+2012,,Rum i korridor,3,,,
+2012,Balder,1 rum & pentry,1,,,
+2012,Balder,Rum i korridor,15,510,369.5,658.5
+2012,Domus,1 rum & pentry,1,,,
+2012,Embla,1 rum & pentry,2,,,
+2012,Flemingsberg,1 rum & pentry,5,505,505,1057
+2012,Flemingsberg,Rum i korridor,7,342,243,431
+2012,Forum,Rum i korridor,34,752.5,641.75,945.5
+2012,Freja,1 rum & pentry,1,,,
+2012,Frigg Sickla,1 rum & pentry,4,,,
+2012,Frösunda,1 rum & pentry,3,,,
+2012,Fyrtalet,Rum i korridor,14,667.5,560,735.5
+2012,Idun,1 rum & pentry,5,1098,1001,1244
+2012,Jerum,Rum i korridor,53,619,475,787
+2012,Kungshamra,1 rum & pentry,4,,,
+2012,Kungshamra,Rum i korridor,54,579,424,736.75
+2012,Lappkärrsberget,1 rum & pentry,3,,,
+2012,Lappkärrsberget,Rum i korridor,71,483,355.5,606.5
+2012,Pax,1 rum & pentry,2,,,
+2012,Pax,Rum i korridor,10,443.5,375.25,967
+2012,Roslagstull,Rum i korridor,1,,,
+2012,Skärmarbrink,Rum i korridor,3,,,
+2012,Strix,Rum i korridor,10,571,391.5,783
+2013,Balder,1 rum & pentry,1,,,
+2013,Balder,Rum i korridor,4,,,
+2013,Domus,1 rum & pentry,1,,,
+2013,Embla,1 rum & pentry,2,,,
+2013,Flemingsberg,Rum i korridor,1,,,
+2013,Forum,1 rum & pentry,1,,,
+2013,Forum,Rum i korridor,21,582,544,784
+2013,Freja,1 rum & pentry,3,,,
+2013,Frigg Sickla,1 rum & pentry,3,,,
+2013,Frösunda,1 rum & pentry,1,,,
+2013,Fyrtalet,Rum i korridor,15,255,197.5,495
+2013,Hugin,1 rum & pentry,1,,,
+2013,Idun,1 rum & pentry,3,,,
+2013,Jerum,Rum i korridor,12,365.5,278.5,439
+2013,Kungshamra,1 rum & pentry,6,929,857,1004.75
+2013,Kungshamra,Rum i korridor,13,381,282,432
+2013,Lappkärrsberget,1 rum & pentry,2,,,
+2013,Lappkärrsberget,Rum i korridor,33,302,263,396
+2013,Mjölner,1 rum & kök,1,,,
+2013,Pax,Rum i korridor,6,285,264,285
+2013,Roslagstull,Rum i korridor,1,,,
+2013,Strix,Rum i korridor,2,,,
+2013,Tanto,1 rum & pentry,1,,,
+2014,Balder,Rum i korridor,1,,,
+2014,Flemingsberg,Rum i korridor,1,,,
+2014,Jerum,Rum i korridor,2,,,
+2014,Lappkärrsberget,Rum i korridor,5,279,255,296
+2014,Strix,Rum i korridor,1,,,
+2015,Balder,Rum i korridor,3,,,
+2015,Embla,1 rum & pentry,3,,,
+2015,Embla,2 rum & kök,2,,,
+2015,Flemingsberg,1 rum & pentry,4,,,
+2015,Flemingsberg,4 rum & kök,1,,,
+2015,Flemingsberg,Rum i korridor,1,,,
+2015,Forum,1 rum & pentry,1,,,
+2015,Forum,Rum i korridor,2,,,
+2015,Frigg Sickla,1 rum & pentry,4,,,
+2015,Frösunda,1 rum & pentry,3,,,
+2015,Fyrtalet,Rum i korridor,2,,,
+2015,Hugin,1 rum & pentry,1,,,
+2015,Hugin,2 rum & kök,1,,,
+2015,Idun,1 rum & pentry,4,,,
+2015,Jerum,2 rum & kök,1,,,
+2015,Jerum,2 rum & pentry,1,,,
+2015,Jerum,Rum i korridor,4,,,
+2015,Kungshamra,1 rum & pentry,9,871,698,958
+2015,Kungshamra,2 rum & kök,1,,,
+2015,Kungshamra,Rum i korridor,5,206,206,206
+2015,Lappkärrsberget,1 rum & pentry,4,,,
+2015,Lappkärrsberget,3 rum & pentry,1,,,
+2015,Lappkärrsberget,4 rum & kök,2,,,
+2015,Lappkärrsberget,Rum i korridor,12,220,212,270
+2015,Marieberg,1 rum utan pentry,1,,,
+2015,Mjölner,2 rum & kök,1,,,
+2015,Nyponet,2 rum & pentry,1,,,
+2015,Nyponet,3 rum & kök,1,,,
+2015,Roslagstull,Rum i korridor,2,,,
+2015,Skärmarbrink,Rum i korridor,1,,,
+2015,Strix,2 rum & kök,1,,,
+2015,Strix,Rum i korridor,5,209,209,209
+2016,Domus,1 rum & pentry,3,,,
+2016,Embla,1 rum & pentry,4,,,
+2016,Embla,2 rum & kök,2,,,
+2016,Flemingsberg,1 rum & pentry,6,545,539,581.75
+2016,Flemingsberg,2 rum & kök,1,,,
+2016,Flemingsberg,2 rum & pentry,4,,,
+2016,Flemingsberg,4 rum & kök,1,,,
+2016,Forum,1 rum & pentry,2,,,
+2016,Forum,Rum i korridor,6,649,531.5,684
+2016,Frigg Sickla,1 rum & pentry,3,,,
+2016,Frösunda,1 rum & pentry,1,,,
+2016,Fyrtalet,Rum i korridor,3,,,
+2016,Hugin,2 rum & kök,1,,,
+2016,Idun,1 rum & pentry,11,815,708.5,940.5
+2016,Jerum,2 rum & kök,2,,,
+2016,Jerum,2 rum & pentry,1,,,
+2016,Jerum,Rum i korridor,11,513,400,537
+2016,Kungshamra,1 rum & pentry,12,660,609,691.5
+2016,Kungshamra,2 rum & kök,2,,,
+2016,Kungshamra,3 rum & pentry,7,1049,1042.5,1340
+2016,Kungshamra,Rum i korridor,12,385,346.75,416.25
+2016,Lappkärrsberget,1 rum & pentry,10,800.5,652.5,840
+2016,Lappkärrsberget,2 rum & kök,1,,,
+2016,Lappkärrsberget,3 rum & pentry,1,,,
+2016,Lappkärrsberget,4 rum & kök,3,,,
+2016,Lappkärrsberget,Rum i korridor,25,369,366,432
+2016,Munin,1 rum & pentry,3,,,
+2016,Nyponet,1 rum & pentry,1,,,
+2016,Nyponet,2 rum & kök,1,,,
+2016,Nyponet,2 rum & pentry,3,,,
+2016,Pax,2 rum & pentry,1,,,
+2016,Pax,Rum i korridor,9,347,296,400
+2016,Roslagstull,Rum i korridor,1,,,
+2016,Strix,1 rum & kök,1,,,
+2016,Strix,2 rum & pentry,1,,,
+2016,Strix,Rum i korridor,10,400,378.25,407.5
+2016,Tanto,1 rum & pentry,1,,,
+2017,Apeln,1 rum & kök,1,,,
+2017,Balder,Rum i korridor,1,,,
+2017,Domus,2 rum & pentry,2,,,
+2017,Embla,1 rum & pentry,1,,,
+2017,Embla,2 rum & kök,2,,,
+2017,Flemingsberg,1 rum & pentry,2,,,
+2017,Flemingsberg,2 rum & pentry,3,,,
+2017,Flemingsberg,Rum i korridor,1,,,
+2017,Forum,Rum i korridor,2,,,
+2017,Freja,1 rum & pentry,1,,,
+2017,Frigg Sickla,1 rum & pentry,1,,,
+2017,Frösunda,1 rum & pentry,2,,,
+2017,Idun,1 rum & pentry,6,583,582.25,733.75
+2017,Idun,3 rum & kök,1,,,
+2017,Jerum,2 rum & kök,1,,,
+2017,Jerum,Rum i korridor,3,,,
+2017,Kungshamra,1 rum & pentry,3,,,
+2017,Kungshamra,3 rum & pentry,4,,,
+2017,Kungshamra,Rum i korridor,9,238,178,238
+2017,Lappkärrsberget,1 rum & pentry,5,1187,557,1299
+2017,Lappkärrsberget,3 rum & pentry,1,,,
+2017,Lappkärrsberget,Rum i korridor,16,220.5,209,251.25
+2017,Nyponet,2 rum & pentry,1,,,
+2017,Pax,1 rum & pentry,3,,,
+2017,Pax,Rum i korridor,6,241.5,181.25,311.5
+2017,Roslagstull,1 rum i dubblettlägenhet,1,,,
+2017,Roslagstull,Rum i korridor,2,,,
+2017,Strix,Rum i korridor,3,,,
+2018,Apeln,2 rum & pentry,1,,,
+2018,Balder,1 rum & pentry,1,,,
+2018,Balder,Rum i korridor,3,,,
+2018,Domus,1 rum & pentry,2,,,
+2018,Embla,1 rum & pentry,9,837,827,898
+2018,Embla,2 rum & kök,4,,,
+2018,Flemingsberg,1 rum & pentry,2,,,
+2018,Flemingsberg,2 rum & pentry,6,652.5,540.25,775.25
+2018,Forum,2 rum & pentry,1,,,
+2018,Forum,Rum i korridor,7,376,303,499.5
+2018,Freja,1 rum & pentry,1,,,
+2018,Frigg Sickla,1 rum & pentry,10,374.5,283.5,445.25
+2018,Frösunda,1 rum & pentry,5,1040,785,1160
+2018,Fyrtalet,2 rum & kök,1,,,
+2018,Fyrtalet,Rum i korridor,3,,,
+2018,Hugin,2 rum & kök,2,,,
+2018,Idun,1 rum & pentry,19,773,728.5,870.5
+2018,Idun,2 rum & pentry,1,,,
+2018,Jerum,1 rum & pentry,1,,,
+2018,Jerum,2 rum & kök,2,,,
+2018,Jerum,2 rum & pentry,1,,,
+2018,Jerum,Rum i korridor,16,281,177,391
+2018,Kungshamra,1 rum & pentry,11,682,622,727
+2018,Kungshamra,2 rum & kök,1,,,
+2018,Kungshamra,3 rum & pentry,12,896,798.25,1027.75
+2018,Kungshamra,Rum i korridor,15,259,170.5,435.5
+2018,Kurland,Rum i kollektiv,2,,,
+2018,Lappkärrsberget,1 rum & pentry,8,553.5,505.75,650.75
+2018,Lappkärrsberget,2 rum & pentry,2,,,
+2018,Lappkärrsberget,3 rum & pentry,1,,,
+2018,Lappkärrsberget,Rum i korridor,27,175,152.5,321
+2018,Lucidor,Rum i kollektiv,1,,,
+2018,Marieberg,2 rum & pentry,1,,,
+2018,Mjölner,1 rum & kök,4,,,
+2018,Mjölner,2 rum & kök,2,,,
+2018,Munin,1 rum & pentry,1,,,
+2018,Munin,2 rum & kök,1,,,
+2018,Nyponet,1 rum & pentry,1,,,
+2018,Nyponet,2 rum & kök,2,,,
+2018,Nyponet,3 rum & kök,1,,,
+2018,Pax,1 rum & pentry,5,677,620,851
+2018,Pax,Rum i korridor,8,168,162.5,200.5
+2018,Roslagstull,1 rum i dubblettlägenhet,1,,,
+2018,Roslagstull,2 rum & kök,1,,,
+2018,Roslagstull,Rum i korridor,2,,,
+2018,Skärmarbrink,Rum i korridor,1,,,
+2018,Strix,1 rum & pentry,3,,,
+2018,Strix,2 rum & pentry,3,,,
+2018,Strix,3 rum & kök,3,,,
+2018,Strix,Rum i korridor,10,218.5,183,315.75
+2019,Balder,2 rum & pentry,1,,,
+2019,Balder,Rum i korridor,3,,,
+2019,Domus,1 rum & pentry,1,,,
+2019,Domus,2 rum & pentry,5,1534,1430,1534
+2019,Embla,1 rum & pentry,10,1009,787.5,1224.25
+2019,Embla,2 rum & kök,6,1069,770.5,1248.25
+2019,Flemingsberg,1 rum & pentry,7,541,501,952.5
+2019,Flemingsberg,2 rum & pentry,4,,,
+2019,Flemingsberg,4 rum & kök,1,,,
+2019,Flemingsberg,Rum i korridor,3,,,
+2019,Forum,1 rum & pentry,1,,,
+2019,Forum,2 rum & pentry,1,,,
+2019,Forum,Rum i korridor,9,494,338,891
+2019,Freja,1 rum & pentry,1,,,
+2019,Frigg Sickla,1 rum & pentry,4,,,
+2019,Frösunda,1 rum & pentry,1,,,
+2019,Fyrtalet,Rum i korridor,9,385,365,509
+2019,Hugin,1 rum & pentry,2,,,
+2019,Hugin,2 rum & kök,1,,,
+2019,Idun,1 rum & pentry,24,878,743.25,1017
+2019,Jerum,2 rum & kök,2,,,
+2019,Jerum,2 rum & pentry,2,,,
+2019,Jerum,Rum i korridor,35,357,273,386
+2019,Kungshamra,1 rum & pentry,13,665,611,781
+2019,Kungshamra,2 rum & kök,1,,,
+2019,Kungshamra,3 rum & pentry,9,940,922,1019
+2019,Kungshamra,Rum i korridor,8,191,173,205
+2019,Kurland,1 rum & kök,1,,,
+2019,Kurland,Rum i kollektiv,1,,,
+2019,Lappkärrsberget,1 rum & pentry,7,627,557,793.5
+2019,Lappkärrsberget,2 rum & kök,3,,,
+2019,Lappkärrsberget,2 rum & pentry,2,,,
+2019,Lappkärrsberget,3 rum & pentry,6,1096.5,1057.75,1154.75
+2019,Lappkärrsberget,4 rum & kök,3,,,
+2019,Lappkärrsberget,Rum i korridor,49,233,198,356
+2019,Lucidor,Rum i kollektiv,4,,,
+2019,Marieberg,1 rum utan pentry,1,,,
+2019,Marieberg,2 rum & pentry,1,,,
+2019,Mjölner,1 rum & kök,1,,,
+2019,Mjölner,1 rum & pentry,1,,,
+2019,Munin,1 rum & pentry,2,,,
+2019,Munin,2 rum & kök,1,,,
+2019,Nyponet,2 rum & kök,1,,,
+2019,Nyponet,2 rum & pentry,2,,,
+2019,Nyponet,3 rum & kök,1,,,
+2019,Pax,1 rum & pentry,4,,,
+2019,Pax,2 rum & pentry,1,,,
+2019,Pax,Rum i korridor,7,225,188,345
+2019,Roslagstull,1 rum i dubblettlägenhet,1,,,
+2019,Roslagstull,Rum i korridor,6,417,307.75,449.75
+2019,Skärmarbrink,Rum i korridor,3,,,
+2019,Strix,1 rum & kök,1,,,
+2019,Strix,1 rum & pentry,9,605,553,877
+2019,Strix,2 rum & pentry,5,706,706,856
+2019,Strix,3 rum & kök,2,,,
+2019,Strix,Rum i korridor,9,208,207,259
+2019,Tanto,1 rum & pentry,1,,,
+2019,Vätan,1 rum & pentry,2,,,
+2020,Apeln,2 rum & kök,1,,,
+2020,Balder,1 rum & pentry,3,,,
+2020,Domus,1 rum & pentry,4,,,
+2020,Embla,1 rum & pentry,4,,,
+2020,Embla,2 rum & kök,4,,,
+2020,Flemingsberg,1 rum & pentry,7,593,495.5,833.5
+2020,Flemingsberg,2 rum & pentry,3,,,
+2020,Flemingsberg,Rum i korridor,1,,,
+2020,Forum,Rum i korridor,7,318,138,500.5
+2020,Freja,1 rum & pentry,2,,,
+2020,Frösunda,1 rum & pentry,2,,,
+2020,Fyrtalet,Rum i korridor,6,183,93.25,248
+2020,Hugin,1 rum & pentry,1,,,
+2020,Hugin,2 rum & kök,2,,,
+2020,Idun,1 rum & pentry,14,996.5,773,1133.75
+2020,Idun,2 rum & pentry,1,,,
+2020,Jerum,2 rum & kök,2,,,
+2020,Jerum,Rum i korridor,14,103,44.25,120
+2020,Kungshamra,1 rum & pentry,3,,,
+2020,Kungshamra,2 rum & pentry,1,,,
+2020,Kungshamra,3 rum & pentry,3,,,
+2020,Kungshamra,Rum i korridor,1,,,
+2020,Kurland,Rum i kollektiv,1,,,
+2020,Lappkärrsberget,1 rum & kök,1,,,
+2020,Lappkärrsberget,1 rum & pentry,2,,,
+2020,Lappkärrsberget,2 rum & pentry,1,,,
+2020,Lappkärrsberget,Rum i korridor,3,,,
+2020,Lucidor,Rum i kollektiv,1,,,
+2020,Mjölner,1 rum & kök,1,,,
+2020,Mjölner,2 rum & kök,2,,,
+2020,Munin,2 rum & kök,1,,,
+2020,Nyponet,2 rum & kök,1,,,
+2020,Nyponet,2 rum & pentry,4,,,
+2020,Pax,1 rum & pentry,3,,,
+2020,Pax,Rum i korridor,4,,,
+2020,Roslagstull,Rum i korridor,3,,,
+2020,Skärmarbrink,Rum i korridor,3,,,
+2020,Strix,1 rum & pentry,4,,,
+2020,Strix,2 rum & pentry,1,,,
+2020,Strix,3 rum & kök,1,,,
+2020,Strix,Rum i korridor,5,50,50,411
+2020,Vätan,1 rum & pentry,1,,,
+2021,Embla,2 rum & kök,1,,,
+2021,Flemingsberg,1 rum & pentry,1,,,
+2021,Flemingsberg,2 rum & pentry,1,,,
+2021,Forum,Rum i korridor,3,,,
+2021,Fyrtalet,Rum i korridor,1,,,
+2021,Hugin,1 rum & pentry,1,,,
+2021,Hugin,2 rum & kök,1,,,
+2021,Idun,1 rum & pentry,1,,,
+2021,Jerum,Rum i korridor,4,,,
+2021,Kungshamra,Rum i korridor,2,,,
+2021,Lappkärrsberget,Rum i korridor,6,235.5,132.5,459.25
+2021,Mjölner,1 rum & kök,2,,,
+2021,Munin,1 rum & pentry,1,,,
+2021,Munin,2 rum & kök,1,,,
+2021,Pax,Rum i korridor,1,,,
+2021,Strix,1 rum & pentry,1,,,
+2021,Strix,2 rum & pentry,1,,,
+2021,Strix,3 rum & kök,1,,,
+2021,Strix,Rum i korridor,2,,,
+2022,Apeln,3 rum & kök,1,,,
+2022,Balder,Rum i korridor,3,,,
+2022,Birka,1 rum & kök,2,,,
+2022,Domus,1 rum & pentry,3,,,
+2022,Domus,2 rum & kök,1,,,
+2022,Domus,2 rum & pentry,1,,,
+2022,Embla,2 rum & kök,3,,,
+2022,Embla,3 rum & kök,2,,,
+2022,Flemingsberg,1 rum & pentry,9,373,271,439
+2022,Flemingsberg,2 rum & pentry,1,,,
+2022,Forum,Rum i korridor,6,249.5,233,413.75
+2022,Frösunda,1 rum & pentry,2,,,
+2022,Fyrtalet,Rum i korridor,4,,,
+2022,Hugin,1 rum & pentry,1,,,
+2022,Hugin,Rum i kollektiv,1,,,
+2022,Idun,1 rum & pentry,13,692,657,1051
+2022,Idun,2 rum & pentry,1,,,
+2022,Jerum,2 rum & kök,2,,,
+2022,Jerum,2 rum & pentry,1,,,
+2022,Jerum,Rum i korridor,23,125,93,301.5
+2022,Kungshamra,1 rum & kök,1,,,
+2022,Kungshamra,Rum i korridor,4,,,
+2022,Kurland,Rum i kollektiv,1,,,
+2022,Lappkärrsberget,1 rum & kök,3,,,
+2022,Lappkärrsberget,1 rum & pentry,5,680,558,739
+2022,Lappkärrsberget,2 rum & pentry,1,,,
+2022,Lappkärrsberget,4 rum & kök,2,,,
+2022,Lappkärrsberget,Rum i korridor,9,194,130,226
+2022,Lucidor,Rum i kollektiv,1,,,
+2022,Mjölner,1 rum & pentry,1,,,
+2022,Mjölner,2 rum & kök,2,,,
+2022,Munin,2 rum & kök,1,,,
+2022,Nyponet,2 rum & kök,2,,,
+2022,Nyponet,2 rum & pentry,1,,,
+2022,Pax,1 rum & pentry,3,,,
+2022,Pax,Rum i korridor,8,229,199.5,284.25
+2022,Roslagstull,1 rum i dubblettlägenhet,1,,,
+2022,Roslagstull,Rum i korridor,6,288,178.75,320
+2022,Strix,1 rum & pentry,7,324,256,335.5
+2022,Strix,2 rum & pentry,1,,,
+2022,Strix,3 rum & kök,1,,,
+2022,Strix,Rum i korridor,5,219,203,284
+2023,Balder,Rum i korridor,1,,,
+2023,Birka,1 rum & kök,5,212,153,639
+2023,Domus,1 rum & pentry,2,,,
+2023,Domus,2 rum & kök,2,,,
+2023,Embla,1 rum & pentry,1,,,
+2023,Embla,2 rum & kök,1,,,
+2023,Flemingsberg,1 rum & pentry,9,390,283,574
+2023,Flemingsberg,2 rum & pentry,8,317,249,543
+2023,Flemingsberg,Rum i korridor,1,,,
+2023,Forum,Rum i korridor,4,,,
+2023,Freja,1 rum & pentry,1,,,
+2023,Frösunda,1 rum & pentry,2,,,
+2023,Fyrtalet,Rum i korridor,3,,,
+2023,Hugin,2 rum & kök,1,,,
+2023,Hugin,Rum i kollektiv,1,,,
+2023,Idun,1 rum & pentry,25,630,431,788
+2023,Jerum,2 rum & kök,3,,,
+2023,Jerum,2 rum & pentry,3,,,
+2023,Jerum,Rum i korridor,19,131,90,218.5
+2023,Kungshamra,1 rum & pentry,9,408,351,708
+2023,Kungshamra,2 rum & kök,1,,,
+2023,Kungshamra,3 rum & pentry,2,,,
+2023,Kungshamra,Rum i korridor,9,167,102,218
+2023,Kurland,Rum i kollektiv,2,,,
+2023,Lappkärrsberget,1 rum & kök,5,285,278,338
+2023,Lappkärrsberget,1 rum & pentry,3,,,
+2023,Lappkärrsberget,3 rum & pentry,1,,,
+2023,Lappkärrsberget,4 rum & kök,1,,,
+2023,Lappkärrsberget,Rum i korridor,2,,,
+2023,Lucidor,2 rum & kök,1,,,
+2023,Lucidor,Rum i kollektiv,2,,,
+2023,Marieberg,2 rum & pentry,1,,,
+2023,Mjölner,2 rum & kök,1,,,
+2023,Munin,2 rum & kök,2,,,
+2023,Nyponet,2 rum & kök,2,,,
+2023,Nyponet,2 rum & pentry,2,,,
+2023,Pax,1 rum & pentry,7,432,311,700
+2023,Pax,Rum i korridor,1,,,
+2023,Roslagstull,1 rum i dubblettlägenhet,2,,,
+2023,Roslagstull,Rum i korridor,5,255,249,257
+2023,Strix,1 rum & pentry,4,,,
+2023,Strix,2 rum & pentry,6,278,246,697.75
+2023,Strix,3 rum & kök,1,,,
+2023,Strix,Rum i korridor,5,299,299,479
+2023,Tanto,1 rum & pentry,1,,,
+2023,Vätan,1 rum & pentry,1,,,
+2023,Vätan,2 rum & pentry,1,,,
+2024,Balder,Rum i korridor,5,104,101,171
+2024,Birka,1 rum & kök,2,,,
+2024,Domus,1 rum & pentry,3,,,
+2024,Domus,2 rum & kök,2,,,
+2024,Embla,1 rum & pentry,1,,,
+2024,Flemingsberg,1 rum & pentry,3,,,
+2024,Flemingsberg,2 rum & pentry,2,,,
+2024,Forum,Rum i korridor,4,,,
+2024,Frösunda,1 rum & pentry,1,,,
+2024,Fyrtalet,Rum i korridor,3,,,
+2024,Hugin,1 rum & pentry,1,,,
+2024,Idun,1 rum & pentry,20,652,593.25,990
+2024,Idun,3 rum & kök,1,,,
+2024,Jerum,1 rum & pentry,1,,,
+2024,Jerum,2 rum & kök,2,,,
+2024,Jerum,2 rum & pentry,1,,,
+2024,Jerum,Rum i korridor,5,123,108,233
+2024,Kungshamra,1 rum & kök,5,130,120,289
+2024,Kungshamra,1 rum & pentry,6,462.5,435.75,466
+2024,Kungshamra,Rum i korridor,5,284,121,289
+2024,Kurland,Rum i kollektiv,3,,,
+2024,Lappkärrsberget,1 rum & kök,4,,,
+2024,Lappkärrsberget,1 rum & pentry,3,,,
+2024,Lappkärrsberget,4 rum & kök,1,,,
+2024,Lappkärrsberget,Rum i korridor,8,142,106.25,267.75
+2024,Marieberg,2 rum & pentry,1,,,
+2024,Mjölner,2 rum & kök,1,,,
+2024,Munin,1 rum & pentry,1,,,
+2024,Nyponet,2 rum & pentry,1,,,
+2024,Nyponet,3 rum & kök,1,,,
+2024,Pax,1 rum & pentry,4,,,
+2024,Pax,2 rum & pentry,1,,,
+2024,Pax,Rum i korridor,1,,,
+2024,Roslagstull,1 rum i dubblettlägenhet,2,,,
+2024,Strix,1 rum & pentry,1,,,
+2024,Strix,2 rum & pentry,5,445,288,484
+2024,Strix,Rum i korridor,6,341,168.5,506
+2025,Balder,Rum i korridor,1,,,
+2025,Birka,1 rum & kök,2,,,
+2025,Birka,2 rum & kök,1,,,
+2025,Domus,1 rum & pentry,1,,,
+2025,Domus,2 rum & kök,1,,,
+2025,Embla,1 rum & pentry,6,478,452,541.5
+2025,Embla,2 rum & kök,2,,,
+2025,Flemingsberg,1 rum & pentry,5,555,262,575
+2025,Flemingsberg,2 rum & kök,1,,,
+2025,Flemingsberg,2 rum & pentry,3,,,
+2025,Flemingsberg,Rum i korridor,3,,,
+2025,Forum,Rum i korridor,7,370,279,512.5
+2025,Fyrtalet,Rum i korridor,3,,,
+2025,Hugin,1 rum & pentry,2,,,
+2025,Hugin,2 rum & kök,2,,,
+2025,Hugin,Rum i kollektiv,1,,,
+2025,Idun,1 rum & pentry,15,744,507.5,771
+2025,Jerum,2 rum & kök,2,,,
+2025,Jerum,2 rum & pentry,1,,,
+2025,Jerum,3 rum & kök,1,,,
+2025,Jerum,Rum i korridor,14,214,201,257.5
+2025,Kungshamra,1 rum & kök,4,,,
+2025,Kungshamra,2 rum & kök,1,,,
+2025,Kungshamra,3 rum & kök,1,,,
+2025,Kungshamra,Rum i korridor,1,,,
+2025,Kurland,1 rum & kök,2,,,
+2025,Kurland,Rum i kollektiv,2,,,
+2025,Lappkärrsberget,1 rum & kök,4,,,
+2025,Lappkärrsberget,1 rum & pentry,1,,,
+2025,Lappkärrsberget,2 rum & kök,3,,,
+2025,Lappkärrsberget,3 rum & pentry,1,,,
+2025,Lappkärrsberget,Rum i korridor,5,255,216,538
+2025,Mjölner,1 rum & pentry,1,,,
+2025,Mjölner,2 rum & kök,1,,,
+2025,Munin,1 rum & pentry,2,,,
+2025,Munin,2 rum & kök,6,708.5,656,761
+2025,Pax,1 rum & pentry,1,,,
+2025,Pax,Rum i korridor,2,,,
+2025,Roslagstull,Rum i korridor,2,,,
+2025,Strix,1 rum & kök,1,,,
+2025,Strix,1 rum & pentry,2,,,
+2025,Strix,2 rum & pentry,2,,,
+2025,Strix,3 rum & kök,1,,,
+2025,Strix,Rum i korridor,2,,,
+2026,Birka,1 rum & kök,12,92,88,168.75
+2026,Birka,2 rum & kök,3,,,
+2026,Domus,1 rum & pentry,1,,,
+2026,Domus,2 rum & kök,1,,,
+2026,Domus,2 rum & pentry,2,,,
+2026,Embla,1 rum & pentry,8,496,464,536.75
+2026,Embla,2 rum & kök,5,561,558,735
+2026,Embla,3 rum & kök,1,,,
+2026,Flemingsberg,1 rum & pentry,4,,,
+2026,Flemingsberg,2 rum & kök,2,,,
+2026,Flemingsberg,2 rum & pentry,2,,,
+2026,Flemingsberg,Rum i korridor,2,,,
+2026,Forum,1 rum & pentry,2,,,
+2026,Forum,2 rum & pentry,1,,,
+2026,Forum,Rum i korridor,29,390,170,509
+2026,Freja,1 rum & pentry,1,,,
+2026,Frösunda,1 rum & pentry,5,1093,652,1631
+2026,Fyrtalet,2 rum & kök,1,,,
+2026,Fyrtalet,Rum i korridor,8,193,123.5,290.75
+2026,Hugin,2 rum & kök,2,,,
+2026,Hugin,Rum i kollektiv,1,,,
+2026,Idun,1 rum & pentry,29,646,547,799
+2026,Jerum,2 rum & kök,2,,,
+2026,Jerum,2 rum & pentry,5,712,712,795
+2026,Jerum,Rum i korridor,26,135.5,96.25,159
+2026,Kungshamra,1 rum & kök,36,205.5,107,376
+2026,Kungshamra,1 rum & pentry,30,478,429.75,551.75
+2026,Kungshamra,2 rum & kök,3,,,
+2026,Kungshamra,3 rum & kök,11,428,159,571.5
+2026,Kungshamra,3 rum & pentry,5,666,650,666
+2026,Kungshamra,Rum i korridor,12,120.5,97,134.75
+2026,Kurland,1 rum & kök,2,,,
+2026,Kurland,Rum i kollektiv,5,96,76,120
+2026,Lappkärrsberget,1 rum & kök,55,89,64.5,96.5
+2026,Lappkärrsberget,1 rum & pentry,19,529,408.5,654.5
+2026,Lappkärrsberget,2 rum & kök,6,410,386.25,430
+2026,Lappkärrsberget,2 rum & pentry,3,,,
+2026,Lappkärrsberget,3 rum & pentry,10,762,710.5,918.75
+2026,Lappkärrsberget,4 rum & kök,8,622.5,572.25,1000
+2026,Lappkärrsberget,Rum i korridor,75,90,89.5,156.5
+2026,Marieberg,2 rum & pentry,2,,,
+2026,Munin,1 rum & pentry,1,,,
+2026,Munin,2 rum & kök,2,,,
+2026,Nyponet,2 rum & kök,5,1554,1547,1556
+2026,Nyponet,2 rum & pentry,3,,,
+2026,Nyponet,3 rum & kök,3,,,
+2026,Pax,1 rum & pentry,11,551,451.5,677.5
+2026,Pax,2 rum & pentry,1,,,
+2026,Pax,Rum i korridor,19,173,98,186
+2026,Roslagstull,1 rum i dubblettlägenhet,3,,,
+2026,Roslagstull,Rum i korridor,12,130,110.75,176.25
+2026,Skärmarbrink,Rum i korridor,1,,,
+2026,Strix,1 rum & kök,14,187,149,233
+2026,Strix,1 rum & pentry,4,,,
+2026,Strix,2 rum & kök,3,,,
+2026,Strix,2 rum & pentry,5,448,34,538
+2026,Strix,3 rum & kök,2,,,
+2026,Strix,Rum i korridor,24,179.5,126.75,190.5
+2026,Tanto,1 rum & pentry,1,,,
+2026,Vätan,1 rum & pentry,3,,,
+2026,Vätan,2 rum & pentry,1,,,

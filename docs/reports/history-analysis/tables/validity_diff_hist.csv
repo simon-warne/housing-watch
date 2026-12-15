@@ -1,0 +1,28 @@
+other,bin,n
+sssb-stats last sample,≤ −31,6
+sssb-stats last sample,−30 … −8,1
+sssb-stats last sample,−7 … −2,1
+sssb-stats last sample,−1,0
+sssb-stats last sample,0,44
+sssb-stats last sample,+1,48
+sssb-stats last sample,+2 … +7,2
+sssb-stats last sample,+8 … +30,5
+sssb-stats last sample,≥ +31,19
+sssb-stats status after deadline,≤ −31,8
+sssb-stats status after deadline,−30 … −8,1
+sssb-stats status after deadline,−7 … −2,1
+sssb-stats status after deadline,−1,0
+sssb-stats status after deadline,0,87
+sssb-stats status after deadline,+1,0
+sssb-stats status after deadline,+2 … +7,1
+sssb-stats status after deadline,+8 … +30,3
+sssb-stats status after deadline,≥ +31,24
+Nästet,≤ −31,1
+Nästet,−30 … −8,0
+Nästet,−7 … −2,0
+Nästet,−1,0
+Nästet,0,121
+Nästet,+1,0
+Nästet,+2 … +7,0
+Nästet,+8 … +30,0
+Nästet,≥ +31,2

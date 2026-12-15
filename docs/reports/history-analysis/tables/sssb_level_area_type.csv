@@ -1,0 +1,255 @@
+source,measure,area,type,n,median,p25,p75
+own,leader_before,Birka,1 rum & kök,6,334.5,116.75,616
+own,leader_before,Domus,2 rum & kök,1,,,
+own,leader_before,Domus,2 rum & pentry,1,,,
+own,leader_before,Embla,1 rum & pentry,4,,,
+own,leader_before,Embla,2 rum & kök,2,,,
+own,leader_before,Forum,Rum i korridor,4,,,
+own,leader_before,Frösunda,1 rum & pentry,1,,,
+own,leader_before,Fyrtalet,2 rum & kök,2,,,
+own,leader_before,Fyrtalet,Rum i korridor,4,,,
+own,leader_before,Hugin,Rum i kollektiv,1,,,
+own,leader_before,Idun,1 rum & pentry,8,1131.5,1051,1207.5
+own,leader_before,Jerum,Rum i korridor,11,255,192.5,342.5
+own,leader_before,Kungshamra,1 rum & kök,7,256,164,480.5
+own,leader_before,Kungshamra,1 rum & pentry,4,,,
+own,leader_before,Kungshamra,3 rum & kök,4,,,
+own,leader_before,Kungshamra,3 rum & pentry,1,,,
+own,leader_before,Kungshamra,Rum i korridor,2,,,
+own,leader_before,Kurland,Rum i kollektiv,1,,,
+own,leader_before,Lappkärrsberget,1 rum & kök,25,174,98,366
+own,leader_before,Lappkärrsberget,1 rum & pentry,8,893.5,695.25,1016.75
+own,leader_before,Lappkärrsberget,2 rum & kök,1,,,
+own,leader_before,Lappkärrsberget,2 rum & pentry,1,,,
+own,leader_before,Lappkärrsberget,3 rum & pentry,6,995,841.75,1241.25
+own,leader_before,Lappkärrsberget,4 rum & kök,4,,,
+own,leader_before,Lappkärrsberget,Rum i korridor,26,418,185,472.25
+own,leader_before,Nyponet,2 rum & kök,2,,,
+own,leader_before,Nyponet,3 rum & kök,1,,,
+own,leader_before,Pax,1 rum & pentry,4,,,
+own,leader_before,Pax,Rum i korridor,8,202,195,366
+own,leader_before,Roslagstull,1 rum i dubblettlägenhet,1,,,
+own,leader_before,Roslagstull,Rum i korridor,7,187,185.5,396.5
+own,leader_before,Strix,1 rum & kök,4,,,
+own,leader_before,Strix,2 rum & kök,2,,,
+own,leader_before,Strix,Rum i korridor,13,203,181,488
+sssb-stats,leader_before,Apeln,2 rum & kök,1,,,
+sssb-stats,leader_before,Apeln,3 rum & kök,2,,,
+sssb-stats,leader_before,Birka,1 rum & kök,54,160.5,87.25,392
+sssb-stats,leader_before,Birka,2 rum & kök,9,528,379,883
+sssb-stats,leader_before,Domus,1 rum & kök,3,,,
+sssb-stats,leader_before,Domus,1 rum & pentry,11,1498,1229,1734.5
+sssb-stats,leader_before,Domus,2 rum & kök,7,1421,1372,1465
+sssb-stats,leader_before,Domus,2 rum & pentry,5,949,888,1285
+sssb-stats,leader_before,Embla,1 rum & pentry,47,660,523.5,762.5
+sssb-stats,leader_before,Embla,2 rum & kök,21,737,566,787
+sssb-stats,leader_before,Embla,3 rum & kök,2,,,
+sssb-stats,leader_before,Flemingsberg,1 rum & pentry,49,477,277,891
+sssb-stats,leader_before,Flemingsberg,2 rum & kök,2,,,
+sssb-stats,leader_before,Flemingsberg,2 rum & pentry,11,392,118,487
+sssb-stats,leader_before,Flemingsberg,4 rum & kök,5,109,9,133
+sssb-stats,leader_before,Flemingsberg,Rum i korridor,23,91,90,210
+sssb-stats,leader_before,Forum,1 rum & pentry,4,,,
+sssb-stats,leader_before,Forum,2 rum & pentry,3,,,
+sssb-stats,leader_before,Forum,Rum i korridor,123,407,378.5,564.5
+sssb-stats,leader_before,Frösunda,1 rum & pentry,28,724,479,785.5
+sssb-stats,leader_before,Fyrtalet,2 rum & kök,1,,,
+sssb-stats,leader_before,Fyrtalet,3 rum & kök,1,,,
+sssb-stats,leader_before,Fyrtalet,Rum i korridor,54,216,128.5,356.5
+sssb-stats,leader_before,Hugin,1 rum & pentry,4,,,
+sssb-stats,leader_before,Hugin,2 rum & kök,9,821,781,1029
+sssb-stats,leader_before,Hugin,Rum i kollektiv,9,90,90,90
+sssb-stats,leader_before,Idun,1 rum & pentry,164,804.5,633,1126.75
+sssb-stats,leader_before,Jerum,1 rum & pentry,4,,,
+sssb-stats,leader_before,Jerum,2 rum & kök,12,1173.5,1046.75,1514.25
+sssb-stats,leader_before,Jerum,2 rum & pentry,10,878,722,1042.5
+sssb-stats,leader_before,Jerum,Rum i korridor,171,146,91,295
+sssb-stats,leader_before,Kungshamra,1 rum & kök,164,167.5,90,344
+sssb-stats,leader_before,Kungshamra,1 rum & pentry,116,701.5,470.5,999.5
+sssb-stats,leader_before,Kungshamra,2 rum & kök,24,757.5,568.75,997.5
+sssb-stats,leader_before,Kungshamra,3 rum & kök,45,434,189,658
+sssb-stats,leader_before,Kungshamra,3 rum & pentry,22,698.5,647.25,785.25
+sssb-stats,leader_before,Kungshamra,Rum i korridor,42,127,91,225.25
+sssb-stats,leader_before,Kurland,1 rum & kök,5,1483,1303,1572
+sssb-stats,leader_before,Kurland,2 rum & pentry,1,,,
+sssb-stats,leader_before,Kurland,Rum i kollektiv,24,133,89,518.25
+sssb-stats,leader_before,Lappkärrsberget,1 rum & kök,236,116,89,279.25
+sssb-stats,leader_before,Lappkärrsberget,1 rum & pentry,73,680,441,832
+sssb-stats,leader_before,Lappkärrsberget,2 rum & kök,12,609,500.25,684.75
+sssb-stats,leader_before,Lappkärrsberget,2 rum & pentry,9,786,659,1114
+sssb-stats,leader_before,Lappkärrsberget,3 rum & pentry,26,1060,863.25,1395
+sssb-stats,leader_before,Lappkärrsberget,4 rum & kök,28,1029,855.5,1186
+sssb-stats,leader_before,Lappkärrsberget,Rum i korridor,415,109,90,279
+sssb-stats,leader_before,Lucidor,2 rum & kök,6,1452,1412.25,1476
+sssb-stats,leader_before,Lucidor,3 rum & kök,1,,,
+sssb-stats,leader_before,Lucidor,Rum i kollektiv,30,507,395,651
+sssb-stats,leader_before,Marieberg,2 rum & pentry,8,699,599.5,758.75
+sssb-stats,leader_before,Mjölner,1 rum & kök,2,,,
+sssb-stats,leader_before,Mjölner,1 rum & pentry,1,,,
+sssb-stats,leader_before,Mjölner,2 rum & kök,7,1300,977,1478
+sssb-stats,leader_before,Munin,1 rum & pentry,10,1101.5,1049.25,1310.25
+sssb-stats,leader_before,Munin,2 rum & kök,8,962.5,798.25,1302.25
+sssb-stats,leader_before,Nyponet,2 rum & kök,13,1451,1219,1656
+sssb-stats,leader_before,Nyponet,2 rum & pentry,14,1125,1053.25,1583.25
+sssb-stats,leader_before,Nyponet,3 rum & kök,4,,,
+sssb-stats,leader_before,Pax,1 rum & pentry,65,633,475,894
+sssb-stats,leader_before,Pax,2 rum & pentry,12,705.5,496.75,1060.5
+sssb-stats,leader_before,Pax,Rum i korridor,153,164,91,306
+sssb-stats,leader_before,Roslagstull,1 rum i dubblettlägenhet,11,91,90,136.5
+sssb-stats,leader_before,Roslagstull,Rum i korridor,74,266.5,165.75,376
+sssb-stats,leader_before,Skärmarbrink,4 rum & kök,1,,,
+sssb-stats,leader_before,Skärmarbrink,Rum i korridor,11,88,64.5,361.5
+sssb-stats,leader_before,Strix,1 rum & kök,30,183,160,346.25
+sssb-stats,leader_before,Strix,1 rum & pentry,45,357,243,431
+sssb-stats,leader_before,Strix,2 rum & kök,6,325.5,227.75,400.75
+sssb-stats,leader_before,Strix,2 rum & pentry,22,485.5,136.75,705
+sssb-stats,leader_before,Strix,3 rum & kök,8,991.5,944,1253.75
+sssb-stats,leader_before,Strix,Rum i korridor,129,188,91,343
+sssb-stats,leader_before,Tanto,1 rum & pentry,3,,,
+sssb-stats,leader_before,Vätan,1 rum & pentry,10,1614,1519.25,1660.75
+sssb-stats,leader_before,Vätan,2 rum & pentry,2,,,
+sssb-stats,leader_before_1h,Apeln,3 rum & kök,1,,,
+sssb-stats,leader_before_1h,Birka,1 rum & kök,34,90,72.25,339
+sssb-stats,leader_before_1h,Birka,2 rum & kök,4,,,
+sssb-stats,leader_before_1h,Domus,1 rum & kök,2,,,
+sssb-stats,leader_before_1h,Domus,1 rum & pentry,7,1498,1229,1734.5
+sssb-stats,leader_before_1h,Domus,2 rum & kök,5,1418,1326,1421
+sssb-stats,leader_before_1h,Domus,2 rum & pentry,2,,,
+sssb-stats,leader_before_1h,Embla,1 rum & pentry,23,589,491,756.5
+sssb-stats,leader_before_1h,Embla,2 rum & kök,10,675,574,742.25
+sssb-stats,leader_before_1h,Embla,3 rum & kök,1,,,
+sssb-stats,leader_before_1h,Flemingsberg,1 rum & pentry,22,758.5,372.25,891
+sssb-stats,leader_before_1h,Flemingsberg,2 rum & kök,1,,,
+sssb-stats,leader_before_1h,Flemingsberg,2 rum & pentry,7,404,118,487
+sssb-stats,leader_before_1h,Flemingsberg,4 rum & kök,2,,,
+sssb-stats,leader_before_1h,Flemingsberg,Rum i korridor,8,93.5,90,142.75
+sssb-stats,leader_before_1h,Forum,2 rum & pentry,2,,,
+sssb-stats,leader_before_1h,Forum,Rum i korridor,40,435,395.5,773
+sssb-stats,leader_before_1h,Frösunda,1 rum & pentry,13,681,446,830
+sssb-stats,leader_before_1h,Fyrtalet,3 rum & kök,1,,,
+sssb-stats,leader_before_1h,Fyrtalet,Rum i korridor,23,306,128,387
+sssb-stats,leader_before_1h,Hugin,1 rum & pentry,2,,,
+sssb-stats,leader_before_1h,Hugin,2 rum & kök,6,918,803,1025.5
+sssb-stats,leader_before_1h,Hugin,Rum i kollektiv,3,,,
+sssb-stats,leader_before_1h,Idun,1 rum & pentry,98,782,499.75,1089.75
+sssb-stats,leader_before_1h,Jerum,1 rum & pentry,2,,,
+sssb-stats,leader_before_1h,Jerum,2 rum & kök,7,1216,1126,1524.5
+sssb-stats,leader_before_1h,Jerum,2 rum & pentry,6,1031,860.25,1054
+sssb-stats,leader_before_1h,Jerum,Rum i korridor,71,120,93.5,325
+sssb-stats,leader_before_1h,Kungshamra,1 rum & kök,85,100,90,324
+sssb-stats,leader_before_1h,Kungshamra,1 rum & pentry,56,609,450.5,811.25
+sssb-stats,leader_before_1h,Kungshamra,2 rum & kök,14,804,600.75,1004.5
+sssb-stats,leader_before_1h,Kungshamra,3 rum & kök,16,406,318,599.5
+sssb-stats,leader_before_1h,Kungshamra,3 rum & pentry,12,659.5,496,750.25
+sssb-stats,leader_before_1h,Kungshamra,Rum i korridor,19,162,91,282.5
+sssb-stats,leader_before_1h,Kurland,1 rum & kök,2,,,
+sssb-stats,leader_before_1h,Kurland,2 rum & pentry,1,,,
+sssb-stats,leader_before_1h,Kurland,Rum i kollektiv,12,115.5,69.5,291.75
+sssb-stats,leader_before_1h,Lappkärrsberget,1 rum & kök,110,97,89,232
+sssb-stats,leader_before_1h,Lappkärrsberget,1 rum & pentry,39,589,428.5,761
+sssb-stats,leader_before_1h,Lappkärrsberget,2 rum & kök,4,,,
+sssb-stats,leader_before_1h,Lappkärrsberget,2 rum & pentry,5,659,658,786
+sssb-stats,leader_before_1h,Lappkärrsberget,3 rum & pentry,9,1164,1001,1401
+sssb-stats,leader_before_1h,Lappkärrsberget,4 rum & kök,12,1040,995,1186
+sssb-stats,leader_before_1h,Lappkärrsberget,Rum i korridor,226,102.5,90,271.5
+sssb-stats,leader_before_1h,Lucidor,2 rum & kök,2,,,
+sssb-stats,leader_before_1h,Lucidor,Rum i kollektiv,16,596,510.5,1129.75
+sssb-stats,leader_before_1h,Marieberg,2 rum & pentry,5,743,655,752
+sssb-stats,leader_before_1h,Mjölner,1 rum & kök,2,,,
+sssb-stats,leader_before_1h,Mjölner,2 rum & kök,6,1293.5,882.5,1506.5
+sssb-stats,leader_before_1h,Munin,1 rum & pentry,6,1076,1049.25,1113.25
+sssb-stats,leader_before_1h,Munin,2 rum & kök,5,836,801,1089
+sssb-stats,leader_before_1h,Nyponet,2 rum & kök,5,1697,1223,1714
+sssb-stats,leader_before_1h,Nyponet,2 rum & pentry,6,1119.5,1059.5,1127
+sssb-stats,leader_before_1h,Nyponet,3 rum & kök,2,,,
+sssb-stats,leader_before_1h,Pax,1 rum & pentry,31,592,484,772.5
+sssb-stats,leader_before_1h,Pax,2 rum & pentry,8,604,442.5,864.75
+sssb-stats,leader_before_1h,Pax,Rum i korridor,76,125,91,275
+sssb-stats,leader_before_1h,Roslagstull,1 rum i dubblettlägenhet,2,,,
+sssb-stats,leader_before_1h,Roslagstull,Rum i korridor,28,186,125.25,391
+sssb-stats,leader_before_1h,Skärmarbrink,4 rum & kök,1,,,
+sssb-stats,leader_before_1h,Skärmarbrink,Rum i korridor,7,78,64.5,233
+sssb-stats,leader_before_1h,Strix,1 rum & kök,11,163,153.5,246.5
+sssb-stats,leader_before_1h,Strix,1 rum & pentry,22,324,265.75,362.75
+sssb-stats,leader_before_1h,Strix,2 rum & kök,2,,,
+sssb-stats,leader_before_1h,Strix,2 rum & pentry,11,357,90,582.5
+sssb-stats,leader_before_1h,Strix,3 rum & kök,5,1171,1019,1502
+sssb-stats,leader_before_1h,Strix,Rum i korridor,52,201.5,93,353.75
+sssb-stats,leader_before_1h,Tanto,1 rum & pentry,2,,,
+sssb-stats,leader_before_1h,Vätan,1 rum & pentry,5,1611,1535,2181
+sssb-stats,leader_before_1h,Vätan,2 rum & pentry,1,,,
+sssb-stats,status_after,Apeln,2 rum & kök,1,,,
+sssb-stats,status_after,Apeln,3 rum & kök,2,,,
+sssb-stats,status_after,Birka,1 rum & kök,52,160.5,87.75,360.5
+sssb-stats,status_after,Birka,2 rum & kök,9,528,379,783
+sssb-stats,status_after,Domus,1 rum & kök,3,,,
+sssb-stats,status_after,Domus,1 rum & pentry,11,1498,1199,1734.5
+sssb-stats,status_after,Domus,2 rum & kök,7,1421,1372,1488.5
+sssb-stats,status_after,Domus,2 rum & pentry,5,949,888,1285
+sssb-stats,status_after,Embla,1 rum & pentry,47,674,489,806
+sssb-stats,status_after,Embla,2 rum & kök,21,744,566,787
+sssb-stats,status_after,Embla,3 rum & kök,2,,,
+sssb-stats,status_after,Flemingsberg,1 rum & pentry,49,387,254,891
+sssb-stats,status_after,Flemingsberg,2 rum & kök,2,,,
+sssb-stats,status_after,Flemingsberg,2 rum & pentry,11,392,118,487
+sssb-stats,status_after,Flemingsberg,4 rum & kök,4,,,
+sssb-stats,status_after,Flemingsberg,Rum i korridor,23,90,89.5,210
+sssb-stats,status_after,Forum,1 rum & pentry,4,,,
+sssb-stats,status_after,Forum,2 rum & pentry,3,,,
+sssb-stats,status_after,Forum,Rum i korridor,123,398,343.5,507.5
+sssb-stats,status_after,Frösunda,1 rum & pentry,28,666.5,435.75,886.75
+sssb-stats,status_after,Fyrtalet,2 rum & kök,1,,,
+sssb-stats,status_after,Fyrtalet,3 rum & kök,1,,,
+sssb-stats,status_after,Fyrtalet,Rum i korridor,51,171,122,324
+sssb-stats,status_after,Hugin,1 rum & pentry,4,,,
+sssb-stats,status_after,Hugin,2 rum & kök,9,821,797,1029
+sssb-stats,status_after,Hugin,Rum i kollektiv,9,90,90,90
+sssb-stats,status_after,Idun,1 rum & pentry,164,799,585.25,1106.25
+sssb-stats,status_after,Jerum,1 rum & pentry,4,,,
+sssb-stats,status_after,Jerum,2 rum & kök,12,1155,960.5,1514.25
+sssb-stats,status_after,Jerum,2 rum & pentry,10,932.5,731.5,1054
+sssb-stats,status_after,Jerum,Rum i korridor,168,130.5,90,279.75
+sssb-stats,status_after,Kungshamra,1 rum & kök,163,124,90,330
+sssb-stats,status_after,Kungshamra,1 rum & pentry,115,609,452,918
+sssb-stats,status_after,Kungshamra,2 rum & kök,24,751,597.75,946
+sssb-stats,status_after,Kungshamra,3 rum & kök,44,369.5,169.75,625.75
+sssb-stats,status_after,Kungshamra,3 rum & pentry,22,727.5,647.25,823.5
+sssb-stats,status_after,Kungshamra,Rum i korridor,41,124,90,237
+sssb-stats,status_after,Kurland,1 rum & kök,5,1483,1303,1572
+sssb-stats,status_after,Kurland,2 rum & pentry,1,,,
+sssb-stats,status_after,Kurland,Rum i kollektiv,24,154.5,89,652
+sssb-stats,status_after,Lappkärrsberget,1 rum & kök,233,96,89,232
+sssb-stats,status_after,Lappkärrsberget,1 rum & pentry,73,688,427,878
+sssb-stats,status_after,Lappkärrsberget,2 rum & kök,12,649,490.75,712.25
+sssb-stats,status_after,Lappkärrsberget,2 rum & pentry,9,786,658,864
+sssb-stats,status_after,Lappkärrsberget,3 rum & pentry,26,1008.5,876,1373.5
+sssb-stats,status_after,Lappkärrsberget,4 rum & kök,28,989.5,815.5,1186
+sssb-stats,status_after,Lappkärrsberget,Rum i korridor,413,102,90,274
+sssb-stats,status_after,Lucidor,2 rum & kök,4,,,
+sssb-stats,status_after,Lucidor,3 rum & kök,1,,,
+sssb-stats,status_after,Lucidor,Rum i kollektiv,29,338,211,596
+sssb-stats,status_after,Marieberg,2 rum & pentry,8,765.5,551.25,804.5
+sssb-stats,status_after,Mjölner,1 rum & kök,2,,,
+sssb-stats,status_after,Mjölner,1 rum & pentry,1,,,
+sssb-stats,status_after,Mjölner,2 rum & kök,7,1300,977,1478
+sssb-stats,status_after,Munin,1 rum & pentry,10,1088.5,1049.25,1165.5
+sssb-stats,status_after,Munin,2 rum & kök,8,938,827.25,1126
+sssb-stats,status_after,Nyponet,2 rum & kök,13,1551,1223,1697
+sssb-stats,status_after,Nyponet,2 rum & pentry,13,1289,1093,1563
+sssb-stats,status_after,Nyponet,3 rum & kök,4,,,
+sssb-stats,status_after,Pax,1 rum & pentry,63,550,406,794.5
+sssb-stats,status_after,Pax,2 rum & pentry,12,679.5,396.25,819.75
+sssb-stats,status_after,Pax,Rum i korridor,150,131.5,90,284
+sssb-stats,status_after,Roslagstull,1 rum i dubblettlägenhet,11,91,90,107.5
+sssb-stats,status_after,Roslagstull,Rum i korridor,73,255,129,376
+sssb-stats,status_after,Skärmarbrink,4 rum & kök,1,,,
+sssb-stats,status_after,Skärmarbrink,Rum i korridor,11,88,64.5,336
+sssb-stats,status_after,Strix,1 rum & kök,29,179,157,307
+sssb-stats,status_after,Strix,1 rum & pentry,45,348,243,400
+sssb-stats,status_after,Strix,2 rum & kök,6,325.5,185.75,411.25
+sssb-stats,status_after,Strix,2 rum & pentry,22,435,136.75,854.25
+sssb-stats,status_after,Strix,3 rum & kök,8,991.5,858.5,1211.5
+sssb-stats,status_after,Strix,Rum i korridor,128,175.5,90,327.5
+sssb-stats,status_after,Tanto,1 rum & pentry,3,,,
+sssb-stats,status_after,Vätan,1 rum & pentry,10,1619,1519.25,1846.75
+sssb-stats,status_after,Vätan,2 rum & pentry,2,,,
