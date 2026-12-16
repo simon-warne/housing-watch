@@ -9,7 +9,7 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Merged [BF application conditions in phone alerts](reports/bf-alert-conditions.md) on 15 December (display only; Simon judges eligibility; automatic eligibility checks stay out of scope).
 
 ## Later
-- **History analysis, session D: what makes a listing cheaper? (approved by Simon 16 Dec). D1 done 16 Dec ([report](reports/history-analysis-D1.md)); **D2 next**: §4.7, review, private note.** Full brief in "Session D brief" at the end of this file.
+- **History analysis, session D: what makes a listing cheaper? (approved by Simon 16 Dec). D1 done 16 Dec ([report](reports/history-analysis-D1.md)); D2 done 16 Dec ([report](reports/history-analysis-D2.md)). Waits for Simon's merge.** Full brief in "Session D brief" at the end of this file.
 - Session D, from the internal review (D-m5): a bootstrap that also resamples each cell's baseline (residuals recomputed per resample), as a sensitivity check on the §4.7 intervals; the reported ones hold the cell medians fixed and are if anything too narrow.
 - Session D follow-ups (description only, not confirmable with the D1 data): features that cover a whole area (special contracts, few photos) compared across areas against type × month; distance to the T-bana (needs an outside station list); applicant arrival curves from the snapshots, and whether late applicants have more days than early ones (angle 3); the 90-day cluster's rule (SSSB's rules page, ask Simon); test the ground-floor effect again on our own SSSB data from 2027, the first truly fresh set.
 

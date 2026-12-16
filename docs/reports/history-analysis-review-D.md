@@ -128,3 +128,19 @@ Every number in the reviewed text matched its table except the status-line range
 - The code changed only in one figure title. The confirm tables are unchanged, byte for byte.
 - Adjusted p-values under the registered family sizes are given beside the reported ones; no verdict changes.
 - Open: a bootstrap that also resamples the cell baseline (BACKLOG).
+
+## Revision check (16 December 2026)
+A second fresh subagent compared every response with the diff (540c7ba..7bd5292) and every new number with the tables. It recomputed the Holm values with the registered family sizes, and they matched. It found no wrong number other than one still in the status-line range, and five slips:
+- The small-group range left out the 8 corridor listings with a ground-level notice (0%). The D-m1 response said the rows were checked, which overstated it.
+- The D-M1/D-M3 response claimed the same wording in every section, but §5–§7 did not all have it.
+- Key finding 8 and §5 said "consistently in 2026" without saying that the lead was found on that data.
+- "Rule out" was stronger than an interval that §3 calls too narrow.
+- §3 and §4.7 did not say how they relate to the pre-registration's wording: "units resampled", "six passed".
+
+All are fixed:
+- The range now reads "groups of 20–49 range from 14% to 35%, and the 8 listings with a ground-level notice had none (explore set)".
+- §7 now names the 22 archived studios and the wide intervals for studios.
+- Key finding 8 and §5 say that 2026 is the data the lead was found on.
+- "Rule out" now reads "stop within about a week (if anything too narrow, §3)".
+- §3 and §4.7 explain the pre-registration's shorthand.
+- S1's upper bound is given as −13.5.
