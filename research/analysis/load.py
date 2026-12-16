@@ -91,6 +91,7 @@ def sssb_stats(root: pathlib.Path) -> list[dict]:
         if status and not m and status != NOT_BOOKED:
             raise ValueError(f"{path.name}: unknown status line {status!r}")
         applicants = final["antal_sokande"] if final else None
+        rent = re.sub(r"\D", "", d.get("hyra") or "")
         out.append(
             {
                 "key": f"{d['objektNr']}__{d['publiceratDatum']}",
@@ -105,6 +106,17 @@ def sssb_stats(root: pathlib.Path) -> list[dict]:
                 "final_ts": final["ts"] if final else None,
                 "status_days": int(m.group(2)) if m else None,
                 "status_applicants": int(m.group(1)) if m else (0 if status else None),
+                # the listing's own facts, for session D's features (absent in old test data)
+                "vaning": d.get("vaning"),
+                "hiss": d.get("hiss"),
+                "rent": int(rent) if rent else None,
+                "size": d.get("yta"),
+                "move_in": d.get("inflyttningDatum"),
+                "text": d.get("publiceringstexter"),
+                "images": d.get("bildFiler"),
+                "lat": d.get("lat"),
+                "lon": d.get("lon"),
+                "building": (d.get("adress") or "").partition(" / ")[0] or None,
             }
         )
     return out
@@ -156,6 +168,7 @@ def bf_perflat(path: pathlib.Path) -> list[dict]:
             "type": r["type"],
             "queue_years": float(r["queue_years"]),
             "let_date": r["let_date"],
+            "floor": r.get("floor"),
         }
         for r in csv_rows(path)
     ]

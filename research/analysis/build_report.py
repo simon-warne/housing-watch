@@ -20,7 +20,7 @@ import sys
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 
-from research.analysis import agg, load
+from research.analysis import agg, features, load
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HISTORY_DIR = ROOT / "research" / "history"
@@ -788,7 +788,10 @@ def build(
     nastet: pathlib.Path | None = None,
     bf_perflat: pathlib.Path | None = None,
     figures: bool = True,
+    confirm: bool = False,
 ) -> dict:
+    """Every table and figure. `confirm` runs session D's single confirm step
+    (docs/reports/history-analysis/d-hypotheses.md): only after that file's last change."""
     history_dir, out = pathlib.Path(history_dir), pathlib.Path(out)
     tables: dict[str, list[dict]] = {}
     inputs = []
@@ -988,6 +991,15 @@ def build(
             ["type", "month", "index", "cells", "n", "n_all"],
             sssb_month_fixed_area(stats),
         )
+        prepared = features.prepare(stats)
+        data_end = max(s["published"] for s in stats)  # as sssb_relisting
+        for name, rows in features.explore_tables(prepared, data_end).items():
+            table(name, features.TABLES[name], rows)
+        if confirm:
+            archive = features.archive_rows(load.csv_rows(history_dir / "sssb_listings.csv"))
+            bf = features.bf_rows(flats) if flats else None
+            for name, rows in features.confirm_tables(prepared, archive, bf).items():
+                table(name, features.CONFIRM_TABLES[name], rows)
         v = validity(own, stats, closings)
         meta["validity"] = v["span"]
         table("validity_sssb", VALIDITY, v["table"])
@@ -1015,6 +1027,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--data-commit", required=True, help="the data-branch commit it came from")
     ap.add_argument("--raw", type=pathlib.Path, help="history-raw folder (outside git)")
     ap.add_argument("--out", type=pathlib.Path, default=OUT)
+    ap.add_argument(
+        "--confirm", action="store_true", help="session D's confirm step (reads the hold-out)"
+    )
     args = ap.parse_args(argv)
     raw = args.raw
     done = build(
@@ -1025,6 +1040,7 @@ def main(argv: list[str]) -> int:
         sssb_stats=raw / "github" / "sssb-stats" if raw else None,
         nastet=raw / "github" / "nastet-data" if raw else None,
         bf_perflat=raw / "bf_perflat" / "bf_perflat.csv" if raw else None,
+        confirm=args.confirm,
     )
     print(f"{len(done['tables'])} tables, {len(done['figures'])} figures → {args.out}")
     return 0
