@@ -1,0 +1,23 @@
+set,type,units,listings
+explore,1 rum & kök,216,290
+explore,1 rum & pentry,330,391
+explore,1 rum i dubblettlägenhet,5,8
+explore,2 rum & kök,76,87
+explore,2 rum & pentry,46,58
+explore,3 rum & kök,23,33
+explore,3 rum & pentry,25,30
+explore,4 rum & kök,21,23
+explore,Rum i kollektiv,32,38
+explore,Rum i korridor,574,728
+explore,Alla,1348,1686
+confirm,1 rum & kök,136,204
+confirm,1 rum & pentry,204,243
+confirm,1 rum i dubblettlägenhet,2,3
+confirm,2 rum & kök,42,51
+confirm,2 rum & pentry,33,39
+confirm,3 rum & kök,23,30
+confirm,3 rum & pentry,15,18
+confirm,4 rum & kök,10,11
+confirm,Rum i kollektiv,20,25
+confirm,Rum i korridor,364,467
+confirm,Alla,849,1091

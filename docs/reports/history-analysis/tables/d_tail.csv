@@ -1,0 +1,79 @@
+set,population,feature,n,tail_n,share_all,share_tail
+explore,Rum i korridor,ground,525,53,0.1105,0.1887
+explore,Rum i korridor,short_move_in,525,53,0.2019,0.1887
+explore,Rum i korridor,open_1,525,53,0.0381,0.0189
+explore,Rum i korridor,top_floor,505,51,0.1406,0.0392
+explore,Rum i korridor,no_lift,525,53,0.2762,0.0566
+explore,Rum i korridor,stairs,525,53,0.08,0.0189
+explore,Rum i korridor,rent_high,525,53,0.4114,0.4151
+explore,Rum i korridor,size_high,525,53,0.0571,0.0566
+explore,Rum i korridor,rent_m2_low,525,53,0.28,0.1132
+explore,Rum i korridor,few_photos,525,53,0.6114,0.9623
+explore,Rum i korridor,many_photos,525,53,0,0
+explore,Rum i korridor,deadline_16,525,53,0.5048,0.4717
+explore,Rum i korridor,monday,525,53,0.499,0.4717
+explore,Rum i korridor,semester_start,525,53,0.6743,0.6792
+explore,Rum i korridor,same_day_high,525,53,0.541,0.6792
+explore,Rum i korridor,recurs,525,53,0.2305,0.2075
+explore,Rum i korridor,special_contract,525,53,0.2933,0.6415
+explore,Rum i korridor,renovated,525,53,0,0
+explore,Rum i korridor,works_nearby,525,53,0.1333,0.1321
+explore,Rum i korridor,metering,525,53,0,0
+explore,Rum i korridor,ground_notice,525,53,0.0152,0
+explore,Rum i korridor,not_sssb_owned,525,53,0,0
+explore,Rum i korridor,no_storage,525,53,0,0
+explore,Rum i korridor,view_notice,525,53,0.0019,0
+explore,Rum i korridor,protected,525,53,0,0
+explore,Rum i korridor,rent_pending,525,53,0.0248,0.0377
+explore,1 rum & pentry,ground,281,29,0.1423,0.2414
+explore,1 rum & pentry,short_move_in,281,29,0.1566,0.2759
+explore,1 rum & pentry,open_1,281,29,0.0214,0
+explore,1 rum & pentry,top_floor,277,28,0.1805,0.1786
+explore,1 rum & pentry,no_lift,281,29,0.0142,0
+explore,1 rum & pentry,stairs,281,29,0,0
+explore,1 rum & pentry,rent_high,281,29,0.3025,0.4483
+explore,1 rum & pentry,size_high,281,29,0.1673,0.1724
+explore,1 rum & pentry,rent_m2_low,281,29,0.3843,0.3793
+explore,1 rum & pentry,few_photos,281,29,0.8256,0.8966
+explore,1 rum & pentry,many_photos,281,29,0,0
+explore,1 rum & pentry,deadline_16,281,29,0.4911,0.4483
+explore,1 rum & pentry,monday,281,29,0.5089,0.4828
+explore,1 rum & pentry,semester_start,281,29,0.5196,0.5862
+explore,1 rum & pentry,same_day_high,281,29,0.5979,0.6207
+explore,1 rum & pentry,recurs,281,29,0.1423,0.1379
+explore,1 rum & pentry,special_contract,281,29,0.0427,0.0345
+explore,1 rum & pentry,renovated,281,29,0,0
+explore,1 rum & pentry,works_nearby,281,29,0.0036,0
+explore,1 rum & pentry,metering,281,29,0.4591,0.3448
+explore,1 rum & pentry,ground_notice,281,29,0.0534,0.1034
+explore,1 rum & pentry,not_sssb_owned,281,29,0,0
+explore,1 rum & pentry,no_storage,281,29,0.0356,0.069
+explore,1 rum & pentry,view_notice,281,29,0,0
+explore,1 rum & pentry,protected,281,29,0,0
+explore,1 rum & pentry,rent_pending,281,29,0.0427,0.0345
+explore,1 rum & kök,ground,202,21,0.1287,0.1429
+explore,1 rum & kök,short_move_in,202,21,0.2673,0.4286
+explore,1 rum & kök,open_1,202,21,0,0
+explore,1 rum & kök,top_floor,197,20,0.1574,0.05
+explore,1 rum & kök,no_lift,202,21,0.3119,0.2381
+explore,1 rum & kök,stairs,202,21,0.0743,0.0476
+explore,1 rum & kök,rent_high,202,21,0.4356,0.2857
+explore,1 rum & kök,size_high,202,21,0.2871,0.2381
+explore,1 rum & kök,rent_m2_low,202,21,0.4307,0.4762
+explore,1 rum & kök,few_photos,202,21,0.1931,0.1905
+explore,1 rum & kök,many_photos,202,21,0.802,0.8095
+explore,1 rum & kök,deadline_16,202,21,0.5743,0.5714
+explore,1 rum & kök,monday,202,21,0.5743,0.5714
+explore,1 rum & kök,semester_start,202,21,0.297,0.4762
+explore,1 rum & kök,same_day_high,202,21,0.5248,0.381
+explore,1 rum & kök,recurs,202,21,0.3713,0.4286
+explore,1 rum & kök,special_contract,202,21,0,0
+explore,1 rum & kök,renovated,202,21,0.1683,0
+explore,1 rum & kök,works_nearby,202,21,0.1683,0
+explore,1 rum & kök,metering,202,21,0.9851,0.9048
+explore,1 rum & kök,ground_notice,202,21,0.0297,0.0952
+explore,1 rum & kök,not_sssb_owned,202,21,0,0
+explore,1 rum & kök,no_storage,202,21,0,0
+explore,1 rum & kök,view_notice,202,21,0.0248,0.0476
+explore,1 rum & kök,protected,202,21,0,0
+explore,1 rum & kök,rent_pending,202,21,0.0644,0.0952

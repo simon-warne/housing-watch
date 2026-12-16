@@ -1,0 +1,206 @@
+set,type,feature,value,listings,relisted,share
+explore,Rum i korridor,applicants,0,1,,
+explore,Rum i korridor,applicants,10+,103,20,0.1942
+explore,Rum i korridor,applicants,1–3,116,28,0.2414
+explore,Rum i korridor,applicants,4–9,445,75,0.1685
+explore,Rum i korridor,ground,False,592,110,0.1858
+explore,Rum i korridor,ground,True,73,14,0.1918
+explore,Rum i korridor,short_move_in,False,497,99,0.1992
+explore,Rum i korridor,short_move_in,True,168,25,0.1488
+explore,Rum i korridor,open_1,False,631,116,0.1838
+explore,Rum i korridor,open_1,True,34,8,0.2353
+explore,Rum i korridor,top_floor,False,559,107,0.1914
+explore,Rum i korridor,top_floor,True,84,14,0.1667
+explore,Rum i korridor,no_lift,False,489,99,0.2025
+explore,Rum i korridor,no_lift,True,176,25,0.142
+explore,Rum i korridor,stairs,False,617,116,0.188
+explore,Rum i korridor,stairs,True,48,8,0.1667
+explore,Rum i korridor,rent_high,False,407,84,0.2064
+explore,Rum i korridor,rent_high,True,258,40,0.155
+explore,Rum i korridor,size_high,False,628,118,0.1879
+explore,Rum i korridor,size_high,True,37,6,0.1622
+explore,Rum i korridor,rent_m2_low,False,480,87,0.1812
+explore,Rum i korridor,rent_m2_low,True,185,37,0.2
+explore,Rum i korridor,few_photos,False,231,32,0.1385
+explore,Rum i korridor,few_photos,True,434,92,0.212
+explore,Rum i korridor,many_photos,False,665,124,0.1865
+explore,Rum i korridor,deadline_16,False,345,49,0.142
+explore,Rum i korridor,deadline_16,True,320,75,0.2344
+explore,Rum i korridor,monday,False,347,48,0.1383
+explore,Rum i korridor,monday,True,318,76,0.239
+explore,Rum i korridor,semester_start,False,230,48,0.2087
+explore,Rum i korridor,semester_start,True,435,76,0.1747
+explore,Rum i korridor,same_day_high,False,319,69,0.2163
+explore,Rum i korridor,same_day_high,True,346,55,0.159
+explore,Rum i korridor,recurs,False,411,0,0
+explore,Rum i korridor,recurs,True,254,124,0.4882
+explore,Rum i korridor,special_contract,False,461,80,0.1735
+explore,Rum i korridor,special_contract,True,204,44,0.2157
+explore,Rum i korridor,renovated,False,665,124,0.1865
+explore,Rum i korridor,works_nearby,False,566,102,0.1802
+explore,Rum i korridor,works_nearby,True,99,22,0.2222
+explore,Rum i korridor,metering,False,665,124,0.1865
+explore,Rum i korridor,ground_notice,False,656,123,0.1875
+explore,Rum i korridor,ground_notice,True,9,1,0.1111
+explore,Rum i korridor,not_sssb_owned,False,665,124,0.1865
+explore,Rum i korridor,no_storage,False,665,124,0.1865
+explore,Rum i korridor,view_notice,False,663,124,0.187
+explore,Rum i korridor,view_notice,True,2,,
+explore,Rum i korridor,protected,False,665,124,0.1865
+explore,Rum i korridor,rent_pending,False,665,124,0.1865
+explore,1 rum & pentry,applicants,10+,185,19,0.1027
+explore,1 rum & pentry,applicants,1–3,8,2,0.25
+explore,1 rum & pentry,applicants,4–9,168,29,0.1726
+explore,1 rum & pentry,ground,False,300,37,0.1233
+explore,1 rum & pentry,ground,True,61,13,0.2131
+explore,1 rum & pentry,short_move_in,False,269,30,0.1115
+explore,1 rum & pentry,short_move_in,True,92,20,0.2174
+explore,1 rum & pentry,open_1,False,349,50,0.1433
+explore,1 rum & pentry,open_1,True,12,0,0
+explore,1 rum & pentry,top_floor,False,293,43,0.1468
+explore,1 rum & pentry,top_floor,True,62,7,0.1129
+explore,1 rum & pentry,no_lift,False,350,48,0.1371
+explore,1 rum & pentry,no_lift,True,11,2,0.1818
+explore,1 rum & pentry,stairs,False,361,50,0.1385
+explore,1 rum & pentry,rent_high,False,250,33,0.132
+explore,1 rum & pentry,rent_high,True,111,17,0.1532
+explore,1 rum & pentry,size_high,False,306,43,0.1405
+explore,1 rum & pentry,size_high,True,55,7,0.1273
+explore,1 rum & pentry,rent_m2_low,False,232,33,0.1422
+explore,1 rum & pentry,rent_m2_low,True,129,17,0.1318
+explore,1 rum & pentry,few_photos,False,65,4,0.0615
+explore,1 rum & pentry,few_photos,True,296,46,0.1554
+explore,1 rum & pentry,many_photos,False,361,50,0.1385
+explore,1 rum & pentry,deadline_16,False,184,25,0.1359
+explore,1 rum & pentry,deadline_16,True,177,25,0.1412
+explore,1 rum & pentry,monday,False,177,24,0.1356
+explore,1 rum & pentry,monday,True,184,26,0.1413
+explore,1 rum & pentry,semester_start,False,194,34,0.1753
+explore,1 rum & pentry,semester_start,True,167,16,0.0958
+explore,1 rum & pentry,same_day_high,False,158,29,0.1835
+explore,1 rum & pentry,same_day_high,True,203,21,0.1034
+explore,1 rum & pentry,recurs,False,259,0,0
+explore,1 rum & pentry,recurs,True,102,50,0.4902
+explore,1 rum & pentry,special_contract,False,340,47,0.1382
+explore,1 rum & pentry,special_contract,True,21,3,0.1429
+explore,1 rum & pentry,renovated,False,361,50,0.1385
+explore,1 rum & pentry,works_nearby,False,360,50,0.1389
+explore,1 rum & pentry,works_nearby,True,1,,
+explore,1 rum & pentry,metering,False,204,30,0.1471
+explore,1 rum & pentry,metering,True,157,20,0.1274
+explore,1 rum & pentry,ground_notice,False,344,47,0.1366
+explore,1 rum & pentry,ground_notice,True,17,3,0.1765
+explore,1 rum & pentry,not_sssb_owned,False,359,50,0.1393
+explore,1 rum & pentry,not_sssb_owned,True,2,,
+explore,1 rum & pentry,no_storage,False,352,50,0.142
+explore,1 rum & pentry,no_storage,True,9,0,0
+explore,1 rum & pentry,view_notice,False,361,50,0.1385
+explore,1 rum & pentry,protected,False,361,50,0.1385
+explore,1 rum & pentry,rent_pending,False,361,50,0.1385
+explore,1 rum & kök,applicants,0,36,34,0.9444
+explore,1 rum & kök,applicants,10+,26,6,0.2308
+explore,1 rum & kök,applicants,1–3,92,27,0.2935
+explore,1 rum & kök,applicants,4–9,133,26,0.1955
+explore,1 rum & kök,ground,False,237,69,0.2911
+explore,1 rum & kök,ground,True,50,24,0.48
+explore,1 rum & kök,short_move_in,False,192,67,0.349
+explore,1 rum & kök,short_move_in,True,95,26,0.2737
+explore,1 rum & kök,open_1,False,286,93,0.3252
+explore,1 rum & kök,open_1,True,1,,
+explore,1 rum & kök,top_floor,False,237,80,0.3376
+explore,1 rum & kök,top_floor,True,42,9,0.2143
+explore,1 rum & kök,no_lift,False,198,65,0.3283
+explore,1 rum & kök,no_lift,True,89,28,0.3146
+explore,1 rum & kök,stairs,False,264,86,0.3258
+explore,1 rum & kök,stairs,True,23,7,0.3043
+explore,1 rum & kök,rent_high,False,159,51,0.3208
+explore,1 rum & kök,rent_high,True,128,42,0.3281
+explore,1 rum & kök,size_high,False,198,59,0.298
+explore,1 rum & kök,size_high,True,89,34,0.382
+explore,1 rum & kök,rent_m2_low,False,161,49,0.3043
+explore,1 rum & kök,rent_m2_low,True,126,44,0.3492
+explore,1 rum & kök,few_photos,False,232,75,0.3233
+explore,1 rum & kök,few_photos,True,55,18,0.3273
+explore,1 rum & kök,many_photos,False,56,18,0.3214
+explore,1 rum & kök,many_photos,True,231,75,0.3247
+explore,1 rum & kök,deadline_16,False,134,51,0.3806
+explore,1 rum & kök,deadline_16,True,153,42,0.2745
+explore,1 rum & kök,monday,False,135,51,0.3778
+explore,1 rum & kök,monday,True,152,42,0.2763
+explore,1 rum & kök,semester_start,False,217,79,0.3641
+explore,1 rum & kök,semester_start,True,70,14,0.2
+explore,1 rum & kök,same_day_high,False,122,29,0.2377
+explore,1 rum & kök,same_day_high,True,165,64,0.3879
+explore,1 rum & kök,recurs,False,118,0,0
+explore,1 rum & kök,recurs,True,169,93,0.5503
+explore,1 rum & kök,special_contract,False,284,93,0.3275
+explore,1 rum & kök,special_contract,True,3,,
+explore,1 rum & kök,renovated,False,241,81,0.3361
+explore,1 rum & kök,renovated,True,46,12,0.2609
+explore,1 rum & kök,works_nearby,False,241,81,0.3361
+explore,1 rum & kök,works_nearby,True,46,12,0.2609
+explore,1 rum & kök,metering,False,10,5,0.5
+explore,1 rum & kök,metering,True,277,88,0.3177
+explore,1 rum & kök,ground_notice,False,279,91,0.3262
+explore,1 rum & kök,ground_notice,True,8,2,0.25
+explore,1 rum & kök,not_sssb_owned,False,287,93,0.324
+explore,1 rum & kök,no_storage,False,287,93,0.324
+explore,1 rum & kök,view_notice,False,282,93,0.3298
+explore,1 rum & kök,view_notice,True,5,0,0
+explore,1 rum & kök,protected,False,287,93,0.324
+explore,1 rum & kök,rent_pending,False,287,93,0.324
+explore,Alla,applicants,0,42,40,0.9524
+explore,Alla,applicants,10+,418,64,0.1531
+explore,Alla,applicants,1–3,243,64,0.2634
+explore,Alla,applicants,4–9,856,147,0.1717
+explore,Alla,ground,False,1331,248,0.1863
+explore,Alla,ground,True,228,67,0.2939
+explore,Alla,short_move_in,False,1152,230,0.1997
+explore,Alla,short_move_in,True,407,85,0.2088
+explore,Alla,open_1,False,1503,304,0.2023
+explore,Alla,open_1,True,56,11,0.1964
+explore,Alla,top_floor,False,1259,257,0.2041
+explore,Alla,top_floor,True,225,38,0.1689
+explore,Alla,no_lift,False,1218,248,0.2036
+explore,Alla,no_lift,True,341,67,0.1965
+explore,Alla,stairs,False,1469,298,0.2029
+explore,Alla,stairs,True,90,17,0.1889
+explore,Alla,rent_high,False,976,196,0.2008
+explore,Alla,rent_high,True,583,119,0.2041
+explore,Alla,size_high,False,1325,258,0.1947
+explore,Alla,size_high,True,234,57,0.2436
+explore,Alla,rent_m2_low,False,1027,202,0.1967
+explore,Alla,rent_m2_low,True,532,113,0.2124
+explore,Alla,few_photos,False,613,122,0.199
+explore,Alla,few_photos,True,946,193,0.204
+explore,Alla,many_photos,False,1296,236,0.1821
+explore,Alla,many_photos,True,263,79,0.3004
+explore,Alla,deadline_16,False,789,151,0.1914
+explore,Alla,deadline_16,True,770,164,0.213
+explore,Alla,monday,False,787,150,0.1906
+explore,Alla,monday,True,772,165,0.2137
+explore,Alla,semester_start,False,779,190,0.2439
+explore,Alla,semester_start,True,780,125,0.1603
+explore,Alla,same_day_high,False,732,160,0.2186
+explore,Alla,same_day_high,True,827,155,0.1874
+explore,Alla,recurs,False,950,0,0
+explore,Alla,recurs,True,609,315,0.5172
+explore,Alla,special_contract,False,1261,250,0.1983
+explore,Alla,special_contract,True,298,65,0.2181
+explore,Alla,renovated,False,1488,301,0.2023
+explore,Alla,renovated,True,71,14,0.1972
+explore,Alla,works_nearby,False,1379,271,0.1965
+explore,Alla,works_nearby,True,180,44,0.2444
+explore,Alla,metering,False,1015,183,0.1803
+explore,Alla,metering,True,544,132,0.2426
+explore,Alla,ground_notice,False,1523,309,0.2029
+explore,Alla,ground_notice,True,36,6,0.1667
+explore,Alla,not_sssb_owned,False,1552,313,0.2017
+explore,Alla,not_sssb_owned,True,7,2,0.2857
+explore,Alla,no_storage,False,1545,313,0.2026
+explore,Alla,no_storage,True,14,2,0.1429
+explore,Alla,view_notice,False,1552,315,0.203
+explore,Alla,view_notice,True,7,0,0
+explore,Alla,protected,False,1535,313,0.2039
+explore,Alla,protected,True,24,2,0.0833
+explore,Alla,rent_pending,False,1559,315,0.2021

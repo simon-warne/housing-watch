@@ -52,6 +52,19 @@ CONFIRM = (
      "feature": "short_move_in", "outcome": "days", "direction": "fewer"},
     {"id": "S5", "family": "S", "data": "archive", "population": PENTRY,
      "feature": "open_1", "outcome": "days", "direction": "fewer"},
+    # family N: added after exploration of the explore set (d-hypotheses.md, 16 Dec)
+    {"id": "N1", "family": "N", "data": "confirm", "population": "Rum i korridor",
+     "feature": "same_day_high", "outcome": "days", "direction": "fewer"},
+    {"id": "N2", "family": "N", "data": "confirm", "population": "Rum i korridor",
+     "feature": "same_day_high", "outcome": "applicants", "direction": "fewer"},
+    {"id": "N3", "family": "N", "data": "confirm", "population": "1 rum & kök",
+     "feature": "semester_start", "outcome": "days", "direction": "more"},
+    {"id": "N4", "family": "N", "data": "confirm", "population": "1 rum & kök",
+     "feature": "semester_start", "outcome": "applicants", "direction": "more"},
+    {"id": "N5", "family": "N", "data": "confirm", "population": "1 rum & kök",
+     "feature": "same_day_high", "outcome": "days", "direction": "fewer"},
+    {"id": "N6", "family": "N", "data": "confirm", "population": "1 rum & kök",
+     "feature": "same_day_high", "outcome": "applicants", "direction": "fewer"},
 )  # fmt: skip
 
 NULLS = (

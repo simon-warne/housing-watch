@@ -65,6 +65,26 @@ Populations: Rum i korridor, 1 rum & pentry, 1 rum & kök. Each feature is defin
 
 Only features that show an effect in the explore set (an unadjusted p below 0.05 and an interval that excludes 0) may enter family N. The count of comparisons made in exploration is reported.
 
+## Family N: added after exploration (explore set only, 16 Dec)
+Exploration made 156 comparisons: 26 features × 3 populations × 2 outcomes (`tables/d_explore.csv`). 104 had at least 5 listings on each side in informative cells, and 24 of those had p < 0.05, against about 5 expected by chance (the features overlap; for example, in 1 rum & kök a Monday deadline and a 16:00 deadline mark the same listings). Six passed the entry rule (p < 0.05 and an interval excluding 0) and form family N, Holm-adjusted together:
+| id | population | feature | outcome | direction | explore effect [95 % interval] |
+|---|---|---|---|---|---|
+| N1 | Rum i korridor | more same-type listings close that day than the type's median | days | fewer | −53 [−99, −3] |
+| N2 | Rum i korridor | as N1 | applicants | fewer | −2 [−3, −1] |
+| N3 | 1 rum & kök | move-in at a semester start | days | more | +71 [8, 165] |
+| N4 | 1 rum & kök | as N3 | applicants | more | +2.25 [0.5, 3.5] |
+| N5 | 1 rum & kök | as N1 | days | fewer | −171.5 [−248, −15] (3 cells) |
+| N6 | 1 rum & kök | as N1 | applicants | fewer | −2.5 [−4, −0.5] (3 cells) |
+
+Also passed but kept out: Rum i korridor on the ground floor, −6.5 days [−13.5, −0.5]. It stays the expected null H4a as pre-registered and is reported there. Close but not passing (the interval touches 0): corridor rooms with no lift, a short move-in, or rent per m² below the area median; and in 1 rum & pentry, a Monday or 16:00 deadline (+0.75 applicants). One feature points both ways: in 1 rum & pentry, a busy closing day goes with +50 days [−13, 108].
+
+Odd patterns noted (angle 9) and left for D2 as description, not tests:
+- Some features apply to a whole area, so no cell holds both kinds and the within-cell design can't see them. Special contracts and few photos are 29 % and 61 % of corridor rooms overall but 64 % and 96 % of the cheapest tenth.
+- Distance to campus isn't monotone. The central areas are dear (Forum, Domus, Vätan, Roslagstull), while Lappkärrsberget, about 0.7 km from SU, is cheaper than its type and month.
+- The 90-day cluster is a summer pattern: 23 % of July listings in the explore set were won at exactly 90 days, against at most 7 % in other months. It is found in Rum i korridor (14 %) and 1 rum & kök (12 %), but not in a single 1 rum & pentry listing (0 of 330).
+- Relisting goes with few applicants in the first round: 26 % at 1–3 applicants against 15 % at 10 or more.
+
 ## Change log
 - 16 Dec 2026: first version, before the split.
+- 16 Dec 2026, after exploration and before the confirm step: family N (N1–N6) added from the explore set; nothing else changed.
 - 16 Dec 2026, before any outcome was read: the residual is taken against the whole cell's median, not the median of the other listings. In a made-up test with a true within-cell effect of −50 days, the leave-one-out version estimated −90, because each listing's baseline leans towards the other group. With the whole-cell median, the effect within one cell is exactly the difference of the two medians. The minimum stays the same (4 listings in the cell).
