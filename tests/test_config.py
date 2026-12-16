@@ -88,6 +88,12 @@ def test_bad_config_raises(tmp_path, mutate):
         load_config(write(tmp_path, data))
 
 
+def test_area_stretch_names_are_stripped(tmp_path):
+    data = real_data()
+    data["area_stretch"] = {" Strix ": 7400}
+    assert load_config(write(tmp_path, data)).stretch_cap("Strix") == 7400
+
+
 def test_area_stretch_may_be_empty(tmp_path):
     data = real_data()
     data["area_stretch"] = {}

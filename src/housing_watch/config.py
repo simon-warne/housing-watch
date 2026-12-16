@@ -142,7 +142,7 @@ def _area_stretch(v: Any, tiered: set[str], stretch: set[str], rent_max: int) ->
     for area, cap in v.items():
         if not isinstance(area, str) or not area.strip():
             raise ConfigError("area_stretch: expected area names")
-        a = area.casefold()
+        a = area.strip().casefold()
         where = f"area_stretch.{area}"
         if a in out:
             raise ConfigError(f"{where}: area listed twice")
