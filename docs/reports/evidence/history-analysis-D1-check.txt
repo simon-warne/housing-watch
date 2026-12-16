@@ -1,0 +1,4 @@
+./scripts/check.sh on listing-features, 16 Dec 2026 (ruff format, ruff check, pytest with the research group, gitleaks over full history)
+......................................................                   [100%]
+1206 passed in 27.27s
+check.sh exit status: 0
