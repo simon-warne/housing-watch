@@ -5,7 +5,7 @@ Written 16 December 2026, before the explore/confirm split was computed and befo
 ## Data and outcome
 - **Main set:** Svadola/sssb-stats listings (June–December 2026) that closed with at least one applicant. **Outcome:** the leader's queue days in the last sample before the deadline (`final_days`). Applicants (`final_applicants`) is the second outcome where a hypothesis names it.
 - **One listing per unit:** the first listing of each objektNr in a set. Relistings are analysed separately (angle 5), so a unit's repeats don't count twice.
-- **Residual:** a listing's days minus the median of the *other* listings in its cell, where the cell is area × type × deadline month (Stockholm time) within the same set. A listing whose cell has fewer than 3 other listings has no residual.
+- **Residual:** a listing's days minus the median of its cell (itself included), where the cell is area × type × deadline month (Stockholm time) within the same set. A listing whose cell has fewer than 4 listings has no residual.
 - **Within-cell comparison:** only cells that hold listings both with and without the feature count.
 
 ## Split
@@ -67,3 +67,4 @@ Only features that show an effect in the explore set (an unadjusted p below 0.05
 
 ## Change log
 - 16 Dec 2026: first version, before the split.
+- 16 Dec 2026, before any outcome was read: the residual is taken against the whole cell's median, not the median of the other listings. In a made-up test with a true within-cell effect of −50 days, the leave-one-out version estimated −90, because each listing's baseline leans towards the other group. With the whole-cell median, the effect within one cell is exactly the difference of the two medians. The minimum stays the same (4 listings in the cell).
