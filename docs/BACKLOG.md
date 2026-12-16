@@ -9,7 +9,49 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Merged [BF application conditions in phone alerts](reports/bf-alert-conditions.md) on 15 December (display only; Simon judges eligibility; automatic eligibility checks stay out of scope).
 
 ## Later
-- History analysis, session D candidate: **listing features as tactics** (Simon, 16 Dec). Exploratory check on sssb-stats (each listing against the median of its area × type × deadline month): ground-floor/semi-basement studios ("1 rum & pentry") were won with ~140 fewer days (n = 80), studios with move-in ≤ 14 days after the deadline ~50 fewer (n = 120; fewer applicants, 5 vs 7), studios open only one day ~190 fewer (n = 20; 4 vs 7 applicants). Corridor rooms show no such effect once month is held constant (their short-notice and one-day listings are summer listings). Rent quartile, size, deadline hour and "Nyrenoverad" text: little or nothing. Not yet a finding: ~8 features × 3 types were tried (multiple comparisons), one year, observational. To do: generated tables + tests, intervals, also the leader-declines route (status line below the leader in 6–19%: applying when second may pay), then a §4.7 and the private note.
+- **History analysis, session D: what makes a listing cheaper? (approved by Simon 16 Dec; start in a new chat).** Full brief below.
+
+### Session D brief: listing features and tactics
+**Question.** Beyond type, area and month, what about a listing, or about how and when someone applies, lets a queue holder win with fewer days (SSSB), years (BF) or points (FV)? The aim is smart, rule-abiding choices: which listings to watch for and apply to, never gaming or breaking a landlord's rules. Take time, look from many angles, including unconventional ones, and report nulls as carefully as findings: "this does not matter" is useful too.
+
+**Starting signals (exploratory, 16 Dec; each listing against the median of its area × type × deadline month, sssb-stats June–December 2026).**
+- Studios ("1 rum & pentry") on the ground floor or semi-basement: about 140 fewer days (n = 80).
+- Studios with move-in ≤ 14 days after the deadline: about 50 fewer days, with fewer applicants (5 vs 7; n = 120).
+- Studios open only one day: about 190 fewer days, with 4 applicants against 7 (n = 20).
+- Corridor rooms: nothing once the month is held constant; their short-notice and one-day listings are summer listings.
+- Rent quartile, size, deadline hour and "Nyrenoverad" text: little or nothing.
+
+About 8 features × 3 types were tried, so these are leads, not findings.
+
+**Data, all local** (no live site without Simon's yes).
+- sssb-stats raw listing JSON: `hyra`, `yta`, `vaning`, `hiss`, `inflyttningDatum`, `publiceringstexter` (HTML: classify by heading), `bildFiler`, `planlosningFil`, `lat`/`lon`, `publiceratDatum`, `deadline`, `slutresultat`, `bokadStatus`.
+- sssb-stats hourly snapshots: applicant arrival curves.
+- The SSSB archive 2007–2026 (`sssb_listings.csv`: `move_in`, `size_m2`, `rent`, `floor`, `flags`, `max_applicants`): the same features over 20 years, a second test set.
+- Our own `history.sqlite`: flags, relistings, half-hourly states.
+- BF per-flat (`history-raw/bf_perflat/bf_perflat.csv`: `m2`, `floor`, `rent`, `rooms`, `type`, `let_date`, `queue_years`, district): the same ideas for BF on 280,440 lettings, a third test set.
+- Förvaltaren by area and rooms.
+
+**Angles to cover (at least these; add more).**
+1. *Unit features:* floor (ground, semi-basement, top), lift, size and rent per m² relative to the area, rent level, photos or floorplan missing, publication-text categories (renovation, "Viktigt att ta del av", individual metering, short-term or special contracts), distance to KTH/SU/T-bana from `lat`/`lon`, and the same building or objektNr coming back often (an unpopular unit).
+2. *Timing and friction:* move-in lead time and move-in mid-semester vs semester start; days open (1 vs 3–4 vs 7); publication and deadline weekday and hour; holidays and exam weeks; the number of listings of the same type closing the same day (does competition spread thin when many close together?).
+3. *Competition dynamics:* applicant counts and arrival curves; listings where the leader has few rivals; whether late applicants have more days than early ones (beyond the order-statistic effect, e.g. a simulation from the observed arrival curve).
+4. *Second-place route:* how often SSSB's status line ends below the leader (the leader didn't take it), by type, area, month and leader's margin over second place, if the snapshots show it. Does applying when you are second pay, and how often?
+5. *Relisting route:* which units get relisted, how fast, and at what level (larger flats fell 48–170 days); can a relisting be predicted (unit features, the first round's applicants)?
+6. *The 90-day cluster:* characterise it (types, areas, months, move-in, text) to infer the rule behind it. Reading SSSB's rules page counts as a live request: ask Simon.
+7. *Tails, not medians:* where do the cheap wins (bottom 10% of days within a cell) happen, and what do they share? A simple, interpretable model (e.g. a shallow tree or a regression with area × type × month effects) on the residual, validated out of sample.
+8. *BF and FV:* the same features in BF per-flat data (floor, rent, size, new-build and short-term types, district edges, the lowest queue years per category) and FV's cheap areas.
+9. *Anything else the data suggests:* write down odd patterns met along the way, then test or drop them on purpose.
+
+**Method (so findings hold).**
+- Plan first, with a pre-registered list of hypotheses, then explore on part of the data and confirm on the rest (e.g. June–September vs October–December, or a random split by listing), plus the archive and BF as independent checks.
+- Report effects as days and as win probability at given queue days, with bootstrap intervals. Say how many comparisons were made, and flag anything that survives only in one split.
+- Tests first on made-up data; everything a generated table; small-cell rule n < 5; unlicensed sources only as aggregates (no objektNr, address or single listing's value in the repo).
+
+**Deliverables.**
+- New tables and figures, a §4.7 "What makes a listing cheaper" with key findings, and limitations where each claim is made.
+- An internal review subagent, then a revision check against the diff, as in session C.
+- The private note in the Housing home: which listings to target, from what date, given Simon's days (from Housing `status.md`, never in the repo).
+- Likely two sessions: D1 (plan, tests, tables, exploration with a hold-out) and D2 (writing, review, private note).
 - History analysis, open after peer review (session C, [review](reports/history-analysis-review.md)): check SSSB's letting rules for 2020–2021 (minimum winning days fall to 1–5) and for the exactly-90-day summer cluster, and BF's student-flat rules for 2021 (a one-year step 6.8 → 4.6 years); these need sources beyond the local data, so ask Simon first. Then calibrate the archive against sssb-stats for 2026 (capture bias, a2), applicants by type/area/month as a demand measure (a3), the month × area level on the last-hour set (a6), the BF student trend by municipality (a7), bootstrap intervals for area cells and the fixed-mix indices (a8), and an interval or permutation check for the BF month index (m11).
 - History analysis follow-ups: SSSB corridor rooms by area × deadline month and with/without own bathroom (needs the room's facilities from the listing text); re-run the level on a full year of our own data (Dec 2027); read the SSSB annual-report charts 2000–2006 by hand for the trend.
 - History: compact the ~9,600 SSSB rows (26 Nov–5 Dec 2026) that differ only by `detail_url` refid; needs a one-off script past the shrink guard (Simon, 2026-12-05: not now).
