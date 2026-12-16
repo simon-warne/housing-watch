@@ -154,3 +154,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-16 · Fast-forward main to `listing-features` (history analysis sessions D1 and D2) and push · branch history checked: no private value · (Simon)
 - 2026-12-16 · Add SSSB studios ("1 rum & pentry") at Strix to the watch shortlist (not Flemingsberg), from the session D private note · implementation is its own milestone in a new chat, plan first · (Simon)
 - 2026-12-16 · Fast-forward main to `listing-features` again for the docs-only STATUS/DECISIONS commits (merge status, Strix milestone) and push · (Simon)
+- 2026-12-16 · Strix studios: own stretch cap `area_stretch: {Strix: 7500}` in `config.yaml`, same rule as the stretch band (alert only when winnable or tied, tagged "over budget"); BF and FV unchanged · 2026 rents 6,864–7,172 plus ~4% for 2027; `rent.stretch` 7,000 is too low and raising it would widen every stretch area · (Simon, plan `docs/plans/strix-studios.md`)
+- 2026-12-16 · Ground-floor studios at Strix stay as they are: they alert, ranked last (`rules.low_floor`) · at Strix they aren't cheaper in rent; the gain is fewer days needed · (Simon)
