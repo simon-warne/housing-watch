@@ -370,3 +370,18 @@ def test_no_d_table_names_a_unit_an_address_or_a_key(dworld, tmp_path):
         assert not {"objekt_nr", "key", "address", "adress", "building"} & set(header), path.name
         assert not re.search(r"\d{4}-\d{4}-\d{3}", text), path.name
         assert "Provgatan" not in text, path.name
+
+
+def test_d_figures_are_drawn_from_the_confirm_tables_and_state_n(dworld, tmp_path):
+    pytest.importorskip("matplotlib")
+    out = tmp_path / "out"
+    done = build_report.build(out=out, confirm=True, **dworld)
+    assert {"d_ground_floor", "d_confirm"} <= set(done["figures"])
+    for name in ("d_ground_floor", "d_confirm"):
+        assert "n = " in (out / "figures" / f"{name}.svg").read_text(encoding="utf-8")
+
+
+def test_without_confirm_no_d_figure_is_drawn(dworld, tmp_path):
+    pytest.importorskip("matplotlib")
+    done = build_report.build(out=tmp_path / "out", **dworld)
+    assert not {"d_ground_floor", "d_confirm"} & set(done["figures"])

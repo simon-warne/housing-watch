@@ -1,0 +1,21 @@
+id,population,feature,value,n,le_90,le_180,le_365,le_730
+H1,1 rum & pentry,ground,True,29,0.0345,0.0345,0.069,0.7586
+H1,1 rum & pentry,ground,False,175,0,0.0057,0.0686,0.4114
+H2,1 rum & pentry,short_move_in,True,29,0.0345,0.0345,0.069,0.4483
+H2,1 rum & pentry,short_move_in,False,175,0,0.0057,0.0686,0.4629
+H3a,1 rum & pentry,open_1,True,5,0,0,0,0.6
+H3a,1 rum & pentry,open_1,False,199,0.005,0.0101,0.0704,0.4573
+H3b,1 rum & pentry,open_1,True,5,0,0,0,0.6
+H3b,1 rum & pentry,open_1,False,199,0.005,0.0101,0.0704,0.4573
+N1,Rum i korridor,same_day_high,True,174,0.2414,0.4368,0.7644,0.9713
+N1,Rum i korridor,same_day_high,False,190,0.2,0.5789,0.7632,0.9474
+N2,Rum i korridor,same_day_high,True,174,0.2414,0.4368,0.7644,0.9713
+N2,Rum i korridor,same_day_high,False,190,0.2,0.5789,0.7632,0.9474
+N3,1 rum & kök,semester_start,True,38,0.0789,0.3421,0.7368,0.8684
+N3,1 rum & kök,semester_start,False,98,0.4898,0.7041,0.8571,0.9592
+N4,1 rum & kök,semester_start,True,38,0.0789,0.3421,0.7368,0.8684
+N4,1 rum & kök,semester_start,False,98,0.4898,0.7041,0.8571,0.9592
+N5,1 rum & kök,same_day_high,True,66,0.6212,0.7424,0.8636,0.9848
+N5,1 rum & kök,same_day_high,False,70,0.1429,0.4714,0.7857,0.8857
+N6,1 rum & kök,same_day_high,True,66,0.6212,0.7424,0.8636,0.9848
+N6,1 rum & kök,same_day_high,False,70,0.1429,0.4714,0.7857,0.8857

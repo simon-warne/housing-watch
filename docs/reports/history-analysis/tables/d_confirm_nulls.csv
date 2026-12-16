@@ -1,0 +1,12 @@
+id,population,feature,n_yes,n_no,cells,median_yes,median_no,effect,ci_low,ci_high,p
+H4a,Rum i korridor,ground,34,181,17,0,0,0,-5.5,0,1
+H4b,Rum i korridor,short_move_in,55,142,15,0,0.75,-0.75,-7.76,0,0.091
+H4c,Rum i korridor,open_1,13,70,7,-3,1,-4,-51,0,0.3243
+H5a,1 rum & pentry,rent_high,42,73,14,-1,0,-1,-57.3,57.5,0.7611
+H5a,Rum i korridor,rent_high,119,164,27,0,0.25,-0.25,-5,0,0.017
+H5b,1 rum & pentry,size_high,35,60,11,0,0,0,-16.5,117.09,1
+H5b,Rum i korridor,size_high,12,108,7,3.75,0,3.75,-3.5,126,0.1939
+H5c,1 rum & pentry,deadline_16,78,78,21,0,0,0,-22.02,53.5,1
+H5c,Rum i korridor,deadline_16,164,138,29,0,0,0,0,4.75,1
+H5d,1 rum & pentry,renovated,0,0,0,,,,,,
+H5d,Rum i korridor,renovated,0,0,0,,,,,,

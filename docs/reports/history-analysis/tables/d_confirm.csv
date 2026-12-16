@@ -1,0 +1,16 @@
+family,id,set,population,feature,outcome,direction,n_yes,n_no,cells,median_yes,median_no,effect,ci_low,ci_high,p,p_holm,verdict
+seed,H1,confirm,1 rum & pentry,ground,days,fewer,19,60,12,-87,8.75,-95.75,-235.27,-16,0.002,,seen before
+seed,H2,confirm,1 rum & pentry,short_move_in,days,fewer,26,65,11,-1,0,-1,-76.76,35.5,0.3653,,seen before
+seed,H3a,confirm,1 rum & pentry,open_1,days,fewer,4,16,3,,,,,,,,seen before
+seed,H3b,confirm,1 rum & pentry,open_1,applicants,fewer,4,16,3,,,,,,,,seen before
+S,S1,archive 2007–2025,1 rum & pentry,ground,days,fewer,22,66,13,-120.75,0,-120.75,-194.51,-13.5,0.0005,0.0015,confirmed
+S,S2,BF 2010–2025,Studentlägenhet|1,ground,years,fewer,3315,21638,271,-0.35,0.04,-0.39,-0.46,-0.3,0.0005,0.0015,confirmed
+S,S3,BF 2010–2025,Hyresrätt|1,ground,years,fewer,4083,12967,1019,-0.01,0,-0.01,-0.05,0,0.0015,0.0015,confirmed
+S,S4,archive 2007–2025,1 rum & pentry,short_move_in,days,fewer,0,0,0,,,,,,,,not testable
+S,S5,archive 2007–2025,1 rum & pentry,open_1,days,fewer,0,0,0,,,,,,,,not testable
+N,N1,confirm,Rum i korridor,same_day_high,days,fewer,112,69,11,0,0,0,-33,0,0.9785,0.9785,not confirmed
+N,N2,confirm,Rum i korridor,same_day_high,applicants,fewer,112,69,11,-1,1,-2,-3,-1,0.0005,0.002,confirmed
+N,N3,confirm,1 rum & kök,semester_start,days,more,25,25,5,1,0,1,0,86,0.075,0.225,not confirmed
+N,N4,confirm,1 rum & kök,semester_start,applicants,more,25,25,5,0.5,0,0.5,0,3,0.1149,0.2298,not confirmed
+N,N5,confirm,1 rum & kök,same_day_high,days,fewer,26,4,2,,,,,,,,not testable
+N,N6,confirm,1 rum & kök,same_day_high,applicants,fewer,26,4,2,,,,,,,,not testable

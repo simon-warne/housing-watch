@@ -1,0 +1,11 @@
+id,population,feature,n_yes,n_no,cells,median_yes,median_no,effect,ci_low,ci_high,p
+H1,1 rum & pentry,ground,6,16,4,-20,0,-20,-308.1,69,0.0925
+H2,1 rum & pentry,short_move_in,9,22,4,-7,2,-9,-178,4.01,0.1399
+H3a,1 rum & pentry,open_1,1,3,1,,,,,,
+H3b,1 rum & pentry,open_1,1,3,1,,,,,,
+N1,Rum i korridor,same_day_high,45,23,6,0,0.5,-0.5,-155,2,0.1844
+N2,Rum i korridor,same_day_high,45,23,6,0,2,-2,-3,0,0.0105
+N3,1 rum & kök,semester_start,2,10,1,,,,,,
+N4,1 rum & kök,semester_start,2,10,1,,,,,,
+N5,1 rum & kök,same_day_high,11,1,1,,,,,,
+N6,1 rum & kök,same_day_high,11,1,1,,,,,,

@@ -45,6 +45,7 @@ MEASURES = {
     "status_after": "SSSB's status line after the deadline",
 }
 Tables = Mapping[str, Sequence[Mapping]]
+DAYS_PER_YEAR = 365.2425  # as agg: BF's own queue-years figures use this
 
 
 def _n(n: int) -> str:
@@ -455,6 +456,101 @@ def routes(tables: Tables, meta: Mapping):
     return fig
 
 
+# --- session D: what makes a listing cheaper ---------------------------------------------------
+
+
+def _forest(ax, rows: Sequence[Mapping], unit: str) -> None:
+    """A row per test: the effect as a dot, its 95 % interval as a line, n written after it."""
+    for y, r in enumerate(rows):
+        color = r.get("color", BLUE)
+        ax.plot([r["lo"], r["hi"]], [y, y], color=color, lw=2, solid_capstyle="butt")
+        ax.plot([r["effect"]], [y], "o", color=color, ms=5)
+        ax.annotate(f"n = {_n(r['n_yes'])} with, {_n(r['n_no'])} without", (r["hi"], y),
+                    xytext=(5, 0), textcoords="offset points", va="center", fontsize=7.5,
+                    color=color)  # fmt: skip
+    ax.axvline(0, color=GREY, lw=0.8)
+    ax.set_yticks(range(len(rows)), [r["label"] for r in rows])
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel(unit)
+    lo, hi = min(r["lo"] for r in rows), max(r["hi"] for r in rows)
+    pad = (hi - lo) * 0.08 or 1
+    ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + (hi - lo) * 0.55 + pad)
+
+
+def _effect(r: Mapping, label: str, scale: float = 1.0, color: str = BLUE) -> dict | None:
+    if r.get("effect") is None:
+        return None
+    return {"label": label, "effect": r["effect"] * scale, "lo": r["ci_low"] * scale,
+            "hi": r["ci_high"] * scale, "n_yes": r["n_yes"], "n_no": r["n_no"],
+            "color": color}  # fmt: skip
+
+
+def d_ground_floor(tables: Tables, meta: Mapping):
+    confirm = {r["id"]: r for r in tables.get("d_confirm", [])}
+    if not confirm:
+        return None
+    explore = [r for r in tables.get("d_explore", []) if r["population"] == "1 rum & pentry"
+               and r["feature"] == "ground" and r["outcome"] == "days"]  # fmt: skip
+    rows = [
+        _effect(explore[0], "sssb-stats 2026, explore set\n(where the lead was found)", color=GREY)
+        if explore else None,
+        _effect(confirm.get("H1", {}), "sssb-stats 2026, confirm set\n(seen before)", color=GREY),
+        _effect(confirm.get("S1", {}), "SSSB archive 2007–2025\n1 rum & pentry"),
+        _effect(confirm.get("S2", {}), "BF 2010–2025, student flat,\n1 room (years × 365)",
+                DAYS_PER_YEAR, ORANGE),
+        _effect(confirm.get("S3", {}), "BF 2010–2025, ordinary rental,\n1 room (years × 365)",
+                DAYS_PER_YEAR, ORANGE),
+    ]  # fmt: skip
+    rows = [r for r in rows if r]
+    if not rows:
+        return None
+    fig, ax = plt.subplots(figsize=(8, 0.62 * len(rows) + 1.7))
+    _forest(ax, rows, "queue time with a ground-floor flat − without, same cell (days)")
+    _head(fig, "Ground-floor and semi-basement flats are won with less queue time",
+          "Median within cells (area × type × month; archive: × year; BF: district × type × "
+          "rooms × year), 95 % bootstrap interval.\nGrey: the sets the lead came from; blue and "
+          "orange: independent data, pre-registered (d-hypotheses.md).")  # fmt: skip
+    fig.subplots_adjust(left=0.3, right=0.97, top=1 - 0.75 / fig.get_figheight(),
+                        bottom=0.55 / fig.get_figheight())  # fmt: skip
+    return fig
+
+
+def d_confirm(tables: Tables, meta: Mapping):
+    rows = [r for r in tables.get("d_confirm", []) if r["set"] == "confirm"]
+    if not rows:
+        return None
+    label = {"ground": "ground floor", "short_move_in": "move-in ≤ 14 days",
+             "open_1": "open one day", "same_day_high": "busy closing day",
+             "semester_start": "semester-start move-in"}  # fmt: skip
+    panels = []
+    for outcome, unit in (("days", "effect on the leader's days"),
+                          ("applicants", "effect on applicants")):  # fmt: skip
+        drawn = [
+            _effect(r, f"{r['id']} · {r['population']}\n{label.get(r['feature'], r['feature'])}"
+                    f" ({r['verdict']})", color=GREY if r["family"] == "seed" else BLUE)
+            for r in rows if r["outcome"] == outcome
+        ]  # fmt: skip
+        drawn = [d for d in drawn if d]
+        if drawn:
+            panels.append((drawn, unit))
+    if not panels:
+        return None
+    height = 0.62 * sum(len(d) for d, _ in panels) + 1.2 * len(panels) + 1.2
+    fig, axes = plt.subplots(len(panels), 1, figsize=(8, height),
+                             height_ratios=[len(d) for d, _ in panels])  # fmt: skip
+    for ax, (drawn, unit) in zip(axes if len(panels) > 1 else [axes], panels, strict=True):
+        _forest(ax, drawn, unit)
+    untestable = [r["id"] for r in rows if r["effect"] is None]
+    _head(fig, "SSSB, confirm set (40 % of units, read once): every pre-registered test",
+          "Median within cells (area × type × deadline month), 95 % bootstrap interval.\nGrey: "
+          "seeds found on all the data before the split. Not testable (too few listings): "
+          f"{', '.join(untestable) or 'none'}.")  # fmt: skip
+    fig.subplots_adjust(left=0.37, right=0.97, top=1 - 0.75 / height, bottom=0.55 / height,
+                        hspace=0.55)  # fmt: skip
+    return fig
+
+
 FIGURES: dict[str, Callable] = {
     "sssb_level_type": sssb_level_type,
     "sssb_level_area": sssb_level_area,
@@ -467,6 +563,8 @@ FIGURES: dict[str, Callable] = {
     "season": season,
     "within_listing": within_listing,
     "routes": routes,
+    "d_ground_floor": d_ground_floor,
+    "d_confirm": d_confirm,
 }
 
 
