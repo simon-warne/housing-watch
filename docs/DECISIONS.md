@@ -146,3 +146,6 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-16 · Small-cell rule stays n < 5 → n only for every source, unlicensed included (referee point m8 declined) · (Simon)
 - 2026-12-16 · Claude may fast-forward main to `history-analysis-squashed` and delete the old remote branch `history-analysis` (it holds the leaked value in 4f6ed42) · (Simon)
 - 2026-12-16 · Next: history analysis session D, "listing features as tactics", in a new chat from the brief in `BACKLOG.md`; creative, many angles, takes its time · (Simon)
+- 2026-12-16 · Session D1 plan approved with its defaults: split 60/40 by unit (hash of objektNr), distance only to KTH Valhallavägen and SU Frescati from fixed coordinates (T-bana to BACKLOG), SSSB's rules page not read in D1 · (Simon)
+- 2026-12-16 · The old remote branch `history-analysis` (held 4f6ed42) is deleted · (Simon)
+- 2026-12-16 · Session D1: the starting signals H1–H3 were found on all of sssb-stats on 16 Dec, so the 40% confirm set is not independent for them; their deciding tests are the SSSB archive 2007–2025 and BF per-flat, and their confirm-set result is reported but labelled "seen before". Only hypotheses added after the split get a clean hold-out test · (Claude, reversible)
