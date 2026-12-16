@@ -32,6 +32,8 @@ def test_bf_floor_reads_bv_as_ground_floor():
     assert features.bf_floor("BV") == 0
     assert features.bf_floor("-1") == -1
     assert features.bf_floor("4") == 4
+    assert features.bf_floor("0,5") == 0.5  # a split level: above BV, so not the ground floor
+    assert features.bf_floor("-0,5") == -0.5
     assert features.bf_floor("") is None
 
 

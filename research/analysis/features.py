@@ -105,12 +105,16 @@ def floor_level(vaning: str | None) -> int | None:
     raise ValueError(f"unknown floor: {vaning!r}")
 
 
-def bf_floor(raw: str | None) -> int | None:
-    """BF's floor: BV (bottenvåning) is 0; −1 is below ground."""
+def bf_floor(raw: str | None) -> float | None:
+    """BF's floor: BV (bottenvåning) is 0, below ground is negative, a split level is a half
+    ("0,5")."""
     s = (raw or "").strip()
     if not s:
         return None
-    return 0 if s.upper() == "BV" else int(float(s))
+    if s.upper() == "BV":
+        return 0
+    x = float(s.replace(",", "."))
+    return int(x) if x == int(x) else x
 
 
 def lift(hiss: str | None) -> bool | None:
