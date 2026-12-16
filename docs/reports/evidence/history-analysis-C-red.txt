@@ -1,0 +1,15 @@
+tests/test_analysis_build.py:263: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_analysis_c.py::test_nights_ahead_counts_every_night_a_day_could_still_be_added
+FAILED tests/test_analysis_c.py::test_overtaken_is_a_lower_bound_also_for_samples_taken_after_midnight
+FAILED tests/test_analysis_c.py::test_median_ci_is_reproducible_and_brackets_the_median
+FAILED tests/test_analysis_c.py::test_summarise_adds_intervals_only_when_asked_and_only_for_shown_cells
+FAILED tests/test_analysis_c.py::test_win_shares_count_listings_won_at_or_under_each_threshold
+FAILED tests/test_analysis_c.py::test_level_tables_carry_bootstrap_intervals
+FAILED tests/test_analysis_c.py::test_win_share_by_type_and_month - FileNotFo...
+FAILED tests/test_analysis_c.py::test_month_level_with_the_area_mix_held_constant
+FAILED tests/test_analysis_c.py::test_status_line_against_the_leader_by_month
+FAILED tests/test_analysis_c.py::test_within_listing_balanced_panel_and_applicants
+FAILED tests/test_analysis_c.py::test_archive_index_also_without_2026 - KeyEr...
+FAILED tests/test_analysis_c.py::test_fv_index_with_the_area_mix_held_constant
+12 failed in 0.84s

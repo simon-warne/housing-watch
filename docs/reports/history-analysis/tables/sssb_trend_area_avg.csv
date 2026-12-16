@@ -1,0 +1,194 @@
+area,type,year,captures,avg_days,min_days,max_days
+Apeln,1 rum & kök,2023,1,1428,1260,1632
+Apeln,1 rum & pentry,2023,1,1550,1550,1550
+Apeln,1 rum & pentry,2024,1,1720,1720,1720
+Apeln,2 rum & kök,2023,1,1383,993,1839
+Apeln,2 rum & kök,2024,2,1522,1425,1740
+Apeln,3 rum & kök,2023,1,1365,1291,1514
+Apeln,3 rum & kök,2024,2,1992,1742,2254
+Domus,1 rum & kök,2022,1,1325,1325,1325
+Domus,1 rum & pentry,2019,1,1543,750,3055
+Domus,1 rum & pentry,2020,1,1549,635,3055
+Domus,1 rum & pentry,2022,1,1298,649,1995
+Domus,2 rum & kök,2019,1,1426,916,1974
+Domus,2 rum & kök,2020,1,1310,916,1979
+Domus,2 rum & kök,2022,1,1198,912,1658
+Forum,1 rum & pentry,2019,1,1268,781,1960
+Forum,2 rum & kök,2019,1,1411,981,2949
+Forum,Rum i korridor,2019,1,530,122,1607
+Freja,1 rum & pentry,2020,1,653,285,1512
+Freja,1 rum & pentry,2023,1,550,228,851
+Freja,1 rum & pentry,2024,1,424,182,1038
+Fyrtalet,2 rum & kök,2018,1,875,875,875
+Fyrtalet,2 rum & kök,2019,2,1053,875,1364
+Fyrtalet,2 rum & kök,2020,2,996,921,1022
+Fyrtalet,2 rum & kök,2021,1,742,711,773
+Fyrtalet,2 rum & kök,2022,1,623,623,623
+Fyrtalet,2 rum & kök,2023,1,803,540,1246
+Fyrtalet,2 rum & kök,2025,1,940,720,1160
+Fyrtalet,3 rum & kök,2021,1,1618,1618,1618
+Fyrtalet,3 rum & kök,2025,1,1603,1299,2190
+Fyrtalet,Rum i korridor,2018,2,414,166,719
+Fyrtalet,Rum i korridor,2019,2,414,47,1286
+Fyrtalet,Rum i korridor,2020,2,440,47,1034
+Fyrtalet,Rum i korridor,2021,1,282,1,1642
+Fyrtalet,Rum i korridor,2022,1,316,98,1733
+Fyrtalet,Rum i korridor,2023,1,332,98,1733
+Fyrtalet,Rum i korridor,2025,1,236,92,1192
+Idun,1 rum & pentry,2019,1,965,490,3147
+Idun,1 rum & pentry,2023,1,854,308,2478
+Idun,2 rum & kök,2019,1,757,655,860
+Idun,2 rum & kök,2023,1,822,691,1281
+Idun,3 rum & kök,2019,1,1266,1266,1266
+Jerum,1 rum & pentry,2016,1,1281,894,1798
+Jerum,1 rum & pentry,2019,1,875,728,1063
+Jerum,1 rum & pentry,2021,1,980,616,1281
+Jerum,1 rum & pentry,2024,1,1314,1190,1540
+Jerum,2 rum & kök,2016,1,1233,933,2249
+Jerum,2 rum & kök,2019,1,1169,809,1970
+Jerum,2 rum & kök,2021,1,1052,840,1536
+Jerum,2 rum & kök,2024,1,1078,645,2048
+Jerum,3 rum & kök,2016,1,1519,1519,1519
+Jerum,Rum i korridor,2016,1,393,134,1613
+Jerum,Rum i korridor,2019,1,330,66,1646
+Jerum,Rum i korridor,2021,1,213,5,1050
+Jerum,Rum i korridor,2024,1,200,27,1622
+Kungshamra,1 rum & kök,2021,4,334,155,582
+Kungshamra,1 rum & kök,2022,5,312,101,659
+Kungshamra,1 rum & kök,2023,7,310,91,659
+Kungshamra,1 rum & kök,2024,4,274,46,715
+Kungshamra,1 rum & kök,2025,3,264,46,715
+Kungshamra,1 rum & pentry,2018,11,825,276,2343
+Kungshamra,1 rum & pentry,2019,6,785,407,3470
+Kungshamra,1 rum & pentry,2020,14,805,381,3470
+Kungshamra,1 rum & pentry,2021,10,742,219,2265
+Kungshamra,1 rum & pentry,2022,5,683,214,2265
+Kungshamra,1 rum & pentry,2023,7,659,214,2286
+Kungshamra,1 rum & pentry,2024,4,628,224,2286
+Kungshamra,1 rum & pentry,2025,3,638,224,1847
+Kungshamra,2 rum & kök,2018,11,967,672,1867
+Kungshamra,2 rum & kök,2019,6,944,672,1870
+Kungshamra,2 rum & kök,2020,14,966,626,1870
+Kungshamra,2 rum & kök,2021,10,933,626,2110
+Kungshamra,2 rum & kök,2022,5,788,419,1471
+Kungshamra,2 rum & kök,2023,7,788,338,1541
+Kungshamra,2 rum & kök,2024,4,749,338,1869
+Kungshamra,2 rum & kök,2025,3,816,256,1869
+Kungshamra,3 rum & kök,2018,11,1139,465,3025
+Kungshamra,3 rum & kök,2019,6,1138,696,2634
+Kungshamra,3 rum & kök,2020,14,1123,765,2617
+Kungshamra,3 rum & kök,2021,10,1096,371,2617
+Kungshamra,3 rum & kök,2022,5,998,160,2072
+Kungshamra,3 rum & kök,2023,7,976,160,2492
+Kungshamra,3 rum & kök,2024,4,992,359,2492
+Kungshamra,3 rum & kök,2025,3,936,139,1655
+Kungshamra,Rum i korridor,2018,11,334,100,1366
+Kungshamra,Rum i korridor,2019,6,316,100,1521
+Kungshamra,Rum i korridor,2020,14,299,16,1695
+Kungshamra,Rum i korridor,2021,10,198,2,1695
+Kungshamra,Rum i korridor,2022,5,193,2,1779
+Kungshamra,Rum i korridor,2023,7,203,31,1779
+Kungshamra,Rum i korridor,2024,4,190,3,1797
+Kungshamra,Rum i korridor,2025,3,227,3,1797
+Kurland,1 rum & kök,2017,1,1933,1636,2251
+Kurland,1 rum & kök,2022,1,1678,1278,1931
+Kurland,1 rum & kök,2023,1,1701,1439,1931
+Kurland,1 rum & kök,2024,1,2116,1595,3162
+Kurland,1 rum & pentry,2017,1,1020,1020,1020
+Kurland,1 rum & pentry,2022,1,1411,1411,1411
+Kurland,1 rum & pentry,2023,1,1411,1411,1411
+Kurland,1 rum & pentry,2024,1,1473,1473,1473
+Kurland,2 rum & kök,2022,1,1814,1814,1814
+Kurland,2 rum & kök,2023,1,1814,1814,1814
+Kurland,Rum i kollektiv,2017,1,730,312,1429
+Kurland,Rum i kollektiv,2022,1,355,88,543
+Kurland,Rum i kollektiv,2023,1,320,88,718
+Kurland,Rum i kollektiv,2024,1,376,5,1066
+Lappkärrsberget,1 rum & kök,2016,1,1037,680,1196
+Lappkärrsberget,1 rum & kök,2020,1,649,549,776
+Lappkärrsberget,1 rum & kök,2021,1,446,112,1279
+Lappkärrsberget,1 rum & kök,2022,1,364,81,1235
+Lappkärrsberget,1 rum & kök,2023,1,365,37,1243
+Lappkärrsberget,1 rum & kök,2024,1,332,41,1458
+Lappkärrsberget,1 rum & pentry,2016,1,775,2,2820
+Lappkärrsberget,1 rum & pentry,2020,1,781,315,3270
+Lappkärrsberget,1 rum & pentry,2021,1,730,240,2610
+Lappkärrsberget,1 rum & pentry,2022,1,689,246,2107
+Lappkärrsberget,1 rum & pentry,2023,1,657,241,2056
+Lappkärrsberget,1 rum & pentry,2024,1,752,256,2149
+Lappkärrsberget,2 rum & kök,2016,1,1061,833,1533
+Lappkärrsberget,2 rum & kök,2020,1,802,502,1389
+Lappkärrsberget,2 rum & kök,2021,1,752,355,1091
+Lappkärrsberget,2 rum & kök,2022,1,771,343,1521
+Lappkärrsberget,2 rum & kök,2023,1,695,284,1064
+Lappkärrsberget,2 rum & kök,2024,1,881,227,2244
+Lappkärrsberget,3 rum & kök,2016,1,1195,895,1643
+Lappkärrsberget,3 rum & kök,2020,1,1020,703,1656
+Lappkärrsberget,3 rum & kök,2021,1,1080,590,2024
+Lappkärrsberget,3 rum & kök,2022,1,1062,675,1624
+Lappkärrsberget,3 rum & kök,2023,1,1149,740,1960
+Lappkärrsberget,3 rum & kök,2024,1,1269,841,3836
+Lappkärrsberget,4 rum & kök,2016,1,1343,1016,2177
+Lappkärrsberget,4 rum & kök,2020,1,1057,670,1810
+Lappkärrsberget,4 rum & kök,2021,1,1045,697,1810
+Lappkärrsberget,4 rum & kök,2022,1,1081,726,2052
+Lappkärrsberget,4 rum & kök,2023,1,1152,671,2170
+Lappkärrsberget,4 rum & kök,2024,1,1198,882,3541
+Lappkärrsberget,Rum i korridor,2016,1,349,17,2807
+Lappkärrsberget,Rum i korridor,2020,1,288,7,1485
+Lappkärrsberget,Rum i korridor,2021,1,190,1,2468
+Lappkärrsberget,Rum i korridor,2022,1,213,4,1575
+Lappkärrsberget,Rum i korridor,2023,1,201,19,1252
+Lappkärrsberget,Rum i korridor,2024,1,191,1,1583
+Lucidor,2 rum & kök,2023,1,1813,1646,1970
+Lucidor,2 rum & kök,2024,2,2238,2036,2440
+Lucidor,Rum i kollektiv,2023,1,667,240,1477
+Lucidor,Rum i kollektiv,2024,2,848,431,1472
+Marieberg,1 rum & pentry,2019,1,769,769,769
+Marieberg,1 rum utan pentry,2019,1,503,379,766
+Marieberg,2 rum & kök,2019,1,1414,930,2288
+Marieberg,2 rum & kök,2024,1,1091,853,1664
+Munin,1 rum & pentry,2019,1,1394,906,3206
+Munin,1 rum & pentry,2023,1,1319,1038,1604
+Munin,2 rum & kök,2019,1,1234,934,1465
+Munin,2 rum & kök,2023,1,1155,686,1682
+Nyponet,1 rum & pentry,2016,1,1449,1198,1767
+Nyponet,1 rum & pentry,2018,3,914,485,1785
+Nyponet,1 rum & pentry,2019,5,911,485,1127
+Nyponet,1 rum & pentry,2020,2,1034,736,1256
+Nyponet,1 rum & pentry,2021,8,1095,583,1256
+Nyponet,1 rum & pentry,2022,7,619,583,662
+Nyponet,1 rum & pentry,2023,2,944,608,1281
+Nyponet,1 rum & pentry,2024,2,1114,848,1441
+Nyponet,2 rum & kök,2016,1,1736,1163,2435
+Nyponet,2 rum & kök,2018,3,1284,887,2230
+Nyponet,2 rum & kök,2019,5,1311,887,2287
+Nyponet,2 rum & kök,2020,4,1263,896,2203
+Nyponet,2 rum & kök,2021,8,1245,893,2395
+Nyponet,2 rum & kök,2022,7,1265,748,2395
+Nyponet,2 rum & kök,2023,2,1332,748,2248
+Nyponet,2 rum & kök,2024,2,1235,798,1928
+Nyponet,3 rum & kök,2016,1,1855,1127,2432
+Nyponet,3 rum & kök,2018,3,1845,1047,2301
+Nyponet,3 rum & kök,2019,5,1612,1150,2301
+Nyponet,3 rum & kök,2020,4,1692,1095,2152
+Nyponet,3 rum & kök,2021,8,1618,1095,2152
+Nyponet,3 rum & kök,2022,7,1597,1114,1918
+Nyponet,3 rum & kök,2023,2,1546,1114,2259
+Nyponet,3 rum & kök,2024,2,1646,1238,2016
+Pax,1 rum & pentry,2021,1,773,339,3492
+Pax,2 rum & kök,2021,1,748,210,1248
+Pax,Rum i korridor,2021,1,185,1,1462
+Roslagstull,1 rum i dubblettlägenhet,2022,1,178,65,442
+Roslagstull,1 rum i dubblettlägenhet,2024,1,147,99,283
+Roslagstull,2 rum & kök,2022,1,1197,1197,1197
+Roslagstull,Rum i korridor,2022,1,341,38,751
+Roslagstull,Rum i korridor,2024,1,341,92,1605
+Södermalm,1 rum & pentry,2020,1,1333,597,2434
+Södermalm,1 rum & pentry,2021,1,986,380,1474
+Vätan,1 rum & pentry,2019,1,1632,1313,2033
+Vätan,1 rum & pentry,2022,1,1654,1368,2216
+Vätan,1 rum & pentry,2025,1,1668,1215,2694
+Vätan,2 rum & kök,2019,1,2030,2030,2030
+Vätan,2 rum & kök,2022,1,1413,1413,1413
+Vätan,2 rum & kök,2025,1,1401,1281,1522

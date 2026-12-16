@@ -1,0 +1,7 @@
+other,lag,n,identical,within_1,within_7,median_diff,p10_diff,p90_diff,only_we_saw_a_leader,only_they_saw_a_leader
+sssb-stats last sample,all,135,48,98,101,1,0,167,1,0
+sssb-stats last sample,≤ 1 h,24,21,21,21,0,0,0,0,0
+sssb-stats last sample,1–12 h,38,25,27,27,0,-4.5,208.7,0,0
+sssb-stats last sample,> 12 h,73,2,50,53,1,1,170,1,0
+sssb-stats status after deadline,all,134,94,94,97,0,0,193.4,2,0
+Nästet,all,133,129,129,129,0,0,0,0,0

@@ -12,6 +12,7 @@ flats left blank.
     python -m research.history.bf_perflat pull <outdir> [first_year last_year]
     python -m research.history.bf_perflat build <outdir> <perflat.csv>
     python -m research.history.bf_perflat aggregate <perflat.csv> <agg.csv>
+    python -m research.history.bf_perflat aggregate-month <perflat.csv> <month_agg.csv>
 """
 
 import csv
@@ -26,6 +27,8 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from collections.abc import Callable, Iterable
+
+from research.analysis.agg import bf_area_group
 
 BASE = "https://bostad.stockholm.se/statistik/data/kotid-per-omrade-bostader"
 UA = "housing-watch-history-research/0.1 (personal research; polite, 1 req/3s)"
@@ -275,6 +278,51 @@ def aggregate(csv_path: pathlib.Path, agg_path: pathlib.Path) -> int:
     return len(cells)
 
 
+MONTH_QUARTILES_MIN = 10  # with fewer, a quartile of these coarse cells is one flat's value
+
+MONTH_FIELDS = [
+    "let_year",
+    "let_month",
+    "area_group",
+    "type",
+    "n",
+    "median_years",
+    "p25_years",
+    "p75_years",
+]
+
+
+def aggregate_month(csv_path: pathlib.Path, agg_path: pathlib.Path) -> int:
+    """Per let year × let month × area group (inner city, rest of Stockholm, other
+    municipalities) × type: count and queue-years quartiles, for the season question.
+    No addresses; cells under MONTH_QUARTILES_MIN flats keep only their count."""
+    cells: dict[tuple, list[float]] = defaultdict(list)
+    with open(csv_path, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            k = (
+                int(r["let_year"]),
+                int(r["let_date"][5:7]),
+                bf_area_group(r["kommun"], r["stadsdel"]),
+                r["type"],
+            )
+            cells[k].append(float(r["queue_years"]))
+    with open(agg_path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, MONTH_FIELDS, lineterminator="\n")
+        w.writeheader()
+        for k in sorted(cells):
+            ys = sorted(cells[k])
+            row = dict(zip(MONTH_FIELDS[:4], k, strict=True)) | {"n": len(ys)}
+            if len(ys) >= MONTH_QUARTILES_MIN:
+                q1, _, q3 = statistics.quantiles(ys, n=4, method="inclusive")
+                row |= {
+                    "median_years": round(statistics.median(ys), 2),
+                    "p25_years": round(q1, 2),
+                    "p75_years": round(q3, 2),
+                }
+            w.writerow({f: row.get(f, "") for f in MONTH_FIELDS})
+    return len(cells)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) in (2, 4) and argv[0] == "pull":
         years = range(int(argv[2]), int(argv[3]) + 1) if len(argv) == 4 else YEARS
@@ -293,6 +341,9 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 3 and argv[0] == "aggregate":
         print(f"{aggregate(pathlib.Path(argv[1]), pathlib.Path(argv[2]))} cells")
+        return 0
+    if len(argv) == 3 and argv[0] == "aggregate-month":
+        print(f"{aggregate_month(pathlib.Path(argv[1]), pathlib.Path(argv[2]))} cells")
         return 0
     print(__doc__, file=sys.stderr)
     return 2

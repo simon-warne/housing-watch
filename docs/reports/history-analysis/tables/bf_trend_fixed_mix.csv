@@ -1,0 +1,154 @@
+type,rooms,year,index,cells,n,n_all
+55+,all,2010,1.56,1,11,24
+55+,all,2011,3.58,1,19,32
+55+,all,2012,3.16,1,14,28
+55+,all,2013,5.08,1,21,42
+55+,all,2014,5.89,1,17,38
+55+,all,2015,8.04,1,10,50
+55+,all,2016,4.53,1,10,44
+55+,all,2017,8.41,1,13,35
+55+,all,2018,4.97,1,33,56
+55+,all,2019,5.98,1,26,57
+55+,all,2020,5.27,1,23,104
+55+,all,2021,6.21,1,12,75
+55+,all,2022,6.4,1,21,90
+55+,all,2023,9.01,1,22,101
+55+,all,2024,5.69,1,29,82
+55+,all,2025,6.53,1,18,66
+55+,all,2026,5.7,1,17,83
+Hyresrätt,all,2010,5.51,79,3091,5683
+Hyresrätt,all,2011,6.7,79,2818,5685
+Hyresrätt,all,2012,7.2,79,2665,5324
+Hyresrätt,all,2013,8.02,79,2199,5041
+Hyresrätt,all,2014,8.45,79,2009,5245
+Hyresrätt,all,2015,9.09,79,2315,6136
+Hyresrätt,all,2016,10.43,79,1906,5131
+Hyresrätt,all,2017,11.33,79,1800,4923
+Hyresrätt,all,2018,11.15,79,2206,6066
+Hyresrätt,all,2019,11.31,79,2638,6924
+Hyresrätt,all,2020,11.11,79,3121,8838
+Hyresrätt,all,2021,11.28,79,3241,9884
+Hyresrätt,all,2022,11.36,79,3399,10124
+Hyresrätt,all,2023,11.42,79,3261,11637
+Hyresrätt,all,2024,11.68,79,3344,11398
+Hyresrätt,all,2025,11.77,79,3395,11530
+Hyresrätt,all,2026,11.65,79,3164,10874
+Hyresrätt,1,2010,6.45,8,228,929
+Hyresrätt,1,2011,7.82,8,201,897
+Hyresrätt,1,2012,8.1,8,180,798
+Hyresrätt,1,2013,9.05,8,179,823
+Hyresrätt,1,2014,9.17,8,147,757
+Hyresrätt,1,2015,9.8,8,188,955
+Hyresrätt,1,2016,10.71,8,145,759
+Hyresrätt,1,2017,12.48,8,123,726
+Hyresrätt,1,2018,11.29,8,119,1120
+Hyresrätt,1,2019,11.59,8,230,1271
+Hyresrätt,1,2020,11.36,8,222,1588
+Hyresrätt,1,2021,11.95,8,199,1652
+Hyresrätt,1,2022,10.85,8,216,2013
+Hyresrätt,1,2023,11.51,8,278,2414
+Hyresrätt,1,2024,11.57,8,204,2353
+Hyresrätt,1,2025,11.84,8,218,2465
+Hyresrätt,1,2026,11.91,8,208,2329
+Korttid,all,2010,15.44,2,54,696
+Korttid,all,2011,15.26,2,41,602
+Korttid,all,2012,7.95,2,134,1020
+Korttid,all,2013,9.26,2,127,1202
+Korttid,all,2014,8.81,2,137,1223
+Korttid,all,2015,10.68,2,123,1339
+Korttid,all,2016,11.35,2,99,1039
+Korttid,all,2017,10.97,2,128,1144
+Korttid,all,2018,12.79,2,42,1186
+Korttid,all,2019,14.54,2,82,1160
+Korttid,all,2020,15.3,2,76,1533
+Korttid,all,2021,14.56,2,122,1419
+Korttid,all,2022,15.01,2,150,1526
+Korttid,all,2023,14.25,2,244,1432
+Korttid,all,2024,12.89,2,194,1277
+Korttid,all,2025,15.3,2,165,1148
+Korttid,all,2026,17.86,2,166,1069
+Korttid,1,2010,14.01,1,35,195
+Korttid,1,2011,14.55,1,20,151
+Korttid,1,2012,5.77,1,93,281
+Korttid,1,2013,6.9,1,79,296
+Korttid,1,2014,7.21,1,98,369
+Korttid,1,2015,8.63,1,81,299
+Korttid,1,2016,8.35,1,63,258
+Korttid,1,2017,7.73,1,94,317
+Korttid,1,2018,10.24,1,16,269
+Korttid,1,2019,13.12,1,37,203
+Korttid,1,2020,15.62,1,26,292
+Korttid,1,2021,14.04,1,57,328
+Korttid,1,2022,14.11,1,100,407
+Korttid,1,2023,12.32,1,170,535
+Korttid,1,2024,9.78,1,125,339
+Korttid,1,2025,13.13,1,109,389
+Korttid,1,2026,16.13,1,95,378
+Studentlägenhet,all,2010,5.93,8,99,372
+Studentlägenhet,all,2011,5.99,8,189,561
+Studentlägenhet,all,2012,5.77,8,478,883
+Studentlägenhet,all,2013,6.29,8,472,827
+Studentlägenhet,all,2014,6.24,8,586,1128
+Studentlägenhet,all,2015,6.62,8,575,1470
+Studentlägenhet,all,2016,7.51,8,622,1928
+Studentlägenhet,all,2017,7.68,8,530,2263
+Studentlägenhet,all,2018,7.04,8,763,2320
+Studentlägenhet,all,2019,6.84,8,919,2812
+Studentlägenhet,all,2020,6.76,8,963,3075
+Studentlägenhet,all,2021,4.59,8,1320,3375
+Studentlägenhet,all,2022,4.57,8,1465,3438
+Studentlägenhet,all,2023,4.72,8,1401,3472
+Studentlägenhet,all,2024,4.85,8,1236,3128
+Studentlägenhet,all,2025,4.65,8,1254,3454
+Studentlägenhet,all,2026,4.62,8,1216,3125
+Studentlägenhet,1,2010,5.94,6,74,300
+Studentlägenhet,1,2011,5.96,6,152,456
+Studentlägenhet,1,2012,5.73,6,399,697
+Studentlägenhet,1,2013,6.23,6,382,646
+Studentlägenhet,1,2014,6.14,6,504,834
+Studentlägenhet,1,2015,6.53,6,480,1096
+Studentlägenhet,1,2016,7.44,6,523,1610
+Studentlägenhet,1,2017,7.57,6,445,1936
+Studentlägenhet,1,2018,6.83,6,657,1854
+Studentlägenhet,1,2019,6.67,6,809,2329
+Studentlägenhet,1,2020,6.48,6,856,2611
+Studentlägenhet,1,2021,4.19,6,1219,2873
+Studentlägenhet,1,2022,4.06,6,1356,2983
+Studentlägenhet,1,2023,4.25,6,1296,2980
+Studentlägenhet,1,2024,4.42,6,1126,2669
+Studentlägenhet,1,2025,4.19,6,1157,2904
+Studentlägenhet,1,2026,4.23,6,1120,2626
+Ungdom korttid,all,2010,4.55,2,44,420
+Ungdom korttid,all,2011,4.53,2,47,510
+Ungdom korttid,all,2012,4.62,2,26,349
+Ungdom korttid,all,2013,4.05,2,32,507
+Ungdom korttid,all,2014,3.32,2,25,507
+Ungdom korttid,all,2015,5.75,2,41,565
+Ungdom korttid,all,2016,5.08,2,45,987
+Ungdom korttid,all,2017,5.59,2,49,759
+Ungdom korttid,all,2018,6.07,2,58,967
+Ungdom korttid,all,2019,5.7,2,64,1223
+Ungdom korttid,all,2020,5.58,2,82,1905
+Ungdom korttid,all,2021,5.98,2,85,2160
+Ungdom korttid,all,2022,5.72,2,122,2240
+Ungdom korttid,all,2023,6.3,2,94,2241
+Ungdom korttid,all,2024,5.42,2,92,2259
+Ungdom korttid,all,2025,6.12,2,81,2109
+Ungdom korttid,all,2026,6.23,2,27,1078
+Ungdom korttid,1,2010,4.55,2,44,390
+Ungdom korttid,1,2011,4.53,2,47,470
+Ungdom korttid,1,2012,4.62,2,26,308
+Ungdom korttid,1,2013,4.05,2,32,437
+Ungdom korttid,1,2014,3.32,2,25,445
+Ungdom korttid,1,2015,5.75,2,41,469
+Ungdom korttid,1,2016,5.08,2,45,494
+Ungdom korttid,1,2017,5.59,2,49,547
+Ungdom korttid,1,2018,6.07,2,58,652
+Ungdom korttid,1,2019,5.7,2,64,875
+Ungdom korttid,1,2020,5.58,2,82,1359
+Ungdom korttid,1,2021,5.98,2,85,1680
+Ungdom korttid,1,2022,5.72,2,122,1687
+Ungdom korttid,1,2023,6.3,2,94,1713
+Ungdom korttid,1,2024,5.42,2,92,1604
+Ungdom korttid,1,2025,6.12,2,81,1528
+Ungdom korttid,1,2026,6.23,2,27,687

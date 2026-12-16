@@ -1,0 +1,6 @@
+type,n,median,p25,p75
+Korttidskontrakt,2,,,
+Studentkorridor,3,,,
+Studentlägenhet,11,4.49,3.56,8.14
+UngdomKorttid,8,5.23,2.72,6.94
+Ungdomslägenhet,14,6.11,4.12,7.42

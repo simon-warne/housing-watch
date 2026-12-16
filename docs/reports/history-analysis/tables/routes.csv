@@ -1,0 +1,14 @@
+provider,route,measure,period,n,median_years,p25_years,p75_years
+SSSB,Rum i korridor,leader's days at the last sample ÷ 365.2425,deadlines 2026-06 to 2026-12,1195,0.47,0.25,0.96
+SSSB,Rum i kollektiv,leader's days at the last sample ÷ 365.2425,deadlines 2026-06 to 2026-12,63,0.92,0.26,1.69
+SSSB,1 rum & pentry,leader's days at the last sample ÷ 365.2425,deadlines 2026-06 to 2026-12,634,1.97,1.25,2.82
+SSSB,1 rum & kök,leader's days at the last sample ÷ 365.2425,deadlines 2026-06 to 2026-12,494,0.4,0.25,0.94
+SSSB,2 rum & kök,leader's days at the last sample ÷ 365.2425,deadlines 2026-06 to 2026-12,138,2.31,1.72,3.87
+Bostadsförmedlingen,Studentkorridor,tenant's queue years at letting,2025,150,2.1,0.47,4.56
+Bostadsförmedlingen,Studentlägenhet,tenant's queue years at letting,2025,3454,4.37,1.86,6.76
+Bostadsförmedlingen,Ungdom korttid,tenant's queue years at letting,2025,2109,5.89,3.42,7.63
+Bostadsförmedlingen,Ungdom,tenant's queue years at letting,2025,132,5.06,3.05,7.08
+Bostadsförmedlingen,Korttid,tenant's queue years at letting,2025,1148,10.89,6.79,18.12
+Bostadsförmedlingen,Hyresrätt,tenant's queue years at letting,2025,11530,8.32,3.76,13.04
+Förvaltaren,1 rum,mean points ÷ 365.2425 (1 point a day),2025,92,10.87,,
+Förvaltaren,Alla storlekar,mean points ÷ 365.2425 (1 point a day),2025,534,13.36,,

@@ -1,0 +1,12 @@
+type,n,median,p25,p75,overtaken
+1 rum & kök,42,85.5,15.25,318.75,32
+1 rum & pentry,29,386,220,848,27
+1 rum i dubblettlägenhet,1,,,,
+2 rum & kök,10,380,162.25,1229.25,9
+2 rum & pentry,2,,,,
+3 rum & kök,5,22,9,78,4
+3 rum & pentry,7,417,89.5,616.5,5
+4 rum & kök,4,,,,
+Rum i kollektiv,2,,,,
+Rum i korridor,75,143,26.5,352,63
+Alla,177,177,44,415,147

@@ -1,0 +1,14 @@
+measure,month,n,same,higher,lower by 1–30,lower by more than 30,nobody booked
+leader_before,2026-06,401,334,30,9,22,6
+leader_before,2026-07,642,453,60,50,77,2
+leader_before,2026-08,686,493,67,32,91,3
+leader_before,2026-09,353,258,23,21,45,6
+leader_before,2026-10,314,211,32,12,45,14
+leader_before,2026-11,270,183,30,16,40,1
+leader_before,2026-12,111,20,57,8,24,2
+leader_before_1h,2026-06,299,271,12,4,10,2
+leader_before_1h,2026-07,217,167,8,28,13,1
+leader_before_1h,2026-08,383,316,20,19,28,0
+leader_before_1h,2026-09,187,169,1,3,13,1
+leader_before_1h,2026-10,207,174,11,7,14,1
+leader_before_1h,2026-11,51,50,1,0,0,0

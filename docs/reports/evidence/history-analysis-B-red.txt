@@ -1,0 +1,25 @@
+E       AttributeError: module 'research.analysis.agg' has no attribute 'bf_area_group'
+E       AttributeError: module 'research.analysis.agg' has no attribute 'calendar_days'
+E       AttributeError: module 'research.analysis.agg' has no attribute 'leader_gaps'
+E       AttributeError: module 'research.analysis.agg' has no attribute 'relistings'
+E       AttributeError: module 'research.analysis.agg' has no attribute 'status_vs_leader'
+E       AttributeError: module 'research.history.bf_perflat' has no attribute 'aggregate_month'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-18/test_bf_season_holds_year_and_0/out/tables/bf_season_month.csv'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-18/test_sssb_vacancies_by_month_a0/out/tables/sssb_season_vacancies.csv'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-18/test_sssb_within_listing_gaps0/out/tables/sssb_within_listing.csv'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-18/test_own_growth_from_first_lea0/out/tables/sssb_growth_own.csv'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-18/test_relisting_and_status_tabl0/out/tables/sssb_relisting.csv'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/36/k38cp8d15m1bgtz18_75lvgw0000gn/T/pytest-of-simonwarne/pytest-18/test_routes_in_years0/out/tables/routes.csv'
+FAILED tests/test_analysis_b.py::test_bf_area_group - AttributeError: module ...
+FAILED tests/test_analysis_b.py::test_calendar_days_count_stockholm_dates - A...
+FAILED tests/test_analysis_b.py::test_leader_gaps_take_the_last_sample_before_each_cutoff
+FAILED tests/test_analysis_b.py::test_relistings_within_a_window_and_only_when_it_can_be_seen
+FAILED tests/test_analysis_b.py::test_status_line_against_the_leader - Attrib...
+FAILED tests/test_analysis_b.py::test_bf_month_aggregate_has_no_address_and_hides_small_cells
+FAILED tests/test_analysis_b.py::test_bf_season_holds_year_and_area_constant
+FAILED tests/test_analysis_b.py::test_sssb_vacancies_by_month_against_the_years_own_level
+FAILED tests/test_analysis_b.py::test_sssb_within_listing_gaps - FileNotFound...
+FAILED tests/test_analysis_b.py::test_own_growth_from_first_leader_to_final
+FAILED tests/test_analysis_b.py::test_relisting_and_status_tables - FileNotFo...
+FAILED tests/test_analysis_b.py::test_routes_in_years - FileNotFoundError: [E...
+12 failed in 1.52s

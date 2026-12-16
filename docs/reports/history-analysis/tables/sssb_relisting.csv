@@ -1,0 +1,13 @@
+source,type,listings,relisted,share,median_days_to_relist,pairs,median_final_first,median_final_relisted,median_change
+sssb-stats,1 rum & kök,481,164,0.341,7,107,100,138,16
+sssb-stats,1 rum & pentry,582,81,0.139,7,81,600,496,1
+sssb-stats,1 rum i dubblettlägenhet,9,3,0.333,,3,,,
+sssb-stats,2 rum & kök,125,19,0.152,7,19,836,856,-145
+sssb-stats,2 rum & pentry,96,21,0.219,5,17,699,601,-48
+sssb-stats,3 rum & kök,55,16,0.291,4,10,618,599.5,-170.5
+sssb-stats,3 rum & pentry,37,7,0.189,11,7,1029,722,-148
+sssb-stats,4 rum & kök,28,3,0.107,,3,,,
+sssb-stats,Rum i kollektiv,60,11,0.183,10,9,121,98,8
+sssb-stats,Rum i korridor,1076,199,0.185,7,197,198,117,-4
+sssb-stats,Alla,2549,524,0.206,7,453,276,226,0
+own (relisted with no removal in between),Alla,177,10,0.056,,,,,
