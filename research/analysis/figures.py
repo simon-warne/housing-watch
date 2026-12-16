@@ -507,7 +507,7 @@ def d_ground_floor(tables: Tables, meta: Mapping):
         return None
     fig, ax = plt.subplots(figsize=(8, 0.62 * len(rows) + 1.7))
     _forest(ax, rows, "queue time with a ground-floor flat − without, same cell (days)")
-    _head(fig, "Ground-floor and semi-basement flats are won with less queue time",
+    _head(fig, "Ground-floor student studios are won with less queue time",
           "Median within cells (area × type × month; archive: × year; BF: district × type × "
           "rooms × year), 95 % bootstrap interval.\nGrey: the sets the lead came from; blue and "
           "orange: independent data, pre-registered (d-hypotheses.md).")  # fmt: skip
