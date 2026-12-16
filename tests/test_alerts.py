@@ -34,6 +34,8 @@ WINNABLE_ORDER = [
     "2405-0509-005",  # Roslagstull 4,514
     "2405-0508-011",  # Roslagstull 4,523
     STRIX,  # Strix 3,841, floor 1
+    "5102-3503-004",  # Strix 1 rum & kök 6,864, floor 1 (Strix's own cap, Simon 2026-12-16)
+    "5102-3604-013",  # Strix 1 rum & kök 7,172, floor 3
     "6202-4102-013",  # Kungshamra 4,171, ground floor
     "7909-0104-012",  # Lappkärrsberget floor 3
     "7505-1302-028",  # Lappkärrsberget ground floor
@@ -131,9 +133,9 @@ def test_becomes_winnable_as_my_days_grow(tmp_path, state):
 def test_same_run_twice_sends_nothing_new(hist, state):
     phone = Phone()
     dispatch(state, listing_alerts(hist, CFG, Q, frozenset(), T0), phone, T0)
-    assert len(phone.got) == 6
+    assert len(phone.got) == len(WINNABLE_ORDER)
     dispatch(state, listing_alerts(hist, CFG, Q, frozenset(), T0), phone, T0)
-    assert len(phone.got) == 6
+    assert len(phone.got) == len(WINNABLE_ORDER)
 
 
 def test_relisting_alerts_again(hist, state):
@@ -157,7 +159,9 @@ def test_relisting_alerts_again(hist, state):
 def test_failed_send_is_retried(hist, state):
     phone = Phone(fail_on={STRIX})
     out = dispatch(state, listing_alerts(hist, CFG, Q, frozenset(), T0), phone, T0)
-    assert len(out.sent) == 5 and [a.listing_id for a, _ in out.failed] == [STRIX]
+    assert len(out.sent) == len(WINNABLE_ORDER) - 1 and [a.listing_id for a, _ in out.failed] == [
+        STRIX
+    ]
     phone.fail_on.clear()
     out = dispatch(state, listing_alerts(hist, CFG, Q, frozenset(), T0), phone, T0)
     assert kinds(out.sent) == [("winnable", STRIX)] and not out.failed
@@ -292,8 +296,8 @@ def test_digest_content(hist):
     record(hist, [x for x in fixture_listings(t1) if x.id not in gone], {}, t1)
     a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     assert (
-        a.title == "Weekly digest, week 48: 24 seen, 6 winnable"
-    )  # -Strix (closed), +Pax (183 > 182)
+        a.title == "Weekly digest, week 48: 24 seen, 7 winnable"
+    )  # -Strix (closed), +Pax (183 > 182), +Strix 7,172 (own cap)
     assert "Strix 94–132" in a.body
     assert "Kungshamra, 3 rum & kök, 13,649 kr · top 139 · winnable\n" in a.body  # shared rent
     assert "Strix, 1 rum & kök, 7,172 kr · top 94 · winnable, over budget" in a.body
@@ -455,7 +459,7 @@ def test_history_db_holds_no_alerts(hist, state, tmp_path):
     }
     raw = (tmp_path / "history.sqlite").read_bytes()
     assert b"you have" not in raw and b"Winnable" not in raw
-    assert state.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == len(phone.got) == 8
+    assert state.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == len(phone.got) == 10
 
 
 def test_tied_then_winnable_both_sent(tmp_path, state):

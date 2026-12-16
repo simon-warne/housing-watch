@@ -43,6 +43,10 @@ def test_real_config_loads():
     assert cfg.tier("Idun") == 0 and cfg.tier("Forum") == 1 and cfg.tier("Lappkärrsberget") == 5
     assert cfg.tier("Somewhere new") == 6
     assert cfg.is_stretch("Roslagstull") and not cfg.is_stretch("Strix")
+    # Strix studios: own stretch cap (Simon, 2026-12-16); BF/FV's is_stretch is unchanged.
+    assert cfg.stretch_cap("Strix") == 7500 and cfg.stretch_cap("STRIX") == 7500
+    assert cfg.stretch_cap("Roslagstull") == 7000
+    assert cfg.stretch_cap("Kungshamra") is None and cfg.stretch_cap("Nowhere") is None
 
 
 def test_area_match_ignores_case(tmp_path):
@@ -67,6 +71,14 @@ def test_area_match_ignores_case(tmp_path):
         lambda d: d["types"].update(digest=["Rum i korridor"]),  # both lists
         lambda d: d.update(stretch_areas=["Nowhere"]),  # not in any tier
         lambda d: d.update(area_tiers=[["Forum"], ["forum"]]),  # duplicate
+        lambda d: d.pop("area_stretch"),
+        lambda d: d.update(area_stretch=["Strix"]),  # not a mapping
+        lambda d: d.update(area_stretch={"Nowhere": 7500}),  # not in any tier
+        lambda d: d.update(area_stretch={"Strix": 6000}),  # not above rent.max
+        lambda d: d.update(area_stretch={"Strix": "7500"}),
+        lambda d: d.update(area_stretch={"Strix": True}),
+        lambda d: d.update(area_stretch={"Forum": 7500}),  # also in stretch_areas
+        lambda d: d.update(area_stretch={"Strix": 7500, "strix": 7400}),  # twice
     ],
 )
 def test_bad_config_raises(tmp_path, mutate):
@@ -74,6 +86,13 @@ def test_bad_config_raises(tmp_path, mutate):
     mutate(data)
     with pytest.raises(ConfigError):
         load_config(write(tmp_path, data))
+
+
+def test_area_stretch_may_be_empty(tmp_path):
+    data = real_data()
+    data["area_stretch"] = {}
+    cfg = load_config(write(tmp_path, data))
+    assert cfg.stretch_cap("Strix") is None and cfg.stretch_cap("Idun") == 7000
 
 
 def test_queue_days_grow_daily_and_stop_at_until():

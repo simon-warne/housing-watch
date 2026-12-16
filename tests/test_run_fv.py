@@ -140,7 +140,7 @@ def test_no_top_points_row_last_call_only(tmp_path, sssb, fv):
 def test_fv_failure_does_not_stop_sssb(tmp_path, sssb, fv, capsys):
     fv.fail = OSError("down")
     rc, phone, _ = go(tmp_path, sssb, fv, T0)
-    assert rc == 1 and fv_ids(phone) == [] and len(phone.got) == 6
+    assert rc == 1 and fv_ids(phone) == [] and len(phone.got) == 8
     assert capsys.readouterr().out.strip() == "ok: 24 listings · fv failed: OSError"
     for i in (1, 2):
         _, phone, _ = go(tmp_path, sssb, fv, T0 + timedelta(minutes=30 * i))
@@ -214,7 +214,7 @@ def test_bad_points_stop_only_fv_and_leave_a_note(tmp_path, sssb, fv, bad, capsy
     assert note.title == "FV: setup problem, not watching" and "FV_POINTS_AT" in note.body
     for v in bad.values():
         assert not v or v not in note.body  # never echoes the secret
-    assert len(phone.got) == 7  # SSSB's 6 winnable + the note
+    assert len(phone.got) == 9  # SSSB's 8 winnable + the note
     _, again, _ = go(tmp_path, sssb, fv, T0 + timedelta(minutes=30), env={**ENV_FV, **bad})
     assert [a for a in again.got if a.kind == "setup"] == []  # one note per problem
     _, later, _ = go(tmp_path, sssb, fv, T0 + timedelta(minutes=60), env={**ENV_FV, **bad})

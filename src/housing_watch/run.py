@@ -189,7 +189,8 @@ def _worth_details(x: Listing, cfg) -> bool:
     history and in the step's run time, so it must not depend on anything private (M4 review).
     """
     in_window = cfg.move_in_from <= x.move_in <= cfg.move_in_to
-    rent_ok = x.rent <= cfg.rent_max or (x.rent <= cfg.rent_stretch and cfg.is_stretch(x.area))
+    cap = cfg.stretch_cap(x.area)
+    rent_ok = x.rent <= cfg.rent_max or (cap is not None and x.rent <= cap)
     alert_type = x.type.casefold() in (t.casefold() for t in cfg.alert_types)
     return alert_type and in_window and rent_ok
 

@@ -41,12 +41,15 @@ WINNABLE = {
     "6202-4102-013",
     "7909-0104-012",
     "7505-1302-028",
+    "5102-3503-004",  # Strix 1 rum & kök 6,864 (Strix's own cap, Simon 2026-12-16)
+    "5102-3604-013",  # Strix 1 rum & kök 7,172
 }
 PAX = "5201-0108-050"  # top 182: tied from 28 Nov (180 + 2), winnable after (STATUS gotcha)
 WINNABLE_LATE = WINNABLE | {PAX}
-# Worth a detail request by the public rule (type, window, rent; stretch areas up to 7,000
-# whatever the status): the 11 eligible ones plus Idun 1 rum & pentry 6,057. 12 > DETAIL_CAP.
-PUBLIC = 12
+# Worth a detail request by the public rule (type, window, rent; stretch areas up to 7,000 and
+# Strix up to 7,500, whatever the status): the 13 eligible ones plus Idun 1 rum & pentry 6,057.
+# 14 > DETAIL_CAP.
+PUBLIC = 14
 
 
 def _unwrap(text: str) -> dict:
@@ -197,13 +200,13 @@ def test_details_fetched_once_for_unknown_deadlines(tmp_path, sssb):
 def test_details_every_run_within_48h_of_deadline_rotating(tmp_path, sssb):
     near = DEADLINE - timedelta(hours=47)
     go(tmp_path, sssb, near - timedelta(hours=3))
-    go(tmp_path, sssb, near - timedelta(hours=2))  # all 12 deadlines known now
+    go(tmp_path, sssb, near - timedelta(hours=2))  # all 14 deadlines known now
     seen = set()
     for i in range(2):
         sssb.calls.clear()
         go(tmp_path, sssb, near + timedelta(minutes=30 * (i + 1)))
         calls = sssb.detail_calls()
-        assert len(calls) == DETAIL_CAP  # 12 close within 48 h, capped
+        assert len(calls) == DETAIL_CAP  # 14 close within 48 h, capped
         seen |= set(calls)
     assert len(seen) == PUBLIC  # rotation: everyone gets a live figure within two runs
 

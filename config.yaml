@@ -20,6 +20,11 @@ area_tiers:
 # 6,001 to rent.stretch alerts only here, and only when winnable or tied ("over budget").
 stretch_areas: [Idun, Domus, Mjölner, Tanto, Nyponet, Kurland, Forum, Roslagstull]
 
+# SSSB only: an area's own stretch cap, same rule as above (winnable or tied, "over budget").
+# Strix studios cost ~6,900-7,200 in 2026 (Simon, 2026-12-16).
+area_stretch:
+  Strix: 7500
+
 rent:
   max: 6000
   stretch: 7000

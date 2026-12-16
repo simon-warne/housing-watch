@@ -65,6 +65,7 @@ class Config:
     digest_types: tuple[str, ...]
     area_tiers: tuple[tuple[str, ...], ...]
     stretch_areas: frozenset[str]  # casefolded
+    area_stretch: Mapping[str, int]  # casefolded area -> own stretch cap (SSSB only)
     rent_max: int
     rent_stretch: int
     move_in_from: date
@@ -87,6 +88,13 @@ class Config:
 
     def is_stretch(self, area: str) -> bool:
         return area.casefold() in self.stretch_areas
+
+    def stretch_cap(self, area: str) -> int | None:
+        """SSSB: highest rent the stretch band allows in this area; None = no stretch."""
+        a = area.casefold()
+        if a in self.area_stretch:
+            return self.area_stretch[a]
+        return self.rent_stretch if a in self.stretch_areas else None
 
 
 @dataclass(frozen=True)
@@ -124,6 +132,30 @@ def _int(v: Any, where: str) -> int:
     return v
 
 
+def _area_stretch(v: Any, tiered: set[str], stretch: set[str], rent_max: int) -> dict[str, int]:
+    """Own stretch cap per area (Simon, 2026-12-16: Strix studios)."""
+    if v is None:
+        v = {}
+    if not isinstance(v, dict):
+        raise ConfigError("area_stretch: expected a mapping of area to rent cap")
+    out: dict[str, int] = {}
+    for area, cap in v.items():
+        if not isinstance(area, str) or not area.strip():
+            raise ConfigError("area_stretch: expected area names")
+        a = area.casefold()
+        where = f"area_stretch.{area}"
+        if a in out:
+            raise ConfigError(f"{where}: area listed twice")
+        if a not in tiered:
+            raise ConfigError(f"{where}: the area must also be in area_tiers")
+        if a in stretch:
+            raise ConfigError(f"{where}: already in stretch_areas")
+        if _int(cap, where) <= rent_max:
+            raise ConfigError(f"{where}: cap must be above rent.max")
+        out[a] = cap
+    return out
+
+
 def _date(v: Any, where: str) -> date:
     if isinstance(v, date):
         return v
@@ -159,6 +191,7 @@ def load_config(path: str | Path) -> Config:
         "types",
         "area_tiers",
         "stretch_areas",
+        "area_stretch",
         "rent",
         "move_in",
         "last_call_hours",
@@ -185,6 +218,8 @@ def load_config(path: str | Path) -> Config:
     rent_max, rent_stretch = _int(rent["max"], "rent.max"), _int(rent["stretch"], "rent.stretch")
     if rent_max > rent_stretch:
         raise ConfigError("rent: max must be <= stretch")
+
+    area_stretch = _area_stretch(d["area_stretch"], set(flat), stretch, rent_max)
 
     move = _keys(d["move_in"], {"from", "to"}, "move_in")
     m_from, m_to = _date(move["from"], "move_in.from"), _date(move["to"], "move_in.to")
@@ -237,6 +272,7 @@ def load_config(path: str | Path) -> Config:
         digest_types=digest_types,
         area_tiers=tiers,
         stretch_areas=frozenset(stretch),
+        area_stretch=area_stretch,
         rent_max=rent_max,
         rent_stretch=rent_stretch,
         move_in_from=m_from,

@@ -205,7 +205,7 @@ def test_bf_failure_does_not_stop_sssb(tmp_path, sssb, bf, capsys):
     rc, phone, _ = go(tmp_path, sssb, bf, T0)
     assert rc == 1
     assert {a.kind for a in phone.got} == {"winnable"} and bf_ids(phone) == []
-    assert len(phone.got) == 6  # SSSB's winnable ones (tests/test_run.py WINNABLE)
+    assert len(phone.got) == 8  # SSSB's winnable ones (tests/test_run.py WINNABLE)
     assert capsys.readouterr().out.strip() == "ok: 24 listings · bf failed: OSError"
     for i in (1, 2):
         _, phone, _ = go(tmp_path, sssb, bf, T0 + timedelta(minutes=30 * i))
@@ -224,7 +224,7 @@ def test_sssb_failure_does_not_stop_bf(tmp_path, sssb, bf, capsys):
 def test_bf_detail_parse_error_fails_bf_only(tmp_path, sssb, bf):
     bf.move_in = "våren 2027"
     rc, phone, _ = go(tmp_path, sssb, bf, T0)
-    assert rc == 1 and bf_ids(phone) == [] and len(phone.got) == 6
+    assert rc == 1 and bf_ids(phone) == [] and len(phone.got) == 8
     conn = sqlite3.connect(tmp_path / "history.sqlite")
     # The list is recorded (review fix); the bad page leaves no detail behind.
     assert conn.execute("SELECT COUNT(*) FROM bf_observations").fetchone()[0] == 4

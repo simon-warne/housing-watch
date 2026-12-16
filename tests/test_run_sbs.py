@@ -78,7 +78,7 @@ def test_first_run_reads_both_pages_and_alerts_nothing(tmp_path, sssb, sbs, caps
     assert sbs.calls == [page_url(1), page_url(2)]
     assert all(allowed(u) for u in sbs.calls)
     assert capsys.readouterr().out.strip() == "ok: 24 listings · sbs ok: 16"
-    assert len(phone.got) == 6  # SSSB's own alerts only: SBS is digest only
+    assert len(phone.got) == 8  # SSSB's own alerts only: SBS is digest only
     assert count(tmp_path, "SELECT COUNT(*) FROM sbs_observations") == 16
 
 
@@ -121,7 +121,7 @@ def test_six_hour_guard(tmp_path, sssb, sbs, capsys):
 def test_sbs_failure_does_not_stop_sssb(tmp_path, sssb, sbs, capsys):
     sbs.fail = OSError("down")
     rc, phone, _ = go(tmp_path, sssb, sbs, T0)
-    assert rc == 0 and len(phone.got) == 6  # digest only: green (Simon, 2026-11-28)
+    assert rc == 0 and len(phone.got) == 8  # digest only: green (Simon, 2026-11-28)
     assert capsys.readouterr().out.strip() == "ok: 24 listings · sbs failed: OSError"
     # A failure is retried next run (Simon, 2026-11-27): the heartbeat comes within ~1 h.
     for i in (1, 2):

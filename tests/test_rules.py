@@ -8,6 +8,7 @@ import pytest
 
 from housing_watch.config import load_config
 from housing_watch.rules import Status, classify, ranked, status
+from housing_watch.run import _worth_details
 from housing_watch.sssb import load_jsonp, parse_list
 
 FIX = Path(__file__).parent / "fixtures"
@@ -79,8 +80,8 @@ def test_type_category(room, type_, category):
 
 @pytest.mark.parametrize(("rent", "ok"), [(6000, True), (6001, False), (7000, False)])
 def test_rent_cap_outside_stretch_area(room, rent, ok):
-    strix = replace(room, area="Strix", rent=rent)
-    v = classify(strix, CFG, MINE)
+    kungshamra = replace(room, area="Kungshamra", rent=rent)  # same tier as Strix, no stretch
+    v = classify(kungshamra, CFG, MINE)
     assert v.eligible == ok and not v.over_budget
 
 
@@ -103,6 +104,51 @@ def test_stretch_central_area(by_id):
     idun = replace(by_id["3622-9205-209"], move_in=IN_WINDOW, top_days=100)  # 6,057 kr studio
     v = classify(idun, CFG, MINE)
     assert v.eligible and v.over_budget and v.tier == 0
+
+
+@pytest.fixture
+def strix(room):
+    """A made-up 20 m² Strix studio at a 2026 rent, nobody applied yet."""
+    return replace(room, area="Strix", type="1 rum & pentry", rent=7172, top_days=None)
+
+
+@pytest.mark.parametrize(
+    ("rent", "top", "ok"),
+    [
+        (7172, None, True),  # nobody applied
+        (7172, 179, True),
+        (7500, 180, True),  # tied counts; the cap is inclusive
+        (7172, 181, False),  # behind: the stretch band needs winnable or tied
+        (7501, None, False),  # above Strix's own cap
+        (6000, 500, True),  # within rent.max: behind is still eligible, as anywhere
+    ],
+)
+def test_strix_own_stretch_cap(strix, rent, top, ok):
+    """Simon, 2026-12-16: Strix studios up to 7,500, like the stretch band."""
+    v = classify(replace(strix, rent=rent, top_days=top), CFG, MINE)
+    assert v.eligible == ok
+    assert v.over_budget == (ok and rent > 6000)
+
+
+def test_strix_cap_is_only_for_strix(strix):
+    assert not classify(replace(strix, area="Kungshamra"), CFG, MINE).eligible
+    idun = classify(replace(strix, area="Idun", rent=7001), CFG, MINE)
+    assert not idun.eligible  # stretch areas keep rent.stretch
+
+
+@pytest.mark.parametrize(
+    ("rent", "top", "ok"),
+    [(7172, None, True), (7172, 10_000, True), (7500, 10_000, True), (7501, None, False)],
+)
+def test_strix_worth_details_by_public_facts_only(strix, rent, top, ok):
+    """Detail requests show in public history: they follow config.yaml, never my status."""
+    assert _worth_details(replace(strix, rent=rent, top_days=top), CFG) == ok
+
+
+def test_worth_details_other_areas_unchanged(strix):
+    assert not _worth_details(replace(strix, area="Kungshamra"), CFG)
+    assert _worth_details(replace(strix, area="Idun", rent=7000), CFG)
+    assert not _worth_details(replace(strix, area="Idun", rent=7001), CFG)
 
 
 def test_order_tier_then_ground_floor_then_rent(room):

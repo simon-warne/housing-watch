@@ -2,7 +2,7 @@
 
 Pure functions: no DB, no clock. `eligible` means "would alert if winnable": the type alerts,
 the move-in date is in the window, and the rent fits (the stretch band needs a stretch area
-and a winnable or tied status).
+and a winnable or tied status; Strix has its own cap, `area_stretch`).
 """
 
 from collections.abc import Iterable
@@ -59,9 +59,8 @@ def classify(x: Listing, cfg: Config, mine: int) -> Verdict:
     category = _category(x.type, cfg)
     in_window = cfg.move_in_from <= x.move_in <= cfg.move_in_to
     within = x.rent <= cfg.rent_max
-    stretch = (
-        cfg.rent_max < x.rent <= cfg.rent_stretch and cfg.is_stretch(x.area) and st != Status.BEHIND
-    )
+    cap = cfg.stretch_cap(x.area)
+    stretch = cap is not None and cfg.rent_max < x.rent <= cap and st != Status.BEHIND
     eligible = category == "alert" and in_window and (within or stretch)
     return Verdict(
         listing=x,
