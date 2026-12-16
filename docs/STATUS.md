@@ -1,8 +1,8 @@
 # Status (overwritten at the end of every session)
-Updated 16 December 2026, evening CET. Session D2 (write-up, review, private note) is done on branch `listing-features` (worktree `../housing-watch-analysis`), pushed, not merged. Main is at 4f09dd6. The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree. Local `main` in the worktree is stale: branch from `origin/main`.
+Updated 16 December 2026, evening CET. Session D2 (write-up, review, private note) is done on branch `listing-features` (worktree `../housing-watch-analysis`), merged into main (7d5a896). The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree. Local `main` in the worktree is stale: branch from `origin/main`.
 
 ## Next session: start here
-1. **Merge `listing-features` into main** once Simon says yes. A fast-forward works: the branch history has no private value. After that, the history analysis (sessions A–D) is complete.
+1. Done 16 Dec: main fast-forwarded to `listing-features` (7d5a896). The history analysis (sessions A–D) is complete. CI on main green (run 49851929229). This STATUS update sits on `listing-features` one commit ahead of main; it can go in with the next merge.
 2. Simon may pick from the backlog: add SSSB studios at Strix and Flemingsberg to the watch shortlist from about May 2027 (from the private note; his call); an outside "no run in 2 h" check (healthchecks.io, needs his account); repeated-state alerts or "lead regained". The flag-order item can be closed (no variation in about 12k observations, `reports/watch-reliability.md`): ask Simon before removing it.
 
 ## This session: resume here
