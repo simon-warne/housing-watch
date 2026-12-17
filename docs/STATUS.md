@@ -1,9 +1,9 @@
 # Status (overwritten at the end of every session)
-Updated 17 December 2026 CET. Milestone **watch hardening** is done on branch `watch-hardening` (off `strix-studios`, so it also carries the STATUS commit that was waiting for a merge). Pushed, CI green (run 50033656957). Not merged: main needs Simon's yes. **Don't trigger the watch workflow on this branch before the merge**: it would push a v2 state.db that main's v1 code refuses. The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` in the worktree is stale: branch from `origin/main`.
+Updated 17 December 2026 CET. Milestone **watch hardening** is merged: main fast-forwarded to `watch-hardening` (d467c0b), CI green. The first watch run on it (11:07 UTC, run 50038538008) was green, sent no alert (so the state.db v2 upgrade sent no repeats) and pinged healthchecks.io. This STATUS update sits on `watch-hardening` one commit ahead of main; it can go in with the next merge. The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` in the worktree is stale: branch from `origin/main`.
 
 ## Next session: start here
-1. Simon: set up the healthchecks.io check and the `HC_PING_URL` secret ([report](reports/watch-hardening.md), "Open for Simon"), then a yes to fast-forward main to `watch-hardening` and push.
-2. After the merge: check that the first main run migrates state.db to v2 with no repeat ping (`gh run list -w watch`, phone quiet), and that healthchecks.io shows a ping every ~30 min.
+1. Simon: add the ntfy integration on healthchecks.io (Integrations › ntfy, same topic, "down" high priority) and press Test. The check and `HC_PING_URL` are done.
+2. Later: the first real repeat or "lead regained" alert, and no double pings around midnight.
 3. Live check for Strix is still open: the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
 4. Then: M6 Wallenstam re-check after its 1 Dec relaunch (PRD §4), or HomeQ. The flag-order backlog item can be closed: ask Simon before removing it.
 
