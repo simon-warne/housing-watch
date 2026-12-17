@@ -165,3 +165,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-17 · Flag-order item removed from `BACKLOG.md` (the watch reliability report already settles flag order) · (Simon)
 - 2026-12-17 · M6 Wallenstam and HomeQ are out of scope; the 2026-11-26 permission for one HomeQ search POST per run lapses · Wallenstam's flats and queue now live only on HomeQ (reconnaissance 17 Dec, [report](reports/wallenstam.md)), and HomeQ's user terms forbid automated or systematic collection of any content without HomeQ's written consent, logged in or not; the risk is Simon's HomeQ account and its queue points · (Simon)
 - 2026-12-17 · Wallenstam is covered by HomeQ's own alert (Stockholm, ≤ 7,500 kr), set up by Simon. A consent email to HomeQ is drafted ([draft](reports/homeq-consent-email.md)) for Simon to send; with written consent, the HomeQ source can be planned again · (Simon)
+- 2026-12-17 · `homeq.yml` (HomeQ Kötider) stays on for now, until HomeQ answers the consent email · (Simon)
+- 2026-12-17 · Fast-forward main to `wallenstam` (M6 Wallenstam closed, docs only) and push · (Simon)

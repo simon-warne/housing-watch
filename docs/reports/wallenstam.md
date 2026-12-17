@@ -13,7 +13,7 @@
 - A consent email to HomeQ is drafted ([draft](homeq-consent-email.md)). With written consent, a digest-only HomeQ source (Wallenstam tagged) can be planned again from this report.
 
 ## Open for Simon
-- **`homeq.yml` (HomeQ Kötider, on main since 13 Dec)** fetches HomeQ's "Kötider" page once a month with a script and commits the figures and a gzipped copy of the page to this public repo. As worded, the terms cover this too. Options: turn the Action off (and decide whether the saved pages and CSV stay), or keep it until HomeQ answers the consent email (the draft mentions it).
+- Decided 17 Dec: `homeq.yml` stays on until HomeQ answers (Simon). Background: **`homeq.yml` (HomeQ Kötider, on main since 13 Dec)** fetches HomeQ's "Kötider" page once a month with a script and commits the figures and a gzipped copy of the page to this public repo. As worded, the terms cover this too. Options: turn the Action off (and decide whether the saved pages and CSV stay), or keep it until HomeQ answers the consent email (the draft mentions it).
 - Send the consent email if you want HomeQ back.
 
 ## Not verified
