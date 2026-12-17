@@ -82,7 +82,7 @@ Out: Stena Fastigheter (Stockholm goes through BF; Simon, 2026-11-26), SKB (not 
 
 For SSSB, the weekly digest counts each listing ID once and includes the last observed top queue days from each qualifying offer removed during the week. The phone summary and Mac rebuild use the same Sunday cutoff. [Relisting plan](plans/sssb-relisting-digest.md) (Simon, 2026-12-13).
 
-**Later (backlog):** a small history dashboard.
+**M8: History dashboard** (Simon, 2026-12-17). A small dashboard of winning queue days per area and month, built from the public history and the research tables. Plan: `docs/plans/history-dashboard.md`.
 
 ## 7. Principles (never broken)
 - **Notify only. Never book, decline or log in on my behalf.** (reCAPTCHA on booking; a second decline wipes my queue days.)
