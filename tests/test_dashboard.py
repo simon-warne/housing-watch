@@ -683,6 +683,32 @@ def test_saved_type_picks_are_checked_in_node():
 
 
 @pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_at_most_four_picked_and_never_none_in_node():
+    """Uncluttered (Simon, 17 Dec): at most MAX_PICK ticks per picker, and never zero."""
+    many = [f"T{i}" for i in range(10)]
+    got = _node(f"""
+    const many = {json.dumps(many)};
+    console.log(JSON.stringify({{
+      max: d.MAX_PICK,
+      saved: d.parsePick(JSON.stringify(many), many, ["T0"]),
+      add: d.nextPick(["T0"], "T3", true, many),
+      addOrdered: d.nextPick(["T3"], "T0", true, many),
+      full: d.nextPick(["T0", "T1", "T2", "T3"], "T4", true, many),
+      remove: d.nextPick(["T0", "T1"], "T0", false, many),
+      last: d.nextPick(["T0"], "T0", false, many),
+      unknown: d.nextPick(["T0"], "Okänd", true, many),
+    }}));
+    """)
+    assert got["max"] == 4
+    assert got["saved"] == ["T0", "T1", "T2", "T3"]  # a longer saved pick is cut to four
+    assert got["add"] == ["T0", "T3"] and got["addOrdered"] == ["T0", "T3"]
+    assert got["full"] is None  # a fifth is refused
+    assert got["remove"] == ["T1"]
+    assert got["last"] is None  # the last one stays ticked
+    assert got["unknown"] is None
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
 def test_picked_types_side_by_side_on_one_axis_in_node():
     rows = [
         {"group": STUDIO, "label": "Domus", "median": 300, "p75": 410, "n": 5},

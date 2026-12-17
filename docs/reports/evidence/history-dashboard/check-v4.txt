@@ -1,5 +1,5 @@
 warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
-152 files already formatted
+153 files already formatted
 warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
 All checks passed!
 warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
@@ -11,7 +11,7 @@ warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not 
 ........................................................................ [ 33%]
 ........................................................................ [ 38%]
 ........................................................................ [ 44%]
-........................................................................ [ 50%]
+........................................................................ [ 49%]
 ........................................................................ [ 55%]
 ........................................................................ [ 61%]
 ........................................................................ [ 66%]
@@ -20,5 +20,6 @@ warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not 
 ........................................................................ [ 83%]
 ........................................................................ [ 88%]
 ........................................................................ [ 94%]
-........................................................................ [100%]
-1296 passed in 28.41s
+........................................................................ [ 99%]
+.                                                                        [100%]
+1297 passed in 28.07s

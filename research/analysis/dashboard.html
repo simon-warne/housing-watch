@@ -77,6 +77,8 @@ details.pick .panel {
   max-width: calc(100vw - 32px); max-height: 60vh; overflow: auto; padding: 4px 10px; background: var(--surface);
   border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
+details.pick .panel .hint { margin: 4px 0 2px; font-size: 0.75rem; color: var(--ink-2); }
+details.pick .panel input:disabled + span { color: var(--ink-2); }
 details.pick .panel label.check { margin: 0; padding: 5px 0; white-space: nowrap; font-size: 0.9rem; }
 table.range tr.group th {
   font-size: 0.8rem; font-weight: 600; color: var(--ink-2); padding-top: 12px;
@@ -236,8 +238,9 @@ footer li { margin: 4px 0; }
   <details class="fold">
     <summary>Sources and method</summary>
     <ul>
-      <li>No area is picked by us: every area each source publishes is shown. Narrow it down
-      with type and max rent.</li>
+      <li>No area is picked by us: every area each source publishes is shown, except BF
+      municipalities that never reach 10 lettings of one type and size. Narrow it down with
+      type and max rent.</li>
       <li>SSSB areas: <span id="areas-sssb"></span>.</li>
       <li>Bostadsförmedlingen municipalities: <span id="areas-bf"></span>.</li>
       <li>Förvaltaren areas: <span id="areas-fv"></span>.</li>

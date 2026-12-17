@@ -28,10 +28,18 @@ Judgement calls (mine, for Simon to confirm):
 ## Decided by Simon (17 Dec)
 The dashboard itself; public with typed-in values; weekly refresh; Förvaltaren opt-in; days for BF; rent and max rent; less clutter; one SSSB view with a time range; pickers for BF and Förvaltaren; the red team before main; the website idea to the backlog.
 
+## v3 (17 Dec, evening): several types, and which areas ([plan](../plans/dashboard-types.md), branch `dashboard-types`)
+- **Several types at once, side by side** (Simon): SSSB type, BF type and size, Förvaltaren size are checklists in a compact dropdown. Picked types share one table and one axis, each with a subheading and its own rows sorted by median; with one type the table looks as before. Nothing is pooled, so no new figure is published (review: confirmed). **At most 4 ticks per picker** (Claude's call for "not cluttered"; the rest are greyed out with "Up to 4 at a time"), never zero.
+- **Data note** (Simon: note only, no older SSSB panel): each section says which areas it holds (all the source publishes; BF only municipalities with 10+ lettings in the years picked) and why it starts where it does (SSSB June 2026: older data is not the winner's days; BF 2017: queue times doubled 2010–2017, level since; Förvaltaren 2018–2025: all it publishes). "Sources and method" lists every area and points to the report's §4.2 for the long trend.
+- **Saved picks** are a JSON list under the old keys; the old one-value format still reads; anything unknown, junk or oversized falls back to the default. "Forget" resets the ticks too.
+- **Tests first** ([red](evidence/history-dashboard/tests-red-v3.txt)): 6 new tests (area lists, checklists, note text, `parsePick`, `nextPick` with the cap, side by side on one axis). `./scripts/check.sh`: 1,297 passed ([check](evidence/history-dashboard/check-v4.txt)).
+- **Browser probe** (headless Chromium, real page under its CSP, [results](evidence/history-dashboard/redteam-v4-results.json)): two and four SSSB types, BF 2 × 2, reload keeps the pick, cap of four, untick-last refused, Escape returns focus to the picker, Tab out and click outside close it, Forget, six tampered stored values (old format, `<script>`, `__proto__`, numbers, 400 entries, broken JSON); no page errors, no requests, nothing wider than 375 px. Screenshots: [desktop](evidence/history-dashboard/v4-desktop-dark-two-types.png), [375 px open](evidence/history-dashboard/v4-mobile-375-dark-picker-open.png), [375 px](evidence/history-dashboard/v4-mobile-375-dark-two-types.png).
+- **Review** (fresh subagent): no bugs; privacy clean (BF municipalities under 10 lettings are never named). Fixed: the footer's "every area" now names the BF exception; Escape returns focus; Tab out closes a panel; a tap outside closes it on iOS (`pointerdown`); Forget resets ticks; the cap (above); the tick logic moved into a tested pure function. Kept as before: a pick is saved from the types the current range offers, so switching ranges can drop a type the other range lacks (the old dropdown did the same).
+
 ## Open for Simon
-- Merged into main (Simon, 17 Dec; "won ≥ 3 in 4" kept). Next: **Settings › Pages › Source: "GitHub Actions"**, then `gh workflow run dashboard.yml` (the deploy fails until Pages is on).
+- Done 17 Dec: Pages on, first deploy green (16:08 UTC). v3 merge waits for Simon's yes; the push to main redeploys the page by itself.
 - If the dashboard build ever fails, nothing pings the phone (GitHub's e-mail only, if on); the last good page stays up.
 
 ## Not verified
-- The Pages deploy and the public URL; Safari on iPhone (only Chrome at a true 375 px viewport).
+- Safari on iPhone (only Chromium at a true 375 px viewport), including the v3 dropdown.
 - No second fresh-subagent review of the guard itself; its checks are the two tests above.

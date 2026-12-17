@@ -6,6 +6,7 @@ const DAYS_PER_YEAR = 365.2425; // Bostadsförmedlingen's own queue-years figure
 const MIN_CELL = 5; // fewer winners or contracts than this: only the count is shown
 const LIMITS = { days: 36500, rent: 100000, points: 100000 };
 const MAX_STORED = 2000; // longer stored values are ignored and swept (a full type pick fits)
+const MAX_PICK = 4; // types or sizes ticked at once: side by side stays readable
 
 // Where `mine` falls among the past winners of a cell: its quartiles say how often it
 // would have been enough. Too-small cells (no quartiles) get no verdict.
@@ -107,10 +108,21 @@ function parsePick(saved, allowed, fallback) {
       }
     } else list = [saved];
   }
-  let out = known(list);
-  if (!out.length) out = known(Array.isArray(fallback) ? fallback : []);
+  let out = known(list).slice(0, MAX_PICK);
+  if (!out.length) out = known(Array.isArray(fallback) ? fallback : []).slice(0, MAX_PICK);
   if (!out.length && allowed.length) out = [allowed[0]];
   return out;
+}
+
+// A tick or untick: the new pick in the offered order, or null when refused (unknown value,
+// a fifth tick, or unticking the last one).
+function nextPick(now, value, checked, allowed) {
+  if (!allowed.includes(value)) return null;
+  const set = new Set(now.filter((v) => v !== value));
+  if (checked) set.add(value);
+  const next = allowed.filter((v) => set.has(v));
+  if (!next.length || next.length > MAX_PICK) return null;
+  return next;
 }
 
 function niceMax(x) {
@@ -137,7 +149,8 @@ function axisMax(rows) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    verdict, fvVerdict, daysToYears, parseWhole, clampRange, fvRange, parsePick, groupRows, axisMax,
+    verdict, fvVerdict, daysToYears, parseWhole, clampRange, fvRange, parsePick, nextPick,
+    groupRows, axisMax, MAX_PICK,
   };
 }
 
@@ -313,13 +326,13 @@ if (typeof document !== "undefined") {
 
   function drawPick(id, values, fallback, label, noun) {
     const picked = parsePick(picks[id] === undefined ? store.get(id) : picks[id], values, fallback);
-    shownPick[id] = picked;
+    shownPick[id] = { picked, values };
     const box = $(id);
     const panel = box.querySelector(".panel");
     const key = JSON.stringify(values);
     if (panel.dataset.values !== key) {
       panel.dataset.values = key;
-      panel.replaceChildren(...values.map((v) => {
+      panel.replaceChildren(el("p", "hint", `Up to ${MAX_PICK} at a time.`), ...values.map((v) => {
         const row = el("label", "check");
         const c = el("input");
         c.type = "checkbox";
@@ -329,16 +342,19 @@ if (typeof document !== "undefined") {
         return row;
       }));
     }
-    for (const c of panel.querySelectorAll("input")) c.checked = picked.includes(c.value);
+    for (const c of panel.querySelectorAll("input")) {
+      c.checked = picked.includes(c.value);
+      c.disabled = !c.checked && picked.length >= MAX_PICK; // a fifth can't be ticked
+    }
     box.querySelector("summary").textContent = summaryText(picked, label, noun);
     return picked;
   }
 
   function togglePick(id, value, box) {
-    const now = shownPick[id] || [];
-    const next = box.checked ? [...now, value] : now.filter((v) => v !== value);
-    if (!next.length) { // at least one stays ticked
-      box.checked = true;
+    const now = shownPick[id] || { picked: [], values: [] };
+    const next = nextPick(now.picked, value, box.checked, now.values);
+    if (!next) { // refused: at least one stays ticked, at most MAX_PICK
+      box.checked = !box.checked;
       return;
     }
     picks[id] = JSON.stringify(next);
@@ -477,10 +493,21 @@ if (typeof document !== "undefined") {
   const closePicks = (except) => {
     for (const d of document.querySelectorAll("details.pick[open]")) if (d !== except) d.open = false;
   };
-  document.addEventListener("click", (e) => closePicks(e.target.closest ? e.target.closest("details.pick") : null));
+  const pickOf = (node) => (node && node.closest ? node.closest("details.pick") : null);
+  // pointerdown as well: iOS Safari sends no click for a tap on plain text
+  for (const ev of ["pointerdown", "click"]) document.addEventListener(ev, (e) => closePicks(pickOf(e.target)));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closePicks(null);
+    if (e.key !== "Escape") return;
+    const inside = pickOf(document.activeElement);
+    if (inside) inside.querySelector("summary").focus(); // keep the keyboard where it was
+    closePicks(null);
   });
+  for (const d of document.querySelectorAll("details.pick")) { // tabbing out closes it
+    d.addEventListener("focusout", (e) => {
+      // only when focus lands on something else: Safari focuses nothing on a mouse click
+      if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
+    });
+  }
   for (const end of ["sssb-from", "sssb-to"]) {
     const s = $(end);
     s.replaceChildren();
@@ -548,6 +575,7 @@ if (typeof document !== "undefined") {
       /* storage off: nothing was kept */
     }
     for (const id of Object.keys(TYPED)) $(id).value = "";
+    for (const id of Object.keys(picks)) delete picks[id]; // ticks back to the defaults
     $("show-fv").checked = false;
     renderAll();
   });
