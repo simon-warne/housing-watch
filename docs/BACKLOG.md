@@ -10,7 +10,7 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Built [watch hardening](reports/watch-hardening.md) on 17 December: an outside "no run in 2 h" ping (healthchecks.io, `HC_PING_URL`), SSSB repeated-state and "lead regained" alerts (state.db v2), and an SSSB detail cap of 25.
 
 ## Later
-- **Qasa source (only with Qasa's written consent).** "New listing" alerts for shared rooms and 1-room flats ≤ 6,000 kr in Stockholm; Qasa data stays out of the public history. Consent asked 17 Dec ([draft](reports/qasa-consent-email.md)); if no, Simon weighs the trade-off in the [report](reports/other-sources.md).
+- Qasa source: **closed for now** (Simon, 17 Dec). Qasa answered the consent email: regular automated monitoring, even logged out and private, is scraping and not allowed without its prior approval. Simon uses Qasa's own alerts. Back only with Qasa's written consent ([report](reports/other-sources.md)).
 - Co-living (Colive, Homii) as a fallback: not researched (Simon, 17 Dec: skip for now).
 - **History analysis, session D: what makes a listing cheaper? (approved by Simon 16 Dec). D1 done 16 Dec ([report](reports/history-analysis-D1.md)); D2 done 16 Dec ([report](reports/history-analysis-D2.md)). Merged into main 16 Dec.** Full brief in "Session D brief" at the end of this file.
 - Session D, from the internal review (D-m5): a bootstrap that also resamples each cell's baseline (residuals recomputed per resample), as a sensitivity check on the §4.7 intervals; the reported ones hold the cell medians fixed and are if anything too narrow.

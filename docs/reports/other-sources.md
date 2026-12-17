@@ -22,12 +22,17 @@ SKB's "Köhistorik" (the queue time that won each flat) is not public: the link 
 ## Decided by Simon
 - Qasa's own saved-search alerts are set up (done by Simon).
 - Not now: Boio, Booli, Samtrygg, Bostad Direkt, and a Qasa scraper without consent. Co-living: skipped for now.
-- Ask Qasa for written consent ([draft](qasa-consent-email.md)). If Qasa says no, or doesn't answer, weigh the trade-off below; Simon decides.
+- Ask Qasa for written consent ([draft](qasa-consent-email.md)). If Qasa says no, or doesn't answer, weigh the trade-off below; Simon decides. Qasa said no: closed for now (below).
 
 ## If Qasa says no: the trade-off to weigh
 - **For a scraper:** speed in a first-come market, and one feed with the move-in window and rent rules. It's only worth it if Qasa's own alerts turn out to be slow (daily or delayed). **Worth noting until then:** how long after a listing is published its Qasa alert arrives.
 - **Against:** an explicit ban, a public repo under Simon's name, Simon's Qasa account (and its first-hand queue place, if joined) at risk, and a large owner (Blocket). It's the same reasoning that took HomeQ out.
 - **If built with consent:** digest-style "new listing" alerts only, no "winnable". Qasa data stays out of the public `history.sqlite` (only seen ids in the encrypted `state.db`), as promised in the email.
+
+## Qasa's answer and decision (17 Dec)
+Qasa's support (its AI agent) answered the same day: a recurring, automated watch that fetches listing facts and links, "även om det bara är för privat bruk och utan inlogg", counts as using a technical aid to "kopiera, samla in eller skrapa" the site, which the terms forbid unless "uttryckligen har godkänts av Qasa på förhand". It gave no channel for asking that approval. HomeQ answered its consent email the same way the same day.
+
+**Decided by Simon:** Qasa is closed for now: no scraper, Qasa's own alerts only (ideally app push; if slow, forward the alert e-mails from Simon's own inbox, which never touches Qasa's site). Back only with Qasa's written consent.
 
 ## Not verified
 - Qasa's full user terms and help centre (404/403 to the fetch tool): the ban rests on the site footer. The speed and channel of Qasa's alerts and the rules of its first-hand queue are unknown.
