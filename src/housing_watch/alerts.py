@@ -1,8 +1,9 @@
 """The alerts of PRD §4 (SSSB, BF, Förvaltaren), their wording, and dedupe via state.db (M3).
 
-state.db holds the alert log and the heartbeat's failure streak. It reveals which listings I
-could win (so my queue days) and BOOKED_IDS, so it is never committed in the clear (M4
-encrypts it). The public history DB is only read here.
+state.db holds the alert log, the heartbeat's failure streak and (v2) each SSSB listing's last
+state, so a repeated state alerts again (plan watch-hardening, Simon 2026-12-17). It reveals
+which listings I could win (so my queue days) and BOOKED_IDS, so it is never committed in the
+clear (M4 encrypts it). The public history DB is only read here.
 
 Sending is a callable (`send(alert)`), so M4 plugs in ntfy and tests plug in a fake.
 """
@@ -57,6 +58,7 @@ NTFY_BODY_MAX = 1500  # under ntfy.PUSH_MAX with the title: the iPhone drops big
 ORDER = {
     "last_call": 0,
     "lead_lost": 1,
+    "lead_regained": 1,
     "winnable": 2,
     "first_come": 2,
     "heartbeat": 3,
@@ -64,7 +66,7 @@ ORDER = {
     "digest": 4,
 }
 
-STATE_VERSION = 1
+STATE_VERSION = 2
 STATE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS alerts (
     id         INTEGER PRIMARY KEY,
@@ -82,11 +84,23 @@ CREATE TABLE IF NOT EXISTS meta (
     value TEXT NOT NULL
 );
 """
+# v2 (plan watch-hardening): one row per active SSSB listing. `state`: winnable | tied | quiet,
+# or held | lost when booked. Each change of state starts a new `episode`; a new `published`
+# (a re-listing) starts again at 0.
+LISTING_STATES = """
+CREATE TABLE IF NOT EXISTS listing_states (
+    listing_id TEXT PRIMARY KEY,
+    published  TEXT NOT NULL,
+    state      TEXT NOT NULL,
+    episode    INTEGER NOT NULL,
+    since      TEXT NOT NULL
+);
+"""
 
 
 @dataclass(frozen=True)
 class Alert:
-    kind: str  # last_call | lead_lost | winnable | first_come | heartbeat | digest
+    kind: str  # last_call | lead_lost | lead_regained | winnable | first_come | heartbeat | digest
     listing_id: str | None
     state_key: str  # with kind and listing_id: one alert per listing and state
     priority: str  # urgent | high | low
@@ -109,9 +123,11 @@ def open_state(path: str | Path) -> sqlite3.Connection:
     if version > STATE_VERSION:
         conn.close()
         raise RuntimeError(f"state DB v{version} is newer than this code (v{STATE_VERSION})")
-    if version == 0:
-        conn.executescript(STATE_SCHEMA)
+    if version < STATE_VERSION:
+        # v0: a new DB. v1 → v2 adds listing_states; v1's alert keys stay valid (episode 0).
+        conn.executescript((STATE_SCHEMA if version == 0 else "") + LISTING_STATES)
         conn.execute(f"PRAGMA user_version = {STATE_VERSION}")
+        conn.commit()
     return conn
 
 
@@ -152,7 +168,12 @@ def _left(delta: timedelta) -> str:
     return " ".join(p for p in (f"{h} h" if h else "", f"{m} min" if m else "") if p) or "now"
 
 
-def _winnable(v: Verdict, mine: int, dl: datetime | None) -> Alert:
+def _episode_key(base: str, episode: int) -> str:
+    """Episode 0 keeps the pre-v2 key, so an upgrade resends nothing."""
+    return base if episode == 0 else f"{base}#{episode}"
+
+
+def _winnable(v: Verdict, mine: int, dl: datetime | None, episode: int = 0) -> Alert:
     x = v.listing
     flags = f" ({', '.join(x.flags)})" if x.flags else ""
     if x.top_days is None:
@@ -169,7 +190,7 @@ def _winnable(v: Verdict, mine: int, dl: datetime | None) -> Alert:
     return Alert(
         kind="winnable",
         listing_id=x.id,
-        state_key=f"{v.status}@{x.published.isoformat()}",
+        state_key=_episode_key(f"{v.status}@{x.published.isoformat()}", episode),
         priority="high",
         title=f"Winnable{_marks(v)}: {_head(x)}",
         body="\n".join(lines),
@@ -199,12 +220,12 @@ def _last_call(v: Verdict, mine: int, dl: datetime, now: datetime, cfg: Config) 
     )
 
 
-def _lead_lost(x: Listing, mine: int, dl: datetime | None) -> Alert:
+def _lead_lost(x: Listing, mine: int, dl: datetime | None, episode: int = 0) -> Alert:
     closes = f" · closes {_when(dl)}" if dl else ""
     return Alert(
         kind="lead_lost",
         listing_id=x.id,
-        state_key=f"lost@{x.published.isoformat()}",
+        state_key=_episode_key(f"lost@{x.published.isoformat()}", episode),
         priority="high",
         title=f"Lead lost: {x.area}, {x.address}",
         body=f"Top is now {x.top_days}, you have {mine} · {_applicants(x.applicants)}{closes}",
@@ -212,7 +233,63 @@ def _lead_lost(x: Listing, mine: int, dl: datetime | None) -> Alert:
     )
 
 
+def _lead_regained(x: Listing, mine: int, dl: datetime | None, episode: int) -> Alert:
+    closes = f" · closes {_when(dl)}" if dl else ""
+    return Alert(
+        kind="lead_regained",
+        listing_id=x.id,
+        state_key=_episode_key(f"regained@{x.published.isoformat()}", episode),
+        priority="high",
+        title=f"Lead regained: {x.area}, {x.address}",
+        body=f"You're top again with {mine} days · {_applicants(x.applicants)}{closes}",
+        url=_link(x.detail_url),
+    )
+
+
 # --- deciding ---
+def _track(
+    state: sqlite3.Connection | None, x: Listing, new: str, now: datetime
+) -> tuple[int, str | None]:
+    """Store the listing's state for this run; return (episode, previous state).
+
+    A change of state starts a new episode; a first sighting or a re-listing (new `published`)
+    starts at episode 0 with no previous state. Without a state DB: always (0, None).
+    """
+    if state is None:
+        return 0, None
+    pub = x.published.isoformat()
+    row = state.execute(
+        "SELECT published, state, episode FROM listing_states WHERE listing_id = ?", (x.id,)
+    ).fetchone()
+    if row is not None and row["published"] == pub and row["state"] == new:
+        return row["episode"], row["state"]
+    fresh = row is None or row["published"] != pub
+    episode, prev = (0, None) if fresh else (row["episode"] + 1, row["state"])
+    with state:
+        state.execute(
+            "INSERT INTO listing_states (listing_id, published, state, episode, since) "
+            "VALUES (?, ?, ?, ?, ?) ON CONFLICT(listing_id) DO UPDATE SET "
+            "published = excluded.published, state = excluded.state, "
+            "episode = excluded.episode, since = excluded.since",
+            (x.id, pub, new, episode, now.astimezone(UTC).isoformat()),
+        )
+    return episode, prev
+
+
+def _prune(state: sqlite3.Connection | None, active_ids: set[str]) -> None:
+    if state is None:
+        return
+    gone = [
+        (r["listing_id"],)
+        for r in state.execute("SELECT listing_id FROM listing_states")
+        if r["listing_id"] not in active_ids
+    ]
+    if gone:
+        with state:
+            state.executemany("DELETE FROM listing_states WHERE listing_id = ?", gone)
+
+
+
 def _mine(queue: QueueDays, now: datetime) -> int:
     if now.tzinfo is None:
         raise ValueError("now must be tz-aware")
@@ -226,32 +303,51 @@ def listing_alerts(
     booked: frozenset[str],
     now: datetime,
     skip: frozenset[str] = frozenset(),
+    state: sqlite3.Connection | None = None,
 ) -> list[Alert]:
-    """Winnable, last call and lead lost for every active listing, urgent first, then by rank.
+    """Winnable, last call, lead lost and lead regained for every active listing, urgent
+    first, then by rank.
 
     Call this only after a successful run: on a failed run the DB still holds the previous
     state, which may be stale. `skip`: listings whose detail page failed this run get no
     winnable or last call (their figure may be stale: M4's false-winnable risk). Lead lost
-    still counts, since a stale figure can only be too low (Simon, 2026-11-28).
+    still counts, since a stale figure can only be too low (Simon, 2026-11-28); for the same
+    reason it never counts as the lead regained.
+
+    `state` (state.db v2): each listing's state is stored, and a change of state is a new
+    alert, so tied → winnable → tied pings three times (plan watch-hardening). Without it,
+    each state alerts once per listing, as before.
     """
     mine = _mine(queue, now)
     window = timedelta(hours=cfg.last_call_hours) + GRACE
     out: list[tuple[tuple, Alert]] = []
-    for x, dl in active(hist):
+    listed = active(hist)
+    for x, dl in listed:
         v = classify(x, cfg, mine)
         if x.id in booked:
             # My own booking makes me the top applicant; only someone with more days matters.
-            if x.top_days is not None and x.top_days > mine:
-                out.append((rank_key(v), _lead_lost(x, mine, dl)))
+            lost = x.top_days is not None and x.top_days > mine
+            if x.id in skip and not lost:
+                continue  # a stale figure can't prove the lead is back: keep the old state
+            episode, prev = _track(state, x, "lost" if lost else "held", now)
+            if lost:
+                out.append((rank_key(v), _lead_lost(x, mine, dl, episode)))
+            elif prev == "lost":
+                out.append((rank_key(v), _lead_regained(x, mine, dl, episode)))
             continue
-        if x.id in skip or not (v.eligible and v.ahead):
-            continue
+        if x.id in skip:
+            continue  # its figure may be stale: keep the old state
         if dl and dl <= now:
             continue  # closed: SSSB may still list it, but booking is over (no false "winnable")
+        alertable = v.eligible and v.ahead
+        episode, _ = _track(state, x, str(v.status) if alertable else "quiet", now)
+        if not alertable:
+            continue
         if dl and dl - now <= window:
             out.append((rank_key(v), _last_call(v, mine, dl, now, cfg)))  # replaces "winnable"
         else:
-            out.append((rank_key(v), _winnable(v, mine, dl)))
+            out.append((rank_key(v), _winnable(v, mine, dl, episode)))
+    _prune(state, {x.id for x, _ in listed})
     out.sort(key=lambda p: (ORDER[p[1].kind], p[0]))
     return [a for _, a in out]
 

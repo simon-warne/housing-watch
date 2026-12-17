@@ -184,6 +184,17 @@ def test_first_run_alerts_winnable_listings_and_writes_encrypted_state(tmp_path,
     assert len(state_rows(tmp_path, "SELECT * FROM alerts")) == len(WINNABLE)
 
 
+def test_run_keeps_listing_states_in_the_private_state_db(tmp_path, sssb):
+    # Repeated-state alerts (plan watch-hardening): the run stores each listing's state.
+    go(tmp_path, sssb, T0)
+    rows = state_rows(tmp_path, "SELECT listing_id, state, episode FROM listing_states")
+    assert {i for i, s, _ in rows if s in ("winnable", "tied")} == WINNABLE
+    assert {e for _, _, e in rows} == {0}
+    assert state_rows(tmp_path, "PRAGMA user_version") == [(2,)]
+    raw = (tmp_path / "history.sqlite").read_bytes()
+    assert b"listing_states" not in raw and b"winnable" not in raw
+
+
 def test_details_fetched_once_for_unknown_deadlines(tmp_path, sssb):
     go(tmp_path, sssb, T0)
     assert len(sssb.detail_calls()) == DETAIL_CAP  # eligible, deadline unknown, capped

@@ -341,7 +341,7 @@ def _watch_hs(hist, cfg, now, get) -> tuple[int, list]:
     return len(listings), []
 
 
-def _watch(hist, cfg, queue: QueueDays, booked, now, get, sleep) -> tuple[int, list]:
+def _watch(hist, cfg, queue: QueueDays, booked, now, get, sleep, state) -> tuple[int, list]:
     listings = parse_list(load_jsonp(get(list_url())), now)
     if not listings:
         raise EmptyRun("0 listings parsed")
@@ -357,7 +357,7 @@ def _watch(hist, cfg, queue: QueueDays, booked, now, get, sleep) -> tuple[int, l
             errors.append(e)
     listings = [merge(x, details.get(x.id)) for x in listings]
     record(hist, listings, details, now)
-    alerts = listing_alerts(hist, cfg, queue, booked, now, skip=frozenset(failed))
+    alerts = listing_alerts(hist, cfg, queue, booked, now, skip=frozenset(failed), state=state)
     if errors:
         raise PartialRun(errors[0], len(listings), alerts)
     return len(listings), alerts
@@ -504,7 +504,7 @@ def run(
                 "",
                 "last_fetch",
                 "",
-                lambda: _watch(hist, cfg, queue, booked, now, get, sleep),
+                lambda: _watch(hist, cfg, queue, booked, now, get, sleep, state),
             )
             if bf_get is not None:
                 part(
