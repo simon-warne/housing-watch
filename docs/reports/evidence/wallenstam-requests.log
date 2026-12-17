@@ -1,0 +1,23 @@
+# Wallenstam / HomeQ reconnaissance, 2026-12-17 ~12:10–12:30 CET
+# All GET, logged out, user-agent "housing-watch/0.1 (+github.com/simon-warne/housing-watch)",
+# >= 5 s apart, unless noted. Status · URL · bytes
+200 https://www.wallenstam.se/robots.txt 124            (User-agent: * / Disallow: empty)
+200 https://www.wallenstam.se/ 346202
+200 https://www.wallenstam.se/lediga-bostader/ 328798
+200 https://www.wallenstam.se/bostad-hos-oss/bostadsko/ 163080
+301 https://homeq.se/widgets/landlord-queue/embed.js 178
+301 https://homeq.se/widgets/landlord-queue/embed.js     (repeat with redirects followed)
+200 https://homeq-widget.s3.eu-north-1.amazonaws.com/widgets/landlord-queues/live/embed.js 2165
+200 https://www.homeq.se/p/wallenstam-ab 20201
+200 https://www.homeq.se/robots.txt 74                  (User-agent: * / Disallow: /admin/)
+200 https://www.homeq.se/_next/static/chunks/pages/p/%5Bid%5D-a7c8ba7a5622e37e.js 37118
+200 https://www.homeq.se/anvandarvillkor 9790           (shell only; text loads in the browser)
+200 https://www.homeq.se/_next/static/chunks/pages/anvandarvillkor-6c59257161348385.js 2811
+404 https://api.homeq.se/api/term 88
+200 https://www.homeq.se/_next/static/chunks/pages/_app-1e0534d7ede82833.js 2796365
+# Via the web-fetch tool (its own user-agent), both returned the terms page shell only:
+200 https://www.homeq.se/anvandarvillkor
+200 https://www.homeq.se/_next/data/ejGwtK1lCh3p73gUXtLPE/anvandarvillkor.json
+# Not made: the terms text comes from HomeQ's content API, which needs the read key built into
+# their page; using it was refused (Claude's auto-mode check). Simon read the terms in a browser.
+# No POST, no login.
