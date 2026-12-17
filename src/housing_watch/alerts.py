@@ -289,7 +289,6 @@ def _prune(state: sqlite3.Connection | None, active_ids: set[str]) -> None:
             state.executemany("DELETE FROM listing_states WHERE listing_id = ?", gone)
 
 
-
 def _mine(queue: QueueDays, now: datetime) -> int:
     if now.tzinfo is None:
         raise ValueError("now must be tz-aware")
