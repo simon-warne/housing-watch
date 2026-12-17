@@ -213,3 +213,58 @@ def test_without_state_keys_are_as_before(hist):
     record(hist, [room(T0, top_days=180)], {}, T0)
     (a,) = listing_alerts(hist, CFG, Q, frozenset(), T0)
     assert a.state_key == "tied@2026-11-26"
+
+
+# --- review fixes ---
+def at(hist, state, phone, when, *, booked=frozenset(), **kw):
+    record(hist, [room(when, **kw)], {}, when)
+    alerts = listing_alerts(hist, CFG, Q, booked, when, state=state)
+    return dispatch(state, alerts, phone, when).sent
+
+
+# 26 Nov 23:37 CET; my +1 day lands at 00:00, SSSB's in the 00:07 or the 00:37 run.
+EVE = T0.replace(hour=22, minute=37)
+
+
+def test_midnight_rollover_lag_is_no_repeat(hist, state):
+    # Review finding: SSSB adds its +1 to some listings one run after mine, so a tied listing
+    # reads as winnable at 00:07 and tied again at 00:37. That must not ping twice a night.
+    phone = Phone()
+    at(hist, state, phone, EVE, top_days=180)  # tied, 180 vs 180
+    at(hist, state, phone, EVE + timedelta(minutes=30), top_days=180)  # 00:07: 181 vs 180
+    at(hist, state, phone, EVE + timedelta(minutes=60), top_days=181)  # 00:37: SSSB caught up
+    at(hist, state, phone, EVE + timedelta(minutes=90), top_days=181)  # 01:07
+    assert titles(phone.got) == ["Winnable (tied)"]
+    assert row(state)["state"] == "tied" and row(state)["episode"] == 0
+
+
+def test_real_change_in_the_rollover_hour_pings_after_it(hist, state):
+    phone = Phone()
+    at(hist, state, phone, EVE, top_days=180)  # tied
+    at(hist, state, phone, EVE + timedelta(minutes=30), top_days=180)  # 00:07: held back
+    at(hist, state, phone, EVE + timedelta(minutes=60), top_days=180)  # 00:37: held back
+    sent = at(hist, state, phone, EVE + timedelta(minutes=90), top_days=180)  # 01:07
+    assert [a.state_key for a in sent] == ["winnable@2026-11-26#1"]
+
+
+def test_booked_rollover_lag_is_no_lead_lost(hist, state):
+    phone = Phone()
+    at(hist, state, phone, EVE, booked=BOOKED, top_days=180)  # held
+    # 00:07: someone at 181 already has SSSB's +1, mine is 181 too: still held, no ping.
+    at(hist, state, phone, EVE + timedelta(minutes=30), booked=BOOKED, top_days=181)
+    assert phone.got == []
+
+
+def test_episodes_survive_a_listing_missing_for_one_run(hist, state):
+    # Review finding: a listing off the list for one run lost its row; back with the same
+    # `published` it restarted at episode 0, and its next keys were already in the log.
+    phone = Phone()
+    step(hist, state, phone, 0, top_days=180)  # tied, episode 0
+    step(hist, state, phone, 1, top_days=179)  # winnable, episode 1
+    now = T0 + timedelta(minutes=60)
+    record(hist, [next(x for x in fixture_listings(now) if x.id == FORUM)], {}, now)
+    listing_alerts(hist, CFG, Q, frozenset(), now, state=state)  # the room is gone: pruned
+    step(hist, state, phone, 3, top_days=180)  # back, tied
+    step(hist, state, phone, 4, top_days=179)  # winnable again
+    assert titles(phone.got) == ["Winnable (tied)", "Winnable", "Winnable (tied)", "Winnable"]
+    assert len({a.state_key for a in phone.got}) == 4

@@ -247,13 +247,35 @@ def _lead_regained(x: Listing, mine: int, dl: datetime | None, episode: int) -> 
 
 
 # --- deciding ---
+def _rollover(now: datetime) -> bool:
+    """00:00–01:00 Stockholm: my +1 queue day has landed, but SSSB adds its +1 to some
+    listings one run later (23:07 and 23:37 UTC in the history). A change of state seen in
+    this hour is held back to the 01:07 run (review of plan watch-hardening)."""
+    return now.astimezone(STOCKHOLM).hour == 0
+
+
+def _logged_episode(state: sqlite3.Connection, x: Listing, pub: str) -> int:
+    """The highest episode already in the alert log for this listing and `published`, so a
+    listing back after a run off the list doesn't reuse a key that was already sent."""
+    keys = state.execute(
+        "SELECT state_key FROM alerts WHERE listing_id = ? AND kind IN "
+        "('winnable', 'lead_lost', 'lead_regained') AND state_key LIKE ?",
+        (x.id, f"%@{pub}%"),
+    ).fetchall()
+    # "tied@<pub>" is episode 0 (also every v1 key), "tied@<pub>#2" episode 2.
+    return max((int(k.partition("#")[2] or 0) for (k,) in keys), default=0)
+
+
 def _track(
     state: sqlite3.Connection | None, x: Listing, new: str, now: datetime
-) -> tuple[int, str | None]:
-    """Store the listing's state for this run; return (episode, previous state).
+) -> tuple[int, str | None] | None:
+    """Store the listing's state for this run; return (episode, previous state), or None
+    when a change is held back in the rollover hour (keep quiet, keep the old state).
 
-    A change of state starts a new episode; a first sighting or a re-listing (new `published`)
-    starts at episode 0 with no previous state. Without a state DB: always (0, None).
+    A change of state starts a new episode. A first sighting or a re-listing (new
+    `published`) starts with no previous state, at the highest episode already logged for it
+    (0 for a new listing, and for every listing on the upgrade from v1). Without a state DB:
+    always (0, None).
     """
     if state is None:
         return 0, None
@@ -264,7 +286,11 @@ def _track(
     if row is not None and row["published"] == pub and row["state"] == new:
         return row["episode"], row["state"]
     fresh = row is None or row["published"] != pub
-    episode, prev = (0, None) if fresh else (row["episode"] + 1, row["state"])
+    if not fresh and _rollover(now):
+        return None
+    episode, prev = (
+        (_logged_episode(state, x, pub), None) if fresh else (row["episode"] + 1, row["state"])
+    )
     with state:
         state.execute(
             "INSERT INTO listing_states (listing_id, published, state, episode, since) "
@@ -328,7 +354,10 @@ def listing_alerts(
             lost = x.top_days is not None and x.top_days > mine
             if x.id in skip and not lost:
                 continue  # a stale figure can't prove the lead is back: keep the old state
-            episode, prev = _track(state, x, "lost" if lost else "held", now)
+            tracked = _track(state, x, "lost" if lost else "held", now)
+            if tracked is None:
+                continue
+            episode, prev = tracked
             if lost:
                 out.append((rank_key(v), _lead_lost(x, mine, dl, episode)))
             elif prev == "lost":
@@ -339,9 +368,10 @@ def listing_alerts(
         if dl and dl <= now:
             continue  # closed: SSSB may still list it, but booking is over (no false "winnable")
         alertable = v.eligible and v.ahead
-        episode, _ = _track(state, x, str(v.status) if alertable else "quiet", now)
-        if not alertable:
+        tracked = _track(state, x, str(v.status) if alertable else "quiet", now)
+        if tracked is None or not alertable:
             continue
+        episode = tracked[0]
         if dl and dl - now <= window:
             out.append((rank_key(v), _last_call(v, mine, dl, now, cfg)))  # replaces "winnable"
         else:
