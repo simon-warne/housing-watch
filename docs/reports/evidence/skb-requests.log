@@ -1,0 +1,9 @@
+# SKB Köhistorik one-off check, 2026-12-17 ~13:02 CET (Simon's yes, same day)
+# Logged out, user-agent "housing-watch/0.1 (+github.com/simon-warne/housing-watch)", >= 5 s apart.
+# robots.txt (read earlier the same day by the web-fetch tool) disallows only /wp-admin/.
+# Status · URL · bytes
+200 https://www.skb.org/att-soka-bostad-och-bo-hos-skb/ 92482      (links "Köhistorik" as ?a=publiceringstatistik)
+301 https://www.skb.org/att-soka-bostad-och-bo-hos-skb/?a=publiceringstatistik 0
+HEAD 301 https://www.skb.org/att-soka-bostad-och-bo-hos-skb/?a=publiceringstatistik   (HEAD, not GET: read the redirect target, /sok-ledigt/kohistorik/)
+302 https://www.skb.org/sok-ledigt/kohistorik/ 73526                (body: "Sidan hittades inte | SKB"; redirect not followed)
+# Stopped here: the page is not public to a logged-out visitor. No workaround tried.

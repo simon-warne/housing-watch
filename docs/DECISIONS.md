@@ -167,3 +167,6 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-17 · Wallenstam is covered by HomeQ's own alert (Stockholm, ≤ 7,500 kr), set up by Simon. A consent email to HomeQ is drafted ([draft](reports/homeq-consent-email.md)) for Simon to send; with written consent, the HomeQ source can be planned again · (Simon)
 - 2026-12-17 · `homeq.yml` (HomeQ Kötider) stays on for now, until HomeQ answers the consent email · (Simon)
 - 2026-12-17 · Fast-forward main to `wallenstam` (M6 Wallenstam closed, docs only) and push · (Simon)
+- 2026-12-17 · Other sources scanned ([report](reports/other-sources.md)): Qasa's own saved-search alerts set up instead of a scraper (done by Simon); Boio, Booli, Samtrygg, Bostad Direkt and a Qasa scraper without consent not now; co-living skipped for now · none shows a competition figure, Qasa's site forbids systematic collection without written consent · (Simon)
+- 2026-12-17 · One-off check of SKB's public "Köhistorik" for the SKB join decision (logged out, GET, ≤ 5 requests) · done: the page isn't public, 4 requests, [log](reports/evidence/skb-requests.log) · (Simon)
+- 2026-12-17 · Ask Qasa for written consent ([draft](reports/qasa-consent-email.md)); if Qasa says no or doesn't answer, weigh the trade-off and Simon decides · (Simon)
