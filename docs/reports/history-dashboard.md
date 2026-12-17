@@ -37,9 +37,9 @@ The dashboard itself; public with typed-in values; weekly refresh; Förvaltaren 
 - **Review** (fresh subagent): no bugs; privacy clean (BF municipalities under 10 lettings are never named). Fixed: the footer's "every area" now names the BF exception; Escape returns focus; Tab out closes a panel; a tap outside closes it on iOS (`pointerdown`); Forget resets ticks; the cap (above); the tick logic moved into a tested pure function. Kept as before: a pick is saved from the types the current range offers, so switching ranges can drop a type the other range lacks (the old dropdown did the same).
 
 ## Open for Simon
-- Done 17 Dec: Pages on, first deploy green (16:08 UTC). v3 merge waits for Simon's yes; the push to main redeploys the page by itself.
+- Done 17 Dec: Pages on, first deploy green (16:08 UTC). v3 merged (Simon) and redeployed by the push (17:13 UTC, green); live at the repository's Pages URL.
 - If the dashboard build ever fails, nothing pings the phone (GitHub's e-mail only, if on); the last good page stays up.
 
 ## Not verified
-- Safari on iPhone (only Chromium at a true 375 px viewport), including the v3 dropdown.
+- Done 17 Dec: the live page, including the v3 dropdown, checked in Safari on the iPhone (Simon).
 - No second fresh-subagent review of the guard itself; its checks are the two tests above.
