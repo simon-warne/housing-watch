@@ -19,7 +19,6 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - History: compact the ~9,600 SSSB rows (26 Nov–5 Dec 2026) that differ only by `detail_url` refid; needs a one-off script past the shrink guard (Simon, 2026-12-05: not now).
 - Small history dashboard (winning queue days per area and month).
 - History CSVs: `fv_avg_points_2018_2025.csv` holds every 2025 row twice (the page was captured from Wayback and live); fix in `research/history/` so the table has one row per year, area and rooms. The analysis already counts them once (history-analysis session A, 2026-12-15).
-- History: treat flags as a set if SSSB's flag order turns out to vary (now an order change counts as "changed") (M2 review).
 - BF booked listings / lead lost: a `BF_BOOKED_IDS` secret and "lead lost" when an earlier queue date appears in the top 3 (not in M5).
 - Rental market dataset: record every Stockholm listing from all watched sources (not only matching ones) for trend analysis (rent per m² by area over time, supply, queue-time trends). Caveats: first-hand rents are negotiated, so they move slowly; for investment signals, sale prices (Valueguard, Svensk Mäklarstatistik) and second-hand rents (Qasa, Blocket) say more; official sources exist (SCB rents, BF queue statistics). Simon's idea, 2026-11-26.
 
