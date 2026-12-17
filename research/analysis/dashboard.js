@@ -107,7 +107,7 @@ if (typeof document !== "undefined") {
       tr.append(el("th", "label", opts.label(r)));
       const bar = el("td", "bar");
       const track = el("div", "track");
-      const pos = (v) => `${Math.min(100, (v / opts.max) * 100)}%`;
+      const pos = (v) => `${Math.max(0, Math.min(100, (v / opts.max) * 100))}%`;
       if (r.median !== null && r.p25 !== null) {
         const band = el("div", "band");
         band.style.left = pos(r.p25);
@@ -194,7 +194,8 @@ if (typeof document !== "undefined") {
   function renderBf() {
     const type = $("bf-type").value;
     const rooms = $("bf-rooms").value;
-    const mine = bfYears($("bf-since").value, new Date().toISOString().slice(0, 10));
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(new Date());
+    const mine = bfYears($("bf-since").value, today); // BF counts Stockholm days
     $("bf-mine").textContent = mine === null ? "" : `That is ${fmt.format(mine)} queue years today.`;
     const rows = D.bf.rows.filter((r) => r.type === type && r.rooms === rooms).map((r) => ({ ...r, key: r.kommun }));
     const tops = rows.filter(shown).map((r) => r.p75);

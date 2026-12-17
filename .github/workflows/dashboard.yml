@@ -16,6 +16,9 @@ on:
       - research/analysis/load.py
       - docs/reports/history-analysis/tables/**
       - .github/workflows/dashboard.yml
+      - scripts/fetch-data.sh
+      - pyproject.toml
+      - uv.lock
 
 permissions:
   contents: read
