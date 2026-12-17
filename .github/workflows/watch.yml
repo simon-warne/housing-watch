@@ -77,12 +77,11 @@ jobs:
         # Weekly only (Simon, 2026-11-27): re-enabling every run may re-register the schedule.
         run: |
           gh api -X PUT "repos/$REPO/actions/workflows/watch.yml/enable" --silent
-          gh api -X PUT "repos/$REPO/actions/workflows/homeq.yml/enable" --silent
 
       # A failed continue-on-error step can show success in job history. Record actual success.
       - name: Confirm schedule renewal
         if: ${{ always() && steps.renew.outcome == 'success' }}
-        run: echo "Both schedules renewed"
+        run: echo "Schedule renewed"
 
       - name: Weekly backup
         if: ${{ always() && steps.maintenance.outputs.backup == 'true' }}
