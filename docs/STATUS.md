@@ -1,8 +1,8 @@
 # Status (overwritten at the end of every session)
-Updated 16 December 2026, evening CET. Milestone **Strix studios in the watch** is done on branch `strix-studios` (worktree `../housing-watch-analysis`, branched from `origin/main`), pushed and waiting for Simon's merge. The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree. Local `main` in the worktree is stale: branch from `origin/main`.
+Updated 17 December 2026 CET. Milestone **Strix studios in the watch** is merged: main fast-forwarded to `strix-studios` (75624bd), CI green (run 50028670231). This STATUS update sits on `strix-studios` one commit ahead of main; it can go in with the next merge. The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` in the worktree is stale: branch from `origin/main`.
 
 ## Next session: start here
-1. **Merge `strix-studios` into main** (Simon's yes; it's a fast-forward of `origin/main`). Then check CI on main is green. Live check: the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
+1. Live check for Strix: the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)). One FV `EmptyRun` at 09:07 UTC 17 Dec (on a38ee80), the next runs green: the known one-run blip.
 2. Other backlog items: an outside "no run in 2 h" check (healthchecks.io, needs his account); repeated-state alerts or "lead regained". The flag-order item can be closed: ask Simon before removing it.
 3. Watch: 14 listings in the fixture now qualify for a detail request against `DETAIL_CAP` 10. If real weeks get crowded, Strix (low tier) gets its first detail one run later.
 
