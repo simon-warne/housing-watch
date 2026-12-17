@@ -12,8 +12,12 @@ Plan: [plans/watch-hardening.md](../plans/watch-hardening.md). Branch `watch-har
   - A listing whose detail page failed keeps its stored state. A booked one can still lose its lead but never "regains" it from a figure that may be stale.
   - Re-listings start again at episode 0. Rows of removed listings are pruned. Last call and BF/FV are unchanged.
 - **Detail cap.** `SSSB_DETAIL_CAP = 25`; BF and FV stay at `DETAIL_CAP = 10`. The cap is now a parameter of `_rotate`. Requests are still 5 s apart. The saved test page's 14 qualifying SSSB listings now all get their detail in one run. The rotation tests pin the SSSB cap to 10, so the rotation itself stays tested.
-- Tests first ([red output](evidence/watch-hardening-red.txt): 20 failures plus 2 import errors). Now 1,253 pass, and the full `./scripts/check.sh` is green ([output](evidence/watch-hardening-check.txt)).
-- Fresh-subagent review: see below.
+- Tests first ([red output](evidence/watch-hardening-red.txt): 20 failures plus 2 import errors). After the review fixes, 1,257 pass, and the full `./scripts/check.sh` is green ([output](evidence/watch-hardening-check.txt)).
+- **Fresh-subagent review**, with two fixes, each test first:
+  - **Midnight rollover (bug, fixed).** My +1 queue day lands at 00:00, but SSSB's reaches some listings one run later: in our history, 463 listings got it in the 23:07 UTC run and 163 in the 23:37 run. So a tied listing would have pinged "winnable" and then "tied" again every night. Now a change of state seen between 00:00 and 01:00 Stockholm time is held back, and a real one pings at the 01:07 run.
+  - **Episode restart (minor, fixed).** A listing that was off the list for one run and came back with the same `published` restarted at episode 0, so its next keys were already in the log and a real change could be lost. It now resumes from the highest episode already logged for it.
+  - **Branch runs (note).** Don't trigger the watch workflow on `watch-hardening` before the merge. That run would push a v2 state.db to the data branch, and every main run on v1 code would then fail until the merge.
+  - **Job timeout (open, not new).** If SSSB answered every request at close to the 30 s timeout, 26 SSSB requests would take about 15 minutes, the whole job timeout. The old cap could already overrun with BF and FV slow at the same time, and SSSB is normally fast, so I left it as is. If a summer run times out, lower the cap or add a time budget.
 
 ## Decided by Simon
 - These three parts as one milestone. The defaults: SSSB cap 25; re-alert on every change into winnable or tied; state DB v2.
