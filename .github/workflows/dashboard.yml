@@ -1,0 +1,60 @@
+# M8: the public history dashboard (docs/plans/history-dashboard.md).
+# Builds one page from the public `data` branch and the committed tables, and publishes it on
+# GitHub Pages. No secrets, no requests to any landlord: a visitor's own queue time is typed into
+# the page and stays in their browser.
+name: dashboard
+
+on:
+  schedule:
+    - cron: "13 6 * * 1" # weekly, Monday (Simon, 2026-12-17); watch.yml's keep-alive renews it
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - research/analysis/dashboard*
+      - research/analysis/agg.py
+      - research/analysis/load.py
+      - docs/reports/history-analysis/tables/**
+      - .github/workflows/dashboard.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked --no-dev
+      - name: Fetch the public history
+        run: scripts/fetch-data.sh data
+      - name: Build the page
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: >-
+          uv run --no-dev python -m research.analysis.dashboard
+          --history data/history.sqlite --tables docs/reports/history-analysis/tables
+          --repo-url "$REPO_URL" --out site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
