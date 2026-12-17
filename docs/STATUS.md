@@ -2,7 +2,7 @@
 Updated 17 December 2026 CET. Milestone **watch hardening** is merged: main fast-forwarded to `watch-hardening` (d467c0b), CI green. The first watch run on it (11:07 UTC, run 50038538008) was green, sent no alert (so the state.db v2 upgrade sent no repeats) and pinged healthchecks.io. This STATUS update sits on `watch-hardening` one commit ahead of main; it can go in with the next merge. The main folder is on branch `mac-digest-main` and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` in the worktree is stale: branch from `origin/main`.
 
 ## Next session: start here
-1. Simon: add the ntfy integration on healthchecks.io (Integrations › ntfy, same topic, "down" high priority) and press Test. The check and `HC_PING_URL` are done.
+1. Done 17 Dec: healthchecks.io check up, ntfy integration added (high priority), Simon's test push reached phone and Mac. It notifies only on a change of state (down after ~2 h without a ping, up again), so "Ping now" is silent.
 2. Later: the first real repeat or "lead regained" alert, and no double pings around midnight.
 3. Live check for Strix is still open: the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
 4. Then: M6 Wallenstam re-check after its 1 Dec relaunch (PRD §4), or HomeQ. The flag-order backlog item can be closed: ask Simon before removing it.
