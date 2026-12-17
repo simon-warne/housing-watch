@@ -54,7 +54,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-07,Domus,1 rum & pentry,2,,,,
 2026-06,2026-07,Domus,2 rum & pentry,1,,,,
 2026-06,2026-07,Embla,1 rum & pentry,12,749.5,666.25,774.75,7358
-2026-06,2026-07,Embla,2 rum & kök,8,,,,
+2026-06,2026-07,Embla,2 rum & kök,8,727.5,678.5,857.5,10830
 2026-06,2026-07,Flemingsberg,1 rum & pentry,28,378,232,792.25,4417
 2026-06,2026-07,Flemingsberg,2 rum & kök,2,,,,
 2026-06,2026-07,Flemingsberg,2 rum & pentry,8,,,,
@@ -92,9 +92,9 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-07,Nyponet,2 rum & pentry,2,,,,
 2026-06,2026-07,Nyponet,3 rum & kök,1,,,,
 2026-06,2026-07,Pax,1 rum & pentry,15,633,534,723.5,5266
-2026-06,2026-07,Pax,2 rum & pentry,6,,,,
+2026-06,2026-07,Pax,2 rum & pentry,6,604,471.5,711.75,10490
 2026-06,2026-07,Pax,Rum i korridor,59,254,105.5,358.5,4181
-2026-06,2026-07,Roslagstull,1 rum i dubblettlägenhet,6,,,,
+2026-06,2026-07,Roslagstull,1 rum i dubblettlägenhet,6,90.5,90,382.75,4093
 2026-06,2026-07,Roslagstull,Rum i korridor,32,313,254.75,391,4514
 2026-06,2026-07,Skärmarbrink,Rum i korridor,3,,,,
 2026-06,2026-07,Strix,1 rum & pentry,21,354,314,413,7172
@@ -114,11 +114,11 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-08,Domus,2 rum & kök,3,,,,
 2026-06,2026-08,Domus,2 rum & pentry,4,,,,
 2026-06,2026-08,Embla,1 rum & pentry,29,674,584,763,7347
-2026-06,2026-08,Embla,2 rum & kök,12,752,696.5,890.5,10830
+2026-06,2026-08,Embla,2 rum & kök,12,,,,
 2026-06,2026-08,Embla,3 rum & kök,2,,,,
 2026-06,2026-08,Flemingsberg,1 rum & pentry,49,477,277,891,4417
 2026-06,2026-08,Flemingsberg,2 rum & kök,2,,,,
-2026-06,2026-08,Flemingsberg,2 rum & pentry,11,,,,
+2026-06,2026-08,Flemingsberg,2 rum & pentry,11,392,118,487,6697
 2026-06,2026-08,Flemingsberg,4 rum & kök,5,109,9,133,11597
 2026-06,2026-08,Flemingsberg,Rum i korridor,23,91,90,210,4378
 2026-06,2026-08,Forum,1 rum & pentry,1,,,,
@@ -138,7 +138,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-08,Kungshamra,1 rum & pentry,66,657,446.5,889,5416
 2026-06,2026-08,Kungshamra,2 rum & kök,17,788,630,1008,9776
 2026-06,2026-08,Kungshamra,3 rum & kök,12,696.5,557.25,908.25,13668
-2026-06,2026-08,Kungshamra,3 rum & pentry,16,715.5,663,790,9587
+2026-06,2026-08,Kungshamra,3 rum & pentry,16,,,,
 2026-06,2026-08,Kungshamra,Rum i korridor,18,131,91,264,4167
 2026-06,2026-08,Kurland,1 rum & kök,3,,,,
 2026-06,2026-08,Kurland,2 rum & pentry,1,,,,
@@ -156,7 +156,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-08,Mjölner,2 rum & kök,5,,,,
 2026-06,2026-08,Munin,1 rum & pentry,8,,,,
 2026-06,2026-08,Munin,2 rum & kök,3,,,,
-2026-06,2026-08,Nyponet,2 rum & kök,8,,,,
+2026-06,2026-08,Nyponet,2 rum & kök,8,1221,1057,1393.75,9633
 2026-06,2026-08,Nyponet,2 rum & pentry,8,,,,
 2026-06,2026-08,Nyponet,3 rum & kök,2,,,,
 2026-06,2026-08,Pax,1 rum & pentry,31,655,511,905.5,5266
@@ -182,12 +182,12 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-09,Domus,1 rum & pentry,8,,,,
 2026-06,2026-09,Domus,2 rum & kök,6,,,,
 2026-06,2026-09,Domus,2 rum & pentry,4,,,,
-2026-06,2026-09,Embla,1 rum & pentry,37,699,569,763,7347
-2026-06,2026-09,Embla,2 rum & kök,16,,,,
+2026-06,2026-09,Embla,1 rum & pentry,37,,,,
+2026-06,2026-09,Embla,2 rum & kök,16,727.5,590,798,10824
 2026-06,2026-09,Embla,3 rum & kök,2,,,,
 2026-06,2026-09,Flemingsberg,1 rum & pentry,49,477,277,891,4417
 2026-06,2026-09,Flemingsberg,2 rum & kök,2,,,,
-2026-06,2026-09,Flemingsberg,2 rum & pentry,11,,,,
+2026-06,2026-09,Flemingsberg,2 rum & pentry,11,392,118,487,6697
 2026-06,2026-09,Flemingsberg,4 rum & kök,5,109,9,133,11597
 2026-06,2026-09,Flemingsberg,Rum i korridor,23,91,90,210,4378
 2026-06,2026-09,Forum,1 rum & pentry,1,,,,
@@ -208,7 +208,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-09,Kungshamra,1 rum & pentry,84,701.5,458.75,999.5,5416
 2026-06,2026-09,Kungshamra,2 rum & kök,21,,,,
 2026-06,2026-09,Kungshamra,3 rum & kök,25,621,352,787,13662
-2026-06,2026-09,Kungshamra,3 rum & pentry,17,,,,
+2026-06,2026-09,Kungshamra,3 rum & pentry,17,709,663,786,9587
 2026-06,2026-09,Kungshamra,Rum i korridor,28,122,91,277.75,4167
 2026-06,2026-09,Kurland,1 rum & kök,4,,,,
 2026-06,2026-09,Kurland,2 rum & pentry,1,,,,
@@ -218,15 +218,15 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-09,Lappkärrsberget,2 rum & kök,7,565,447.5,693.5,12150
 2026-06,2026-09,Lappkärrsberget,2 rum & pentry,7,,,,
 2026-06,2026-09,Lappkärrsberget,3 rum & pentry,13,,,,
-2026-06,2026-09,Lappkärrsberget,4 rum & kök,18,1040,898.25,1330.25,11654
+2026-06,2026-09,Lappkärrsberget,4 rum & kök,18,,,,
 2026-06,2026-09,Lappkärrsberget,Rum i korridor,349,94,90,303,4765
-2026-06,2026-09,Marieberg,2 rum & pentry,8,,,,
+2026-06,2026-09,Marieberg,2 rum & pentry,8,699,599.5,758.75,6460
 2026-06,2026-09,Mjölner,1 rum & kök,2,,,,
 2026-06,2026-09,Mjölner,1 rum & pentry,1,,,,
 2026-06,2026-09,Mjölner,2 rum & kök,5,,,,
 2026-06,2026-09,Munin,1 rum & pentry,9,,,,
 2026-06,2026-09,Munin,2 rum & kök,5,,,,
-2026-06,2026-09,Nyponet,2 rum & kök,8,,,,
+2026-06,2026-09,Nyponet,2 rum & kök,8,1221,1057,1393.75,9633
 2026-06,2026-09,Nyponet,2 rum & pentry,9,1285,1121,1598,7823
 2026-06,2026-09,Nyponet,3 rum & kök,2,,,,
 2026-06,2026-09,Pax,1 rum & pentry,42,647.5,495.75,853.5,5266
@@ -235,7 +235,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-09,Roslagstull,1 rum i dubblettlägenhet,9,,,,
 2026-06,2026-09,Roslagstull,Rum i korridor,57,308,231,391,4514
 2026-06,2026-09,Skärmarbrink,4 rum & kök,1,,,,
-2026-06,2026-09,Skärmarbrink,Rum i korridor,11,,,,
+2026-06,2026-09,Skärmarbrink,Rum i korridor,11,88,64.5,361.5,5261
 2026-06,2026-09,Strix,1 rum & pentry,44,,,,
 2026-06,2026-09,Strix,2 rum & kök,3,,,,
 2026-06,2026-09,Strix,2 rum & pentry,16,347.5,90,780,11289
@@ -252,12 +252,12 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-10,Domus,1 rum & pentry,10,,,,
 2026-06,2026-10,Domus,2 rum & kök,6,,,,
 2026-06,2026-10,Domus,2 rum & pentry,4,,,,
-2026-06,2026-10,Embla,1 rum & pentry,41,,,,
+2026-06,2026-10,Embla,1 rum & pentry,41,674,538,763,7358
 2026-06,2026-10,Embla,2 rum & kök,17,,,,
 2026-06,2026-10,Embla,3 rum & kök,2,,,,
 2026-06,2026-10,Flemingsberg,1 rum & pentry,49,477,277,891,4417
 2026-06,2026-10,Flemingsberg,2 rum & kök,2,,,,
-2026-06,2026-10,Flemingsberg,2 rum & pentry,11,,,,
+2026-06,2026-10,Flemingsberg,2 rum & pentry,11,392,118,487,6697
 2026-06,2026-10,Flemingsberg,4 rum & kök,5,109,9,133,11597
 2026-06,2026-10,Flemingsberg,Rum i korridor,23,91,90,210,4378
 2026-06,2026-10,Forum,1 rum & pentry,1,,,,
@@ -288,16 +288,16 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-10,Lappkärrsberget,2 rum & kök,9,,,,
 2026-06,2026-10,Lappkärrsberget,2 rum & pentry,8,,,,
 2026-06,2026-10,Lappkärrsberget,3 rum & pentry,16,1069,970.5,1383,9694
-2026-06,2026-10,Lappkärrsberget,4 rum & kök,22,,,,
+2026-06,2026-10,Lappkärrsberget,4 rum & kök,22,1040,892.25,1206,11654
 2026-06,2026-10,Lappkärrsberget,Rum i korridor,375,97,90,279,4761
 2026-06,2026-10,Lucidor,2 rum & kök,6,1452,1412.25,1476,13642
 2026-06,2026-10,Lucidor,3 rum & kök,1,,,,
 2026-06,2026-10,Lucidor,Rum i kollektiv,28,,,,
-2026-06,2026-10,Marieberg,2 rum & pentry,8,,,,
+2026-06,2026-10,Marieberg,2 rum & pentry,8,699,599.5,758.75,6460
 2026-06,2026-10,Mjölner,1 rum & kök,2,,,,
 2026-06,2026-10,Mjölner,1 rum & pentry,1,,,,
-2026-06,2026-10,Mjölner,2 rum & kök,7,,,,
-2026-06,2026-10,Munin,1 rum & pentry,10,,,,
+2026-06,2026-10,Mjölner,2 rum & kök,7,1300,977,1478,12174
+2026-06,2026-10,Munin,1 rum & pentry,10,1101.5,1049.25,1310.25,6101
 2026-06,2026-10,Munin,2 rum & kök,7,,,,
 2026-06,2026-10,Nyponet,2 rum & kök,9,,,,
 2026-06,2026-10,Nyponet,2 rum & pentry,12,,,,
@@ -308,12 +308,12 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-10,Roslagstull,1 rum i dubblettlägenhet,9,,,,
 2026-06,2026-10,Roslagstull,Rum i korridor,64,281,148.5,379.75,4514
 2026-06,2026-10,Skärmarbrink,4 rum & kök,1,,,,
-2026-06,2026-10,Skärmarbrink,Rum i korridor,11,,,,
+2026-06,2026-10,Skärmarbrink,Rum i korridor,11,88,64.5,361.5,5261
 2026-06,2026-10,Strix,1 rum & kök,13,307,147,357,7172
 2026-06,2026-10,Strix,1 rum & pentry,45,357,243,431,7172
 2026-06,2026-10,Strix,2 rum & kök,3,,,,
 2026-06,2026-10,Strix,2 rum & pentry,21,,,,
-2026-06,2026-10,Strix,3 rum & kök,8,,,,
+2026-06,2026-10,Strix,3 rum & kök,8,991.5,944,1253.75,7132
 2026-06,2026-10,Strix,Rum i korridor,108,174,89,343,3622
 2026-06,2026-10,Tanto,1 rum & pentry,3,,,,
 2026-06,2026-10,Vätan,1 rum & pentry,8,,,,
@@ -323,71 +323,71 @@ from,to,area,type,n,median,p25,p75,rent
 2026-06,2026-11,Birka,1 rum & kök,49,159,79,392,8664
 2026-06,2026-11,Birka,2 rum & kök,9,528,379,883,12346
 2026-06,2026-11,Domus,1 rum & kök,3,,,,
-2026-06,2026-11,Domus,1 rum & pentry,11,,,,
+2026-06,2026-11,Domus,1 rum & pentry,11,1498,1229,1734.5,4654
 2026-06,2026-11,Domus,2 rum & kök,6,,,,
 2026-06,2026-11,Domus,2 rum & pentry,4,,,,
-2026-06,2026-11,Embla,1 rum & pentry,44,667,537.25,762.25,7358
-2026-06,2026-11,Embla,2 rum & kök,19,718,563,777,10830
+2026-06,2026-11,Embla,1 rum & pentry,44,,,,
+2026-06,2026-11,Embla,2 rum & kök,19,,,,
 2026-06,2026-11,Embla,3 rum & kök,2,,,,
 2026-06,2026-11,Flemingsberg,1 rum & pentry,49,477,277,891,4417
 2026-06,2026-11,Flemingsberg,2 rum & kök,2,,,,
-2026-06,2026-11,Flemingsberg,2 rum & pentry,11,,,,
+2026-06,2026-11,Flemingsberg,2 rum & pentry,11,392,118,487,6697
 2026-06,2026-11,Flemingsberg,4 rum & kök,5,109,9,133,11597
 2026-06,2026-11,Flemingsberg,Rum i korridor,23,91,90,210,4378
 2026-06,2026-11,Forum,1 rum & pentry,4,,,,
 2026-06,2026-11,Forum,2 rum & pentry,3,,,,
-2026-06,2026-11,Forum,Rum i korridor,120,406,377,580.5,4690
+2026-06,2026-11,Forum,Rum i korridor,120,,,,
 2026-06,2026-11,Frösunda,1 rum & pentry,28,724,479,785.5,5147
 2026-06,2026-11,Fyrtalet,3 rum & kök,1,,,,
-2026-06,2026-11,Fyrtalet,Rum i korridor,51,216,128,356,4928
+2026-06,2026-11,Fyrtalet,Rum i korridor,51,,,,
 2026-06,2026-11,Hugin,1 rum & pentry,4,,,,
-2026-06,2026-11,Hugin,2 rum & kök,9,,,,
-2026-06,2026-11,Hugin,Rum i kollektiv,8,90,90,92,4782
+2026-06,2026-11,Hugin,2 rum & kök,9,821,781,1029,9108
+2026-06,2026-11,Hugin,Rum i kollektiv,8,,,,
 2026-06,2026-11,Idun,1 rum & pentry,158,800.5,609.75,1130.25,5040
 2026-06,2026-11,Jerum,1 rum & pentry,4,,,,
 2026-06,2026-11,Jerum,2 rum & kök,12,1173.5,1046.75,1514.25,7594
-2026-06,2026-11,Jerum,2 rum & pentry,10,,,,
+2026-06,2026-11,Jerum,2 rum & pentry,10,878,722,1042.5,6696
 2026-06,2026-11,Jerum,Rum i korridor,163,137,90.5,293,4749
-2026-06,2026-11,Kungshamra,1 rum & kök,160,164,90,337.25,7179
-2026-06,2026-11,Kungshamra,1 rum & pentry,112,685.5,462.5,990,5416
+2026-06,2026-11,Kungshamra,1 rum & kök,160,,,,
+2026-06,2026-11,Kungshamra,1 rum & pentry,112,,,,
 2026-06,2026-11,Kungshamra,2 rum & kök,24,757.5,568.75,997.5,9776
-2026-06,2026-11,Kungshamra,3 rum & kök,43,434,196.5,655,13662
-2026-06,2026-11,Kungshamra,3 rum & pentry,21,688,642,786,9587
+2026-06,2026-11,Kungshamra,3 rum & kök,43,,,,
+2026-06,2026-11,Kungshamra,3 rum & pentry,21,,,,
 2026-06,2026-11,Kungshamra,Rum i korridor,42,127,91,225.25,4167
 2026-06,2026-11,Kurland,1 rum & kök,5,1483,1303,1572,10068
 2026-06,2026-11,Kurland,2 rum & pentry,1,,,,
-2026-06,2026-11,Kurland,Rum i kollektiv,23,125,89,559.5,5953
+2026-06,2026-11,Kurland,Rum i kollektiv,23,,,,
 2026-06,2026-11,Lappkärrsberget,1 rum & kök,223,116,89,278,8305
 2026-06,2026-11,Lappkärrsberget,1 rum & pentry,67,680,441,793.5,4655
 2026-06,2026-11,Lappkärrsberget,2 rum & kök,12,609,500.25,684.75,11737
 2026-06,2026-11,Lappkärrsberget,2 rum & pentry,8,,,,
-2026-06,2026-11,Lappkärrsberget,3 rum & pentry,22,1069,948.75,1422,9694
-2026-06,2026-11,Lappkärrsberget,4 rum & kök,26,1034.5,865.75,1206,11660
+2026-06,2026-11,Lappkärrsberget,3 rum & pentry,22,,,,
+2026-06,2026-11,Lappkärrsberget,4 rum & kök,26,,,,
 2026-06,2026-11,Lappkärrsberget,Rum i korridor,400,105,90,277,4761
 2026-06,2026-11,Lucidor,2 rum & kök,6,1452,1412.25,1476,13642
 2026-06,2026-11,Lucidor,3 rum & kök,1,,,,
 2026-06,2026-11,Lucidor,Rum i kollektiv,30,507,395,651,5538
-2026-06,2026-11,Marieberg,2 rum & pentry,8,,,,
+2026-06,2026-11,Marieberg,2 rum & pentry,8,699,599.5,758.75,6460
 2026-06,2026-11,Mjölner,1 rum & kök,2,,,,
 2026-06,2026-11,Mjölner,1 rum & pentry,1,,,,
-2026-06,2026-11,Mjölner,2 rum & kök,7,,,,
-2026-06,2026-11,Munin,1 rum & pentry,10,,,,
-2026-06,2026-11,Munin,2 rum & kök,8,,,,
-2026-06,2026-11,Nyponet,2 rum & kök,12,1448.5,1187.25,1666.25,9633
+2026-06,2026-11,Mjölner,2 rum & kök,7,1300,977,1478,12174
+2026-06,2026-11,Munin,1 rum & pentry,10,1101.5,1049.25,1310.25,6101
+2026-06,2026-11,Munin,2 rum & kök,8,962.5,798.25,1302.25,10644
+2026-06,2026-11,Nyponet,2 rum & kök,12,,,,
 2026-06,2026-11,Nyponet,2 rum & pentry,14,1125,1053.25,1583.25,7823
 2026-06,2026-11,Nyponet,3 rum & kök,4,,,,
-2026-06,2026-11,Pax,1 rum & pentry,64,633.5,474.5,896,5266
-2026-06,2026-11,Pax,2 rum & pentry,12,,,,
+2026-06,2026-11,Pax,1 rum & pentry,64,,,,
+2026-06,2026-11,Pax,2 rum & pentry,12,705.5,496.75,1060.5,10490
 2026-06,2026-11,Pax,Rum i korridor,148,134,91,305.5,4181
 2026-06,2026-11,Roslagstull,1 rum i dubblettlägenhet,10,,,,
-2026-06,2026-11,Roslagstull,Rum i korridor,70,272.5,157.75,376,4514
+2026-06,2026-11,Roslagstull,Rum i korridor,70,,,,
 2026-06,2026-11,Skärmarbrink,4 rum & kök,1,,,,
-2026-06,2026-11,Skärmarbrink,Rum i korridor,11,,,,
-2026-06,2026-11,Strix,1 rum & kök,29,179,160,314,7158
+2026-06,2026-11,Skärmarbrink,Rum i korridor,11,88,64.5,361.5,5261
+2026-06,2026-11,Strix,1 rum & kök,29,,,,
 2026-06,2026-11,Strix,1 rum & pentry,45,357,243,431,7172
-2026-06,2026-11,Strix,2 rum & kök,5,349,302,418,8527
+2026-06,2026-11,Strix,2 rum & kök,5,,,,
 2026-06,2026-11,Strix,2 rum & pentry,22,485.5,136.75,705,5389
-2026-06,2026-11,Strix,3 rum & kök,8,,,,
+2026-06,2026-11,Strix,3 rum & kök,8,991.5,944,1253.75,7132
 2026-06,2026-11,Strix,Rum i korridor,119,187,90,345,3622
 2026-06,2026-11,Tanto,1 rum & pentry,3,,,,
 2026-06,2026-11,Vätan,1 rum & pentry,10,1614,1519.25,1660.75,8180
@@ -397,7 +397,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-07,Birka,2 rum & kök,3,,,,
 2026-07,2026-07,Domus,1 rum & pentry,1,,,,
 2026-07,2026-07,Embla,1 rum & pentry,9,,,,
-2026-07,2026-07,Embla,2 rum & kök,7,718,639,928,10830
+2026-07,2026-07,Embla,2 rum & kök,7,,,,
 2026-07,2026-07,Flemingsberg,1 rum & pentry,13,387,238,747,4417
 2026-07,2026-07,Flemingsberg,2 rum & kök,1,,,,
 2026-07,2026-07,Flemingsberg,2 rum & pentry,4,,,,
@@ -435,7 +435,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-07,Pax,1 rum & pentry,5,810,755,868,5266
 2026-07,2026-07,Pax,2 rum & pentry,2,,,,
 2026-07,2026-07,Pax,Rum i korridor,44,211.5,91,324.25,4181
-2026-07,2026-07,Roslagstull,1 rum i dubblettlägenhet,6,,,,
+2026-07,2026-07,Roslagstull,1 rum i dubblettlägenhet,6,90.5,90,382.75,4093
 2026-07,2026-07,Roslagstull,Rum i korridor,23,315,258,376,4514
 2026-07,2026-07,Skärmarbrink,Rum i korridor,1,,,,
 2026-07,2026-07,Strix,1 rum & pentry,15,392,322,422,7172
@@ -452,7 +452,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-08,Domus,2 rum & kök,3,,,,
 2026-07,2026-08,Domus,2 rum & pentry,3,,,,
 2026-07,2026-08,Embla,1 rum & pentry,26,,,,
-2026-07,2026-08,Embla,2 rum & kök,11,,,,
+2026-07,2026-08,Embla,2 rum & kök,11,767,675,950,10830
 2026-07,2026-08,Embla,3 rum & kök,2,,,,
 2026-07,2026-08,Flemingsberg,1 rum & pentry,34,501,366.75,863.25,4417
 2026-07,2026-08,Flemingsberg,2 rum & kök,1,,,,
@@ -494,7 +494,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-08,Mjölner,2 rum & kök,5,,,,
 2026-07,2026-08,Munin,1 rum & pentry,6,,,,
 2026-07,2026-08,Munin,2 rum & kök,2,,,,
-2026-07,2026-08,Nyponet,2 rum & kök,7,1219,1022,1281,9633
+2026-07,2026-08,Nyponet,2 rum & kök,7,,,,
 2026-07,2026-08,Nyponet,2 rum & pentry,8,,,,
 2026-07,2026-08,Nyponet,3 rum & kök,2,,,,
 2026-07,2026-08,Pax,1 rum & pentry,21,779,511,1041,5266
@@ -520,7 +520,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-09,Domus,1 rum & pentry,7,,,,
 2026-07,2026-09,Domus,2 rum & kök,6,,,,
 2026-07,2026-09,Domus,2 rum & pentry,3,,,,
-2026-07,2026-09,Embla,1 rum & pentry,34,,,,
+2026-07,2026-09,Embla,1 rum & pentry,34,703.5,556.25,763,7347
 2026-07,2026-09,Embla,2 rum & kök,15,,,,
 2026-07,2026-09,Embla,3 rum & kök,2,,,,
 2026-07,2026-09,Flemingsberg,1 rum & pentry,34,501,366.75,863.25,4417
@@ -556,7 +556,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-09,Lappkärrsberget,2 rum & kök,6,,,,
 2026-07,2026-09,Lappkärrsberget,2 rum & pentry,6,,,,
 2026-07,2026-09,Lappkärrsberget,3 rum & pentry,12,,,,
-2026-07,2026-09,Lappkärrsberget,4 rum & kök,18,1040,898.25,1330.25,11654
+2026-07,2026-09,Lappkärrsberget,4 rum & kök,18,,,,
 2026-07,2026-09,Lappkärrsberget,Rum i korridor,315,92,90,260.5,4765
 2026-07,2026-09,Marieberg,2 rum & pentry,7,,,,
 2026-07,2026-09,Mjölner,1 rum & kök,2,,,,
@@ -564,7 +564,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-09,Mjölner,2 rum & kök,5,,,,
 2026-07,2026-09,Munin,1 rum & pentry,7,,,,
 2026-07,2026-09,Munin,2 rum & kök,4,,,,
-2026-07,2026-09,Nyponet,2 rum & kök,7,1219,1022,1281,9633
+2026-07,2026-09,Nyponet,2 rum & kök,7,,,,
 2026-07,2026-09,Nyponet,2 rum & pentry,9,1285,1121,1598,7823
 2026-07,2026-09,Nyponet,3 rum & kök,2,,,,
 2026-07,2026-09,Pax,1 rum & pentry,32,746,499.25,979.25,5266
@@ -590,7 +590,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-10,Domus,1 rum & pentry,9,,,,
 2026-07,2026-10,Domus,2 rum & kök,6,,,,
 2026-07,2026-10,Domus,2 rum & pentry,3,,,,
-2026-07,2026-10,Embla,1 rum & pentry,38,686.5,535.75,763,7347
+2026-07,2026-10,Embla,1 rum & pentry,38,,,,
 2026-07,2026-10,Embla,2 rum & kök,16,,,,
 2026-07,2026-10,Embla,3 rum & kök,2,,,,
 2026-07,2026-10,Flemingsberg,1 rum & pentry,34,501,366.75,863.25,4417
@@ -626,7 +626,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-10,Lappkärrsberget,2 rum & kök,8,,,,
 2026-07,2026-10,Lappkärrsberget,2 rum & pentry,7,,,,
 2026-07,2026-10,Lappkärrsberget,3 rum & pentry,15,,,,
-2026-07,2026-10,Lappkärrsberget,4 rum & kök,22,,,,
+2026-07,2026-10,Lappkärrsberget,4 rum & kök,22,1040,892.25,1206,11654
 2026-07,2026-10,Lappkärrsberget,Rum i korridor,341,93,90,241,4761
 2026-07,2026-10,Lucidor,2 rum & kök,6,1452,1412.25,1476,13642
 2026-07,2026-10,Lucidor,3 rum & kök,1,,,,
@@ -634,7 +634,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-10,Marieberg,2 rum & pentry,7,,,,
 2026-07,2026-10,Mjölner,1 rum & kök,2,,,,
 2026-07,2026-10,Mjölner,1 rum & pentry,1,,,,
-2026-07,2026-10,Mjölner,2 rum & kök,7,,,,
+2026-07,2026-10,Mjölner,2 rum & kök,7,1300,977,1478,12174
 2026-07,2026-10,Munin,1 rum & pentry,8,,,,
 2026-07,2026-10,Munin,2 rum & kök,6,,,,
 2026-07,2026-10,Nyponet,2 rum & kök,8,,,,
@@ -664,7 +664,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-11,Domus,1 rum & pentry,10,,,,
 2026-07,2026-11,Domus,2 rum & kök,6,,,,
 2026-07,2026-11,Domus,2 rum & pentry,3,,,,
-2026-07,2026-11,Embla,1 rum & pentry,41,,,,
+2026-07,2026-11,Embla,1 rum & pentry,41,674,535,763,7347
 2026-07,2026-11,Embla,2 rum & kök,18,,,,
 2026-07,2026-11,Embla,3 rum & kök,2,,,,
 2026-07,2026-11,Flemingsberg,1 rum & pentry,34,501,366.75,863.25,4417
@@ -689,7 +689,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-11,Kungshamra,1 rum & kök,121,174,90,355,7179
 2026-07,2026-11,Kungshamra,1 rum & pentry,98,720,473.75,1044.5,5416
 2026-07,2026-11,Kungshamra,2 rum & kök,19,762,596.5,962,9776
-2026-07,2026-11,Kungshamra,3 rum & kök,40,,,,
+2026-07,2026-11,Kungshamra,3 rum & kök,40,469.5,184.75,664.5,13662
 2026-07,2026-11,Kungshamra,3 rum & pentry,16,715.5,663,790,9587
 2026-07,2026-11,Kungshamra,Rum i korridor,42,127,91,225.25,4167
 2026-07,2026-11,Kurland,1 rum & kök,4,,,,
@@ -699,8 +699,8 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-11,Lappkärrsberget,1 rum & pentry,62,686.5,442.25,823,4654
 2026-07,2026-11,Lappkärrsberget,2 rum & kök,11,,,,
 2026-07,2026-11,Lappkärrsberget,2 rum & pentry,7,,,,
-2026-07,2026-11,Lappkärrsberget,3 rum & pentry,21,,,,
-2026-07,2026-11,Lappkärrsberget,4 rum & kök,26,1034.5,865.75,1206,11660
+2026-07,2026-11,Lappkärrsberget,3 rum & pentry,21,1062,948,1401,9694
+2026-07,2026-11,Lappkärrsberget,4 rum & kök,26,,,,
 2026-07,2026-11,Lappkärrsberget,Rum i korridor,366,96.5,90,234.75,4761
 2026-07,2026-11,Lucidor,2 rum & kök,6,1452,1412.25,1476,13642
 2026-07,2026-11,Lucidor,3 rum & kök,1,,,,
@@ -708,7 +708,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-11,Marieberg,2 rum & pentry,7,,,,
 2026-07,2026-11,Mjölner,1 rum & kök,2,,,,
 2026-07,2026-11,Mjölner,1 rum & pentry,1,,,,
-2026-07,2026-11,Mjölner,2 rum & kök,7,,,,
+2026-07,2026-11,Mjölner,2 rum & kök,7,1300,977,1478,12174
 2026-07,2026-11,Munin,1 rum & pentry,8,,,,
 2026-07,2026-11,Munin,2 rum & kök,7,,,,
 2026-07,2026-11,Nyponet,2 rum & kök,11,,,,
@@ -721,7 +721,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-07,2026-11,Roslagstull,Rum i korridor,61,274,150,355,4514
 2026-07,2026-11,Skärmarbrink,4 rum & kök,1,,,,
 2026-07,2026-11,Skärmarbrink,Rum i korridor,9,,,,
-2026-07,2026-11,Strix,1 rum & kök,29,179,160,314,7158
+2026-07,2026-11,Strix,1 rum & kök,29,,,,
 2026-07,2026-11,Strix,1 rum & pentry,39,364,231,447,7172
 2026-07,2026-11,Strix,2 rum & kök,3,,,,
 2026-07,2026-11,Strix,2 rum & pentry,18,,,,
@@ -836,7 +836,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-09,Lappkärrsberget,2 rum & kök,4,,,,
 2026-08,2026-09,Lappkärrsberget,2 rum & pentry,4,,,,
 2026-08,2026-09,Lappkärrsberget,3 rum & pentry,9,1076,951,1377,9694
-2026-08,2026-09,Lappkärrsberget,4 rum & kök,15,,,,
+2026-08,2026-09,Lappkärrsberget,4 rum & kök,15,1040,932.5,1239.5,11654
 2026-08,2026-09,Lappkärrsberget,Rum i korridor,182,97,90,257,4765
 2026-08,2026-09,Marieberg,2 rum & pentry,6,,,,
 2026-08,2026-09,Mjölner,1 rum & kök,2,,,,
@@ -903,7 +903,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-10,Lappkärrsberget,2 rum & kök,6,609,526.5,664.5,12150
 2026-08,2026-10,Lappkärrsberget,2 rum & pentry,5,,,,
 2026-08,2026-10,Lappkärrsberget,3 rum & pentry,12,,,,
-2026-08,2026-10,Lappkärrsberget,4 rum & kök,19,1040,920.5,1196,11654
+2026-08,2026-10,Lappkärrsberget,4 rum & kök,19,,,,
 2026-08,2026-10,Lappkärrsberget,Rum i korridor,208,102.5,90,228.25,4761
 2026-08,2026-10,Lucidor,2 rum & kök,6,1452,1412.25,1476,13642
 2026-08,2026-10,Lucidor,3 rum & kök,1,,,,
@@ -911,7 +911,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-10,Marieberg,2 rum & pentry,6,,,,
 2026-08,2026-10,Mjölner,1 rum & kök,2,,,,
 2026-08,2026-10,Mjölner,1 rum & pentry,1,,,,
-2026-08,2026-10,Mjölner,2 rum & kök,7,,,,
+2026-08,2026-10,Mjölner,2 rum & kök,7,1300,977,1478,12174
 2026-08,2026-10,Munin,1 rum & pentry,7,,,,
 2026-08,2026-10,Munin,2 rum & kök,4,,,,
 2026-08,2026-10,Nyponet,2 rum & kök,6,,,,
@@ -963,7 +963,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-11,Kungshamra,1 rum & kök,51,227,154,390.5,7166
 2026-08,2026-11,Kungshamra,1 rum & pentry,79,731,487.5,1123,5416
 2026-08,2026-11,Kungshamra,2 rum & kök,13,630,502,820,9776
-2026-08,2026-11,Kungshamra,3 rum & kök,36,428,170.75,625.75,13662
+2026-08,2026-11,Kungshamra,3 rum & kök,36,,,,
 2026-08,2026-11,Kungshamra,3 rum & pentry,12,,,,
 2026-08,2026-11,Kungshamra,Rum i korridor,37,132,91,234,4167
 2026-08,2026-11,Kurland,1 rum & kök,4,,,,
@@ -974,7 +974,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-11,Lappkärrsberget,2 rum & kök,9,,,,
 2026-08,2026-11,Lappkärrsberget,2 rum & pentry,5,,,,
 2026-08,2026-11,Lappkärrsberget,3 rum & pentry,18,,,,
-2026-08,2026-11,Lappkärrsberget,4 rum & kök,23,,,,
+2026-08,2026-11,Lappkärrsberget,4 rum & kök,23,1029,867.5,1196,11654
 2026-08,2026-11,Lappkärrsberget,Rum i korridor,233,113,91,211,4761
 2026-08,2026-11,Lucidor,2 rum & kök,6,1452,1412.25,1476,13642
 2026-08,2026-11,Lucidor,3 rum & kök,1,,,,
@@ -982,7 +982,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-11,Marieberg,2 rum & pentry,6,,,,
 2026-08,2026-11,Mjölner,1 rum & kök,2,,,,
 2026-08,2026-11,Mjölner,1 rum & pentry,1,,,,
-2026-08,2026-11,Mjölner,2 rum & kök,7,,,,
+2026-08,2026-11,Mjölner,2 rum & kök,7,1300,977,1478,12174
 2026-08,2026-11,Munin,1 rum & pentry,7,,,,
 2026-08,2026-11,Munin,2 rum & kök,5,,,,
 2026-08,2026-11,Nyponet,2 rum & kök,9,,,,
@@ -995,7 +995,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-08,2026-11,Roslagstull,Rum i korridor,38,209,130.25,333.5,4514
 2026-08,2026-11,Skärmarbrink,4 rum & kök,1,,,,
 2026-08,2026-11,Skärmarbrink,Rum i korridor,8,,,,
-2026-08,2026-11,Strix,1 rum & kök,29,179,160,314,7158
+2026-08,2026-11,Strix,1 rum & kök,29,,,,
 2026-08,2026-11,Strix,1 rum & pentry,24,361.5,129,480,7165
 2026-08,2026-11,Strix,2 rum & kök,3,,,,
 2026-08,2026-11,Strix,2 rum & pentry,15,,,,
@@ -1041,7 +1041,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-09,2026-09,Pax,Rum i korridor,29,92,81,105,4181
 2026-09,2026-09,Roslagstull,1 rum i dubblettlägenhet,1,,,,
 2026-09,2026-09,Roslagstull,Rum i korridor,5,285,134,836,4514
-2026-09,2026-09,Skärmarbrink,Rum i korridor,5,,,,
+2026-09,2026-09,Skärmarbrink,Rum i korridor,5,65,59,88,5261
 2026-09,2026-09,Strix,1 rum & pentry,8,,,,
 2026-09,2026-09,Strix,2 rum & pentry,5,,,,
 2026-09,2026-09,Strix,Rum i korridor,22,71,60,97.25,3841
@@ -1090,7 +1090,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-09,2026-10,Pax,Rum i korridor,49,96,83,125,4181
 2026-09,2026-10,Roslagstull,1 rum i dubblettlägenhet,1,,,,
 2026-09,2026-10,Roslagstull,Rum i korridor,12,146.5,128.75,294.5,4514
-2026-09,2026-10,Skärmarbrink,Rum i korridor,5,,,,
+2026-09,2026-10,Skärmarbrink,Rum i korridor,5,65,59,88,5261
 2026-09,2026-10,Strix,1 rum & kök,13,307,147,357,7172
 2026-09,2026-10,Strix,1 rum & pentry,9,199,104,400,7158
 2026-09,2026-10,Strix,2 rum & pentry,10,,,,
@@ -1099,7 +1099,7 @@ from,to,area,type,n,median,p25,p75,rent
 2026-09,2026-10,Vätan,1 rum & pentry,3,,,,
 2026-09,2026-11,Birka,1 rum & kök,17,203,88,350,8664
 2026-09,2026-11,Birka,2 rum & kök,5,,,,
-2026-09,2026-11,Domus,1 rum & pentry,5,,,,
+2026-09,2026-11,Domus,1 rum & pentry,5,1498,1192,1636,4812
 2026-09,2026-11,Domus,2 rum & kök,3,,,,
 2026-09,2026-11,Embla,1 rum & pentry,15,557,467,752.5,7358
 2026-09,2026-11,Embla,2 rum & kök,7,,,,
@@ -1146,8 +1146,8 @@ from,to,area,type,n,median,p25,p75,rent
 2026-09,2026-11,Pax,Rum i korridor,58,107.5,86,150,4181
 2026-09,2026-11,Roslagstull,1 rum i dubblettlägenhet,2,,,,
 2026-09,2026-11,Roslagstull,Rum i korridor,18,175.5,134.75,273.5,4514
-2026-09,2026-11,Skärmarbrink,Rum i korridor,5,,,,
-2026-09,2026-11,Strix,1 rum & kök,29,179,160,314,7158
+2026-09,2026-11,Skärmarbrink,Rum i korridor,5,65,59,88,5261
+2026-09,2026-11,Strix,1 rum & kök,29,,,,
 2026-09,2026-11,Strix,1 rum & pentry,9,199,104,400,7158
 2026-09,2026-11,Strix,2 rum & kök,2,,,,
 2026-09,2026-11,Strix,2 rum & pentry,11,647,485.5,951.5,5389
@@ -1245,10 +1245,10 @@ from,to,area,type,n,median,p25,p75,rent
 2026-10,2026-11,Pax,Rum i korridor,29,133,120,202,4181
 2026-10,2026-11,Roslagstull,1 rum i dubblettlägenhet,1,,,,
 2026-10,2026-11,Roslagstull,Rum i korridor,13,174,137,187,4514
-2026-10,2026-11,Strix,1 rum & kök,29,179,160,314,7158
+2026-10,2026-11,Strix,1 rum & kök,29,,,,
 2026-10,2026-11,Strix,1 rum & pentry,1,,,,
 2026-10,2026-11,Strix,2 rum & kök,2,,,,
-2026-10,2026-11,Strix,2 rum & pentry,6,,,,
+2026-10,2026-11,Strix,2 rum & pentry,6,596,475.75,696,5389
 2026-10,2026-11,Strix,3 rum & kök,1,,,,
 2026-10,2026-11,Strix,Rum i korridor,27,146,120.5,238,3622
 2026-10,2026-11,Vätan,1 rum & pentry,5,,,,

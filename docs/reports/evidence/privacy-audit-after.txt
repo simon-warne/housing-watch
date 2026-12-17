@@ -1,0 +1,398 @@
+privacy audit · fix
+k: bf=10, nastet=5, sssb-stats=5
+before: 694 failures
+  bf_level: 43 figure cells, 6 too small, 6 in a pair
+    bf_level row 0 [median|p25|p75] n=25: 7 rows from bf_level_area row 7 n=18
+    bf_level row 4 [median|p25|p75] n=245: 7 rows from bf_level_area row 23 n=238
+    bf_level row 7 [median|p25|p75] n=77: 6 rows from bf_level_area row 26 n=71
+    bf_level row 13 [median|p25|p75] n=7: too small
+    bf_level row 19 [median|p25|p75] n=39: 7 rows from bf_level_area row 122 n=32
+    bf_level row 27 [median|p25|p75] n=7: too small
+    bf_level row 35 [median|p25|p75] n=25: 7 rows from bf_level_area row 229 n=18
+    bf_level row 38 [median|p25|p75] n=7: too small
+    bf_level row 45 [median|p25|p75] n=29: 4 rows from bf_level_area row 265 n=25
+    bf_level row 48 [median|p25|p75] n=6: too small
+    bf_level row 50 [median|p25|p75] n=6: too small
+    bf_level row 56 [median|p25|p75] n=8: too small
+  bf_level_area: 224 figure cells, 34 too small, 32 in a pair
+    bf_level_area row 6 [median|p25|p75] n=5: too small
+    bf_level_area row 7 [median|p25|p75] n=18: 5 rows from bf_perflat_agg row 25219 n=13
+    bf_level_area row 7 [median|p25|p75] n=18: 5 rows from bf_perflat_agg row 25219 n=13
+    bf_level_area row 9 [median|p25|p75] n=5: too small
+    bf_level_area row 29 [median|p25|p75] n=6: too small
+    bf_level_area row 37 [median|p25|p75] n=7: too small
+    bf_level_area row 45 [median|p25|p75] n=14: 2 rows from bf_perflat_agg row 24277 n=12
+    bf_level_area row 45 [median|p25|p75] n=14: 2 rows from bf_perflat_agg row 24277 n=12
+    bf_level_area row 46 [median|p25|p75] n=30: 4 rows from bf_perflat_agg row 24278 n=26
+    bf_level_area row 46 [median|p25|p75] n=30: 4 rows from bf_perflat_agg row 24278 n=26
+    bf_level_area row 48 [median|p25|p75] n=21: 7 rows from bf_perflat_agg row 24280 n=14
+    bf_level_area row 48 [median|p25|p75] n=21: 7 rows from bf_perflat_agg row 24280 n=14
+    bf_level_area row 49 [median|p25|p75] n=5: too small
+    bf_level_area row 61 [median|p25|p75] n=6: too small
+    bf_level_area row 64 [median|p25|p75] n=6: too small
+    bf_level_area row 68 [median|p25|p75] n=8: too small
+    bf_level_area row 80 [median|p25|p75] n=5: too small
+    bf_level_area row 90 [median|p25|p75] n=6: too small
+    bf_level_area row 92 [median|p25|p75] n=7: too small
+    bf_level_area row 97 [median|p25|p75] n=15: 5 rows from bf_perflat_agg row 23227 n=10
+    bf_level_area row 97 [median|p25|p75] n=15: 5 rows from bf_perflat_agg row 23227 n=10
+    bf_level_area row 126 [median|p25|p75] n=8: too small
+    bf_level_area row 138 [median|p25|p75] n=6: too small
+    bf_level_area row 143 [median|p25|p75] n=5: too small
+    bf_level_area row 148 [median|p25|p75] n=5: too small
+    and 41 more
+  bf_perflat_agg: 14452 figure cells, 0 too small, 34 in a pair
+    bf_perflat_agg row 4866 [median_years|p25_years|p75_years] n=27: 8 rows from bf_perflat_month_agg row 950 n=35
+    bf_perflat_agg row 4866 [median_rent] n=27: 8 rows from bf_perflat_month_agg row 950 n=35
+    bf_perflat_agg row 5553 [median_years|p25_years|p75_years] n=12: 8 rows from bf_perflat_month_agg row 967 n=18
+    bf_perflat_agg row 5553 [median_rent] n=12: 8 rows from bf_perflat_month_agg row 967 n=18
+    bf_perflat_agg row 5958 [median_years|p25_years|p75_years] n=20: 5 rows from bf_perflat_month_agg row 1216 n=15
+    bf_perflat_agg row 5958 [median_rent] n=20: 5 rows from bf_perflat_month_agg row 1216 n=15
+    bf_perflat_agg row 6333 [median_years|p25_years|p75_years] n=26: 3 rows from bf_perflat_month_agg row 1191 n=27
+    bf_perflat_agg row 6333 [median_rent] n=26: 3 rows from bf_perflat_month_agg row 1191 n=27
+    bf_perflat_agg row 6811 [median_years|p25_years|p75_years] n=14: 9 rows from bf_perflat_month_agg row 1459 n=11
+    bf_perflat_agg row 6811 [median_rent] n=14: 9 rows from bf_perflat_month_agg row 1459 n=11
+    bf_perflat_agg row 7809 [median_years|p25_years|p75_years] n=15: 2 rows from bf_perflat_month_agg row 1604 n=13
+    bf_perflat_agg row 7809 [median_rent] n=15: 2 rows from bf_perflat_month_agg row 1604 n=13
+    bf_perflat_agg row 8619 [median_years|p25_years|p75_years] n=42: 6 rows from bf_perflat_month_agg row 1871 n=36
+    bf_perflat_agg row 8619 [median_years|p25_years|p75_years] n=42: 1 rows from bf_trend_year_type row 108 n=43
+    bf_perflat_agg row 8619 [median_rent] n=42: 6 rows from bf_perflat_month_agg row 1871 n=36
+    bf_perflat_agg row 8619 [median_rent] n=42: 1 rows from bf_trend_year_type row 108 n=43
+    bf_perflat_agg row 8825 [median_years|p25_years|p75_years] n=22: 5 rows from bf_perflat_month_agg row 1778 n=17
+    bf_perflat_agg row 8825 [median_years|p25_years|p75_years] n=22: 1 rows from bf_trend_year_type row 107 n=23
+    bf_perflat_agg row 8825 [median_rent] n=22: 5 rows from bf_perflat_month_agg row 1778 n=17
+    bf_perflat_agg row 8825 [median_rent] n=22: 1 rows from bf_trend_year_type row 107 n=23
+    bf_perflat_agg row 9975 [median_years|p25_years|p75_years] n=53: 8 rows from bf_perflat_month_agg row 2058 n=61
+    bf_perflat_agg row 9975 [median_rent] n=53: 8 rows from bf_perflat_month_agg row 2058 n=61
+    bf_perflat_agg row 10330 [median_years|p25_years|p75_years] n=12: 6 rows from bf_trend_year_type row 129 n=18
+    bf_perflat_agg row 10330 [median_rent] n=12: 6 rows from bf_trend_year_type row 129 n=18
+    bf_perflat_agg row 10969 [median_years|p25_years|p75_years] n=22: 9 rows from bf_perflat_month_agg row 2304 n=27
+    and 9 more
+  bf_perflat_month_agg: 3071 figure cells, 0 too small, 2 in a pair
+    bf_perflat_month_agg row 1778 [median_years|p25_years|p75_years] n=17: 6 rows from bf_trend_year_type row 107 n=23
+    bf_perflat_month_agg row 1871 [median_years|p25_years|p75_years] n=36: 7 rows from bf_trend_year_type row 108 n=43
+  bf_trend_year_type: 226 figure cells, 14 too small, 0 in a pair
+    bf_trend_year_type row 6 [median|p25|p75] n=5: too small
+    bf_trend_year_type row 15 [median|p25|p75] n=9: too small
+    bf_trend_year_type row 17 [median|p25|p75] n=5: too small
+    bf_trend_year_type row 20 [median|p25|p75] n=6: too small
+    bf_trend_year_type row 24 [median|p25|p75] n=6: too small
+    bf_trend_year_type row 33 [median|p25|p75] n=6: too small
+    bf_trend_year_type row 36 [median|p25|p75] n=9: too small
+    bf_trend_year_type row 47 [median|p25|p75] n=5: too small
+    bf_trend_year_type row 119 [median|p25|p75] n=7: too small
+    bf_trend_year_type row 167 [median|p25|p75] n=9: too small
+    bf_trend_year_type row 180 [median|p25|p75] n=9: too small
+    bf_trend_year_type row 223 [median|p25|p75] n=6: too small
+    bf_trend_year_type row 234 [median|p25|p75] n=5: too small
+    bf_trend_year_type row 270 [median|p25|p75] n=5: too small
+  d_area_distance: 24 figure cells, 0 too small, 32 in a pair
+    d_area_distance row 1 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 1 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 2 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 2 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 3 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 3 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 5 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 5 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 6 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 6 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 7 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 7 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 9 [median_resid] n=574: 2 rows from d_status_lower row 47 n=572
+    d_area_distance row 9 [median_resid] n=574: 2 rows from d_win_share row 42 n=572
+    d_area_distance row 16 [median_resid] n=330: 2 rows from d_status_lower row 89 n=328
+    d_area_distance row 16 [median_resid] n=330: 2 rows from d_status_lower row 95 n=328
+    d_area_distance row 16 [median_resid] n=330: 2 rows from d_win_share row 80 n=328
+    d_area_distance row 16 [median_resid] n=330: 2 rows from d_win_share row 86 n=328
+    d_area_distance row 18 [median_resid] n=330: 2 rows from d_status_lower row 89 n=328
+    d_area_distance row 18 [median_resid] n=330: 2 rows from d_status_lower row 95 n=328
+    d_area_distance row 18 [median_resid] n=330: 2 rows from d_win_share row 80 n=328
+    d_area_distance row 18 [median_resid] n=330: 2 rows from d_win_share row 86 n=328
+    d_area_distance row 19 [median_resid] n=330: 2 rows from d_status_lower row 89 n=328
+    d_area_distance row 19 [median_resid] n=330: 2 rows from d_status_lower row 95 n=328
+    d_area_distance row 19 [median_resid] n=330: 2 rows from d_win_share row 80 n=328
+    and 7 more
+  d_cluster_90: 98 figure cells, 0 too small, 18 in a pair
+    d_cluster_90 row 0 [exactly_90] n=216: 3 rows from d_status_lower row 137 n=213
+    d_cluster_90 row 0 [exactly_90] n=216: 3 rows from d_win_share row 125 n=213
+    d_cluster_90 row 1 [exactly_90] n=330: 2 rows from d_status_lower row 89 n=328
+    d_cluster_90 row 1 [exactly_90] n=330: 2 rows from d_status_lower row 95 n=328
+    d_cluster_90 row 1 [exactly_90] n=330: 2 rows from d_win_share row 80 n=328
+    d_cluster_90 row 1 [exactly_90] n=330: 2 rows from d_win_share row 86 n=328
+    d_cluster_90 row 2 [exactly_90] n=5: 3 rows from sssb_level_month_type row 27 n=6
+    d_cluster_90 row 2 [exactly_90] n=5: 3 rows from sssb_level_month_type row 149 n=6
+    d_cluster_90 row 2 [exactly_90] n=5: 3 rows from sssb_win_share row 23 n=6
+    d_cluster_90 row 9 [exactly_90] n=574: 2 rows from d_status_lower row 47 n=572
+    d_cluster_90 row 9 [exactly_90] n=574: 2 rows from d_win_share row 42 n=572
+    d_cluster_90 row 19 [exactly_90] n=80: 3 rows from d_explore row 96 n=77
+    d_cluster_90 row 19 [exactly_90] n=80: 3 rows from d_explore row 97 n=77
+    d_cluster_90 row 24 [exactly_90] n=24: 1 rows from d_cluster_90 row 100 n=23
+    d_cluster_90 row 96 [exactly_90] n=13: 3 rows from d_status_lower row 96 n=10
+    d_cluster_90 row 96 [exactly_90] n=13: 3 rows from d_win_share row 87 n=10
+    d_cluster_90 row 98 [exactly_90] n=7: 2 rows from d_status_lower row 150 n=5
+    d_cluster_90 row 98 [exactly_90] n=7: 2 rows from d_win_share row 136 n=5
+  d_explore: 104 figure cells, 0 too small, 66 in a pair
+    d_explore row 8 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_status_lower row 19 n=206
+    d_explore row 8 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_win_share row 19 n=206
+    d_explore row 9 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_status_lower row 19 n=206
+    d_explore row 9 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_win_share row 19 n=206
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 0 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 1 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 2 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 4 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 5 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 6 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 7 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 8 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 9 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 10 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 11 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 12 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 13 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 14 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 15 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 16 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 17 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 18 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 19 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 20 n=525
+    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 21 n=525
+    and 41 more
+  d_status_lower: 137 figure cells, 0 too small, 72 in a pair
+    d_status_lower row 21 [lower|share] n=574: 2 rows from d_status_lower row 47 n=572
+    d_status_lower row 21 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
+    d_status_lower row 35 [lower|share] n=574: 2 rows from d_status_lower row 47 n=572
+    d_status_lower row 35 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
+    d_status_lower row 39 [lower|share] n=574: 2 rows from d_status_lower row 47 n=572
+    d_status_lower row 39 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
+    d_status_lower row 43 [lower|share] n=574: 2 rows from d_status_lower row 47 n=572
+    d_status_lower row 43 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
+    d_status_lower row 45 [lower|share] n=574: 2 rows from d_status_lower row 47 n=572
+    d_status_lower row 45 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_status_lower row 49 n=574
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_win_share row 20 n=574
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_win_share row 33 n=574
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_win_share row 36 n=574
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_win_share row 39 n=574
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_win_share row 40 n=574
+    d_status_lower row 47 [lower|share] n=572: 2 rows from d_win_share row 43 n=574
+    d_status_lower row 49 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
+    d_status_lower row 63 [lower|share] n=330: 2 rows from d_status_lower row 89 n=328
+    d_status_lower row 63 [lower|share] n=330: 2 rows from d_status_lower row 95 n=328
+    d_status_lower row 63 [lower|share] n=330: 2 rows from d_win_share row 80 n=328
+    d_status_lower row 63 [lower|share] n=330: 2 rows from d_win_share row 86 n=328
+    d_status_lower row 73 [lower|share] n=330: 2 rows from d_status_lower row 89 n=328
+    d_status_lower row 73 [lower|share] n=330: 2 rows from d_status_lower row 95 n=328
+    d_status_lower row 73 [lower|share] n=330: 2 rows from d_win_share row 80 n=328
+    and 47 more
+  d_tail: 78 figure cells, 0 too small, 25 in a pair
+    d_tail row 26 [tail_n|share_all|share_tail] n=281: 4 rows from d_tail row 29 n=277
+    d_tail row 27 [tail_n|share_all|share_tail] n=281: 4 rows from d_tail row 29 n=277
+    d_tail row 28 [tail_n|share_all|share_tail] n=281: 4 rows from d_tail row 29 n=277
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 30 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 31 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 32 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 33 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 34 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 35 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 36 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 37 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 38 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 39 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 40 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 41 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 42 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 43 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 44 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 45 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 46 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 47 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 48 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 49 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 50 n=281
+    d_tail row 29 [tail_n|share_all|share_tail] n=277: 4 rows from d_tail row 51 n=281
+  d_win_share: 137 figure cells, 0 too small, 24 in a pair
+    d_win_share row 20 [le_90|le_180|le_365|le_730] n=574: 2 rows from d_win_share row 42 n=572
+    d_win_share row 33 [le_90|le_180|le_365|le_730] n=574: 2 rows from d_win_share row 42 n=572
+    d_win_share row 36 [le_90|le_180|le_365|le_730] n=574: 2 rows from d_win_share row 42 n=572
+    d_win_share row 39 [le_90|le_180|le_365|le_730] n=574: 2 rows from d_win_share row 42 n=572
+    d_win_share row 40 [le_90|le_180|le_365|le_730] n=574: 2 rows from d_win_share row 42 n=572
+    d_win_share row 42 [le_90|le_180|le_365|le_730] n=572: 2 rows from d_win_share row 43 n=574
+    d_win_share row 56 [le_90|le_180|le_365|le_730] n=330: 2 rows from d_win_share row 80 n=328
+    d_win_share row 56 [le_90|le_180|le_365|le_730] n=330: 2 rows from d_win_share row 86 n=328
+    d_win_share row 65 [le_90|le_180|le_365|le_730] n=330: 2 rows from d_win_share row 80 n=328
+    d_win_share row 65 [le_90|le_180|le_365|le_730] n=330: 2 rows from d_win_share row 86 n=328
+    d_win_share row 78 [le_90|le_180|le_365|le_730] n=330: 2 rows from d_win_share row 80 n=328
+    d_win_share row 78 [le_90|le_180|le_365|le_730] n=330: 2 rows from d_win_share row 86 n=328
+    d_win_share row 80 [le_90|le_180|le_365|le_730] n=328: 4 rows from d_win_share row 86 n=328
+    d_win_share row 80 [le_90|le_180|le_365|le_730] n=328: 2 rows from d_win_share row 89 n=330
+    d_win_share row 80 [le_90|le_180|le_365|le_730] n=328: 2 rows from d_win_share row 90 n=330
+    d_win_share row 86 [le_90|le_180|le_365|le_730] n=328: 2 rows from d_win_share row 89 n=330
+    d_win_share row 86 [le_90|le_180|le_365|le_730] n=328: 2 rows from d_win_share row 90 n=330
+    d_win_share row 97 [le_90|le_180|le_365|le_730] n=216: 3 rows from d_win_share row 125 n=213
+    d_win_share row 110 [le_90|le_180|le_365|le_730] n=46: 1 rows from d_win_share row 113 n=47
+    d_win_share row 111 [le_90|le_180|le_365|le_730] n=170: 1 rows from d_win_share row 112 n=169
+    d_win_share row 125 [le_90|le_180|le_365|le_730] n=213: 4 rows from d_win_share row 130 n=209
+    d_win_share row 125 [le_90|le_180|le_365|le_730] n=213: 3 rows from d_win_share row 134 n=216
+    d_win_share row 125 [le_90|le_180|le_365|le_730] n=213: 3 rows from d_win_share row 135 n=216
+    d_win_share row 125 [le_90|le_180|le_365|le_730] n=213: 3 rows from d_win_share row 138 n=216
+  routes: 11 figure cells, 0 too small, 3 in a pair
+    routes row 1 [median_years|p25_years|p75_years] n=63: 1 rows from sssb_level_type row 38 n=62
+    routes row 2 [median_years|p25_years|p75_years] n=634: 3 rows from sssb_level_type row 31 n=631
+    routes row 4 [median_years|p25_years|p75_years] n=138: 2 rows from sssb_level_type row 33 n=136
+  sssb_level_area_type: 157 figure cells, 0 too small, 47 in a pair
+    sssb_level_area_type row 36 [median|p25|p75] n=54: 2 rows from sssb_level_area_type row 181 n=52
+    sssb_level_area_type row 39 [median|p25|p75] n=11: 4 rows from sssb_level_area_type row 113 n=7
+    sssb_level_area_type row 40 [median|p25|p75] n=7: 2 rows from sssb_level_area_type row 114 n=5
+    sssb_level_area_type row 47 [median|p25|p75] n=11: 4 rows from sssb_level_area_type row 121 n=7
+    sssb_level_area_type row 56 [median|p25|p75] n=54: 3 rows from sssb_level_area_type row 201 n=51
+    sssb_level_area_type row 58 [median|p25|p75] n=9: 3 rows from sssb_level_area_type row 130 n=6
+    sssb_level_area_type row 63 [median|p25|p75] n=10: 4 rows from sssb_level_area_type row 135 n=6
+    sssb_level_area_type row 64 [median|p25|p75] n=171: 3 rows from sssb_level_area_type row 209 n=168
+    sssb_level_area_type row 65 [median|p25|p75] n=164: 1 rows from sssb_level_area_type row 210 n=163
+    sssb_level_area_type row 66 [median|p25|p75] n=116: 1 rows from sssb_level_area_type row 211 n=115
+    sssb_level_area_type row 68 [median|p25|p75] n=45: 1 rows from sssb_level_area_type row 213 n=44
+    sssb_level_area_type row 70 [median|p25|p75] n=42: 1 rows from sssb_level_area_type row 215 n=41
+    sssb_level_area_type row 77 [median|p25|p75] n=9: 4 rows from sssb_level_area_type row 149 n=5
+    sssb_level_area_type row 80 [median|p25|p75] n=415: 2 rows from sssb_level_area_type row 225 n=413
+    sssb_level_area_type row 83 [median|p25|p75] n=30: 1 rows from sssb_level_area_type row 228 n=29
+    sssb_level_area_type row 84 [median|p25|p75] n=8: 3 rows from sssb_level_area_type row 155 n=5
+    sssb_level_area_type row 87 [median|p25|p75] n=7: 1 rows from sssb_level_area_type row 157 n=6
+    sssb_level_area_type row 88 [median|p25|p75] n=10: 4 rows from sssb_level_area_type row 158 n=6
+    sssb_level_area_type row 89 [median|p25|p75] n=8: 3 rows from sssb_level_area_type row 159 n=5
+    sssb_level_area_type row 91 [median|p25|p75] n=14: 1 rows from sssb_level_area_type row 236 n=13
+    sssb_level_area_type row 93 [median|p25|p75] n=65: 2 rows from sssb_level_area_type row 238 n=63
+    sssb_level_area_type row 94 [median|p25|p75] n=12: 4 rows from sssb_level_area_type row 164 n=8
+    sssb_level_area_type row 95 [median|p25|p75] n=153: 3 rows from sssb_level_area_type row 240 n=150
+    sssb_level_area_type row 97 [median|p25|p75] n=74: 1 rows from sssb_level_area_type row 242 n=73
+    sssb_level_area_type row 99 [median|p25|p75] n=11: 4 rows from sssb_level_area_type row 169 n=7
+    and 22 more
+  sssb_level_month_type: 143 figure cells, 0 too small, 49 in a pair
+    sssb_level_month_type row 18 [median|p25|p75|ci_low|ci_high] n=14: 1 rows from sssb_level_month_type row 86 n=13
+    sssb_level_month_type row 19 [median|p25|p75|ci_low|ci_high] n=18: 1 rows from sssb_level_month_type row 87 n=17
+    sssb_level_month_type row 23 [median|p25|p75|ci_low|ci_high] n=9: 2 rows from sssb_level_month_type row 91 n=7
+    sssb_level_month_type row 24 [median|p25|p75|ci_low|ci_high] n=131: 2 rows from sssb_level_month_type row 146 n=129
+    sssb_level_month_type row 25 [median|p25|p75|ci_low|ci_high] n=123: 1 rows from sssb_level_month_type row 147 n=124
+    sssb_level_month_type row 34 [median|p25|p75|ci_low|ci_high] n=337: 2 rows from sssb_level_month_type row 156 n=335
+    sssb_level_month_type row 35 [median|p25|p75|ci_low|ci_high] n=67: 2 rows from sssb_level_month_type row 157 n=65
+    sssb_level_month_type row 42 [median|p25|p75|ci_low|ci_high] n=11: 4 rows from sssb_level_month_type row 108 n=7
+    sssb_level_month_type row 44 [median|p25|p75|ci_low|ci_high] n=299: 1 rows from sssb_level_month_type row 166 n=298
+    sssb_level_month_type row 48 [median|p25|p75|ci_low|ci_high] n=15: 2 rows from sssb_level_month_type row 114 n=13
+    sssb_level_month_type row 50 [median|p25|p75|ci_low|ci_high] n=14: 1 rows from sssb_level_month_type row 172 n=13
+    sssb_level_month_type row 55 [median|p25|p75|ci_low|ci_high] n=55: 4 rows from sssb_level_month_type row 177 n=51
+    sssb_level_month_type row 56 [median|p25|p75|ci_low|ci_high] n=65: 3 rows from sssb_level_month_type row 178 n=62
+    sssb_level_month_type row 57 [median|p25|p75|ci_low|ci_high] n=22: 2 rows from sssb_level_month_type row 179 n=20
+    sssb_level_month_type row 58 [median|p25|p75|ci_low|ci_high] n=9: 3 rows from sssb_level_month_type row 124 n=6
+    sssb_level_month_type row 58 [median|p25|p75|ci_low|ci_high] n=9: 1 rows from sssb_level_month_type row 180 n=8
+    sssb_level_month_type row 60 [median|p25|p75|ci_low|ci_high] n=6: 1 rows from sssb_level_month_type row 126 n=5
+    sssb_level_month_type row 62 [median|p25|p75|ci_low|ci_high] n=31: 1 rows from sssb_level_month_type row 184 n=30
+    sssb_level_month_type row 63 [median|p25|p75|ci_low|ci_high] n=111: 3 rows from sssb_level_month_type row 185 n=108
+    sssb_level_month_type row 73 [median|p25|p75|ci_low|ci_high] n=95: 1 rows from sssb_level_month_type row 195 n=94
+    sssb_level_month_type row 74 [median|p25|p75|ci_low|ci_high] n=23: 3 rows from sssb_level_month_type row 196 n=22
+    sssb_level_month_type row 86 [median|p25|p75|ci_low|ci_high] n=13: 1 rows from sssb_level_month_type row 140 n=14
+    sssb_level_month_type row 86 [median|p25|p75|ci_low|ci_high] n=13: 1 rows from sssb_win_share row 13 n=14
+    sssb_level_month_type row 87 [median|p25|p75|ci_low|ci_high] n=17: 1 rows from sssb_level_month_type row 141 n=18
+    sssb_level_month_type row 87 [median|p25|p75|ci_low|ci_high] n=17: 1 rows from sssb_win_share row 14 n=18
+    and 24 more
+  sssb_level_type: 29 figure cells, 0 too small, 51 in a pair
+    sssb_level_type row 11 [median|p25|p75|ci_low|ci_high] n=634: 3 rows from sssb_level_type row 31 n=631
+    sssb_level_type row 13 [median|p25|p75|ci_low|ci_high] n=138: 2 rows from sssb_level_type row 33 n=136
+    sssb_level_type row 14 [median|p25|p75|ci_low|ci_high] n=97: 1 rows from sssb_level_type row 34 n=96
+    sssb_level_type row 15 [median|p25|p75|ci_low|ci_high] n=63: 1 rows from sssb_level_type row 35 n=62
+    sssb_level_type row 17 [median|p25|p75|ci_low|ci_high] n=34: 1 rows from sssb_level_type row 37 n=33
+    sssb_level_type row 18 [median|p25|p75|ci_low|ci_high] n=63: 1 rows from sssb_level_type row 38 n=62
+    sssb_level_type row 21 [median|p25|p75|ci_low|ci_high] n=328: 3 rows from sssb_within_listing row 10 n=325
+    sssb_level_type row 21 [median|p25|p75|ci_low|ci_high] n=328: 3 rows from sssb_within_listing row 11 n=325
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 2 rows from sssb_within_listing row 20 n=69
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 1 rows from sssb_within_listing row 21 n=70
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 2 rows from sssb_within_listing row 81 n=69
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 2 rows from sssb_within_listing row 82 n=69
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 2 rows from sssb_within_listing row 83 n=69
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 2 rows from sssb_within_listing row 84 n=69
+    sssb_level_type row 23 [median|p25|p75|ci_low|ci_high] n=71: 2 rows from sssb_within_listing row 85 n=69
+    sssb_level_type row 24 [median|p25|p75|ci_low|ci_high] n=54: 3 rows from sssb_within_listing row 28 n=51
+    sssb_level_type row 24 [median|p25|p75|ci_low|ci_high] n=54: 1 rows from sssb_within_listing row 29 n=53
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 3 rows from sssb_within_listing row 38 n=18
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 3 rows from sssb_within_listing row 39 n=18
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 1 rows from sssb_within_listing row 40 n=20
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 1 rows from sssb_within_listing row 41 n=20
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 3 rows from sssb_within_listing row 96 n=18
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 3 rows from sssb_within_listing row 97 n=18
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 3 rows from sssb_within_listing row 98 n=18
+    sssb_level_type row 26 [median|p25|p75|ci_low|ci_high] n=21: 3 rows from sssb_within_listing row 99 n=18
+    and 26 more
+  sssb_status_vs_leader: 10 figure cells, 0 too small, 39 in a pair
+    sssb_status_vs_leader row 1 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=328: 3 rows from sssb_within_listing row 10 n=325
+    sssb_status_vs_leader row 1 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=328: 3 rows from sssb_within_listing row 11 n=325
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 2 rows from sssb_within_listing row 20 n=69
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 1 rows from sssb_within_listing row 21 n=70
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 2 rows from sssb_within_listing row 81 n=69
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 2 rows from sssb_within_listing row 82 n=69
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 2 rows from sssb_within_listing row 83 n=69
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 2 rows from sssb_within_listing row 84 n=69
+    sssb_status_vs_leader row 3 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=71: 2 rows from sssb_within_listing row 85 n=69
+    sssb_status_vs_leader row 4 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=54: 3 rows from sssb_within_listing row 28 n=51
+    sssb_status_vs_leader row 4 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=54: 1 rows from sssb_within_listing row 29 n=53
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 38 n=18
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 39 n=18
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 1 rows from sssb_within_listing row 40 n=20
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 1 rows from sssb_within_listing row 41 n=20
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 96 n=18
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 97 n=18
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 98 n=18
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 99 n=18
+    sssb_status_vs_leader row 6 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=21: 3 rows from sssb_within_listing row 100 n=18
+    sssb_status_vs_leader row 7 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=15: 4 rows from sssb_within_listing row 43 n=11
+    sssb_status_vs_leader row 7 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=15: 2 rows from sssb_within_listing row 44 n=13
+    sssb_status_vs_leader row 7 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=15: 2 rows from sssb_within_listing row 45 n=13
+    sssb_status_vs_leader row 7 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=15: 1 rows from sssb_within_listing row 46 n=14
+    sssb_status_vs_leader row 7 [same|higher|lower by 1–30|lower by more than 30|nobody booked] n=15: 1 rows from sssb_within_listing row 47 n=14
+    and 14 more
+  sssb_within_listing: 110 figure cells, 0 too small, 140 in a pair
+    sssb_within_listing row 2 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=205: 2 rows from sssb_within_listing row 66 n=203
+    sssb_within_listing row 2 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=205: 2 rows from sssb_within_listing row 67 n=203
+    sssb_within_listing row 2 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=205: 2 rows from sssb_within_listing row 68 n=203
+    sssb_within_listing row 2 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=205: 2 rows from sssb_within_listing row 69 n=203
+    sssb_within_listing row 2 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=205: 2 rows from sssb_within_listing row 70 n=203
+    sssb_within_listing row 6 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=328: 3 rows from sssb_within_listing row 10 n=325
+    sssb_within_listing row 6 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=328: 3 rows from sssb_within_listing row 11 n=325
+    sssb_within_listing row 8 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=288: 3 rows from sssb_within_listing row 9 n=291
+    sssb_within_listing row 9 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=291: 3 rows from sssb_within_listing row 71 n=288
+    sssb_within_listing row 9 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=291: 3 rows from sssb_within_listing row 72 n=288
+    sssb_within_listing row 9 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=291: 3 rows from sssb_within_listing row 73 n=288
+    sssb_within_listing row 9 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=291: 3 rows from sssb_within_listing row 74 n=288
+    sssb_within_listing row 9 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=291: 3 rows from sssb_within_listing row 75 n=288
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 2 rows from sssb_within_listing row 20 n=69
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 1 rows from sssb_within_listing row 21 n=70
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 2 rows from sssb_within_listing row 81 n=69
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 2 rows from sssb_within_listing row 82 n=69
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 2 rows from sssb_within_listing row 83 n=69
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 2 rows from sssb_within_listing row 84 n=69
+    sssb_within_listing row 18 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=71: 2 rows from sssb_within_listing row 85 n=69
+    sssb_within_listing row 20 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=69: 1 rows from sssb_within_listing row 21 n=70
+    sssb_within_listing row 20 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=69: 2 rows from sssb_within_listing row 22 n=71
+    sssb_within_listing row 20 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=69: 2 rows from sssb_within_listing row 23 n=71
+    sssb_within_listing row 21 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=70: 1 rows from sssb_within_listing row 22 n=71
+    sssb_within_listing row 21 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=70: 1 rows from sssb_within_listing row 23 n=71
+    and 115 more
+blanked: 268 cells
+  bf_level: 6 of 43
+  bf_level_area: 40 of 224
+  bf_perflat_agg: 54 of 14452
+  bf_perflat_month_agg: 5 of 3071
+  bf_trend_year_type: 14 of 226
+  d_cluster_90: 2 of 98
+  d_explore: 10 of 104
+  d_status_lower: 8 of 137
+  d_tail: 1 of 78
+  d_win_share: 8 of 137
+  sssb_level_area_type: 30 of 157
+  sssb_level_month_type: 21 of 143
+  sssb_level_type: 6 of 29
+  sssb_win_share: 1 of 72
+  sssb_within_listing: 62 of 110
+after: 0 failures
+three-way bf: 1861 of 45922 sampled triples leave 1 to k-1 rows
+three-way nastet: 0 of 0 sampled triples leave 1 to k-1 rows
+three-way sssb-stats: 82 of 49633 sampled triples leave 1 to k-1 rows

@@ -307,6 +307,7 @@ def fv_trend(tables: Tables, meta: Mapping):
 
 def validity_diff(tables: Tables, meta: Mapping):
     rows = tables.get("validity_diff_hist", [])
+    rows = [r for r in rows if r["n"] is not None]  # a histogram the privacy audit blanked
     others = list(dict.fromkeys(r["other"] for r in rows))
     others = [o for o in others if sum(r["n"] for r in rows if r["other"] == o) >= 5]
     if not others:
@@ -398,7 +399,8 @@ def within_listing(tables: Tables, meta: Mapping):
     labels = ["first\nleader", "72 h", "48 h", "24 h", "6 h", "1 h"]
     for type_, color in zip(types, (*PALETTE[:3], GREY), strict=False):
         part = {r["hours_before"]: r for r in rows if r["type"] == type_}
-        pts = [(i, part[h]) for i, h in enumerate(order) if h in part and part[h]["n"] >= 5]
+        pts = [(i, part[h]) for i, h in enumerate(order)
+               if h in part and part[h]["n"] >= 5 and part[h]["median_gap"] is not None]  # fmt: skip
         if not pts:
             continue
         xs = [i for i, _ in pts]

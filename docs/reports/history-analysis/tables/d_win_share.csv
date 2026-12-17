@@ -41,7 +41,7 @@ explore,Rum i korridor,ground_notice,False,566,0.235,0.5053,0.7509,0.97
 explore,Rum i korridor,not_sssb_owned,False,574,0.2369,0.5052,0.7544,0.9704
 explore,Rum i korridor,no_storage,False,574,0.2369,0.5052,0.7544,0.9704
 explore,Rum i korridor,view_notice,True,2,,,,
-explore,Rum i korridor,view_notice,False,572,0.236,0.5035,0.7535,0.9703
+explore,Rum i korridor,view_notice,False,572,,,,
 explore,Rum i korridor,protected,False,574,0.2369,0.5052,0.7544,0.9704
 explore,Rum i korridor,rent_pending,True,34,0,0.2941,0.7059,0.9412
 explore,Rum i korridor,rent_pending,False,540,0.2519,0.5185,0.7574,0.9722
@@ -79,14 +79,14 @@ explore,1 rum & pentry,special_contract,True,28,0,0.0357,0.0357,0.0357
 explore,1 rum & pentry,special_contract,False,302,0.0033,0.0199,0.0927,0.543
 explore,1 rum & pentry,renovated,False,330,0.003,0.0212,0.0879,0.5
 explore,1 rum & pentry,works_nearby,True,2,,,,
-explore,1 rum & pentry,works_nearby,False,328,0.003,0.0213,0.0884,0.5
+explore,1 rum & pentry,works_nearby,False,328,,,,
 explore,1 rum & pentry,metering,True,143,0,0.021,0.1399,0.6084
 explore,1 rum & pentry,metering,False,187,0.0053,0.0214,0.0481,0.4171
 explore,1 rum & pentry,ground_notice,True,16,0,0,0.125,0.6875
 explore,1 rum & pentry,ground_notice,False,314,0.0032,0.0223,0.086,0.4904
 explore,1 rum & pentry,not_sssb_owned,True,2,,,,
-explore,1 rum & pentry,not_sssb_owned,False,328,0.003,0.0213,0.0884,0.503
-explore,1 rum & pentry,no_storage,True,10,0,0.1,0.1,0.3
+explore,1 rum & pentry,not_sssb_owned,False,328,,,,
+explore,1 rum & pentry,no_storage,True,10,,,,
 explore,1 rum & pentry,no_storage,False,320,0.0031,0.0187,0.0875,0.5062
 explore,1 rum & pentry,view_notice,False,330,0.003,0.0212,0.0879,0.5
 explore,1 rum & pentry,protected,False,330,0.003,0.0212,0.0879,0.5
@@ -109,9 +109,9 @@ explore,1 rum & kök,size_high,True,62,0.4677,0.6613,0.7903,0.9677
 explore,1 rum & kök,size_high,False,154,0.3052,0.5325,0.7532,0.9416
 explore,1 rum & kök,rent_m2_low,True,94,0.2872,0.5106,0.7021,0.9255
 explore,1 rum & kök,rent_m2_low,False,122,0.4016,0.6148,0.8115,0.9672
-explore,1 rum & kök,few_photos,True,46,0.1304,0.3043,0.6739,0.8696
+explore,1 rum & kök,few_photos,True,46,,,,
 explore,1 rum & kök,few_photos,False,170,0.4118,0.6412,0.7882,0.9706
-explore,1 rum & kök,many_photos,True,169,0.4083,0.6391,0.787,0.9704
+explore,1 rum & kök,many_photos,True,169,,,,
 explore,1 rum & kök,many_photos,False,47,0.1489,0.3191,0.6809,0.8723
 explore,1 rum & kök,deadline_16,True,125,0.352,0.56,0.768,0.936
 explore,1 rum & kök,deadline_16,False,91,0.3516,0.5824,0.7582,0.967
@@ -124,7 +124,7 @@ explore,1 rum & kök,same_day_high,False,110,0.1273,0.4273,0.6818,0.9182
 explore,1 rum & kök,recurs,True,79,0.519,0.6203,0.7848,0.962
 explore,1 rum & kök,recurs,False,137,0.2555,0.5401,0.7518,0.9416
 explore,1 rum & kök,special_contract,True,3,,,,
-explore,1 rum & kök,special_contract,False,213,0.3568,0.5775,0.7746,0.9624
+explore,1 rum & kök,special_contract,False,213,,,,
 explore,1 rum & kök,renovated,True,34,0.4118,0.6765,0.7941,0.9706
 explore,1 rum & kök,renovated,False,182,0.3407,0.5495,0.7582,0.9451
 explore,1 rum & kök,works_nearby,True,34,0.4118,0.6765,0.7941,0.9706
@@ -135,7 +135,7 @@ explore,1 rum & kök,ground_notice,True,6,0.5,0.6667,0.6667,1
 explore,1 rum & kök,ground_notice,False,210,0.3476,0.5667,0.7667,0.9476
 explore,1 rum & kök,not_sssb_owned,False,216,0.3519,0.5694,0.7639,0.9491
 explore,1 rum & kök,no_storage,False,216,0.3519,0.5694,0.7639,0.9491
-explore,1 rum & kök,view_notice,True,5,0.2,0.6,0.8,1
+explore,1 rum & kök,view_notice,True,5,,,,
 explore,1 rum & kök,view_notice,False,211,0.3555,0.5687,0.763,0.9479
 explore,1 rum & kök,protected,False,216,0.3519,0.5694,0.7639,0.9491
 explore,1 rum & kök,rent_pending,True,16,0.1875,0.4375,0.5625,1

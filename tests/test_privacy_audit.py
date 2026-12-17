@@ -217,3 +217,14 @@ def test_committed_tables_match_the_audit():
                 assert n >= manifest["k"][source], (name, row)
             else:
                 assert values == [""] * len(cols), (name, row)
+
+
+def test_figures_draw_when_every_audited_cell_is_blanked(world, tmp_path):  # noqa: F811
+    pytest.importorskip("matplotlib")
+
+    def blank_all(tables):
+        privacy_audit.blank(tables, privacy_audit.cells(tables))
+
+    with trace.recording():
+        done = build_report.build(out=tmp_path / "out", audit=blank_all, **world)
+    assert done["figures"]

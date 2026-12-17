@@ -598,23 +598,23 @@ z
     </g>
    </g>
    <g id="line2d_36">
-    <path d="M 241.253285 198.422435 
-L 255.036709 181.06667 
-L 268.820133 173.774332 
-L 282.603557 161.814898 
-L 296.386981 155.543487 
-L 310.170405 146.209294 
-L 323.953829 126.665828 
-L 337.737253 113.53962 
-L 351.520678 116.164862 
-L 365.304102 113.831313 
-L 379.087526 116.748249 
-L 392.87095 114.268854 
-L 406.654374 113.10208 
-L 420.437798 112.226999 
+    <path d="M 241.253285 197.401507 
+L 255.036709 179.170662 
+L 268.820133 174.211872 
+L 282.603557 159.48135 
+L 296.386981 157.439495 
+L 310.170405 148.542842 
+L 323.953829 125.790748 
+L 337.737253 112.956233 
+L 351.520678 115.289781 
+L 365.304102 110.622685 
+L 379.087526 113.831313 
+L 392.87095 116.164862 
+L 406.654374 115.143934 
+L 420.437798 112.810386 
 L 434.221222 108.434983 
-L 448.004646 107.122362 
-L 461.78807 108.872524 
+L 448.004646 107.997443 
+L 461.78807 108.14329 
 " clip-path="url(#p235b31ccc4)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #2b6cb0; stroke-width: 1.4"/>
    </g>
    <g id="patch_3">
@@ -643,7 +643,7 @@ L 558.72 278.784
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #c05621" x="467.78807" y="68.817192" transform="rotate(-0 467.78807 68.817192)">Korttid</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #2b6cb0" x="465.78807" y="110.821059" transform="rotate(-0 465.78807 110.821059)">Hyresrätt, fixed mix</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #2b6cb0" x="465.78807" y="110.091825" transform="rotate(-0 465.78807 110.091825)">Hyresrätt, fixed mix</text>
    </g>
   </g>
   <g id="text_24">
@@ -651,7 +651,7 @@ L 558.72 278.784
   </g>
   <g id="text_25">
    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #4a5568" transform="translate(5.76 21.565502)">Median queue years of the flats let each year (n = 270 212 lettings).</text>
-   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #4a5568" transform="translate(5.76 31.767826)">Dashed: the 79 area × rooms cells let every year since 2010, at fixed weights (n = 46 572).</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #4a5568" transform="translate(5.76 31.767826)">Dashed: the 42 area × rooms cells let every year since 2010, at fixed weights (n = 32 148).</text>
   </g>
  </g>
  <defs>
