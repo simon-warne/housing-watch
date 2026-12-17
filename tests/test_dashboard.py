@@ -258,6 +258,32 @@ def test_own_range_is_the_observed_span(world):
     }
 
 
+def test_payload_lists_every_area_each_source_shows(world):
+    """The data note names every area: all that a source publishes, none picked by us."""
+    db, tables = world
+    d = dashboard.data(db, tables, BUILT)
+    # collector ranges (Läckby only as a count) and our own watch
+    assert d["sssb"]["areas"] == ["Läckby", "Provhöjden", "Testberget"]
+    assert d["bf"]["kommuner"] == ["Stockholm", "Sundbyberg"]  # Provkommun (n 9) never shown
+    assert d["fv"]["areas"] == ["Lillby", "Provby"]
+
+
+def test_type_pickers_are_checklists(world):
+    page = _page(world)
+    for id_ in ("sssb-type", "bf-type", "bf-rooms", "fv-rooms"):
+        assert f'<details class="pick" id="{id_}">' in page, id_
+        assert f'<select id="{id_}"' not in page, id_
+
+
+def test_page_says_which_areas_and_why_the_spans_start_where_they_do(world):
+    text = re.sub(r"\s+", " ", _page(world))
+    assert "No area is picked by us" in text
+    assert "older data is not the winner's days" in text  # SSSB from June 2026
+    assert "doubled 2010–2017" in text  # BF from 2017
+    assert "all it publishes" in text  # Förvaltaren 2018–2025
+    assert "§4.2" in text  # the long SSSB trend lives in the report
+
+
 def test_an_empty_history_still_builds(tmp_path):
     db = history.open_db(tmp_path / "empty.sqlite")
     db.close()
@@ -626,6 +652,58 @@ def test_fv_points_over_years_weighted_by_contracts_in_node():
                     {"area": "Provby", "rooms": "1", "contracts": 40, "avg": 2250}]  # fmt: skip
     assert last[2] == {"area": "Provby", "rooms": "1", "contracts": 30, "avg": 2000}
     assert swapped == both
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_saved_type_picks_are_checked_in_node():
+    allowed = [CORRIDOR, STUDIO, "1 rum & kök"]
+    cases = [
+        STUDIO,  # the old format: one value
+        json.dumps(["1 rum & kök", CORRIDOR, "Okänd"]),  # unknown dropped, allowed order
+        json.dumps([CORRIDOR, CORRIDOR]),
+        "[]", None, json.dumps(["Okänd"]), '{"a": 1}', "[1, 2]", "x" * 5000, "[", "__proto__",
+    ]  # fmt: skip
+    got = _node(f"""
+    const allowed = {json.dumps(allowed)};
+    const cases = {json.dumps(cases)};
+    console.log(JSON.stringify({{
+      cases: cases.map((c) => d.parsePick(c, allowed, ["{CORRIDOR}"])),
+      notString: d.parsePick(42, allowed, ["{CORRIDOR}"]),
+      badFallback: d.parsePick(null, allowed, ["Okänd"]),
+      nothing: d.parsePick(null, [], ["{CORRIDOR}"]),
+    }}));
+    """)
+    assert got["cases"] == [
+        [STUDIO], [CORRIDOR, "1 rum & kök"], [CORRIDOR],
+        *[[CORRIDOR]] * 8,  # anything else: the fallback
+    ]  # fmt: skip
+    assert got["notString"] == [CORRIDOR]
+    assert got["badFallback"] == [CORRIDOR]  # never empty while anything is allowed
+    assert got["nothing"] == []
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_picked_types_side_by_side_on_one_axis_in_node():
+    rows = [
+        {"group": STUDIO, "label": "Domus", "median": 300, "p75": 410, "n": 5},
+        {"group": CORRIDOR, "label": "Pax", "median": 200, "p75": 250, "n": 5},
+        {"group": CORRIDOR, "label": "Idun", "median": 100, "p75": 120, "n": 9},
+        {"group": "Not picked", "label": "Strix", "median": 900, "p75": 9000, "n": 9},
+    ]
+    got = _node(f"""
+    const rows = {json.dumps(rows)};
+    const g = d.groupRows(rows, ["{CORRIDOR}", "{STUDIO}", "Empty"]);
+    console.log(JSON.stringify({{
+      groups: g.map((x) => [x.group, x.rows.map((r) => r.label)]),
+      max: d.axisMax(g.flatMap((x) => x.rows)),
+      noP75: d.axisMax([{{median: 7}}]),
+      none: d.axisMax([]),
+    }}));
+    """)
+    # the given type order; within a type by median; empty or unpicked groups left out
+    assert got["groups"] == [[CORRIDOR, ["Idun", "Pax"]], [STUDIO, ["Domus"]]]
+    assert got["max"] == 500  # one shared axis over every group (410 → 500)
+    assert got["noP75"] == 8 and got["none"] == 1
 
 
 # 8. The workflow

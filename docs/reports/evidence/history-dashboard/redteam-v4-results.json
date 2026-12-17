@@ -1,0 +1,286 @@
+{
+ "A_fresh": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "sssbGroups": [],
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ],
+  "bfGroups": [],
+  "bfRows": 5,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Skärmarbrink (n 11)"
+  ],
+  "stored": null
+ },
+ "B_two_sssb": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor + 1 rum & pentry",
+  "sssbRows": 18,
+  "sssbGroups": [
+   "Rum i korridor",
+   "1 rum & pentry"
+  ],
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ],
+  "bfGroups": [],
+  "bfRows": 5,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Domus · 1 rum & pentry (n 11) · Forum · 1 rum & pentry (n 4) · Hugin · 1 rum & pentry (n 4) · Jerum · 1 rum & pentry (n "
+  ],
+  "stored": "[\"Rum i korridor\",\"1 rum & pentry\"]"
+ },
+ "C_untick_last": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "sssbGroups": [],
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ],
+  "bfGroups": [],
+  "bfRows": 1,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Skärmarbrink (n 11)"
+  ],
+  "stored": "[\"Rum i korridor\"]"
+ },
+ "D_all_sssb": {
+  "oops": false,
+  "sssbSummary": "10 types",
+  "sssbRows": 17,
+  "sssbGroups": [
+   "Rum i korridor",
+   "1 rum & pentry",
+   "Rum i kollektiv",
+   "2 rum & pentry"
+  ],
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ],
+  "bfGroups": [],
+  "bfRows": 1,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Apeln · 2 rum & kök (n 1) · Apeln · 3 rum & kök (n 2) · Domus · 1 rum & kök (n 3) · Domus · 1 rum & pentry (n 11) · Domu"
+  ],
+  "stored": "[\"Rum i korridor\",\"1 rum & pentry\",\"1 rum & kök\",\"1 rum i dubblettlägenhet\",\"Rum i kollektiv\",\"2 rum & pentry\",\"2 rum & kök\",\"3 rum & kök\",\"4 rum & kök\",\"3 rum & pentry\"]"
+ },
+ "E_bf_two_by_two": {
+  "oops": false,
+  "sssbSummary": "10 types",
+  "sssbRows": 17,
+  "sssbGroups": [
+   "Rum i korridor",
+   "1 rum & pentry",
+   "Rum i kollektiv",
+   "2 rum & pentry"
+  ],
+  "bfSummary": [
+   "Hyresrätt + Studentlägenhet",
+   "1 room + 2 rooms"
+  ],
+  "bfGroups": [
+   "Hyresrätt · 1 room",
+   "Studentlägenhet · 1 room"
+  ],
+  "bfRows": 2,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Apeln · 2 rum & kök (n 1) · Apeln · 3 rum & kök (n 2) · Domus · 1 rum & kök (n 3) · Domus · 1 rum & pentry (n 11) · Domu"
+  ],
+  "stored": "[\"Rum i korridor\",\"1 rum & pentry\",\"1 rum & kök\",\"1 rum i dubblettlägenhet\",\"Rum i kollektiv\",\"2 rum & pentry\",\"2 rum & kök\",\"3 rum & kök\",\"4 rum & kök\",\"3 rum & pentry\"]"
+ },
+ "F_reload_keeps": {
+  "oops": false,
+  "sssbSummary": "10 types",
+  "sssbRows": 17,
+  "sssbGroups": [
+   "Rum i korridor",
+   "1 rum & pentry",
+   "Rum i kollektiv",
+   "2 rum & pentry"
+  ],
+  "bfSummary": [
+   "Hyresrätt + Studentlägenhet",
+   "1 room + 2 rooms"
+  ],
+  "bfGroups": [
+   "Hyresrätt · 1 room",
+   "Studentlägenhet · 1 room"
+  ],
+  "bfRows": 2,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Apeln · 2 rum & kök (n 1) · Apeln · 3 rum & kök (n 2) · Domus · 1 rum & kök (n 3) · Domus · 1 rum & pentry (n 11) · Domu"
+  ],
+  "stored": "[\"Rum i korridor\",\"1 rum & pentry\",\"1 rum & kök\",\"1 rum i dubblettlägenhet\",\"Rum i kollektiv\",\"2 rum & pentry\",\"2 rum & kök\",\"3 rum & kök\",\"4 rum & kök\",\"3 rum & pentry\"]"
+ },
+ "G_outside_closes": 0,
+ "H_forget": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "sssbGroups": [],
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ],
+  "bfGroups": [],
+  "bfRows": 5,
+  "notes": [
+   "All SSSB areas with a closed listing in these months (25). It starts in June 2026: older data is not the winner's days.",
+   "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "Every municipality BF let flats in, also outside Stockholm, with 10 or more lettings in the years picked (23). It starts in 2017: BF queue times doubled 2010–2017 and have been level since, so earlier years would mislead about today.",
+   "Lettings by year (2026 up to 11 December): the queue time of the tenant who signed (not the leader before the deadline, so not comparable with SSSB).",
+   "",
+   "Förvaltaren's 8 Sundbyberg areas; 2018–2025 is all it publishes. Average points of those who got a contract: yearly averages only (no spread, no rent), so the verdict is above or below the average."
+  ],
+  "areas": [
+   26,
+   27,
+   8
+  ],
+  "notShown": [
+   "Skärmarbrink (n 11)"
+  ],
+  "stored": null
+ },
+ "I_old_single": {
+  "oops": false,
+  "sssbSummary": "1 rum & pentry",
+  "sssbRows": 9,
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ]
+ },
+ "I_junk": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ]
+ },
+ "I_proto": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ]
+ },
+ "I_numbers": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ]
+ },
+ "I_huge": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ]
+ },
+ "I_badjson": {
+  "oops": false,
+  "sssbSummary": "Rum i korridor",
+  "sssbRows": 9,
+  "bfSummary": [
+   "Studentlägenhet",
+   "1 room"
+  ]
+ },
+ "J_mobile_overflow": 375,
+ "errors": []
+}

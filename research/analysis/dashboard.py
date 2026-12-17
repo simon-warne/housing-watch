@@ -168,6 +168,7 @@ def _sssb(history: pathlib.Path, tables: pathlib.Path) -> dict:
     types = {c["type"] for cs in cells.values() for c in cs} | {r["type"] for r in by_month}
     return {
         "types": _type_order(types),
+        "areas": sorted({c["area"] for cs in cells.values() for c in cs}),
         "months": [{"month": m, "source": "collector"} for m in collector]
         + [{"month": m, "source": "own"} for m in own_months],
         "default": default_range(collector, own_months),
@@ -206,6 +207,7 @@ def _bf(tables: pathlib.Path) -> dict:
         "default": {"from": span[-2:][0], "to": span[-1]} if span else None,
         "cols": BF_COLS,
         "cells": {k: sorted(v) for k, v in sorted(cells.items())},
+        "kommuner": sorted({c[1] for cs in cells.values() for c in cs}),
     }
 
 
@@ -220,6 +222,7 @@ def _fv(tables: pathlib.Path) -> dict:
         "years": years,
         "default": {"from": years[-1], "to": years[-1]} if years else None,
         "rows": rows,
+        "areas": sorted({r[1] for r in rows}),
     }
 
 

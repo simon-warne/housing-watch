@@ -64,6 +64,24 @@ input[type="checkbox"] { min-height: 0; width: 18px; height: 18px; }
 button { cursor: pointer; }
 .inputs > button { margin-top: calc(0.85rem * 1.45 + 4px); }
 .err { min-height: 1.1em; font-size: 0.75rem; color: var(--critical); }
+.field { position: relative; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-2); }
+details.pick > summary {
+  list-style: none; cursor: pointer; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 6px 28px 6px 8px; min-height: 36px;
+  max-width: min(20em, calc(100vw - 48px)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative;
+}
+details.pick > summary::-webkit-details-marker { display: none; }
+details.pick > summary::after { content: "▾"; position: absolute; right: 9px; top: 6px; color: var(--ink-2); }
+details.pick .panel {
+  position: absolute; z-index: 5; top: 100%; left: 0; margin-top: 4px; min-width: 14em;
+  max-width: calc(100vw - 32px); max-height: 60vh; overflow: auto; padding: 4px 10px; background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+details.pick .panel label.check { margin: 0; padding: 5px 0; white-space: nowrap; font-size: 0.9rem; }
+table.range tr.group th {
+  font-size: 0.8rem; font-weight: 600; color: var(--ink-2); padding-top: 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 details.fold { margin: 8px 0 0; }
 details.fold > summary { cursor: pointer; color: var(--ink-2); font-size: 0.9rem; padding: 4px 0; }
 details.fold[open] > summary { color: var(--ink); }
@@ -125,6 +143,7 @@ footer li { margin: 4px 0; }
   td.nums { order: 4; padding-bottom: 6px; white-space: normal; }
   td.rent { order: 5; padding-bottom: 6px; }
   table.range tr.axisrow th, table.range tr.axisrow td:not(.bar) { display: none; }
+  table.range tr.group th { grid-column: 1 / -1; padding-top: 10px; }
 }
 </style>
 </head>
@@ -167,8 +186,10 @@ footer li { margin: 4px 0; }
 
 <section id="sssb">
   <h2>SSSB: student rooms and flats</h2>
+  <p class="note">All SSSB areas with a closed listing in these months (<span id="sssb-n"></span>).
+  It starts in June 2026: older data is not the winner's days.</p>
   <div class="filters">
-    <label>Type <select id="sssb-type"></select></label>
+    <div class="field"><span>Type</span><details class="pick" id="sssb-type"><summary></summary><div class="panel" role="group" aria-label="SSSB types"></div></details></div>
     <label>From <select id="sssb-from"></select></label>
     <label>To <select id="sssb-to"></select></label>
   </div>
@@ -182,15 +203,17 @@ footer li { margin: 4px 0; }
 
 <section id="bf">
   <h2>Bostadsförmedlingen</h2>
+  <p class="note">Every municipality BF let flats in, also outside Stockholm, with 10 or more
+  lettings in the years picked (<span id="bf-n"></span>). It starts in 2017: BF queue times
+  doubled 2010–2017 and have been level since, so earlier years would mislead about today.</p>
   <div class="filters">
-    <label>Type <select id="bf-type"></select></label>
-    <label>Size <select id="bf-rooms"></select></label>
+    <div class="field"><span>Type</span><details class="pick" id="bf-type"><summary></summary><div class="panel" role="group" aria-label="BF types"></div></details></div>
+    <div class="field"><span>Size</span><details class="pick" id="bf-rooms"><summary></summary><div class="panel" role="group" aria-label="BF sizes"></div></details></div>
     <label>From <select id="bf-from"></select></label>
     <label>To <select id="bf-to"></select></label>
   </div>
   <p class="note">Lettings by year (2026 up to 11 December): the queue time of the tenant who
-  signed, by municipality (not the leader before the deadline, so not comparable with SSSB).
-  Only municipalities with 10 or more lettings in the years picked.</p>
+  signed (not the leader before the deadline, so not comparable with SSSB).</p>
   <p class="note" id="bf-mine"></p>
   <div id="bf-table"></div>
 </section>
@@ -199,12 +222,13 @@ footer li { margin: 4px 0; }
   <h2>Förvaltaren (Sundbyberg)</h2>
   <div class="filters">
     <label>Your points <input id="fv-points" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><span class="err" id="fv-points-err" aria-live="polite"></span></label>
-    <label>Size <select id="fv-rooms"></select></label>
+    <div class="field"><span>Size</span><details class="pick" id="fv-rooms"><summary></summary><div class="panel" role="group" aria-label="Förvaltaren sizes"></div></details></div>
     <label>From <select id="fv-from"></select></label>
     <label>To <select id="fv-to"></select></label>
   </div>
-  <p class="note">Average points of those who got a contract, by area. Förvaltaren publishes
-  yearly averages only (no spread, no rent), so the verdict is above or below the average.</p>
+  <p class="note">Förvaltaren's <span id="fv-n"></span> Sundbyberg areas; 2018–2025 is all it
+  publishes. Average points of those who got a contract: yearly averages only (no spread, no
+  rent), so the verdict is above or below the average.</p>
   <div id="fv-table"></div>
 </section>
 
@@ -212,6 +236,11 @@ footer li { margin: 4px 0; }
   <details class="fold">
     <summary>Sources and method</summary>
     <ul>
+      <li>No area is picked by us: every area each source publishes is shown. Narrow it down
+      with type and max rent.</li>
+      <li>SSSB areas: <span id="areas-sssb"></span>.</li>
+      <li>Bostadsförmedlingen municipalities: <span id="areas-bf"></span>.</li>
+      <li>Förvaltaren areas: <span id="areas-fv"></span>.</li>
       <li>SSSB, June–November 2026: aggregates of a public collector of SSSB's listings
       (Svadola/sssb-stats, unlicensed, so not redistributed: only medians, quartiles and
       counts). From December 2026: housing-watch's own half-hourly observations, recomputed
@@ -221,7 +250,8 @@ footer li { margin: 4px 0; }
       <li>Förvaltaren: its published yearly points statistics, 2018–2025.</li>
       <li>GitHub hosts this page and sees visits, as for any website; the page itself sends
       nothing.</li>
-      <li>Definitions, caveats and the full analysis: {{REPORT}}.</li>
+      <li>Definitions, caveats, the long-term trend (§4.2: SSSB back to 2007, BF to 1997) and
+      the full analysis: {{REPORT}}.</li>
     </ul>
   </details>
 </footer>

@@ -5,6 +5,7 @@
 const DAYS_PER_YEAR = 365.2425; // Bostadsförmedlingen's own queue-years figures use this
 const MIN_CELL = 5; // fewer winners or contracts than this: only the count is shown
 const LIMITS = { days: 36500, rent: 100000, points: 100000 };
+const MAX_STORED = 2000; // longer stored values are ignored and swept (a full type pick fits)
 
 // Where `mine` falls among the past winners of a cell: its quartiles say how often it
 // would have been enough. Too-small cells (no quartiles) get no verdict.
@@ -90,8 +91,54 @@ function fvRange(rows, from, to) {
     }));
 }
 
+// A saved pick of types or sizes: a JSON list (or, as saved before, one value), kept only
+// where it names a value offered now, in the offered order. Never empty while anything is
+// offered: the fallback, else the first value.
+function parsePick(saved, allowed, fallback) {
+  const known = (list) => allowed.filter((v) => list.includes(v));
+  let list = [];
+  if (typeof saved === "string" && saved.length <= MAX_STORED) {
+    if (saved.startsWith("[")) {
+      try {
+        const v = JSON.parse(saved);
+        if (Array.isArray(v)) list = v.filter((x) => typeof x === "string");
+      } catch (e) {
+        list = [];
+      }
+    } else list = [saved];
+  }
+  let out = known(list);
+  if (!out.length) out = known(Array.isArray(fallback) ? fallback : []);
+  if (!out.length && allowed.length) out = [allowed[0]];
+  return out;
+}
+
+function niceMax(x) {
+  if (!(x > 0) || !Number.isFinite(x)) return 1;
+  const step = Math.pow(10, Math.floor(Math.log10(x)));
+  for (const k of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * step >= x) return k * step;
+  return 10 * step;
+}
+
+const byMedian = (a, b) => (a.median - b.median) || (b.n - a.n) || String(a.label).localeCompare(String(b.label));
+
+// Several picked types side by side, never pooled: one group per type in the picked order,
+// each sorted by median; groups with no rows are left out.
+function groupRows(rows, order) {
+  return order
+    .map((group) => ({ group, rows: rows.filter((r) => r.group === group).sort(byMedian) }))
+    .filter((g) => g.rows.length);
+}
+
+// One axis for every group, so the types compare at a glance.
+function axisMax(rows) {
+  return niceMax(Math.max(0, ...rows.map((r) => (typeof r.p75 === "number" ? r.p75 : r.median))));
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { verdict, fvVerdict, daysToYears, parseWhole, clampRange, fvRange };
+  module.exports = {
+    verdict, fvVerdict, daysToYears, parseWhole, clampRange, fvRange, parsePick, groupRows, axisMax,
+  };
 }
 
 if (typeof document !== "undefined") {
@@ -108,7 +155,7 @@ if (typeof document !== "undefined") {
     get(k) {
       try {
         const v = localStorage.getItem("hw." + k);
-        return typeof v === "string" && v.length <= 200 ? v : null;
+        return typeof v === "string" && v.length <= MAX_STORED ? v : null;
       } catch (e) {
         return null; // storage off or full: the page still works, it just forgets
       }
@@ -138,13 +185,6 @@ if (typeof document !== "undefined") {
     return r.value;
   }
 
-  function niceMax(x) {
-    if (!(x > 0) || !Number.isFinite(x)) return 1;
-    const step = Math.pow(10, Math.floor(Math.log10(x)));
-    for (const k of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * step >= x) return k * step;
-    return 10 * step;
-  }
-
   function options(s, values, label) {
     s.replaceChildren(...values.map((v) => {
       const o = el("option", "", label ? label(v) : String(v));
@@ -161,12 +201,11 @@ if (typeof document !== "undefined") {
   }
 
   const shown = (r) => typeof r.median === "number";
-  const byMedian = (a, b) => (a.median - b.median) || (b.n - a.n) || String(a.label).localeCompare(String(b.label));
   const money = (v) => (typeof v === "number" ? `${fmt.format(v)} kr` : "–");
   const spread = (r, unit) => `${fmt.format(r.median)} ${unit} (${fmt.format(r.p25)}–${fmt.format(r.p75)}) · n ${r.n}`;
 
   // One row per cell: label · range bar (middle half, median tick, your marker) · numbers · rent · verdict
-  function rangeTable(rows, o) {
+  function rangeTable(sections, o) {
     const t = el("table", "range");
     const h = el("thead");
     const hr = el("tr");
@@ -177,7 +216,17 @@ if (typeof document !== "undefined") {
     t.append(h);
     const body = el("tbody");
     const pos = (v) => `${Math.max(0, Math.min(100, (v / o.max) * 100))}%`;
-    for (const r of rows) {
+    for (const r of sections.flatMap((s) => [s, ...s.rows])) {
+      if (r.rows) { // a section: a subheading only when several types are picked
+        if (o.grouped) {
+          const g = el("tr", "group");
+          const th = el("th", "", o.groupName(r.group));
+          th.colSpan = 5;
+          g.append(th);
+          body.append(g);
+        }
+        continue;
+      }
       const tr = el("tr");
       const th = el("th", "label", r.label);
       th.title = r.label;
@@ -219,28 +268,82 @@ if (typeof document !== "undefined") {
 
   // The main rows, then folded away: rows over the visitor's rent, and rows without figures
   // (too few homes, or held back so two tables can't be compared to single out one home).
+  // Rows carry a `group` (their type); o.order lists the picked groups.
   function cellsBlock(target, rows, o) {
     target.replaceChildren();
+    const grouped = o.order.length > 1;
+    const name = (g) => (o.groupName ? o.groupName(g) : String(g));
     const big = rows.filter(shown);
-    const over = big.filter((r) => o.maxRent !== null && typeof r.rent === "number" && r.rent > o.maxRent);
-    const main = big.filter((r) => !over.includes(r)).sort(byMedian);
+    const isOver = (r) => o.maxRent !== null && typeof r.rent === "number" && r.rent > o.maxRent;
+    const main = groupRows(big.filter((r) => !isOver(r)), o.order);
+    const over = groupRows(big.filter(isOver), o.order);
     const small = rows.filter((r) => !shown(r));
-    const max = niceMax(Math.max(0, ...big.map((r) => (typeof r.p75 === "number" ? r.p75 : r.median))));
-    if (main.length) target.append(rangeTable(main, { ...o, max }));
+    const opts = { ...o, max: axisMax(big), grouped, groupName: name };
+    if (main.length) target.append(rangeTable(main, opts));
     else if (big.length) target.append(el("p", "muted", "Every row is over your max rent: see below."));
     else target.append(el("p", "muted", o.empty));
     if (over.length) {
       const d = el("details", "fold");
-      d.append(el("summary", "", `Over your max rent (${over.length})`), rangeTable(over.sort(byMedian), { ...o, max }));
+      const count = over.reduce((s, g) => s + g.rows.length, 0);
+      d.append(el("summary", "", `Over your max rent (${count})`), rangeTable(over, opts));
       target.append(d);
     }
     if (small.length) {
       const d = el("details", "fold");
       d.append(el("summary", "", `Not shown (${small.length})`));
-      const names = small.sort((x, y) => String(x.label).localeCompare(String(y.label))).map((r) => `${r.label} (n ${r.n})`);
+      const full = (r) => (grouped ? `${r.label} · ${name(r.group)}` : String(r.label));
+      const names = small.map(full).map((t, i) => [t, small[i].n]).sort((x, y) => x[0].localeCompare(y[0])).map(([t, n]) => `${t} (n ${n})`);
       d.append(el("p", "muted", names.join(" · ")));
       target.append(d);
     }
+  }
+
+  // Type and size pickers: a <details class="pick"> holding one checkbox per value. `picks`
+  // keeps what the visitor ticked (as saved); `drawPick` returns what applies now.
+  const picks = {};
+  const shownPick = {};
+  const roomLabel = (v) => `${v} room${v === "1" ? "" : "s"}`;
+  const typeLabel = (v) => (v === "" ? "(no type)" : v);
+
+  function summaryText(picked, label, noun) {
+    if (!picked.length) return "–";
+    const joined = picked.map(label).join(" + ");
+    return picked.length === 1 || joined.length <= 34 ? joined : `${picked.length} ${noun}`;
+  }
+
+  function drawPick(id, values, fallback, label, noun) {
+    const picked = parsePick(picks[id] === undefined ? store.get(id) : picks[id], values, fallback);
+    shownPick[id] = picked;
+    const box = $(id);
+    const panel = box.querySelector(".panel");
+    const key = JSON.stringify(values);
+    if (panel.dataset.values !== key) {
+      panel.dataset.values = key;
+      panel.replaceChildren(...values.map((v) => {
+        const row = el("label", "check");
+        const c = el("input");
+        c.type = "checkbox";
+        c.value = v;
+        c.addEventListener("change", () => togglePick(id, v, c));
+        row.append(c, el("span", "", label(v)));
+        return row;
+      }));
+    }
+    for (const c of panel.querySelectorAll("input")) c.checked = picked.includes(c.value);
+    box.querySelector("summary").textContent = summaryText(picked, label, noun);
+    return picked;
+  }
+
+  function togglePick(id, value, box) {
+    const now = shownPick[id] || [];
+    const next = box.checked ? [...now, value] : now.filter((v) => v !== value);
+    if (!next.length) { // at least one stays ticked
+      box.checked = true;
+      return;
+    }
+    picks[id] = JSON.stringify(next);
+    store.set(id, picks[id]);
+    renderAll();
   }
 
   // A From–To pair of selects; returns the checked range or the default.
@@ -262,7 +365,7 @@ if (typeof document !== "undefined") {
       $("sssb-table").replaceChildren(el("p", "muted", "No SSSB data."));
       return;
     }
-    const type = $("sssb-type").value;
+    const types = drawPick("sssb-type", D.sssb.types, [D.sssb.types[0]], String, "types");
     const range = pickRange("sssb", months, D.sssb.default, (f, t) => clampRange(months, f, t, changed));
     const src = (months.find((m) => m.month === range.from) || {}).source;
     $("sssb-note").textContent = (range.snapped
@@ -271,20 +374,22 @@ if (typeof document !== "undefined") {
       ? `, which has looked since ${dayName(D.sssb.own_range.from)} (last ${dayName(D.sssb.own_range.to)}).`
       : ".");
     const mine = typed("sssb-days");
-    const cells = (D.sssb.cells[`${range.from}..${range.to}`] || []).filter((c) => c.type === type);
-    cellsBlock($("sssb-table"), cells.map((c) => ({ ...c, label: c.area })), {
-      mine, maxRent: typed("max-rent"), unit: "days", rent: true, head: "Area",
+    const inRange = D.sssb.cells[`${range.from}..${range.to}`] || [];
+    $("sssb-n").textContent = String(new Set(inRange.map((c) => c.area)).size);
+    const cells = inRange.filter((c) => types.includes(c.type));
+    cellsBlock($("sssb-table"), cells.map((c) => ({ ...c, label: c.area, group: c.type })), {
+      mine, order: types, maxRent: typed("max-rent"), unit: "days", rent: true, head: "Area",
       numsHead: "Winner's days: median (middle half)",
       numbers: (r) => spread(r, "days"),
       verdict: (r) => verdict(mine, r),
-      empty: "No closed listings of this type in these months.",
+      empty: "No closed listings of the picked types in these months.",
     });
-    const inRange = D.sssb.by_month.filter((r) => r.type === type && r.month >= range.from && r.month <= range.to);
-    cellsBlock($("sssb-month"), inRange.map((r) => ({ ...r, label: monthName(r.month) })), {
-      mine, maxRent: null, unit: "days", rent: false, head: "Month", numsHead: "Winner's days",
+    const byMonth = D.sssb.by_month.filter((r) => types.includes(r.type) && r.month >= range.from && r.month <= range.to);
+    cellsBlock($("sssb-month"), byMonth.map((r) => ({ ...r, label: monthName(r.month), group: r.type })), {
+      mine, order: types, maxRent: null, unit: "days", rent: false, head: "Month", numsHead: "Winner's days",
       numbers: (r) => spread(r, "days"),
       verdict: (r) => verdict(mine, r),
-      empty: "No closed listings of this type in these months.",
+      empty: "No closed listings of the picked types in these months.",
     });
   }
 
@@ -300,25 +405,28 @@ if (typeof document !== "undefined") {
       return f <= t ? { from: f, to: t } : { from: t, to: f };
     });
     const all = bfCells(`${range.from}..${range.to}`);
+    $("bf-n").textContent = String(new Set(all.map((c) => c.kommun)).size);
+    // the visitor's picks, where this range has them
     const types = [...new Set(all.map((c) => c.type))].sort();
-    const keepType = store.get("bf-type") || $("bf-type").value; // the visitor's pick, if this range has it
-    options($("bf-type"), types);
-    $("bf-type").value = types.includes(keepType) ? keepType : types.includes("Studentlägenhet") ? "Studentlägenhet" : types[0] || "";
-    const type = $("bf-type").value;
-    const rooms = [...new Set(all.filter((c) => c.type === type).map((c) => c.rooms))].sort((a, b) => Number(a) - Number(b));
-    const keepRooms = store.get("bf-rooms") || $("bf-rooms").value;
-    options($("bf-rooms"), rooms, (v) => `${v} room${v === "1" ? "" : "s"}`);
-    $("bf-rooms").value = rooms.includes(keepRooms) ? keepRooms : rooms.includes("1") ? "1" : rooms[0] || "";
+    const bfTypes = drawPick("bf-type", types, ["Studentlägenhet"], typeLabel, "types");
+    const rooms = [...new Set(all.filter((c) => bfTypes.includes(c.type)).map((c) => c.rooms))].sort((a, b) => Number(a) - Number(b));
+    const bfRooms = drawPick("bf-rooms", rooms, ["1"], roomLabel, "sizes");
+    const order = bfTypes.flatMap((t) => bfRooms.map((r) => JSON.stringify([t, r])));
     const days = typed("bf-days");
     const mine = daysToYears(days);
     $("bf-mine").textContent = mine === null ? "" : `Your ${fmt.format(days)} days are ${fmt.format(mine)} queue years.`;
-    const rows = all.filter((c) => c.type === type && c.rooms === $("bf-rooms").value).map((c) => ({ ...c, label: c.kommun }));
+    const rows = all.filter((c) => bfTypes.includes(c.type) && bfRooms.includes(c.rooms))
+      .map((c) => ({ ...c, label: c.kommun, group: JSON.stringify([c.type, c.rooms]) }));
     cellsBlock($("bf-table"), rows, {
-      mine, maxRent: typed("max-rent"), unit: "years", rent: true, head: "Municipality",
+      mine, order, groupName: (g) => {
+        const [t, r] = JSON.parse(g);
+        return `${typeLabel(t)} · ${roomLabel(r)}`;
+      },
+      maxRent: typed("max-rent"), unit: "years", rent: true, head: "Municipality",
       numsHead: "Tenant's queue years: median (middle half)",
       numbers: (r) => spread(r, "yrs"),
       verdict: (r) => verdict(mine, r),
-      empty: "No municipality had 10 or more lettings of this type and size in these years.",
+      empty: "No municipality had 10 or more lettings of the picked types and sizes in these years.",
     });
   }
 
@@ -337,18 +445,16 @@ if (typeof document !== "undefined") {
     });
     const cells = fvRange(D.fv.rows, Number(range.from), Number(range.to));
     const rooms = [...new Set(cells.map((c) => c.rooms))].sort((a, b) => Number(a) - Number(b));
-    const keep = store.get("fv-rooms") || $("fv-rooms").value;
-    options($("fv-rooms"), rooms, (v) => `${v} room${v === "1" ? "" : "s"}`);
-    $("fv-rooms").value = rooms.includes(keep) ? keep : rooms.includes("1") ? "1" : rooms[0] || "";
+    const fvRooms = drawPick("fv-rooms", rooms, ["1"], roomLabel, "sizes");
     const mine = typed("fv-points");
-    const rows = cells.filter((c) => c.rooms === $("fv-rooms").value).map((c) => ({
-      label: c.area, n: c.contracts, median: c.avg, p25: null, p75: null, rent: null,
+    const rows = cells.filter((c) => fvRooms.includes(c.rooms)).map((c) => ({
+      label: c.area, group: c.rooms, n: c.contracts, median: c.avg, p25: null, p75: null, rent: null,
     }));
     cellsBlock($("fv-table"), rows, {
-      mine, maxRent: null, unit: "points", rent: false, head: "Area", numsHead: "Average points",
+      mine, order: fvRooms, groupName: roomLabel, maxRent: null, unit: "points", rent: false, head: "Area", numsHead: "Average points",
       numbers: (r) => `${fmt.format(r.median)} · ${r.n} contracts`,
       verdict: (r) => fvVerdict(mine, r.median),
-      empty: "No contracts of this size in these years.",
+      empty: "No contracts of the picked sizes in these years.",
     });
   }
 
@@ -364,8 +470,17 @@ if (typeof document !== "undefined") {
   }
 
   // Setup: selects from the data; saved values are checked like typed ones.
-  options($("sssb-type"), D.sssb.types);
-  restore("sssb-type", D.sssb.types);
+  $("areas-sssb").textContent = D.sssb.areas.join(", ") || "–";
+  $("areas-bf").textContent = D.bf.kommuner.join(", ") || "–";
+  $("areas-fv").textContent = D.fv.areas.join(", ") || "–";
+  $("fv-n").textContent = String(D.fv.areas.length);
+  const closePicks = (except) => {
+    for (const d of document.querySelectorAll("details.pick[open]")) if (d !== except) d.open = false;
+  };
+  document.addEventListener("click", (e) => closePicks(e.target.closest ? e.target.closest("details.pick") : null));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePicks(null);
+  });
   for (const end of ["sssb-from", "sssb-to"]) {
     const s = $(end);
     s.replaceChildren();
@@ -396,7 +511,7 @@ if (typeof document !== "undefined") {
   try { // drop anything oversized someone left under our prefix (store.get ignores it anyway)
     for (let i = localStorage.length - 1; i >= 0; i -= 1) {
       const k = localStorage.key(i);
-      if (k && k.startsWith("hw.") && String(localStorage.getItem(k)).length > 200) localStorage.removeItem(k);
+      if (k && k.startsWith("hw.") && String(localStorage.getItem(k)).length > MAX_STORED) localStorage.removeItem(k);
     }
   } catch (e) {
     /* storage off */
@@ -413,7 +528,7 @@ if (typeof document !== "undefined") {
       renderAll();
     });
   }
-  for (const id of ["sssb-type", "sssb-from", "sssb-to", "bf-type", "bf-rooms", "bf-from", "bf-to", "fv-rooms", "fv-from", "fv-to"]) {
+  for (const id of ["sssb-from", "sssb-to", "bf-from", "bf-to", "fv-from", "fv-to"]) {
     $(id).addEventListener("change", () => {
       store.set(id, $(id).value);
       renderAll(id.endsWith("-from") ? "from" : "to");
