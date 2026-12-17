@@ -3,7 +3,7 @@ Updated 17 December 2026 CET (evening). **M6 Wallenstam closed:** Wallenstam's f
 
 ## Next session: start here
 0. **Qasa:** email sent 17 Dec (Simon). Waiting for the answer to the [consent draft](reports/qasa-consent-email.md). Meanwhile note how fast Qasa's own alerts arrive after a listing is published. On a no or no answer: weigh the trade-off in the [report](reports/other-sources.md); Simon decides.
-1. **HomeQ said no** (17 Dec, its AI support agent). `homeq.yml` is deleted and out of the keep-alive. **Open for Simon:** do the saved HomeQ copies stay (`research/history/homeq_kotider/`: CSV + 2 gzipped pages, also in git history), and do you want to ask HomeQ's human team, as the reply offers?
+1. **HomeQ said no** (17 Dec, its AI support agent). `homeq.yml` is deleted and out of the keep-alive. The saved copies (CSV + 2 gzipped pages) stay (Simon). Nothing left to do on HomeQ.
 2. Done 17 Dec: `wallenstam` merged into main.
 3. Waiting on live events: the first real repeat or "lead regained" alert (no double pings around midnight), and the Strix live check: the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
 4. M6 is done: every joined queue is either watched or out. Pick the next milestone from `BACKLOG.md` with Simon.

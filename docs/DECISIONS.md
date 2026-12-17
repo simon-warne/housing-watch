@@ -173,3 +173,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-17 · Commit the other-sources docs, push, and fast-forward main · (Simon)
 - 2026-12-17 · Qasa consent email sent · (Simon)
 - 2026-12-17 · HomeQ answered the consent email (its AI support agent): automated fetching without explicit consent is not a supported way to watch, activity is reviewed, and accounts can be acted on; use HomeQ's own alerts. Read as a no. As agreed for a no, the Kötider Action is turned off: `homeq.yml` deleted and dropped from the watch keep-alive (the keep-alive would otherwise re-enable it). The saved CSV and pages stay until Simon decides · (Simon, plan of 2026-12-17)
+- 2026-12-17 · The saved HomeQ Kötider copies stay (`research/history/homeq_kotider/`: CSV + 2 gzipped pages); no more fetches · only two pages, and nothing is collected from now on · (Simon)
