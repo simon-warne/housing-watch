@@ -29,7 +29,7 @@ Judgement calls (mine, for Simon to confirm):
 The dashboard itself; public with typed-in values; weekly refresh; Förvaltaren opt-in; days for BF; rent and max rent; less clutter; one SSSB view with a time range; pickers for BF and Förvaltaren; the red team before main; the website idea to the backlog.
 
 ## Open for Simon
-- Yes to merging into main, then **Settings › Pages › Source: "GitHub Actions"**, then `gh workflow run dashboard.yml` (the deploy fails until Pages is on).
+- Merged into main (Simon, 17 Dec; "won ≥ 3 in 4" kept). Next: **Settings › Pages › Source: "GitHub Actions"**, then `gh workflow run dashboard.yml` (the deploy fails until Pages is on).
 - If the dashboard build ever fails, nothing pings the phone (GitHub's e-mail only, if on); the last good page stays up.
 
 ## Not verified
