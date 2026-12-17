@@ -7,6 +7,7 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Merged the six December [watch reliability fixes](reports/watch-reliability.md) and four [Heimstaden parser and setup-message fixes](reports/heimstaden-scope.md). The reliability report records the evidence on flag order and relistings.
 - Merged [SSSB relisting history and weekly digest ranges](reports/sssb-relisting-digest.md) on 13 December. Each observed closure contributes to its area’s range, and each listing ID counts once.
 - Merged [BF application conditions in phone alerts](reports/bf-alert-conditions.md) on 15 December (display only; Simon judges eligibility; automatic eligibility checks stay out of scope).
+- Built [watch hardening](reports/watch-hardening.md) on 17 December: an outside "no run in 2 h" ping (healthchecks.io, `HC_PING_URL`), SSSB repeated-state and "lead regained" alerts (state.db v2), and an SSSB detail cap of 25.
 
 ## Later
 - **History analysis, session D: what makes a listing cheaper? (approved by Simon 16 Dec). D1 done 16 Dec ([report](reports/history-analysis-D1.md)); D2 done 16 Dec ([report](reports/history-analysis-D2.md)). Merged into main 16 Dec.** Full brief in "Session D brief" at the end of this file.
@@ -19,10 +20,8 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Small history dashboard (winning queue days per area and month).
 - History CSVs: `fv_avg_points_2018_2025.csv` holds every 2025 row twice (the page was captured from Wayback and live); fix in `research/history/` so the table has one row per year, area and rooms. The analysis already counts them once (history-analysis session A, 2026-12-15).
 - History: treat flags as a set if SSSB's flag order turns out to vary (now an order change counts as "changed") (M2 review).
-- Alerts: a repeat of the same state on one listing (tied → winnable → tied again, or lost → regained → lost on a booked listing) is deduped away, since keys are `status@published` (M3 review). A "lead regained" alert would fit here too.
 - BF booked listings / lead lost: a `BF_BOOKED_IDS` secret and "lead lost" when an earlier queue date appears in the top 3 (not in M5).
 - Rental market dataset: record every Stockholm listing from all watched sources (not only matching ones) for trend analysis (rent per m² by area over time, supply, queue-time trends). Caveats: first-hand rents are negotiated, so they move slowly; for investment signals, sale prices (Valueguard, Svensk Mäklarstatistik) and second-hand rents (Qasa, Blocket) say more; official sources exist (SCB rents, BF queue statistics). Simon's idea, 2026-11-26.
-- Outside "no watch run in 2 h" check (e.g. healthchecks.io pinged by the run), so a dead trigger (expired token, cron-job.org down) is noticed; the runner's heartbeats can't fire if nothing runs (2026-11-27).
 
 ## Session D brief: listing features and tactics
 **Question.** Beyond type, area and month, what about a listing, or about how and when someone applies, lets a queue holder win with fewer days (SSSB), years (BF) or points (FV)? The aim is smart, rule-abiding choices: which listings to watch for and apply to, never gaming or breaking a landlord's rules. Take time, look from many angles, including unconventional ones, and report nulls as carefully as findings: "this does not matter" is useful too.
