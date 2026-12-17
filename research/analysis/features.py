@@ -388,9 +388,18 @@ def compare(
     out = {"n_yes": len(yes), "n_no": len(no), "cells": len({c for c, _, _ in kept}),
            "median_yes": None, "median_no": None, "effect": None, "ci_low": None,
            "ci_high": None, "p": None}  # fmt: skip
+    # privacy audit: each side's median from its own rows, the rest from every row of the cells
+    # used (each residual depends on its whole cell)
     used = {c for c, _, _ in kept}
-    trace.mark(out, [r for r in rows
-                     if r[value] is not None and tuple(r[k] for k in cell) in used])  # fmt: skip
+    in_use = [r for r in rows if r[value] is not None and tuple(r[k] for k in cell) in used]
+    sides = [
+        r
+        for r, x in zip(rows, res, strict=True)
+        if x is not None and r[feature] is not None and tuple(r[k] for k in cell) in used
+    ]
+    trace.mark(out, in_use)
+    trace.mark(out, [r for r in sides if r[feature]], cols=("median_yes",))
+    trace.mark(out, [r for r in sides if not r[feature]], cols=("median_no",))
     if len(yes) < min_n or len(no) < min_n:
         return out
     effect = _median(yes) - _median(no)

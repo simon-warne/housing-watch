@@ -13,6 +13,7 @@ import pytest
 from research.analysis import agg, build_report, features, privacy_audit, trace
 from research.history import bf_perflat as bp
 from tests.test_analysis_build import files, world  # noqa: F401  (world is a fixture)
+from tests.test_analysis_d import dworld  # noqa: F401  (a fixture)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TABLES = ROOT / "docs" / "reports" / "history-analysis" / "tables"
@@ -144,7 +145,7 @@ def test_every_report_table_is_classified(world, tmp_path):  # noqa: F811
     classified |= privacy_audit.PUBLIC.keys()
     assert set(seen) <= classified
     traced = {name for name, rows in seen.items() if any(trace.sets(r) for r in rows)}
-    assert {"sssb_level_type", "bf_level", "validity_sssb", "routes"} <= traced
+    assert {"sssb_level_type", "bf_level", "validity_sssb", "routes", "validity_timing"} <= traced
     assert traced <= privacy_audit.FIGURES.keys()
     for name, cols in privacy_audit.FIGURES.items():
         for r in seen.get(name, []):
@@ -280,3 +281,64 @@ def test_no_blanked_status_line_median_is_quoted_in_the_report():
                 f"| – ({int(row['n']):,}) |" in text
                 or row["type"] not in text.split("| Type")[1][:2000]
             )
+
+
+# --- review fixes (17 Dec) ---------------------------------------------------------------------
+
+
+def test_compare_traces_each_side_on_its_own():
+    with trace.recording():
+        rows = trace.tag(
+            [{"area": "A", "type": "t", "month": "m", "f": i % 2 == 0, "d": i} for i in range(20)],
+            "sssb-stats",
+        )
+        out = features.compare(rows, "f", "d")
+    sets = trace.sets(out)
+    assert sets[("median_yes",)]["sssb-stats"] == frozenset(range(0, 20, 2))
+    assert sets[("median_no",)]["sssb-stats"] == frozenset(range(1, 20, 2))
+    assert sets[None]["sssb-stats"] == frozenset(range(20))
+
+
+def test_a_blanked_side_blanks_the_whole_comparison():
+    row = {"median_yes": 1, "median_no": 2, "effect": -1, "ci_low": -2, "ci_high": 0, "p": 0.5}
+    tables = {"d_explore": [row]}
+    cell = privacy_audit.Cell("d_explore", 0, ("median_yes",), "sssb-stats", frozenset({1}))
+    privacy_audit.blank(tables, {cell})
+    assert all(v is None for v in row.values())  # effect = yes − no would give it back
+
+
+def test_a_blanked_confirm_row_blanks_its_familys_holm_values():
+    rows = [
+        {"family": "S", "p": 0.01, "p_holm": 0.02, "verdict": "confirmed", **dict.fromkeys(
+            ("median_yes", "median_no", "effect", "ci_low", "ci_high"), 1)},
+        {"family": "S", "p": 0.2, "p_holm": 0.2, "verdict": "not confirmed", **dict.fromkeys(
+            ("median_yes", "median_no", "effect", "ci_low", "ci_high"), 1)},
+        {"family": "N", "p": 0.3, "p_holm": 0.3, "verdict": "not confirmed", **dict.fromkeys(
+            ("median_yes", "median_no", "effect", "ci_low", "ci_high"), 1)},
+    ]  # fmt: skip
+    cell = privacy_audit.Cell("d_confirm", 0, ("p",), "bf", frozenset({1}))
+    privacy_audit.blank({"d_confirm": rows}, {cell})
+    assert rows[1]["p_holm"] is None and rows[1]["verdict"] is None  # m·p of row 0 otherwise
+    assert rows[2]["p_holm"] == 0.3  # another family keeps its own
+
+
+def test_feature_and_timing_tables_are_traced(dworld, tmp_path):  # noqa: F811
+    seen = {}
+    with trace.recording():
+        build_report.build(out=tmp_path / "out", figures=False, confirm=True,
+                           audit=seen.update, **dworld)  # fmt: skip
+    traced = {name for name, rows in seen.items() if any(trace.sets(r) for r in rows)}
+    assert {"d_explore", "d_win_share", "d_tail", "d_status_lower", "d_cluster_90",
+            "d_confirm", "d_confirm_win_share"} <= traced  # fmt: skip
+    assert "validity_timing" in privacy_audit.FIGURES
+
+
+def test_the_plain_report_build_refuses_the_committed_folder(tmp_path):
+    with pytest.raises(SystemExit):
+        build_report.main(["--db", str(tmp_path / "x.sqlite"), "--data-commit", "abc"])
+
+
+def test_the_audit_needs_the_confirm_tables_to_rewrite_the_committed_folder(tmp_path):
+    with pytest.raises(SystemExit):
+        privacy_audit.main(["--raw", str(tmp_path), "--db", str(tmp_path / "x"),
+                            "--data-commit", "abc"])  # fmt: skip

@@ -440,17 +440,22 @@ def validity(own: list[dict], stats: list[dict], nastet: list[dict] | None) -> d
         [(o["final_days"], t["status_days"]) for o, t in status],
         [t for _, t in status],
     )
+    removed = [(o, t) for o, t in pairs if o["ended_at"]]
     timing = [
-        {
-            "measure": "our removal detected after the deadline (h)",
-            **_spread(
-                [-agg.hours_before(t["deadline"], o["ended_at"]) for o, t in pairs if o["ended_at"]]
-            ),
-        },
-        {
-            "measure": "sssb-stats last sample before the deadline (h)",
-            **_spread([h for _, _, h in last]),
-        },
+        trace.mark(
+            {
+                "measure": "our removal detected after the deadline (h)",
+                **_spread([-agg.hours_before(t["deadline"], o["ended_at"]) for o, t in removed]),
+            },
+            [t for _, t in removed],
+        ),
+        trace.mark(
+            {
+                "measure": "sssb-stats last sample before the deadline (h)",
+                **_spread([h for _, _, h in last]),
+            },
+            [t for _, t, _ in last],
+        ),
     ]
     if nastet is not None:
         ours_n = [
@@ -1055,11 +1060,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--db", type=pathlib.Path, required=True, help="copy of history.sqlite")
     ap.add_argument("--data-commit", required=True, help="the data-branch commit it came from")
     ap.add_argument("--raw", type=pathlib.Path, help="history-raw folder (outside git)")
-    ap.add_argument("--out", type=pathlib.Path, default=OUT)
+    ap.add_argument("--out", type=pathlib.Path, required=True, help="not the committed folder")
     ap.add_argument(
         "--confirm", action="store_true", help="session D's confirm step (reads the hold-out)"
     )
     args = ap.parse_args(argv)
+    if args.out.resolve() == OUT.resolve():
+        ap.error("the committed tables come from research.analysis.privacy_audit (blanks applied)")
     raw = args.raw
     done = build(
         history_dir=HISTORY_DIR,

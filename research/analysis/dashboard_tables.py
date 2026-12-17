@@ -14,7 +14,8 @@ would give away single listings (`guarded_ranges`). They are rebuilt with every 
 table by the privacy audit, which passes those kept cells in:
 
     uv run --group research python -m research.analysis.privacy_audit \
-        --raw ~/Documents/Personal/Housing/history-raw --db <history.sqlite> --data-commit <sha>
+        --raw ~/Documents/Personal/Housing/history-raw --db <history.sqlite> \
+        --data-commit <sha> --confirm
 """
 
 import csv

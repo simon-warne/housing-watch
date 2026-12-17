@@ -56,6 +56,7 @@ FIGURES: dict[str, tuple[str, ...]] = {
                             "fell", "median_applicants", "median_final_applicants"),
     "sssb_relisting": build_report.RELIST_FIGURES,
     "routes": YEARS,
+    "validity_timing": STATS,  # the collector's sample time per listing is one of its values
     "validity_sssb": ("identical", "within_1", "within_7", "median_diff", "p10_diff",
                       "p90_diff", "only_we_saw_a_leader", "only_they_saw_a_leader"),
     "validity_diff_hist": ("n",),  # a histogram's counts are its figures
@@ -82,7 +83,6 @@ NOT_FIGURES = {
     "sssb_open_days": "deadline minus publication date: both public on SSSB's own pages",
     "d_split": "how many units and listings each set holds",
     "d_relisting": "whether a flat came back, from publication dates public on SSSB's pages",
-    "validity_timing": "hours from the deadline to a removal or a sample: no queue days",
 }
 # Tables with no protected row at all (own watch, SSSB archive, Förvaltaren), or computed
 # only from the committed BF aggregates, so they add nothing those don't show.
@@ -105,6 +105,13 @@ PUBLIC = {
 } | {  # fmt: skip
     "bf_trend_fixed_mix": "from bf_perflat_agg.csv only",
     "bf_season_month": "from bf_perflat_month_agg.csv only",
+}
+# Columns that give each other away: blank one, blank all (effect = median_yes − median_no).
+LINKED: dict[str, tuple[str, ...]] = {
+    "d_explore": COMPARE,
+    "d_confirm": (*COMPARE, "p_holm", "verdict"),
+    "d_confirm_nulls": COMPARE,
+    "d_confirm_sensitivity": COMPARE,
 }
 AGGREGATES = {"bf_perflat_agg": bp.AGG_FIELDS, "bf_perflat_month_agg": bp.MONTH_FIELDS}
 DASHBOARD = {
@@ -232,10 +239,19 @@ def choose(cs: Iterable[Cell]) -> set[Cell]:
 
 
 def blank(tables: Mapping[str, Sequence[dict]], blanked: Iterable[Cell]) -> None:
+    """Empty each cell's columns, with every column linked to them; a blanked confirm test also
+    empties its family's Holm values, which are m·p of its own p otherwise."""
+    families: set[str] = set()
     for c in blanked:
         row = tables[c.table][c.row]
-        for col in c.cols:
+        linked = LINKED.get(c.table, ())
+        for col in (*c.cols, *(linked if set(c.cols) & set(linked) else ())):
             row[col] = None
+        if c.table == "d_confirm":
+            families.add(row["family"])
+    for row in tables.get("d_confirm", ()):
+        if row["family"] in families:
+            row["p_holm"] = row["verdict"] = None
 
 
 def three_way(cs: Iterable[Cell], budget: int = THREE_WAY_BUDGET) -> dict[str, dict[str, int]]:
@@ -261,8 +277,9 @@ def three_way(cs: Iterable[Cell], budget: int = THREE_WAY_BUDGET) -> dict[str, d
                     if m != j and len(group[m].ids) < len(a.ids) and group[m].ids <= a.ids
                 }
             )
-            pairs = list(itertools.combinations(inside, 2))
-            for b, c in rng.sample(pairs, min(len(pairs), per_cell)):
+            n_pairs = len(inside) * (len(inside) - 1) // 2
+            pairs = (rng.sample(inside, 2) for _ in range(min(n_pairs, per_cell)))
+            for b, c in pairs:
                 tried += 1
                 sb, sc = group[b].ids, group[c].ids
                 if sb.isdisjoint(sc) and 1 <= len(a.ids) - len(sb) - len(sc) < k:
@@ -498,6 +515,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--confirm", action="store_true", help="include session D's confirm tables")
     ap.add_argument("--check-only", action="store_true", help="audit what is committed now")
     args = ap.parse_args(argv)
+    if (
+        not args.check_only
+        and not args.confirm
+        and args.out.resolve() == build_report.OUT.resolve()
+    ):
+        ap.error("the committed tables include d_confirm*: rebuild them with --confirm")
     raw = args.raw
     result = rebuild(
         history_dir=build_report.HISTORY_DIR,
