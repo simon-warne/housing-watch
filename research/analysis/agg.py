@@ -15,6 +15,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
+from research.analysis import trace
+
 MIN_CELL = 5
 NIGHT_ENDS = time(3)  # SSSB adds the day's queue day between about 00:00 and 03:00
 CI_REPS = 1000  # bootstrap resamples for a median's interval
@@ -53,9 +55,12 @@ def summarise(
     With `ci`, also a 95% bootstrap interval of the median (`ci_low`, `ci_high`).
     """
     groups: dict[tuple, list[float]] = defaultdict(list)
+    members: dict[tuple, list[Mapping]] = defaultdict(list)
     for r in rows:
         if r[value] is not None:
             groups[tuple(r[k] for k in by)].append(r[value])
+            if trace.on():
+                members[tuple(r[k] for k in by)].append(r)
     out = []
     for key in sorted(groups, key=lambda k: tuple(str(x) for x in k)):
         xs = groups[key]
@@ -75,7 +80,17 @@ def summarise(
                 ci_low=None if low is None else num(low, digits),
                 ci_high=None if high is None else num(high, digits),
             )
+        trace.mark(out[-1], members[key])
     return out
+
+
+def apart(a: set, b: set, k: int) -> bool:
+    """Two published sets that differ by 0 or at least `k` rows: comparing their figures gives
+    no row away. 1 to k-1 rows apart, they do (n=5 inside n=6: x₆ = 2·median₆ − x₃)."""
+    if abs(len(a) - len(b)) >= k:
+        return True
+    d = len(a) + len(b) - 2 * len(a & b)
+    return d == 0 or d >= k
 
 
 def median_ci(values: Sequence[float], level: float = 0.95) -> tuple[float, float]:
@@ -295,6 +310,9 @@ def fixed_mix(
     if not common:
         return []
     total = {k: sum(weights[k].values()) for k in common}
+    behind: dict[tuple, list[Mapping]] = defaultdict(list)  # privacy audit: the cells' rows
+    for c in cells:
+        behind[c[year]].append(c)
     out = []
     for y in years:
         out.append(
@@ -308,6 +326,16 @@ def fixed_mix(
                 "n_all": sum(w.get(y, 0) for w in weights.values()),
             }
         )
+        used = [c for c in behind[y] if tuple(c[k] for k in by) in total]
+        trace.mark(out[-1], [r for c in used for r in _traced(c)])
+    return out
+
+
+def _traced(cell: Mapping) -> list[dict]:
+    """Stand-in rows for a summarised cell's traced rows, so a mark can merge cells."""
+    out = []
+    for sets in trace.sets(cell).values():
+        out += [{trace.RID: (s, i)} for s, ix in sets.items() for i in ix]
     return out
 
 
@@ -453,15 +481,19 @@ def relistings(rows: Iterable[Mapping], data_end: str, window_days: int) -> list
                 None,
             )
             out.append(
-                {
-                    "objekt_nr": flat,
-                    "published": r["published"],
-                    "type": r["type"],
-                    "final_days": r["final_days"],
-                    "relisted": nxt is not None,
-                    "days_to_relist": (_date(nxt["published"]) - closed).days if nxt else None,
-                    "relist_final_days": nxt["final_days"] if nxt else None,
-                }
+                trace.carry(
+                    {
+                        "objekt_nr": flat,
+                        "published": r["published"],
+                        "type": r["type"],
+                        "final_days": r["final_days"],
+                        "relisted": nxt is not None,
+                        "days_to_relist": (_date(nxt["published"]) - closed).days if nxt else None,
+                        "relist_final_days": nxt["final_days"] if nxt else None,
+                    },
+                    r,
+                    *([nxt] if nxt else []),
+                )
             )
     return out
 

@@ -18,9 +18,9 @@ import pathlib
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 
-from research.analysis import agg, features, load
+from research.analysis import agg, features, load, trace
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HISTORY_DIR = ROOT / "research" / "history"
@@ -161,6 +161,7 @@ def sssb_win_share(stats: list[dict]) -> list[dict]:
             values = [r["final_days"] for r in cell]
             out.append({"period": period, "type": type_,
                         **agg.win_shares(values, WIN_THRESHOLDS)})  # fmt: skip
+            trace.mark(out[-1], cell)
     return out
 
 
@@ -181,15 +182,18 @@ def sssb_status_month(stats: list[dict]) -> list[dict]:
     for measure, rows in (("leader_before", [s for s in stats if s["closed"]]),
                           ("leader_before_1h", _near(stats))):  # fmt: skip
         by_month: dict[str, list[str]] = defaultdict(list)
+        members: dict[str, list[dict]] = defaultdict(list)
         for s in rows:
             o = agg.status_vs_leader(s["final_days"], s["status_days"], s["status_applicants"])
             if o:
                 by_month[s["deadline"][:7]].append(o)
+                members[s["deadline"][:7]].append(s)
         for month in sorted(by_month):
             part = by_month[month]
             shown = len(part) >= agg.MIN_CELL
             counts = {o: part.count(o) if shown else None for o in agg.STATUS_OUTCOMES}
             out.append({"measure": measure, "month": month, "n": len(part), **counts})
+            trace.mark(out[-1], members[month])
     return out
 
 
@@ -396,7 +400,7 @@ def validity(own: list[dict], stats: list[dict], nastet: list[dict] | None) -> d
     pairs = [(p, theirs[key]) for key, p in by_listing.items() if key in theirs]
     table, hist = [], []
 
-    def add(other: str, lag: str, both: list[tuple[int | None, int | None]]) -> None:
+    def add(other: str, lag: str, both: list[tuple[int | None, int | None]], members: list) -> None:
         diffs = [a - b for a, b in both if a is not None and b is not None]
         table.append(
             {
@@ -407,17 +411,26 @@ def validity(own: list[dict], stats: list[dict], nastet: list[dict] | None) -> d
                 "only_they_saw_a_leader": sum(a is None and b is not None for a, b in both),
             }
         )
+        trace.mark(table[-1], members)
         if lag == "all":
             for label, lo, hi in DIFF_BINS:
                 hist.append({"other": other, "bin": label, "n": sum(lo <= d <= hi for d in diffs)})
+                trace.mark(hist[-1], members)  # a histogram is one figure of all its rows
 
     last = [(o, t, agg.hours_before(t["deadline"], t["final_ts"])) for o, t in pairs]
-    add("sssb-stats last sample", "all", [(o["final_days"], t["final_days"]) for o, t, _ in last])
+    add(
+        "sssb-stats last sample",
+        "all",
+        [(o["final_days"], t["final_days"]) for o, t, _ in last],
+        [t for _, t, _ in last],
+    )
     for label, lo, hi in LAGS:
+        lag = [(o, t) for o, t, h in last if lo < h <= hi]
         add(
             "sssb-stats last sample",
             label,
-            [(o["final_days"], t["final_days"]) for o, t, h in last if lo < h <= hi],
+            [(o["final_days"], t["final_days"]) for o, t in lag],
+            [t for _, t in lag],
         )
     # "not booked" in the status line means nobody; a line never read says nothing
     status = [(o, t) for o, t in pairs if t["status_applicants"] is not None]
@@ -425,6 +438,7 @@ def validity(own: list[dict], stats: list[dict], nastet: list[dict] | None) -> d
         "sssb-stats status after deadline",
         "all",
         [(o["final_days"], t["status_days"]) for o, t in status],
+        [t for _, t in status],
     )
     timing = [
         {
@@ -449,13 +463,12 @@ def validity(own: list[dict], stats: list[dict], nastet: list[dict] | None) -> d
             for o in ours
         ]
         theirs_n = [{**n, "key": n["unit"], "at": n["closed_at"]} for n in nastet]
+        paired = agg.pair_window(ours_n, theirs_n, PAIR_HOURS)
         add(
             "Nästet",
             "all",
-            [
-                (o["final_days"], n["final_days"])
-                for o, n in agg.pair_window(ours_n, theirs_n, PAIR_HOURS)
-            ],
+            [(o["final_days"], n["final_days"]) for o, n in paired],
+            [n for _, n in paired],
         )
     return {
         "table": table,
@@ -613,6 +626,7 @@ def sssb_within(stats: list[dict], snapshots: dict) -> list[dict]:
                         "median_final_applicants": _median([f["v"] for f in finals]),
                     }
                 )
+                trace.mark(out[-1], [near[g["listing"]] for g in led])
     return out
 
 
@@ -660,6 +674,7 @@ def sssb_relisting(stats: list[dict], own: list[dict]) -> list[dict]:
                 "median_change": spread["median"],
             }
         )
+        trace.mark(out[-1], pairs, cols=RELIST_FIGURES)
     mine = [p for p in own if p["closed"]]
     again = [p for p in mine if p["ended_at"] is None]
     out.append(
@@ -683,6 +698,9 @@ def sssb_relisting(stats: list[dict], own: list[dict]) -> list[dict]:
     return out
 
 
+RELIST_FIGURES = ("median_final_first", "median_final_relisted", "median_change")
+
+
 def _median(values: list) -> float | int | None:
     values = [v for v in values if v is not None]
     return agg.num(agg.quantile(values, 0.5), 1) if len(values) >= agg.MIN_CELL else None
@@ -694,13 +712,14 @@ def sssb_status(stats: list[dict]) -> list[dict]:
     for s in _near(stats):
         outcome = agg.status_vs_leader(s["final_days"], s["status_days"], s["status_applicants"])
         if outcome:
-            rows.append({"type": s["type"], "outcome": outcome})
+            rows.append(trace.carry({"type": s["type"], "outcome": outcome}, s))
     out = []
     for t, part in _by_type(rows):
         shown = len(part) >= agg.MIN_CELL
         counts = {o: sum(r["outcome"] == o for r in part) if shown else None
                   for o in agg.STATUS_OUTCOMES}  # fmt: skip
         out.append({"type": t, "n": len(part), **counts})
+        trace.mark(out[-1], part)
     return out
 
 
@@ -725,7 +744,9 @@ def routes(stats: list[dict] | None, flats: list[dict] | None, fv_points: list[d
         months = sorted({s["deadline"][:7] for s in closed})
         for type_ in ROUTE_SSSB:
             rows = [
-                {"y": s["final_days"] / agg.DAYS_PER_YEAR} for s in closed if s["type"] == type_
+                trace.carry({"y": s["final_days"] / agg.DAYS_PER_YEAR}, s)
+                for s in closed
+                if s["type"] == type_
             ]
             (r,) = agg.summarise(rows, [], "y", digits=2) or [dict.fromkeys(STATS, 0)]
             out.append(_route("SSSB", type_, "leader's days at the last sample ÷ 365.2425",
@@ -763,7 +784,7 @@ def routes(stats: list[dict] | None, flats: list[dict] | None, fv_points: list[d
 
 
 def _route(provider: str, route: str, measure: str, period: str, r: Mapping) -> dict:
-    return {
+    return trace.copy_marks(r, {
         "provider": provider,
         "route": route,
         "measure": measure,
@@ -772,7 +793,7 @@ def _route(provider: str, route: str, measure: str, period: str, r: Mapping) -> 
         "median_years": r["median"],
         "p25_years": r["p25"],
         "p75_years": r["p75"],
-    }
+    })  # fmt: skip
 
 
 # --- the build ---------------------------------------------------------------------------------
@@ -789,16 +810,20 @@ def build(
     bf_perflat: pathlib.Path | None = None,
     figures: bool = True,
     confirm: bool = False,
+    audit: Callable[[dict[str, list[dict]]], None] | None = None,
 ) -> dict:
     """Every table and figure. `confirm` runs session D's single confirm step
-    (docs/reports/history-analysis/d-hypotheses.md): only after that file's last change."""
+    (docs/reports/history-analysis/d-hypotheses.md): only after that file's last change.
+    `audit` sees every table before anything is written and may blank figures in place
+    (research/analysis/privacy_audit.py)."""
     history_dir, out = pathlib.Path(history_dir), pathlib.Path(out)
     tables: dict[str, list[dict]] = {}
+    fields_of: dict[str, Sequence[str]] = {}
     inputs = []
     meta: dict[str, str] = {}
 
     def table(name: str, fields: Sequence[str], rows: list[dict]) -> None:
-        write_table(out, name, fields, rows)
+        fields_of[name] = fields
         tables[name] = rows
 
     def history_csv(name: str) -> list[dict]:
@@ -830,7 +855,7 @@ def build(
             "sha256": _sha256(db),
         }
     )
-    stats = load.sssb_stats(sssb_stats) if sssb_stats else None
+    stats = trace.tag(load.sssb_stats(sssb_stats), "sssb-stats") if sssb_stats else None
     if stats is not None:
         meta["sssb-stats"] = _span([s["deadline"] for s in stats if s["closed"]])
         inputs.append(
@@ -842,7 +867,7 @@ def build(
                 "sha256": "",
             }
         )
-    closings = load.nastet(nastet) if nastet else None
+    closings = trace.tag(load.nastet(nastet), "nastet") if nastet else None
     if closings is not None:
         inputs.append(
             {
@@ -891,7 +916,7 @@ def build(
     )
     flats = None
     if bf_perflat:
-        flats = load.bf_perflat(bf_perflat)
+        flats = trace.tag(load.bf_perflat(bf_perflat), "bf")
         inputs.append(
             {
                 "source": "BF per-flat lettings (outside git: addresses with queue dates)",
@@ -1006,6 +1031,10 @@ def build(
         table("validity_diff_hist", ["other", "bin", "n"], v["hist"])
         table("validity_timing", ["measure", *STATS], v["timing"])
 
+    if audit is not None:
+        audit(tables)
+    for name, rows in tables.items():
+        write_table(out, name, fields_of[name], rows)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "inputs.csv", "w", encoding="utf-8", newline="") as f:
         fields = ["source", "version", "range", "rows", "sha256"]

@@ -200,6 +200,7 @@ def test_build_lists_buckets_with_missing_rows(tmp_path):
 def test_aggregate_hides_small_cells(tmp_path):
     rows = [flat(i, kotid=float(i), stadsdel="Stor") for i in range(1, 8)]
     rows += [flat(100 + i, stadsdel="Liten") for i in range(2)]
+    rows += [flat(200 + i, kotid=float(i), stadsdel="Mitten") for i in range(1, 12)]
     raw = tmp_path / "raw"
     raw.mkdir()
     (raw / "2025_00_0001.json").write_bytes(body(rows, len(rows)))
@@ -207,8 +208,9 @@ def test_aggregate_hides_small_cells(tmp_path):
     agg = tmp_path / "agg.csv"
     bp.aggregate(tmp_path / "t.csv", agg)
     got = {r["stadsdel"]: r for r in csv.DictReader(open(agg, encoding="utf-8"))}
-    assert got["Stor"]["n"] == "7"
-    assert float(got["Stor"]["median_years"]) == 4.0
+    assert got["Mitten"]["n"] == "11"
+    assert float(got["Mitten"]["median_years"]) == 6.0
+    assert got["Stor"]["n"] == "7" and got["Stor"]["median_years"] == ""  # under ten flats
     assert got["Liten"]["n"] == "2"
     assert got["Liten"]["median_years"] == "" and got["Liten"]["median_rent"] == ""
     assert "adress" not in got["Stor"] and "Exempelgatan" not in agg.read_text()

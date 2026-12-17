@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import date
 
-from research.analysis import agg
+from research.analysis import agg, trace
 
 EXPLORE_SHARE = 0.6  # of units, by a hash of objektNr
 BASE_MIN = 4  # listings a cell needs before its residuals are computed
@@ -310,17 +310,20 @@ def bf_rows(rows: Iterable[Mapping]) -> list[dict]:
             continue
         fl = bf_floor(r["floor"])
         out.append(
-            {
-                "kommun": r["kommun"],
-                "stadsdel": r["stadsdel"],
-                "type": r["type"],
-                "rooms": r["rooms"],
-                "let_year": r["let_year"],
-                "population": f"{r['type']}|{r['rooms']}",
-                "ground": None if fl is None else fl <= 0,
-                "queue_years": r["queue_years"],
-                "years": r["queue_years"],
-            }
+            trace.carry(
+                {
+                    "kommun": r["kommun"],
+                    "stadsdel": r["stadsdel"],
+                    "type": r["type"],
+                    "rooms": r["rooms"],
+                    "let_year": r["let_year"],
+                    "population": f"{r['type']}|{r['rooms']}",
+                    "ground": None if fl is None else fl <= 0,
+                    "queue_years": r["queue_years"],
+                    "years": r["queue_years"],
+                },
+                r,
+            )  # fmt: skip
         )
     return out
 
@@ -385,6 +388,9 @@ def compare(
     out = {"n_yes": len(yes), "n_no": len(no), "cells": len({c for c, _, _ in kept}),
            "median_yes": None, "median_no": None, "effect": None, "ci_low": None,
            "ci_high": None, "p": None}  # fmt: skip
+    used = {c for c, _, _ in kept}
+    trace.mark(out, [r for r in rows
+                     if r[value] is not None and tuple(r[k] for k in cell) in used])  # fmt: skip
     if len(yes) < min_n or len(no) < min_n:
         return out
     effect = _median(yes) - _median(no)
@@ -443,31 +449,34 @@ def win_share(
     """Share won with at most each threshold of days, with and without the feature (raw)."""
     out = []
     for v in (True, False):
-        xs = [r[value] for r in rows if r[feature] is v and r[value] is not None]
+        part = [r for r in rows if r[feature] is v and r[value] is not None]
+        xs = [r[value] for r in part]
         if not xs:
             continue
         shown = len(xs) >= agg.MIN_CELL
         out.append({"value": v, "n": len(xs),
                     **{f"le_{t}": agg.num(sum(x <= t for x in xs) / len(xs)) if shown else None
                        for t in thresholds}})  # fmt: skip
+        trace.mark(out[-1], part)
     return out
 
 
 def tail_share(rows: Sequence[Mapping], feature: str, value: str, q: float = 0.1) -> dict:
     """The feature's share among the cheapest `q` of residuals against its share overall."""
-    xs = [(r[value], bool(r[feature])) for r in rows
-          if r[value] is not None and r[feature] is not None]  # fmt: skip
+    part = [r for r in rows if r[value] is not None and r[feature] is not None]
+    xs = [(r[value], bool(r[feature])) for r in part]
     if not xs:
         return {"n": 0, "tail_n": 0, "share_all": None, "share_tail": None}
     cut = agg.quantile([x for x, _ in xs], q)
     tail = [f for x, f in xs if x <= cut]
     shown = len(tail) >= agg.MIN_CELL
-    return {
+    out = {
         "n": len(xs),
         "tail_n": len(tail),
         "share_all": agg.num(sum(f for _, f in xs) / len(xs)) if shown else None,
         "share_tail": agg.num(sum(tail) / len(tail)) if shown else None,
     }
+    return trace.mark(out, part)  # the tail is cut by every row's value
 
 
 # --- tables ------------------------------------------------------------------------------------
@@ -563,17 +572,21 @@ def explore_tables(prepared: list[dict], data_end: str) -> dict[str, list[dict]]
                 out["d_status_lower"].append({"set": s, "population": pop, "feature": f,
                     "value": v, "n": len(part), "lower": lower if shown else None,
                     "share": _share(lower, len(part))})  # fmt: skip
+                trace.mark(out["d_status_lower"][-1], part)
     # the 90-day cluster, by type, area, month and feature
     for name in ("type", "area", "month", "days_open", "applicants", *EXPLORE_FEATURES):
         groups: dict = defaultdict(list)
+        members: dict = defaultdict(list)
         for r in ex:
             v = _band(r["final_applicants"]) if name == "applicants" else r[name]
             if v is not None:
                 groups[v].append(r["final_days"] == 90)
+                members[v].append(r)
         for v in sorted(groups, key=str):
             xs = groups[v]
             out["d_cluster_90"].append({"set": s, "dimension": name, "value": v, "n": len(xs),
                                         "exactly_90": _share(sum(xs), len(xs))})  # fmt: skip
+            trace.mark(out["d_cluster_90"][-1], members[v])
     # relisting: every closed listing of the set, not only first ones
     closed = [r for r in prepared if r["set"] == s and r["closed"]]
     by_key = {(r["objekt_nr"], r["published"]): r for r in closed}
@@ -597,9 +610,11 @@ def explore_tables(prepared: list[dict], data_end: str) -> dict[str, list[dict]]
         rows = [r for r in ex if r["type"] == pop]
         res = residuals(rows, ("type", "month"), "final_days")
         areas: dict = defaultdict(list)
+        months: dict = defaultdict(set)  # privacy audit: the residual cells each area uses
         for r, x in zip(rows, res, strict=True):
             if x is not None:
                 areas[r["area"]].append((r["campus_km"], x))
+                months[r["area"]].add(r["month"])
         for a in sorted(areas):
             kms = [k for k, _ in areas[a] if k is not None]
             xs = [x for _, x in areas[a]]
@@ -608,6 +623,9 @@ def explore_tables(prepared: list[dict], data_end: str) -> dict[str, list[dict]]
                 "campus_km": agg.num(agg.quantile(kms, 0.5), 1) if kms and shown else None,
                 "n": len(xs),
                 "median_resid": agg.num(_median(xs), 1) if shown else None})  # fmt: skip
+            trace.mark(out["d_area_distance"][-1], [r for r in rows if r["month"] in months[a]
+                                                    and r["final_days"] is not None],
+                       cols=("median_resid",))  # fmt: skip
     return out
 
 
