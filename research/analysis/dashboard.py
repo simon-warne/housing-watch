@@ -83,7 +83,7 @@ def range_cells(
     """Queue time and median rent per `keys` cell for every month range within `months`.
 
     `rows` carry month, the keys, `value` and rent (SSSB: closed listings with a winner; BF:
-    lettings). The rent is shown only when at least MIN_CELL rows of the cell have one.
+    lettings). The rent is shown only when every row of the cell has one.
     """
     out = []
     for i, first in enumerate(months):
@@ -95,6 +95,8 @@ def range_cells(
                 tuple(c[k] for k in keys): c["median"]
                 for c in agg.summarise(part, list(keys), "rent", digits=0)
             }
+            missing = {tuple(r[k] for k in keys) for r in part if r.get("rent") is None}
+            rents = {key: m for key, m in rents.items() if key not in missing}
             for c in agg.summarise(part, list(keys), value, digits=digits):
                 key = tuple(c[k] for k in keys)
                 out.append(
@@ -104,11 +106,13 @@ def range_cells(
     return out
 
 
-def default_range(collector: list[str], own: list[str]) -> dict:
+def default_range(collector: list[str], own: list[str]) -> dict | None:
     """The collector's whole period until our watch has DEFAULT_MONTHS months of its own."""
-    if len(own) >= DEFAULT_MONTHS or not collector:
+    if len(own) >= DEFAULT_MONTHS or (own and not collector):
         last = own[-DEFAULT_MONTHS:]
         return {"from": last[0], "to": last[-1]}
+    if not collector:
+        return None
     return {"from": collector[0], "to": collector[-1]}
 
 
@@ -178,28 +182,28 @@ def _type_order(types: set[str]) -> list[str]:
     return known + sorted(types - set(known))
 
 
+BF_MIN = 10  # BF decision 2026-12-16: quartiles only from 10 flats
 BF_COLS = ["type", "kommun", "rooms", "n", "median", "p25", "p75", "rent"]
 
 
 def _bf(tables: pathlib.Path) -> dict:
-    """BF lettings by month range: compact rows (the page holds thousands), cells of at least
-    MIN_CELL lettings only."""
+    """BF lettings by range of let years: compact rows (the page holds thousands), only cells
+    whose figures the offline guard kept, and never under BF_MIN lettings."""
     cells: dict[str, list[list]] = defaultdict(list)
-    firsts, lasts = [], []
+    years: set[str] = set()
     for r in load.csv_rows(tables / "dashboard_bf_ranges.csv"):
-        firsts.append(r["from"])
-        lasts.append(r["to"])
+        years |= {r["from"], r["to"]}
         n = int(r["n"])
-        if n < agg.MIN_CELL:
+        if n < BF_MIN or not r["median"]:
             continue
         cells[f"{r['from']}..{r['to']}"].append(
             [r["type"], r["kommun"], r["rooms"], n,
              *(_num(r[c]) for c in ("median", "p25", "p75", "rent"))]
         )  # fmt: skip
-    months = month_span(min(firsts), max(lasts)) if firsts else []
+    span = [str(y) for y in range(int(min(years)), int(max(years)) + 1)] if years else []
     return {
-        "months": months,
-        "default": {"from": months[0], "to": months[-1]} if months else None,
+        "years": span,
+        "default": {"from": span[-2:][0], "to": span[-1]} if span else None,
         "cols": BF_COLS,
         "cells": {k: sorted(v) for k, v in sorted(cells.items())},
     }

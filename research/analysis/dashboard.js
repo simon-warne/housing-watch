@@ -86,7 +86,7 @@ function fvRange(rows, from, to) {
       area: c.area,
       rooms: c.rooms,
       contracts: c.contracts,
-      avg: c.contracts >= MIN_CELL && c.counted > 0 ? Math.round(c.weighted / c.counted) : null,
+      avg: c.counted >= MIN_CELL ? Math.round(c.weighted / c.counted) : null,
     }));
 }
 
@@ -101,6 +101,7 @@ if (typeof document !== "undefined") {
   const fmt = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
   const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
   const monthName = (ym) => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+  const dayName = (ymd) => `${+ymd.slice(8, 10)} ${monthName(ymd)}`;
   const SOURCE = { collector: "a 2026 collector of SSSB listings (sssb-stats)", own: "our own watch" };
 
   const store = {
@@ -216,7 +217,8 @@ if (typeof document !== "undefined") {
     return t;
   }
 
-  // The main rows, then folded away: rows over the visitor's rent, and rows too small to show.
+  // The main rows, then folded away: rows over the visitor's rent, and rows without figures
+  // (too few homes, or held back so two tables can't be compared to single out one home).
   function cellsBlock(target, rows, o) {
     target.replaceChildren();
     const big = rows.filter(shown);
@@ -234,7 +236,7 @@ if (typeof document !== "undefined") {
     }
     if (small.length) {
       const d = el("details", "fold");
-      d.append(el("summary", "", `Too few to show (${small.length})`));
+      d.append(el("summary", "", `Not shown (${small.length})`));
       const names = small.sort((x, y) => String(x.label).localeCompare(String(y.label))).map((r) => `${r.label} (n ${r.n})`);
       d.append(el("p", "muted", names.join(" · ")));
       target.append(d);
@@ -265,7 +267,9 @@ if (typeof document !== "undefined") {
     const src = (months.find((m) => m.month === range.from) || {}).source;
     $("sssb-note").textContent = (range.snapped
       ? "A range can't cross from November to December 2026 (two different sources), so it was shortened. "
-      : "") + `These months come from ${SOURCE[src] || "–"}.`;
+      : "") + `These months come from ${SOURCE[src] || "–"}` + (src === "own" && D.sssb.own_range
+      ? `, which has looked since ${dayName(D.sssb.own_range.from)} (last ${dayName(D.sssb.own_range.to)}).`
+      : ".");
     const mine = typed("sssb-days");
     const cells = (D.sssb.cells[`${range.from}..${range.to}`] || []).filter((c) => c.type === type);
     cellsBlock($("sssb-table"), cells.map((c) => ({ ...c, label: c.area })), {
@@ -287,22 +291,22 @@ if (typeof document !== "undefined") {
   const bfCells = (key) => (D.bf.cells[key] || []).map((row) => Object.fromEntries(D.bf.cols.map((c, i) => [c, row[i]])));
 
   function renderBf() {
-    if (!D.bf.months.length) {
+    if (!D.bf.years.length) {
       $("bf-table").replaceChildren(el("p", "muted", "No BF data."));
       return;
     }
-    const range = pickRange("bf", D.bf.months, D.bf.default, (f, t) => {
-      if (!D.bf.months.includes(f) || !D.bf.months.includes(t)) return null;
+    const range = pickRange("bf", D.bf.years, D.bf.default, (f, t) => {
+      if (!D.bf.years.includes(f) || !D.bf.years.includes(t)) return null;
       return f <= t ? { from: f, to: t } : { from: t, to: f };
     });
     const all = bfCells(`${range.from}..${range.to}`);
     const types = [...new Set(all.map((c) => c.type))].sort();
-    const keepType = $("bf-type").value || store.get("bf-type");
+    const keepType = store.get("bf-type") || $("bf-type").value; // the visitor's pick, if this range has it
     options($("bf-type"), types);
     $("bf-type").value = types.includes(keepType) ? keepType : types.includes("Studentlägenhet") ? "Studentlägenhet" : types[0] || "";
     const type = $("bf-type").value;
     const rooms = [...new Set(all.filter((c) => c.type === type).map((c) => c.rooms))].sort((a, b) => Number(a) - Number(b));
-    const keepRooms = $("bf-rooms").value || store.get("bf-rooms");
+    const keepRooms = store.get("bf-rooms") || $("bf-rooms").value;
     options($("bf-rooms"), rooms, (v) => `${v} room${v === "1" ? "" : "s"}`);
     $("bf-rooms").value = rooms.includes(keepRooms) ? keepRooms : rooms.includes("1") ? "1" : rooms[0] || "";
     const days = typed("bf-days");
@@ -314,14 +318,18 @@ if (typeof document !== "undefined") {
       numsHead: "Tenant's queue years: median (middle half)",
       numbers: (r) => spread(r, "yrs"),
       verdict: (r) => verdict(mine, r),
-      empty: "No municipality had 5 or more lettings of this type and size in these months.",
+      empty: "No municipality had 10 or more lettings of this type and size in these years.",
     });
   }
 
   function renderFv() {
     const show = $("show-fv").checked;
     $("fv").hidden = !show;
-    if (!show || !D.fv.years.length) return;
+    if (!show) return;
+    if (!D.fv.years.length) {
+      $("fv-table").replaceChildren(el("p", "muted", "No Förvaltaren data."));
+      return;
+    }
     const years = D.fv.years.map(String);
     const range = pickRange("fv", years, D.fv.default, (f, t) => {
       if (!years.includes(f) || !years.includes(t)) return null;
@@ -329,7 +337,7 @@ if (typeof document !== "undefined") {
     });
     const cells = fvRange(D.fv.rows, Number(range.from), Number(range.to));
     const rooms = [...new Set(cells.map((c) => c.rooms))].sort((a, b) => Number(a) - Number(b));
-    const keep = $("fv-rooms").value || store.get("fv-rooms");
+    const keep = store.get("fv-rooms") || $("fv-rooms").value;
     options($("fv-rooms"), rooms, (v) => `${v} room${v === "1" ? "" : "s"}`);
     $("fv-rooms").value = rooms.includes(keep) ? keep : rooms.includes("1") ? "1" : rooms[0] || "";
     const mine = typed("fv-points");
@@ -376,8 +384,8 @@ if (typeof document !== "undefined") {
     if (D.sssb.default) restore(end, D.sssb.months.map((m) => m.month), end === "sssb-from" ? D.sssb.default.from : D.sssb.default.to);
   }
   for (const end of ["bf-from", "bf-to"]) {
-    options($(end), D.bf.months, monthName);
-    if (D.bf.default) restore(end, D.bf.months, end === "bf-from" ? D.bf.default.from : D.bf.default.to);
+    options($(end), D.bf.years);
+    if (D.bf.default) restore(end, D.bf.years, end === "bf-from" ? D.bf.default.from : D.bf.default.to);
   }
   for (const end of ["fv-from", "fv-to"]) {
     options($(end), D.fv.years);

@@ -157,8 +157,10 @@ footer li { margin: 4px 0; }
       <span><i class="k-mine"></i>you</span>
     </div>
     <p class="note">"won ≥ 3 in 4" means your queue time was at least that of 3 in 4 past
-    winners there. Rent is the median of those homes. Rows over your max rent and rows with
-    fewer than 5 winners are folded away under each table.</p>
+    winners there. Rent is the median of those homes. Rows over your max rent are folded away
+    under each table, and so, under "Not shown", are rows without figures: fewer than 5 winners
+    (BF: 10 lettings), or figures held back because comparing them with a neighbouring range
+    would single out one home.</p>
   </details>
 </div>
 <p id="oops" hidden>Something went wrong drawing the tables. Reload the page, or press "Forget".</p>
@@ -186,8 +188,9 @@ footer li { margin: 4px 0; }
     <label>From <select id="bf-from"></select></label>
     <label>To <select id="bf-to"></select></label>
   </div>
-  <p class="note">Lettings in 2026 up to 11 December: the queue time of the tenant who signed,
-  by municipality (not the leader before the deadline, so not comparable with SSSB).</p>
+  <p class="note">Lettings by year (2026 up to 11 December): the queue time of the tenant who
+  signed, by municipality (not the leader before the deadline, so not comparable with SSSB).
+  Only municipalities with 10 or more lettings in the years picked.</p>
   <p class="note" id="bf-mine"></p>
   <div id="bf-table"></div>
 </section>

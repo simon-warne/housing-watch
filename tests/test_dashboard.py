@@ -119,10 +119,10 @@ def make_tables(d: Path) -> Path:
         d / "dashboard_bf_ranges.csv",
         "from,to,type,kommun,rooms,n,median,p25,p75,rent",
         [
-            "2026-01,2026-12,Hyresrätt,Sundbyberg,1,305,2.8,1.1,5.0,",
-            "2026-01,2026-12,Studentlägenhet,Stockholm,1,4642,4.2,1.9,6.5,5210",
-            "2026-01,2026-12,Hyresrätt,Provkommun,2,2,7.77,7.1,7.9,7979",  # must not leak
-            "2026-03,2026-03,Studentlägenhet,Stockholm,1,400,4.0,1.8,6.0,5100",
+            "2025,2026,Hyresrätt,Sundbyberg,1,305,2.8,1.1,5.0,",
+            "2025,2026,Studentlägenhet,Stockholm,1,4642,4.2,1.9,6.5,5210",
+            "2025,2026,Hyresrätt,Provkommun,2,9,7.77,7.1,7.9,7979",  # under 10: must not leak
+            "2026,2026,Studentlägenhet,Stockholm,1,400,4.0,1.8,6.0,5100",
         ],
     )
     write_csv(
@@ -168,9 +168,11 @@ def test_range_cells_cover_every_range_with_small_cells_hidden():
     assert keys == [(a, b) for a in months for b in months if a <= b]
     whole = next(c for c in cells if (c["from"], c["to"]) == ("2027-01", "2027-03"))
     assert (whole["n"], whole["median"], whole["p25"], whole["p75"]) == (6, 35, 22.5, 47.5)
-    assert whole["rent"] == 4200  # five rents known: 4000 4100 4200 4400 4500
-    part = next(c for c in cells if (c["from"], c["to"]) == ("2027-01", "2027-02"))
-    assert part["n"] == 5 and part["median"] == 30 and part["rent"] is None  # 4 rents: hidden
+    assert whole["rent"] is None  # one home has no rent: the median would mislead
+    rows[3]["rent"] = 4300
+    whole = next(c for c in dashboard.range_cells(rows, months) if c["from"] < c["to"] == months[2]
+                 and c["from"] == months[0])  # fmt: skip
+    assert whole["rent"] == 4250  # every rent known
     one = next(c for c in cells if (c["from"], c["to"]) == ("2027-03", "2027-03"))
     assert one == {"from": "2027-03", "to": "2027-03", "area": "A", "type": CORRIDOR, "n": 1,
                    "median": None, "p25": None, "p75": None, "rent": None}  # fmt: skip
@@ -234,14 +236,14 @@ def test_bf_cells_by_month_range_and_fv_points_by_year(world):
     db, tables = world
     d = dashboard.data(db, tables, BUILT)
     bf = d["bf"]
-    assert bf["months"] == dashboard.month_span("2026-01", "2026-12")
-    assert bf["default"] == {"from": "2026-01", "to": "2026-12"}
+    assert bf["years"] == ["2025", "2026"]
+    assert bf["default"] == {"from": "2025", "to": "2026"}
     assert bf["cols"] == ["type", "kommun", "rooms", "n", "median", "p25", "p75", "rent"]
-    assert bf["cells"]["2026-01..2026-12"] == [
+    assert bf["cells"]["2025..2026"] == [
         ["Hyresrätt", "Sundbyberg", "1", 305, 2.8, 1.1, 5, None],
         ["Studentlägenhet", "Stockholm", "1", 4642, 4.2, 1.9, 6.5, 5210],
-    ]  # Provkommun (n 2) is left out
-    assert bf["cells"]["2026-03..2026-03"][0][3] == 400
+    ]  # Provkommun (n 9) is left out
+    assert bf["cells"]["2026..2026"][0][3] == 400
     fv = d["fv"]
     assert fv["years"] == [2024, 2025] and fv["default"] == {"from": 2025, "to": 2025}
     assert fv["rows"] == [[2024, "Provby", "1", 10, 3000], [2025, "Lillby", "5", 1, 9191],
@@ -285,7 +287,7 @@ def test_real_tables_build_with_no_cell_under_five(tmp_path):
     assert cells and all(r["median"] is None for r in rows if r["n"] < agg.MIN_CELL)
     bf = [dict(zip(d["bf"]["cols"], c, strict=True)) for cs in d["bf"]["cells"].values()
           for c in cs]  # fmt: skip
-    assert bf and all(c["n"] >= agg.MIN_CELL for c in bf)
+    assert bf and all(c["n"] >= 10 for c in bf)
     assert d["sssb"]["types"][0] == CORRIDOR
     assert any(c["rent"] for c in bf) and any(c["rent"] for c in cells)
     assert d["fv"]["years"] == list(range(2018, 2026))
@@ -296,13 +298,75 @@ def test_real_tables_build_with_no_cell_under_five(tmp_path):
 # 3. The offline tables: the collector and BF's per-flat lettings, aggregates only
 
 
+def _rows(spec):
+    return [{"key": "A", "p": p, "v": v, "rent": 4000 + v} for p, v in spec]
+
+
+def test_guard_hides_a_cell_one_listing_away_from_another_published_one():
+    # p1 holds five values, p2 one: p1 alone vs p1..p2 would give away p2's value
+    rows = _rows([("p1", v) for v in (1, 2, 3, 4, 5)] + [("p2", 100)])
+    args = dict(periods=["p1", "p2"], period=lambda r: r["p"], keys=("key",), value="v", k=5)
+    cells = {(c["from"], c["to"]): c for c in dashboard_tables.guarded_ranges(rows, **args)}
+    assert cells[("p1", "p2")]["median"] == 3.5  # the biggest set goes first
+    assert cells[("p1", "p1")]["median"] is None and cells[("p1", "p1")]["n"] == 5
+    assert cells[("p2", "p2")]["median"] is None
+    # with p1 already published elsewhere (a report table), the bigger set is the one held back
+    fixed = [(lambda r: "g" if r["p"] == "p1" else None, 5)]
+    cells = {(c["from"], c["to"]): c for c in
+             dashboard_tables.guarded_ranges(rows, fixed=fixed, **args)}  # fmt: skip
+    assert cells[("p1", "p2")]["median"] is None
+    assert cells[("p1", "p1")]["median"] == 3 and cells[("p1", "p1")]["rent"] == 4003
+
+
+def test_guard_shows_rent_only_when_every_home_has_one():
+    rows = _rows([("p1", v) for v in (1, 2, 3, 4, 5)])
+    rows[0]["rent"] = None
+    (cell,) = dashboard_tables.guarded_ranges(
+        rows, periods=["p1"], period=lambda r: r["p"], keys=("key",), value="v", k=5
+    )
+    assert cell["median"] == 3 and cell["rent"] is None
+
+
+def _close_pairs(path, keys, k, extra=()):
+    """No two cells of one key with figures differ by 1..k-1 rows: the difference attack."""
+    with open(path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    n = {(tuple(r[x] for x in keys), r["from"], r["to"]): int(r["n"]) for r in rows}
+    shown = [r for r in rows if r["median"]]
+    bad = []
+    for r in shown:
+        key = tuple(r[x] for x in keys)
+        others = [(o["from"], o["to"], int(o["n"])) for o in shown
+                  if tuple(o[x] for x in keys) == key] + [(a, b, m) for kk, a, b, m in extra
+                                                           if kk == key]  # fmt: skip
+        for a, b, m in others:
+            lo, hi = max(r["from"], a), min(r["to"], b)
+            both = n.get((key, lo, hi), 0) if lo <= hi else 0
+            d = int(r["n"]) + m - 2 * both
+            if 0 < d < k:
+                bad.append((key, r["from"], r["to"], a, b, d))
+    return bad
+
+
+def test_committed_tables_resist_the_difference_attack():
+    assert not _close_pairs(TABLES / "dashboard_sssb_ranges.csv", ("area", "type"), 5)
+    with open(TABLES / "bf_level_area.csv", encoding="utf-8") as f:
+        level = [((r["type"], r["kommun"], r["rooms"]), "2025", "2026", int(r["n"]))
+                 for r in csv.DictReader(f) if r["median"]]  # fmt: skip
+    bf_keys = ("type", "kommun", "rooms")
+    assert not _close_pairs(TABLES / "dashboard_bf_ranges.csv", bf_keys, 10, level)
+    with open(TABLES / "dashboard_bf_ranges.csv", encoding="utf-8") as f:
+        assert all(int(r["n"]) >= 10 for r in csv.DictReader(f) if r["median"])
+
+
 def test_offline_tables_from_raw_sources(tmp_path):
     raw = tmp_path / "raw"
     stats = raw / "github" / "sssb-stats"
     for i, (deadline, days, rent) in enumerate(
         [("2026-06-10T10:00", 100, "4 000 kr"), ("2026-06-12T10:00", 110, "4 100 kr"),
          ("2026-07-01T10:00", 120, "4 200 kr"), ("2026-07-02T10:00", 130, "4 300 kr"),
-         ("2026-11-30T10:00", 140, "4 400 kr"), ("2026-12-03T10:00", 999, "9 999 kr")]
+         ("2026-11-30T10:00", 140, "4 400 kr")]
+        + [(f"2026-12-0{d}T10:00", 900 + d, "9 999 kr") for d in range(1, 7)]
     ):  # fmt: skip
         stats_listing(
             stats, f"1111-2222-{i:03d}__2026-06-01", deadline=deadline, hyra=rent,
@@ -312,13 +376,12 @@ def test_offline_tables_from_raw_sources(tmp_path):
     bf = raw / "bf_perflat"
     bf.mkdir(parents=True)
     head = "let_year,queue_group,annons_id,lagenhet_id,kommun,stadsdel,adress,rooms,m2,floor,rent,type,queue_start,queue_years,let_date"  # noqa: E501
+    spec = [(2026, "Mitt")] * 12 + [(2026, "Kant")] + [(2025, "Mitt")] * 10
     flats = [
-        f"{y},g,{i},{i},Provstad,Mitt,Gatan {i},1,30,2,{5000 + 100 * i},Studentlägenhet,"
-        f"2020-01-01,{4 + i / 10},{d}"
-        for i, (y, d) in enumerate([(2026, "2026-03-01"), (2026, "2026-03-09"),
-                                    (2026, "2026-03-20"), (2026, "2026-04-02"),
-                                    (2026, "2026-04-30"), (2025, "2025-12-30")])
-    ]  # fmt: skip
+        f"{y},g,{i},{i},Provstad,{sd},Gatan {i},1,30,2,{5000 + 10 * i},Studentlägenhet,"
+        f"2020-01-01,{4 + i / 100},{y}-03-{1 + i % 28:02d}"
+        for i, (y, sd) in enumerate(spec)
+    ]
     write_csv(bf / "bf_perflat.csv", head, flats)
     fv = tmp_path / "fv.csv"
     write_csv(
@@ -331,21 +394,21 @@ def test_offline_tables_from_raw_sources(tmp_path):
     with open(out / "dashboard_sssb_ranges.csv", encoding="utf-8") as f:
         ranges = {(r["from"], r["to"]): r for r in csv.DictReader(f)}
     assert ("2026-06", "2026-12") not in ranges  # December belongs to our watch
-    whole = ranges[("2026-06", "2026-11")]
+    whole = ranges[("2026-06", "2026-11")]  # December is public in our own history: no guard
     assert (whole["n"], whole["median"], whole["rent"]) == ("5", "120", "4200")
-    assert ranges[("2026-06", "2026-06")]["median"] == ""  # two listings: only n
+    assert ranges[("2026-06", "2026-07")]["median"] == ""  # four listings: only n
     months = dashboard_tables.COLLECTOR
     assert all(a in months and b in months and a <= b for a, b in ranges)
     with open(out / "dashboard_bf_ranges.csv", encoding="utf-8") as f:
-        bf_rows = list(csv.DictReader(f))
-    # only cells of 5 or more lettings, 2026 only: every range holding both March (3) and
-    # April (2) – from Jan, Feb or Mar to Apr … Dec – and nothing else
-    by_range = {(r["from"], r["to"]): r for r in bf_rows}
-    assert len(bf_rows) == 3 * 9 and ("2026-03", "2026-03") not in by_range
-    assert by_range[("2026-03", "2026-04")] == {
-        "from": "2026-03", "to": "2026-04", "type": "Studentlägenhet", "kommun": "Provstad",
-        "rooms": "1", "n": "5", "median": "4.2", "p25": "4.1", "p75": "4.3", "rent": "5200",
-    }  # fmt: skip
+        bf_cells = {(r["from"], r["to"]): r for r in csv.DictReader(f)}
+    years = dashboard_tables.BF_YEARS
+    assert set(bf_cells) == {(a, b) for a in years for b in years if a <= b and b >= "2025"}
+    both = bf_cells[("2025", "2026")]
+    assert (both["n"], both["median"], both["rent"]) == ("23", "4.11", "5110")
+    assert bf_cells[("2017", "2025")]["median"] == "4.17"  # 2025 alone, ten lettings
+    # 2026 alone is 13 lettings, one more than the report's Mitt-2026 cell (12): held back,
+    # or comparing the two would give away the single Kant letting
+    assert bf_cells[("2026", "2026")]["n"] == "13" and bf_cells[("2026", "2026")]["median"] == ""
     with open(out / "dashboard_fv_years.csv", encoding="utf-8") as f:
         assert [tuple(r.values()) for r in csv.DictReader(f)] == [
             ("2024", "Provby", "1", "10", "3000"), ("2025", "Provby", "1", "30", "2000"),
@@ -354,6 +417,7 @@ def test_offline_tables_from_raw_sources(tmp_path):
         out / "dashboard_bf_ranges.csv"
     ).read_text()
     assert "1111-2222" not in text and "Gatan" not in text and "2020-01-01" not in text
+    assert "Mitt" not in text and "Kant" not in text  # no district
 
 
 # 4. Privacy: nothing private can reach the page
@@ -549,7 +613,8 @@ def test_month_ranges_stay_inside_one_source_in_node():
 @pytest.mark.skipif(NODE is None, reason="node not installed")
 def test_fv_points_over_years_weighted_by_contracts_in_node():
     rows = [[2024, "Provby", "1", 10, 3000], [2025, "Lillby", "5", 1, 9191],
-            [2025, "Provby", "1", 30, 2000], [2023, "Provby", "1", 5, 1000]]  # fmt: skip
+            [2025, "Provby", "1", 30, 2000], [2023, "Provby", "1", 5, 1000],
+            [2024, "Mittby", "2", 3, 4000], [2025, "Mittby", "2", 9, None]]  # fmt: skip
     got = _node(f"""
     const rows = {json.dumps(rows)};
     console.log(JSON.stringify([d.fvRange(rows, 2024, 2025), d.fvRange(rows, 2025, 2025),
@@ -557,8 +622,9 @@ def test_fv_points_over_years_weighted_by_contracts_in_node():
     """)
     both, last, swapped = got
     assert both == [{"area": "Lillby", "rooms": "5", "contracts": 1, "avg": None},
+                    {"area": "Mittby", "rooms": "2", "contracts": 12, "avg": None},  # avg of 3
                     {"area": "Provby", "rooms": "1", "contracts": 40, "avg": 2250}]  # fmt: skip
-    assert last[1] == {"area": "Provby", "rooms": "1", "contracts": 30, "avg": 2000}
+    assert last[2] == {"area": "Provby", "rooms": "1", "contracts": 30, "avg": 2000}
     assert swapped == both
 
 
