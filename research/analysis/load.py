@@ -43,7 +43,7 @@ def own_sssb(db: pathlib.Path) -> tuple[list[dict], list[dict]]:
     )
     observations = _query(
         db,
-        "SELECT listing_id, seen_at, area, address, type, published, top_days, applicants "
+        "SELECT listing_id, seen_at, area, address, type, published, top_days, applicants, rent "
         "FROM observations ORDER BY listing_id, seen_at, id",
     )
     return periods, observations
@@ -167,6 +167,7 @@ def bf_perflat(path: pathlib.Path) -> list[dict]:
             "rooms": r["rooms"],
             "type": r["type"],
             "queue_years": float(r["queue_years"]),
+            "rent": int(r["rent"]) if r.get("rent") else None,
             "let_date": r["let_date"],
             "floor": r.get("floor"),
         }

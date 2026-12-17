@@ -1,28 +1,25 @@
 # M8: History dashboard (report)
-17 December 2026 · [plan](../plans/history-dashboard.md) · branch `history-dashboard`
+17 December 2026 · [plan](../plans/history-dashboard.md) · branch `history-dashboard` · revised the same day after Simon's review of v1
 
 ## Done
-- **One public page** (`research/analysis/dashboard.py` + `dashboard.html` + `dashboard.js`), built from public inputs only: the `data` branch's `history.sqlite` and the committed analysis tables. Sections: SSSB winner days by area and by deadline month (sssb-stats Jun–Dec 2026, frozen, and our own watch, live), BF queue years by municipality × type × size (lettings 2025–2026), FV average points by area × size (2025).
-- **Your position:** SSSB days, BF queue start date and FV points are typed in and kept in that browser's `localStorage` ("Forget" clears them). Each cell then says how often that would have won: "won ≥ 3 in 4" (≥ p75), "≥ 1 in 2" (≥ median), "≥ 1 in 4" (≥ p25), "< 1 in 4"; FV only above or below the average. Icon + text, never color alone.
-- Own SSSB cells use the report's definition (closed listing periods, `agg.listing_periods` + `agg.summarise`). On the live data of 17 Dec they match the report's frozen own row (Nov, 1 rum & kök: 179, 161–366).
-- **`dashboard.yml`:** Mon 06:13 UTC, by hand, and on pushes to main that touch the dashboard or tables. Build job `contents: read`, deploy job `pages: write, id-token: write`; no secrets; uploads only `site/`. `watch.yml`'s weekly keep-alive also re-enables it.
-- **Tests first** (red: [tests-red.txt](evidence/history-dashboard/tests-red.txt)): 22 new tests. n < 5 shows only n in every source; sentinel private values never reach the page; the builder takes no private input; no network calls or external loads; names can't break out of the data block; same input gives the same bytes; the verdicts run in node; workflow rules. An existing guard (`test_the_analysis_code_has_no_way_to_private_values`) also caught the word "environment" in a docstring, which is now reworded.
-- **Check:** `./scripts/check.sh` passed, 1,279 tests ([check.txt](evidence/history-dashboard/check.txt)).
-- **Screenshots** (live data, made-up typed values 300 days / 2021-06-01 / 3,000 points): [desktop, dark](evidence/history-dashboard/desktop-dark.png), [desktop, light](evidence/history-dashboard/desktop-light-top.png), [375 px, dark](evidence/history-dashboard/mobile-375-dark.png). Fixed after looking: the side-by-side tables squeezed the bars and overflowed, so the sources are now stacked with a shared scale and fixed columns.
+- **One public page** (`research/analysis/dashboard.{py,html,js}`), rebuilt weekly by `dashboard.yml` from the public `data` branch and committed aggregate tables. Visitors type their **SSSB and BF queue days**, a **max rent** and, if they tick "Also show Förvaltaren", their **points**. These stay in their browser (localStorage) and are never sent.
+- **SSSB, one view:** type + From–To month. Jun–Nov 2026 come from the collector (sssb-stats), precomputed on the Mac for every range (`dashboard_tables.py` → `dashboard_sssb_ranges.csv`). From Dec 2026 they come from our own watch, recomputed weekly. A range never crosses the seam: the other end snaps, with a note, because only the collector's aggregates may be published.
+- **BF:** type, size and From–To month over 2026 lettings (`dashboard_bf_ranges.csv`, only cells of 5 or more). Queue days are converted to years. **Förvaltaren:** From–To year, 2018–2025, averages weighted by contracts (`dashboard_fv_years.csv`, 2025 counted once).
+- **Rent:** the median rent per area or municipality, shown only from 5 homes up. Rows over the max rent, and rows too small to show, fold away under each table. "Month by month", "How to read" and "Sources and method" are collapsed.
+- **Content-Security-Policy** (hashes of the page's own script and style): the browser itself refuses any request, image, frame, form or injected script.
+- **Tests first** (red: [v1](evidence/history-dashboard/tests-red.txt), [v2](evidence/history-dashboard/tests-red-v2.txt)): 31 dashboard tests. They cover month-range cells, the seam, small cells in every source, the offline tables (no ids, addresses or queue dates), privacy sentinels, no network, the CSP hashes, input parsing and ranges in node, and the workflow. `./scripts/check.sh`: [check.txt](evidence/history-dashboard/check.txt).
+- **Red team** ([results](evidence/history-dashboard/redteam.md)): 11 cases in headless Chrome. They covered odd typing, tampered and blocked storage, the month seam, rent edges, all 5,214 picker combinations, rapid toggling, the real page under its CSP, injection, and broken build inputs. Two fixes came out of it: a reversed range kept the wrong month, and an oversized stored value was never removed.
+- **Screenshots** (live data, made-up 300 / 1,900 days, 5,000 kr, 3,000 points): [desktop](evidence/history-dashboard/v2-desktop-dark.png), [light](evidence/history-dashboard/v2-desktop-light-top.png), [375 px](evidence/history-dashboard/v2-mobile-375-dark.png).
 
 ## Review
-A fresh subagent checked the diff against the plan and the PRD: **no correctness bugs**. It found nothing on privacy (only `site/` is uploaded, not `data/state.db.enc`; no network; no innerHTML), on the small-cell rule (all four sources) or on own cells (line for line the report's definition), and the verdict boundaries are right when run in node.
-- Fixed: a negative typed value put the marker left of the track (now clamped at 0); BF "today" was the UTC date (now Stockholm's); the push paths now include `uv.lock`, `pyproject.toml` and `scripts/fetch-data.sh`.
-- Left as is: if `dashboard.yml` is ever deleted, the weekly keep-alive step shows failed (watch is still renewed first; the step is `continue-on-error`); remove its line then.
-- Differs from the plan: the verdicts say "won ≥ 3 in 4 / ≥ 1 in 2 / ≥ 1 in 4 / < 1 in 4" instead of "usually enough / about half the time / sometimes / rarely". They state what the quartiles show, without a judgement, and the key explains them. Open for Simon below.
+REVIEW
 
-## Decided by Simon
-- 17 Dec: M8 is this dashboard; public on GitHub Pages with typed-in queue time; weekly refresh; Pages turned on at merge.
+## Decided by Simon (17 Dec)
+The dashboard itself; public with typed-in values; weekly refresh; Förvaltaren opt-in; days for BF; rent and max rent; less clutter; one SSSB view with a time range; pickers for BF and Förvaltaren; the red team before main; the website idea to the backlog.
 
 ## Open for Simon
-- Verdict wording: keep "won ≥ 3 in 4" etc. (Claude's default) or switch to the plan's "usually enough / about half the time / sometimes / rarely".
-- Say yes to merging into main, then **Settings › Pages › Source: "GitHub Actions"**. The merge push starts `dashboard.yml` at once, and its deploy fails until Pages is on: after turning it on, run it by hand (`gh workflow run dashboard.yml`).
+- Yes to merging into main, then **Settings › Pages › Source: "GitHub Actions"**, then `gh workflow run dashboard.yml` (the deploy fails until Pages is on).
+- If the dashboard build ever fails, nothing pings the phone (GitHub's e-mail only, if on); the last good page stays up.
 
 ## Not verified
-- The Pages deploy itself, and the page at its public URL (needs the merge and the setting).
-- iPhone Safari (checked in headless Chrome at a true 375 px viewport only).
+- The Pages deploy and the public URL; Safari on iPhone (only Chrome at a true 375 px viewport).

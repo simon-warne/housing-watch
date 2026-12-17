@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Stockholm housing queues: what has won</title>
@@ -40,10 +41,8 @@ body {
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
-h1 { font-size: 1.6rem; margin: 0 0 4px; }
-h2 { font-size: 1.2rem; margin: 0 0 4px; }
-h3 { font-size: 1rem; margin: 20px 0 4px; }
-h4 { font-size: 0.9rem; margin: 0 0 6px; color: var(--ink-2); font-weight: 600; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 0 0 4px; }
 p { margin: 4px 0 8px; }
 .muted, .note { color: var(--ink-2); }
 .note { font-size: 0.85rem; }
@@ -51,29 +50,37 @@ section, .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   padding: 16px; margin: 16px 0;
 }
-.inputs { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.inputs, .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: start; }
+.filters { margin: 8px 0; }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-2); }
+label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); margin-top: 10px; }
 input, select, button {
   font: inherit; color: var(--ink); background: var(--surface);
   border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px; min-height: 36px;
 }
-input[type="number"] { width: 9em; }
+input[type="text"] { width: 8.5em; }
+input[aria-invalid="true"] { border-color: var(--critical); }
+input[type="checkbox"] { min-height: 0; width: 18px; height: 18px; }
 button { cursor: pointer; }
-.filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 4px; }
-.pair { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.inputs > button { margin-top: calc(0.85rem * 1.45 + 4px); }
+.err { min-height: 1.1em; font-size: 0.75rem; color: var(--critical); }
+details.fold { margin: 8px 0 0; }
+details.fold > summary { cursor: pointer; color: var(--ink-2); font-size: 0.9rem; padding: 4px 0; }
+details.fold[open] > summary { color: var(--ink); }
 table.range {
   width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums;
 }
-table.range tr { border-top: 1px solid var(--grid); }
+table.range thead th { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); padding-bottom: 2px; }
+table.range tbody tr { border-top: 1px solid var(--grid); }
 table.range tr.axisrow { border-top: 1px solid var(--axis); }
-table.range tr.axisrow:hover { background: none; }
-@media (max-width: 720px) { table.range tr.axisrow th, table.range tr.axisrow td:not(.bar) { display: none; } }
-table.range tr:hover { background: color-mix(in srgb, var(--series-1) 6%, transparent); }
+table.range tbody tr:not(.axisrow):hover { background: color-mix(in srgb, var(--series-1) 6%, transparent); }
 table.range th, table.range td { padding: 6px 4px; text-align: left; vertical-align: middle; }
-th.label { width: 20%; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-td.bar { width: 42%; }
-td.nums { width: 22%; white-space: nowrap; font-size: 0.85rem; color: var(--ink-2); }
-td.verdict { width: 16%; white-space: nowrap; font-size: 0.85rem; }
+th.label { width: 18%; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+td.bar, th.bar { width: 32%; }
+td.nums, th.nums { width: 25%; font-size: 0.85rem; color: var(--ink-2); }
+td.nums { white-space: nowrap; }
+td.rent, th.rent { width: 10%; white-space: nowrap; font-size: 0.85rem; }
+td.verdict, th.verdict { width: 15%; white-space: nowrap; font-size: 0.85rem; }
 .track { position: relative; height: 14px; border-left: 1px solid var(--axis); }
 .band {
   position: absolute; top: 2px; height: 10px; min-width: 4px;
@@ -100,21 +107,24 @@ td.verdict { width: 16%; white-space: nowrap; font-size: 0.85rem; }
 .icon.l2 { color: var(--warning); }
 .icon.l1 { color: var(--serious); }
 .icon.l0 { color: var(--critical); }
-.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--ink-2); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--ink-2); padding: 4px 0; }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
 .key i { display: inline-block; }
 .key .k-band { width: 24px; height: 10px; background: var(--series-1); border-radius: 4px; }
 .key .k-med { width: 2px; height: 14px; background: var(--ink); }
 .key .k-mine { height: 14px; border-left: 2px dashed var(--ink); }
+#oops { color: var(--critical); }
 footer { font-size: 0.85rem; color: var(--ink-2); }
 footer li { margin: 4px 0; }
 @media (max-width: 720px) {
   table.range, table.range tbody { display: block; }
+  table.range thead { display: none; }
   table.range tr { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-  table.range th, table.range td { width: auto; }
-  table.range th, table.range td { padding: 2px 0; }
-  td.bar { grid-column: 1 / -1; width: auto; order: 3; padding: 4px 0 2px; }
-  td.nums { grid-column: 1 / -1; order: 4; padding-bottom: 6px; }
+  table.range th, table.range td { padding: 2px 0; width: auto; }
+  td.bar { grid-column: 1 / -1; order: 3; padding: 4px 0 2px; }
+  td.nums { order: 4; padding-bottom: 6px; white-space: normal; }
+  td.rent { order: 5; padding-bottom: 6px; }
+  table.range tr.axisrow th, table.range tr.axisrow td:not(.bar) { display: none; }
 }
 </style>
 </head>
@@ -122,73 +132,95 @@ footer li { margin: 4px 0; }
 <main>
 <header>
   <h1>Stockholm housing queues: what has won</h1>
-  <p>How long the winners of SSSB rooms, Bostadsförmedlingen flats and Förvaltaren flats in
-  Sundbyberg had queued, by area and month. Type in your own queue time to see how often it
-  would have been enough.</p>
+  <p>How long the winners of SSSB and Bostadsförmedlingen homes had queued, and what they pay.
+  Type in your own queue days and the most you want to pay to see where you would have won.</p>
   <p class="note">Unofficial: not affiliated with SSSB, Bostadsförmedlingen or Förvaltaren.
   Past results, not a promise. Built {{BUILT}}; rebuilt weekly.</p>
 </header>
 
 <div class="card" id="you">
-  <h2>Your position</h2>
+  <h2>Your queue</h2>
   <div class="inputs">
-    <label>SSSB queue days <input id="sssb-days" type="number" min="0" step="1" inputmode="numeric"></label>
-    <label>BF queue start date <input id="bf-since" type="date"></label>
-    <label>Förvaltaren points <input id="fv-points" type="number" min="0" step="1" inputmode="numeric"></label>
+    <label>SSSB queue days <input id="sssb-days" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><span class="err" id="sssb-days-err" aria-live="polite"></span></label>
+    <label>BF queue days <input id="bf-days" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><span class="err" id="bf-days-err" aria-live="polite"></span></label>
+    <label>Max rent, kr a month <input id="max-rent" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><span class="err" id="max-rent-err" aria-live="polite"></span></label>
     <button id="forget" type="button">Forget</button>
   </div>
-  <p class="note">What you type is kept only in this browser (local storage) and never sent:
-  the page makes no network requests. "Forget" clears it.</p>
-  <div class="key" aria-label="How to read the bars">
-    <span><i class="k-band"></i>middle half of the winners</span>
-    <span><i class="k-med"></i>median winner</span>
-    <span><i class="k-mine"></i>you</span>
-    <span>"won ≥ 3 in 4": your queue time was at least that of 3 in 4 past winners</span>
-  </div>
+  <label class="check"><input id="show-fv" type="checkbox"> Also show Förvaltaren (Sundbyberg)</label>
+  <p class="note">What you type stays in this browser (local storage) and is never sent: the page
+  makes no network requests. "Forget" clears it.</p>
+  <details class="fold">
+    <summary>How to read the tables</summary>
+    <div class="key" aria-label="How to read the bars">
+      <span><i class="k-band"></i>middle half of the winners</span>
+      <span><i class="k-med"></i>median winner</span>
+      <span><i class="k-mine"></i>you</span>
+    </div>
+    <p class="note">"won ≥ 3 in 4" means your queue time was at least that of 3 in 4 past
+    winners there. Rent is the median of those homes. Rows over your max rent and rows with
+    fewer than 5 winners are folded away under each table.</p>
+  </details>
 </div>
+<p id="oops" hidden>Something went wrong drawing the tables. Reload the page, or press "Forget".</p>
 
 <section id="sssb">
-  <h2>SSSB: queue days of the winner</h2>
-  <p class="muted">The leader's queue days at the last look before the deadline, per closed
-  listing. A relisted room counts again. Cells with fewer than 5 listings show only their count.</p>
-  <div class="filters"><label>Type <select id="sssb-type"></select></label></div>
-  <h3>By area (cheapest first)</h3>
-  <div class="pair" id="sssb-area"></div>
-  <h3>By deadline month</h3>
-  <div class="pair" id="sssb-month"></div>
+  <h2>SSSB: student rooms and flats</h2>
+  <div class="filters">
+    <label>Type <select id="sssb-type"></select></label>
+    <label>From <select id="sssb-from"></select></label>
+    <label>To <select id="sssb-to"></select></label>
+  </div>
+  <p class="note" id="sssb-note"></p>
+  <div id="sssb-table"></div>
+  <details class="fold">
+    <summary>Month by month</summary>
+    <div id="sssb-month"></div>
+  </details>
 </section>
 
 <section id="bf">
-  <h2>Bostadsförmedlingen: queue years of the tenant</h2>
-  <p class="muted">Lettings 2025–2026, by municipality: the queue years of the tenant who signed
-  (not the leader before the deadline, so not comparable with SSSB's days).</p>
+  <h2>Bostadsförmedlingen</h2>
   <div class="filters">
     <label>Type <select id="bf-type"></select></label>
     <label>Size <select id="bf-rooms"></select></label>
+    <label>From <select id="bf-from"></select></label>
+    <label>To <select id="bf-to"></select></label>
   </div>
+  <p class="note">Lettings in 2026 up to 11 December: the queue time of the tenant who signed,
+  by municipality (not the leader before the deadline, so not comparable with SSSB).</p>
   <p class="note" id="bf-mine"></p>
   <div id="bf-table"></div>
 </section>
 
-<section id="fv">
-  <h2>Förvaltaren: average points of those who got a contract</h2>
-  <p class="muted">Data year <span id="fv-year"></span>, by area. Förvaltaren publishes only the
-  average, with no spread, so the verdict is above or below that average.</p>
-  <div class="filters"><label>Size <select id="fv-rooms"></select></label></div>
+<section id="fv" hidden>
+  <h2>Förvaltaren (Sundbyberg)</h2>
+  <div class="filters">
+    <label>Your points <input id="fv-points" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><span class="err" id="fv-points-err" aria-live="polite"></span></label>
+    <label>Size <select id="fv-rooms"></select></label>
+    <label>From <select id="fv-from"></select></label>
+    <label>To <select id="fv-to"></select></label>
+  </div>
+  <p class="note">Average points of those who got a contract, by area. Förvaltaren publishes
+  yearly averages only (no spread, no rent), so the verdict is above or below the average.</p>
   <div id="fv-table"></div>
 </section>
 
 <footer>
-  <h2>Sources and method</h2>
-  <ul>
-    <li>SSSB, June–December 2026: aggregates of the sssb-stats collector (Svadola/sssb-stats,
-    unlicensed, so not redistributed: only these medians and quartiles).</li>
-    <li>SSSB, our watch (live): housing-watch's own half-hourly observations of SSSB's free
-    listings, recomputed weekly from its public history.</li>
-    <li>Bostadsförmedlingen: its public lettings statistics, aggregated.</li>
-    <li>Förvaltaren: its published yearly points statistics.</li>
-    <li>Definitions, caveats and the full analysis: {{REPORT}}.</li>
-  </ul>
+  <details class="fold">
+    <summary>Sources and method</summary>
+    <ul>
+      <li>SSSB, June–November 2026: aggregates of a public collector of SSSB's listings
+      (Svadola/sssb-stats, unlicensed, so not redistributed: only medians, quartiles and
+      counts). From December 2026: housing-watch's own half-hourly observations, recomputed
+      weekly. The winner is the leader at the last look before the deadline.</li>
+      <li>Bostadsförmedlingen: its public lettings statistics, aggregated; cells of fewer than
+      5 lettings are left out.</li>
+      <li>Förvaltaren: its published yearly points statistics, 2018–2025.</li>
+      <li>GitHub hosts this page and sees visits, as for any website; the page itself sends
+      nothing.</li>
+      <li>Definitions, caveats and the full analysis: {{REPORT}}.</li>
+    </ul>
+  </details>
 </footer>
 <noscript><p>This page needs JavaScript to draw its tables; it still sends nothing anywhere.</p></noscript>
 </main>

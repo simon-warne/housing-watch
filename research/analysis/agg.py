@@ -154,6 +154,7 @@ def listing_periods(periods: Iterable[Mapping], observations: Iterable[Mapping])
                     "final_days": last["top_days"] if last["applicants"] > 0 else None,
                     "final_applicants": last["applicants"],
                     "final_seen_at": last["seen_at"],
+                    "rent": last.get("rent"),
                     "first_days": led[0]["top_days"] if led else None,
                     "first_led_at": led[0]["seen_at"] if led else None,
                     "states": len(run),

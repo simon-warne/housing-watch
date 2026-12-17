@@ -1,0 +1,1392 @@
+{
+ "A_fresh": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "B_weird_typing": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w0": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w1": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w2": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w3": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w4": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w5": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "Too long",
+    "Too long",
+    "Too long",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w6": {
+   "sssbRows": 0,
+   "bfRows": 0,
+   "fvRows": 0,
+   "sssbFolded": 10,
+   "bfFolded": 6,
+   "mainMsg": "Every row is over your max rent: see below.",
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-days": "3 000 kr",
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12",
+    "hw.max-rent": "3 000 kr",
+    "hw.sssb-days": "3 000 kr"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w7": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w8": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w9": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w10": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w11": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    "A whole number, e.g. 300",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w12": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "At most 36,500",
+    "At most 36,500",
+    "At most 100,000",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w13": {
+   "sssbRows": 0,
+   "bfRows": 0,
+   "fvRows": 0,
+   "sssbFolded": 10,
+   "bfFolded": 6,
+   "mainMsg": "Every row is over your max rent: see below.",
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-days": "0",
+    "hw.bf-from": "2026-01",
+    "hw.bf-to": "2026-12",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.max-rent": "0",
+    "hw.sssb-days": "0"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w14": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-days": "36500",
+    "hw.bf-from": "2026-01",
+    "hw.bf-to": "2026-12",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.max-rent": "36500",
+    "hw.sssb-days": "36500"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "w15": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "At most 36,500",
+    "At most 36,500",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12",
+    "hw.max-rent": "36501"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "C_tampered_storage": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 6,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": false,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "1",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.sssb-type": "<script>alert(1)</script>",
+    "hw.bf-to": "2026-12",
+    "hw.fv-rooms": "constructor",
+    "hw.__proto__": "polluted",
+    "hw.show-fv": "1",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-from": "2026-01",
+    "hw.bf-rooms": "99",
+    "hw.fv-points": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "hw.fv-to": "2025",
+    "hw.fv-from": "2025",
+    "hw.bf-type": "X"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "D_storage_throws": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {},
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "afterForget": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {},
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "E_cross_seam": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "toChanged": {
+   "sssbRows": 7,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-12",
+    "2026-12"
+   ],
+   "note": "A range can't cross from November to December 2026 (two different sources), so it was shortened. These months come from our own watch.",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-12",
+    "hw.sssb-to": "2026-12",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "fromChanged": {
+   "sssbRows": 7,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-12",
+    "2026-12"
+   ],
+   "note": "These months come from our own watch.",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-12",
+    "hw.sssb-to": "2026-12",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "reversed": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "F_rent_edges": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "rent0": {
+   "sssbRows": 0,
+   "bfRows": 0,
+   "fvRows": 0,
+   "sssbFolded": 10,
+   "bfFolded": 6,
+   "mainMsg": "Every row is over your max rent: see below.",
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12",
+    "hw.max-rent": "0"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "rentMax": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12",
+    "hw.max-rent": "100000"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "rentEmpty": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "G_every_choice": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "combos": 5214,
+  "bad": [],
+  "end": {
+   "sssbRows": 1,
+   "bfRows": 1,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": false,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "3 rum & pentry",
+    "2026-12",
+    "2026-12"
+   ],
+   "note": "These months come from our own watch.",
+   "bf": [
+    "Ungdom korttid",
+    "1",
+    "2026-12",
+    "2026-12"
+   ],
+   "fv": [
+    "6",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-12",
+    "hw.sssb-type": "3 rum & pentry",
+    "hw.bf-to": "2026-12",
+    "hw.fv-rooms": "6",
+    "hw.bf-rooms": "1",
+    "hw.show-fv": "1",
+    "hw.fv-to": "2025",
+    "hw.sssb-from": "2026-12",
+    "hw.sssb-to": "2026-12",
+    "hw.fv-from": "2025",
+    "hw.bf-type": "Ungdom korttid"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "H_rapid_toggles": {
+  "initial": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 0,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "end": {
+   "sssbRows": 10,
+   "bfRows": 6,
+   "fvRows": 6,
+   "sssbFolded": 0,
+   "bfFolded": 0,
+   "fvHidden": true,
+   "oops": false,
+   "errs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "sssb": [
+    "Rum i korridor",
+    "2026-06",
+    "2026-11"
+   ],
+   "note": "These months come from a 2026 collector of SSSB listings (sssb-stats).",
+   "bf": [
+    "Studentlägenhet",
+    "1",
+    "2026-01",
+    "2026-12"
+   ],
+   "fv": [
+    "1",
+    "2025",
+    "2025"
+   ],
+   "stored": {
+    "hw.bf-from": "2026-01",
+    "hw.sssb-from": "2026-06",
+    "hw.sssb-to": "2026-11",
+    "hw.bf-to": "2026-12"
+   },
+   "injected": false,
+   "title": "Stockholm housing queues: what has won"
+  },
+  "errors": [],
+  "console": []
+ },
+ "I_real_page_with_csp": {
+  "noReport": true,
+  "console": [
+   "[44081:1661872:1217/141659.852841:INFO:CONSOLE:660] \"Executing inline script violates the following Content Security Policy directive 'script-src 'sha256-cTNRR8JjtItNUSPySp3SMcozsCpI4+2dSFh4uebhYVM=''. Either the 'unsafe-inline' keyword, a hash ('sha256-EEsegRaezmJRKXmACPGF8fFzcOdqRE6X/w7HgWNIxCQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.\", source: file:///private/tmp/claude-501/s/211907199042/scratchpad/rt/I.html (660)"
+  ]
+ },
+ "J_csp_blocks_injection": {
+  "noReport": true,
+  "console": [
+   "[44102:1662161:1217/141700.741298:INFO:CONSOLE:229] \"Loading the image 'https://example.invalid/track.png' violates the following Content Security Policy directive: \"img-src 'none'\". The action has been blocked.\", source: file:///private/tmp/claude-501/s/211907199042/scratchpad/rt/J.html (229)",
+   "[44102:1662161:1217/141700.741380:INFO:CONSOLE:229] \"Executing inline script violates the following Content Security Policy directive 'script-src 'sha256-cTNRR8JjtItNUSPySp3SMcozsCpI4+2dSFh4uebhYVM=''. Either the 'unsafe-inline' keyword, a hash ('sha256-7Ogdc0OYJOr3gGNITwZ7ughYjWKEUUF66Iq4pxk7BVw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.\", source: file:///private/tmp/claude-501/s/211907199042/scratchpad/rt/J.html (229)",
+   "[44102:1662161:1217/141700.741397:INFO:CONSOLE:229] \"Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-kilNMriyAKHjFqMJDESfYIrOrh5SCiF2E4MxTEaoaXM=''. Either the 'unsafe-inline' keyword, a hash ('sha256-NHlAhxnE0VhNcpmi3Ez8Q6jbTjUJLvbLaD/bX4mqqRM='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.\", source: file:///private/tmp/claude-501/s/211907199042/scratchpad/rt/J.html (229)",
+   "[44102:1662161:1217/141700.764345:INFO:CONSOLE:660] \"Executing inline script violates the following Content Security Policy directive 'script-src 'sha256-cTNRR8JjtItNUSPySp3SMcozsCpI4+2dSFh4uebhYVM=''. Either the 'unsafe-inline' keyword, a hash ('sha256-EEsegRaezmJRKXmACPGF8fFzcOdqRE6X/w7HgWNIxCQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.\", source: file:///private/tmp/claude-501/s/211907199042/scratchpad/rt/J.html (660)"
+  ]
+ }
+}

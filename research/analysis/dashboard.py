@@ -10,9 +10,13 @@ which keeps them in that browser (localStorage) and never sends them anywhere.
 """
 
 import argparse
+import base64
+import hashlib
 import json
 import pathlib
+import re
 import sys
+from collections import defaultdict
 from datetime import UTC, datetime
 
 from research.analysis import agg, load
@@ -21,6 +25,13 @@ HERE = pathlib.Path(__file__).parent
 TEMPLATE = HERE / "dashboard.html"
 JS = HERE / "dashboard.js"
 REPORT = "docs/reports/history-analysis.md"
+
+# SSSB months by source, never mixed within one range: the 2026 collector (sssb-stats, only its
+# aggregates may be published, so ranges are computed on the Mac) up to November 2026; our own
+# watch, which saw all of December (the collector stops on 10 December), from then on.
+COLLECTOR_FIRST, COLLECTOR_LAST = "2026-06", "2026-11"
+OWN_FIRST = "2026-12"
+DEFAULT_MONTHS = 6
 
 # SSSB types in the order the page offers them: the student routes first (report §4.5).
 SSSB_ORDER = [
@@ -52,30 +63,63 @@ def _cell(n: int, median, p25, p75) -> dict:
     }
 
 
-def _stats_rows(path: pathlib.Path, key: str) -> list[dict]:
-    """sssb-stats' last leader before the deadline (the report's headline measure)."""
-    return [
-        {"key": r[key], "type": r["type"], **_cell(int(r["n"]), *(_num(r[c]) for c in
-                                                                   ("median", "p25", "p75")))}
-        for r in load.csv_rows(path)
-        if (r["source"], r["measure"]) == ("sssb-stats", "leader_before")
-    ]  # fmt: skip
+def month_span(first: str, last: str) -> list[str]:
+    """Every calendar month (YYYY-MM) from `first` to `last`, both included."""
+    y, m = int(first[:4]), int(first[5:])
+    out = []
+    while f"{y:04d}-{m:02d}" <= last:
+        out.append(f"{y:04d}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
 
 
-def _own_rows(closed: list[dict], key: str) -> list[dict]:
-    return [
-        {"key": r[key], "type": r["type"], **_cell(r["n"], r["median"], r["p25"], r["p75"])}
-        for r in agg.summarise(closed, [key, "type"], "final_days")
-    ]
+def range_cells(
+    rows: list[dict],
+    months: list[str],
+    keys: tuple[str, ...] = ("area", "type"),
+    value: str = "final_days",
+    digits: int = 4,
+) -> list[dict]:
+    """Queue time and median rent per `keys` cell for every month range within `months`.
+
+    `rows` carry month, the keys, `value` and rent (SSSB: closed listings with a winner; BF:
+    lettings). The rent is shown only when at least MIN_CELL rows of the cell have one.
+    """
+    out = []
+    for i, first in enumerate(months):
+        for last in months[i:]:
+            part = [r for r in rows if first <= r["month"] <= last]
+            if not part:
+                continue
+            rents = {
+                tuple(c[k] for k in keys): c["median"]
+                for c in agg.summarise(part, list(keys), "rent", digits=0)
+            }
+            for c in agg.summarise(part, list(keys), value, digits=digits):
+                key = tuple(c[k] for k in keys)
+                out.append(
+                    {"from": first, "to": last, **dict(zip(keys, key, strict=True)),
+                     **_cell(c["n"], c["median"], c["p25"], c["p75"]), "rent": rents.get(key)}
+                )  # fmt: skip
+    return out
 
 
-def _own(history: pathlib.Path) -> tuple[list[dict], dict]:
-    """Closed listing periods with their month, as the report's `sssb_level` counts them."""
+def default_range(collector: list[str], own: list[str]) -> dict:
+    """The collector's whole period until our watch has DEFAULT_MONTHS months of its own."""
+    if len(own) >= DEFAULT_MONTHS or not collector:
+        last = own[-DEFAULT_MONTHS:]
+        return {"from": last[0], "to": last[-1]}
+    return {"from": collector[0], "to": collector[-1]}
+
+
+def _own(history: pathlib.Path) -> tuple[list[dict], dict | None]:
+    """Our closed listing periods with a winner, from OWN_FIRST on, with their month as the
+    report's `sssb_level` counts it; and the span of all our observations."""
     periods, observations = load.own_sssb(history)
-    closed = [
+    rows = [
         {**p, "month": agg.stockholm_month(p["ended_at"] or p["final_seen_at"])}
         for p in agg.listing_periods(periods, observations)
-        if p["closed"]
+        if p["closed"] and p["final_days"] is not None
     ]
     seen = [o["seen_at"] for o in observations]
     span = (
@@ -83,7 +127,50 @@ def _own(history: pathlib.Path) -> tuple[list[dict], dict]:
         if seen
         else None
     )
-    return closed, span
+    return [r for r in rows if r["month"] >= OWN_FIRST], span
+
+
+def _strip(cell: dict) -> dict:
+    return {k: v for k, v in cell.items() if k not in ("from", "to")}
+
+
+def _sssb(history: pathlib.Path, tables: pathlib.Path) -> dict:
+    own, span = _own(history)
+    own_months = month_span(OWN_FIRST, max(r["month"] for r in own)) if own else []
+    cells: dict[str, list[dict]] = defaultdict(list)
+    firsts, lasts = [], []
+    for r in load.csv_rows(tables / "dashboard_sssb_ranges.csv"):
+        firsts.append(r["from"])
+        lasts.append(r["to"])
+        n = int(r["n"])
+        rent = _num(r["rent"]) if n >= agg.MIN_CELL else None
+        cells[f"{r['from']}..{r['to']}"].append(
+            {"area": r["area"], "type": r["type"],
+             **_cell(n, *(_num(r[c]) for c in ("median", "p25", "p75"))), "rent": rent}
+        )  # fmt: skip
+    collector = month_span(min(firsts), max(lasts)) if firsts else []
+    for c in range_cells(own, own_months):
+        cells[f"{c['from']}..{c['to']}"].append(_strip(c))
+    by_month = [
+        {"month": r["month"], "type": r["type"],
+         **_cell(int(r["n"]), *(_num(r[c]) for c in ("median", "p25", "p75")))}
+        for r in load.csv_rows(tables / "sssb_level_month_type.csv")
+        if (r["source"], r["measure"]) == ("sssb-stats", "leader_before")
+        and r["month"] in collector
+    ] + [
+        {"month": r["month"], "type": r["type"], **_cell(r["n"], r["median"], r["p25"], r["p75"])}
+        for r in agg.summarise(own, ["month", "type"], "final_days")
+    ]  # fmt: skip
+    types = {c["type"] for cs in cells.values() for c in cs} | {r["type"] for r in by_month}
+    return {
+        "types": _type_order(types),
+        "months": [{"month": m, "source": "collector"} for m in collector]
+        + [{"month": m, "source": "own"} for m in own_months],
+        "default": default_range(collector, own_months),
+        "own_range": span,
+        "cells": dict(sorted(cells.items())),
+        "by_month": by_month,
+    }
 
 
 def _type_order(types: set[str]) -> list[str]:
@@ -91,50 +178,54 @@ def _type_order(types: set[str]) -> list[str]:
     return known + sorted(types - set(known))
 
 
-def _bf(path: pathlib.Path) -> list[dict]:
-    return [
-        {"type": r["type"], "kommun": r["kommun"], "rooms": r["rooms"],
-         **_cell(int(r["n"]), *(_num(r[c]) for c in ("median", "p25", "p75")))}
-        for r in load.csv_rows(path)
-    ]  # fmt: skip
+BF_COLS = ["type", "kommun", "rooms", "n", "median", "p25", "p75", "rent"]
 
 
-def _fv(path: pathlib.Path) -> dict:
-    rows = load.csv_rows(path)
-    year = max(int(r["year"]) for r in rows)
-    out = []
-    for r in sorted(
-        (r for r in rows if int(r["year"]) == year), key=lambda r: (r["area"], r["rooms"])
-    ):
-        n = int(r["contracts"])
-        out.append({"area": r["area"], "rooms": r["rooms"], "contracts": n,
-                    "avg": _num(r["avg_points"]) if n >= agg.MIN_CELL else None})  # fmt: skip
-    return {"year": year, "rows": out}
+def _bf(tables: pathlib.Path) -> dict:
+    """BF lettings by month range: compact rows (the page holds thousands), cells of at least
+    MIN_CELL lettings only."""
+    cells: dict[str, list[list]] = defaultdict(list)
+    firsts, lasts = [], []
+    for r in load.csv_rows(tables / "dashboard_bf_ranges.csv"):
+        firsts.append(r["from"])
+        lasts.append(r["to"])
+        n = int(r["n"])
+        if n < agg.MIN_CELL:
+            continue
+        cells[f"{r['from']}..{r['to']}"].append(
+            [r["type"], r["kommun"], r["rooms"], n,
+             *(_num(r[c]) for c in ("median", "p25", "p75", "rent"))]
+        )  # fmt: skip
+    months = month_span(min(firsts), max(lasts)) if firsts else []
+    return {
+        "months": months,
+        "default": {"from": months[0], "to": months[-1]} if months else None,
+        "cols": BF_COLS,
+        "cells": {k: sorted(v) for k, v in sorted(cells.items())},
+    }
+
+
+def _fv(tables: pathlib.Path) -> dict:
+    """Förvaltaren's published yearly averages; the page combines years, weighted by contracts."""
+    rows = sorted(
+        [int(r["year"]), r["area"], r["rooms"], int(r["contracts"]), _num(r["avg_points"])]
+        for r in load.csv_rows(tables / "dashboard_fv_years.csv")
+    )
+    years = sorted({r[0] for r in rows})
+    return {
+        "years": years,
+        "default": {"from": years[-1], "to": years[-1]} if years else None,
+        "rows": rows,
+    }
 
 
 def data(history: pathlib.Path, tables: pathlib.Path, built_at: datetime) -> dict:
     """Everything the page shows, as plain JSON-ready values."""
-    closed, span = _own(history)
-    area = {
-        "stats": _stats_rows(tables / "sssb_level_area_type.csv", "area"),
-        "own": _own_rows(closed, "area"),
-    }
-    month = {
-        "stats": _stats_rows(tables / "sssb_level_month_type.csv", "month"),
-        "own": _own_rows(closed, "month"),
-    }
-    types = {r["type"] for part in (area, month) for rows in part.values() for r in rows}
     return {
         "built": agg.stockholm_date(built_at),
-        "sssb": {
-            "types": _type_order(types),
-            "stats_months": sorted({r["key"] for r in month["stats"]}),
-            "own_range": span,
-            "area": area,
-            "month": month,
-        },
-        "bf": {"rows": _bf(tables / "bf_level_area.csv")},
-        "fv": _fv(tables / "fv_level.csv"),
+        "sssb": _sssb(history, tables),
+        "bf": _bf(tables),
+        "fv": _fv(tables),
     }
 
 
@@ -148,22 +239,47 @@ def _escape(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def _sha256(text: str) -> str:
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode() + "'"
+
+
 def render(payload: dict, repo_url: str | None = None) -> str:
+    """The page, in one pass over the template (no value is ever read as a placeholder).
+
+    Its CSP (a content policy in a meta tag) allows only the page's own inline script and
+    style, by hash: the browser itself refuses any request, image, frame or form.
+    """
+    template = TEMPLATE.read_text(encoding="utf-8")
+    script = "\n" + JS.read_text(encoding="utf-8") + "\n"
+    (style,) = re.findall(r"<style>(.*?)</style>", template, re.S)
+    csp = "; ".join(
+        [
+            "default-src 'none'",
+            f"script-src {_sha256(script)}",
+            f"style-src {_sha256(style)}",
+            "img-src 'none'",
+            "connect-src 'none'",
+            "frame-src 'none'",
+            "object-src 'none'",
+            "form-action 'none'",
+            "base-uri 'none'",
+        ]
+    )
     report = (
         f'<a href="{_escape(repo_url.rstrip("/"))}/blob/main/{REPORT}">the research report</a>'
         if repo_url
         else f"the research report (<code>{REPORT}</code> in the repository)"
     )
-    page = TEMPLATE.read_text(encoding="utf-8")
-    for name, value in (
-        ("{{BUILT}}", _escape(payload["built"])),
-        ("{{REPORT}}", report),
-        ("{{DATA}}", _json_for_script(payload)),
-        ("{{JS}}", JS.read_text(encoding="utf-8")),
-    ):
-        assert page.count(name) == 1, name
-        page = page.replace(name, value)
-    return page
+    values = {
+        "CSP": csp,
+        "BUILT": _escape(payload["built"]),
+        "REPORT": report,
+        "DATA": _json_for_script(payload),
+        "JS": script[1:-1],
+    }
+    found = re.findall(r"\{\{([A-Z]+)\}\}", template)
+    assert sorted(found) == sorted(values), found
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: values[m.group(1)], template)
 
 
 def build(
