@@ -23,6 +23,7 @@ ALLOWED_SECRETS = {
     "BF_QUEUE_SINCE",
     "FV_POINTS_AT",
     "BOOKED_IDS",
+    "HC_PING_URL",
 }
 
 
@@ -125,6 +126,18 @@ def test_failure_alert_is_the_last_step_once_per_failure():
     assert a["env"]["RUN_ID"] == "${{ github.run_id }}"
     assert a["env"]["RUN_URL"].endswith("/actions/runs/${{ github.run_id }}")
     assert a["run"] == "scripts/alert-failure.sh"
+
+
+def test_healthcheck_ping_on_every_finished_main_run():
+    # Outside "no run in 2 h" check (plan watch-hardening, Simon 2026-12-17): pings after
+    # failed runs too, never for test alerts or branch runs; just before the failure alert.
+    h = STEPS[-2]
+    assert h["name"] == "Ping healthcheck"
+    assert "always()" in h["if"] and "!inputs.test_alert" in h["if"]
+    assert "github.ref == 'refs/heads/main'" in h["if"]
+    assert h["env"] == {"HC_PING_URL": "${{ secrets.HC_PING_URL }}"}
+    assert h["run"] == "scripts/ping-healthcheck.sh"
+    assert h.get("continue-on-error") is True
 
 
 def test_test_alert_runs_have_their_own_title():

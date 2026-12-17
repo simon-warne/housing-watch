@@ -94,6 +94,16 @@ jobs:
             data/state.db.enc
           retention-days: 90
 
+      - name: Ping healthcheck
+        # Outside "no run in 2 h" check (plan watch-hardening, Simon 2026-12-17): a dead trigger
+        # means no run, so nothing here can alert. Every finished main run pings, failed ones too
+        # (failures have their own alert below). Never fails the run.
+        if: ${{ always() && !inputs.test_alert && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: scripts/ping-healthcheck.sh
+
       - name: Alert on failure
         # One ntfy alert per failure streak (Simon, 2026-11-28), on its 2nd failed run (Simon,
         # 2026-12-10): never on a re-run attempt; the script decides from the previous runs.
