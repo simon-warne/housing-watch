@@ -100,7 +100,10 @@ from housing_watch.sssb import (
 CONFIG = Path(__file__).resolve().parents[2] / "config.yaml"
 HISTORY, STATE_ENC, READY = "history.sqlite", "state.db.enc", "ready"
 PAUSE_S = 5  # between SSSB requests
-DETAIL_CAP = 10  # detail requests per run
+DETAIL_CAP = 10  # BF and FV detail requests per run
+# July 2026 had up to 23 SSSB listings worth a detail closing within 48 h (plan
+# watch-hardening, Simon 2026-12-17): still PAUSE_S apart, well inside the job timeout.
+SSSB_DETAIL_CAP = 25
 LIVE_WINDOW = timedelta(hours=48)  # PRD §1: live top days this close to a deadline
 GUARD = timedelta(minutes=25)  # never two list fetches closer than this (plan M4)
 BACK_OFF_AFTER = 3  # failed fetches in a row (the heartbeat's 3rd) before a guarded source waits
@@ -195,11 +198,11 @@ def _worth_details(x: Listing, cfg) -> bool:
     return alert_type and in_window and rent_ok
 
 
-def _rotate(xs: list[Listing], now: datetime) -> list[Listing]:
-    """Shift by DETAIL_CAP per half-hour slot, so over two runs every listing gets a turn."""
+def _rotate(xs: list, now: datetime, cap: int) -> list:
+    """Shift by `cap` per half-hour slot, so over two runs every listing gets a turn."""
     if not xs:
         return xs
-    k = int(now.timestamp() // 1800) * DETAIL_CAP % len(xs)
+    k = int(now.timestamp() // 1800) * cap % len(xs)
     return xs[k:] + xs[:k]
 
 
@@ -210,7 +213,7 @@ def pick_details(
 
     No known deadline: fetched once (record() keeps it). Closing within 48 h: every run, for
     live top days, those in the last-call window first; rotated when there are more than
-    DETAIL_CAP. Closed: never. At most DETAIL_CAP; the rest wait for the next run.
+    SSSB_DETAIL_CAP. Closed: never. At most SSSB_DETAIL_CAP; the rest wait for the next run.
     """
     urgent_by = timedelta(hours=cfg.last_call_hours) + GRACE
     urgent: list[Listing] = []
@@ -227,7 +230,8 @@ def pick_details(
         elif now < dl <= now + LIVE_WINDOW:
             near.append(x)
     unknown.sort(key=lambda x: (cfg.tier(x.area), low_floor(x.floor), x.rent, x.id))
-    return (_rotate(urgent, now) + _rotate(near, now) + unknown)[:DETAIL_CAP]
+    cap = SSSB_DETAIL_CAP
+    return (_rotate(urgent, now, cap) + _rotate(near, now, cap) + unknown)[:cap]
 
 
 def pick_bf_details(
@@ -256,7 +260,8 @@ def pick_bf_details(
             unknown.append(x)
     tier = cfg.bf.tier
     unknown.sort(key=lambda x: (tier(x.municipality, x.district), low_floor(x.floor), x.rent, x.id))
-    return (_rotate(urgent, now) + _rotate(near, now) + unknown)[:DETAIL_CAP]
+    cap = DETAIL_CAP
+    return (_rotate(urgent, now, cap) + _rotate(near, now, cap) + unknown)[:cap]
 
 
 def _watch_bf(hist, cfg, since, now, get, sleep) -> tuple[int, list]:
@@ -303,7 +308,8 @@ def pick_fv_details(
         elif d is None:
             unknown.append(x)
     unknown.sort(key=lambda x: (low_floor(x.floor), x.rent, x.id))
-    return (_rotate(urgent, now) + _rotate(near, now) + unknown)[:DETAIL_CAP]
+    cap = DETAIL_CAP
+    return (_rotate(urgent, now, cap) + _rotate(near, now, cap) + unknown)[:cap]
 
 
 def _watch_fv(hist, cfg, points, state, now, get, sleep) -> tuple[int, list]:

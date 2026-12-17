@@ -184,7 +184,7 @@ def test_pause_before_every_bf_detail(tmp_path, sssb):
     _, _, sleep = go(tmp_path, sssb, bf, T0)
     n = len(bf.detail_calls())
     assert n == DETAIL_CAP
-    assert sleep.slept.count(PAUSE_S) >= n + DETAIL_CAP  # SSSB's 10 plus BF's 10
+    assert sleep.slept.count(PAUSE_S) >= n + DETAIL_CAP  # SSSB's 14 plus BF's 10
 
 
 def test_every_worthwhile_listing_gets_a_detail_within_a_few_hours(tmp_path, sssb):

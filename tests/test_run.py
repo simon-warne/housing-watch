@@ -16,7 +16,7 @@ from cryptography.fernet import Fernet
 
 import housing_watch.run as runmod
 from housing_watch.crypto import decrypt
-from housing_watch.run import DETAIL_CAP, PAUSE_S, main, run
+from housing_watch.run import DETAIL_CAP, PAUSE_S, SSSB_DETAIL_CAP, main, run
 from housing_watch.sssb import ParseError
 
 FIX = Path(__file__).parent / "fixtures"
@@ -48,8 +48,15 @@ PAX = "5201-0108-050"  # top 182: tied from 28 Nov (180 + 2), winnable after (ST
 WINNABLE_LATE = WINNABLE | {PAX}
 # Worth a detail request by the public rule (type, window, rent; stretch areas up to 7,000 and
 # Strix up to 7,500, whatever the status): the 13 eligible ones plus Idun 1 rum & pentry 6,057.
-# 14 > DETAIL_CAP.
+# 14: under SSSB_DETAIL_CAP (25), over the cap of 10 that the rotation tests pin (SMALL_CAP).
 PUBLIC = 14
+SMALL_CAP = 10
+
+
+@pytest.fixture
+def small_cap(monkeypatch):
+    """The cap's mechanics need more listings than the cap: pin SSSB's to 10 (< 14)."""
+    monkeypatch.setattr(runmod, "SSSB_DETAIL_CAP", SMALL_CAP)
 
 
 def _unwrap(text: str) -> dict:
@@ -195,20 +202,34 @@ def test_run_keeps_listing_states_in_the_private_state_db(tmp_path, sssb):
     assert b"listing_states" not in raw and b"winnable" not in raw
 
 
-def test_details_fetched_once_for_unknown_deadlines(tmp_path, sssb):
+def test_sssb_cap_covers_the_july_peak():
+    # Plan watch-hardening (Simon 2026-12-17): July 2026 had up to 23 SSSB listings worth a
+    # detail closing within 48 h. BF and FV stay at 10.
+    assert SSSB_DETAIL_CAP == 25 and DETAIL_CAP == 10
+
+
+def test_all_unknown_deadlines_fetched_in_one_run_under_the_real_cap(tmp_path, sssb):
     go(tmp_path, sssb, T0)
-    assert len(sssb.detail_calls()) == DETAIL_CAP  # eligible, deadline unknown, capped
+    assert len(sssb.detail_calls()) == PUBLIC
+    sssb.calls.clear()
+    go(tmp_path, sssb, T0 + timedelta(minutes=30))
+    assert sssb.detail_calls() == []
+
+
+def test_details_fetched_once_for_unknown_deadlines(tmp_path, sssb, small_cap):
+    go(tmp_path, sssb, T0)
+    assert len(sssb.detail_calls()) == SMALL_CAP  # eligible, deadline unknown, capped
     sssb.calls.clear()
     rc, phone, _ = go(tmp_path, sssb, T0 + timedelta(minutes=30))
     assert rc == 0
-    assert len(sssb.detail_calls()) == PUBLIC - DETAIL_CAP  # the ones left over
+    assert len(sssb.detail_calls()) == PUBLIC - SMALL_CAP  # the ones left over
     assert phone.got == []  # nothing new
     sssb.calls.clear()
     go(tmp_path, sssb, T0 + timedelta(minutes=60))
     assert sssb.detail_calls() == []  # all deadlines known and > 48 h away
 
 
-def test_details_every_run_within_48h_of_deadline_rotating(tmp_path, sssb):
+def test_details_every_run_within_48h_of_deadline_rotating(tmp_path, sssb, small_cap):
     near = DEADLINE - timedelta(hours=47)
     go(tmp_path, sssb, near - timedelta(hours=3))
     go(tmp_path, sssb, near - timedelta(hours=2))  # all 14 deadlines known now
@@ -217,7 +238,7 @@ def test_details_every_run_within_48h_of_deadline_rotating(tmp_path, sssb):
         sssb.calls.clear()
         go(tmp_path, sssb, near + timedelta(minutes=30 * (i + 1)))
         calls = sssb.detail_calls()
-        assert len(calls) == DETAIL_CAP  # 14 close within 48 h, capped
+        assert len(calls) == SMALL_CAP  # 14 close within 48 h, capped
         seen |= set(calls)
     assert len(seen) == PUBLIC  # rotation: everyone gets a live figure within two runs
 
@@ -232,11 +253,11 @@ def test_no_details_after_the_deadline(tmp_path, sssb):
     assert {a.kind for a in phone.got} <= {"digest"}  # Monday 16:05: digest catch-up only
 
 
-def test_detail_cap_per_run(tmp_path, sssb):
+def test_detail_cap_per_run(tmp_path, sssb, small_cap):
     for item in sssb.items:  # make every listing an eligible corridor room
         item["typ"], item["hyra"] = "Rum i korridor", "3\xa0000"
     go(tmp_path, sssb, T0)
-    assert len(sssb.detail_calls()) == DETAIL_CAP == 10
+    assert len(sssb.detail_calls()) == SMALL_CAP == 10
     sssb.calls.clear()
     go(tmp_path, sssb, T0 + timedelta(minutes=30))
     assert len(sssb.detail_calls()) == 10
@@ -307,8 +328,8 @@ def test_lower_detail_top_does_not_lower_the_figure(tmp_path, sssb):
 # --- politeness ---
 def test_pause_before_every_request_after_the_first(tmp_path, sssb):
     _, _, clock = go(tmp_path, sssb, T0)
-    assert len(sssb.calls) == 1 + DETAIL_CAP
-    assert clock.slept == [PAUSE_S] * DETAIL_CAP
+    assert len(sssb.calls) == 1 + PUBLIC
+    assert clock.slept == [PAUSE_S] * PUBLIC
     assert PAUSE_S >= 5
 
 
