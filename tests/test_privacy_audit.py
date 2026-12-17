@@ -228,3 +228,55 @@ def test_figures_draw_when_every_audited_cell_is_blanked(world, tmp_path):  # no
     with trace.recording():
         done = build_report.build(out=tmp_path / "out", audit=blank_all, **world)
     assert done["figures"]
+
+
+# The report's headline numbers: each must still be a published figure, and still quoted.
+REPORT = ROOT / "docs" / "reports" / "history-analysis.md"
+QUOTED = [
+    # (table, key columns, column, table value, as the report quotes it)
+    ("sssb_level_type", {"source": "sssb-stats", "measure": "leader_before",
+                         "type": "Rum i korridor"}, "median", "171", "171 days in the queue"),
+    ("sssb_level_type", {"source": "sssb-stats", "measure": "leader_before",
+                         "type": "1 rum & pentry"}, "median", "721", "721 days"),
+    ("sssb_level_type", {"source": "sssb-stats", "measure": "status_after",
+                         "type": "Rum i korridor"}, "median", "152", "152 (1,181)"),
+    ("sssb_level_month_type", {"source": "sssb-stats", "measure": "leader_before",
+                               "month": "2026-11", "type": "Rum i korridor"}, "median", "177",
+     "(177 and 205 days)"),
+    ("sssb_level_month_type", {"source": "sssb-stats", "measure": "leader_before",
+                               "month": "2026-12", "type": "Rum i korridor"}, "median", "205",
+     "(177 and 205 days)"),
+    ("sssb_within_listing", {"set": "all", "type": "Alla", "hours_before": "24"}, "overtaken",
+     "516", "516 (42%)"),
+    ("sssb_within_listing", {"set": "all", "type": "Alla", "hours_before": "1"}, "overtaken",
+     "175", "175 (13%)"),
+    ("validity_sssb", {"other": "Nästet", "lag": "all"}, "identical", "129", "129 of 133"),
+    ("validity_sssb", {"other": "sssb-stats status after deadline", "lag": "all"}, "identical",
+     "94", "94 of 134"),
+    ("bf_trend_fixed_mix", {"type": "Hyresrätt", "rooms": "all", "year": "2010"}, "index",
+     "5.58", "5.6 years in 2010"),
+    ("bf_trend_fixed_mix", {"type": "Hyresrätt", "rooms": "all", "year": "2017"}, "index",
+     "11.37", "11.4 in 2017"),
+    ("bf_trend_fixed_mix", {"type": "Hyresrätt", "rooms": "all", "year": "2025"}, "index",
+     "11.71", "11.7 in 2025"),
+    ("bf_trend_fixed_mix", {"type": "Studentlägenhet", "rooms": "all", "year": "2021"}, "index",
+     "4.32", "6.7 to 4.3 years"),
+    ("d_confirm", {"id": "S2"}, "effect", "-0.39", "−0.39 years"),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("name,key,col,value,quote", QUOTED)
+def test_the_reports_headline_numbers_are_still_published_and_quoted(name, key, col, value, quote):
+    (row,) = [r for r in _committed(name) if all(r[k] == v for k, v in key.items())]
+    assert row[col] == value
+    assert quote in REPORT.read_text(encoding="utf-8")
+
+
+def test_no_blanked_status_line_median_is_quoted_in_the_report():
+    text = REPORT.read_text(encoding="utf-8")
+    for row in _committed("sssb_level_type"):
+        if row["source"] == "sssb-stats" and row["measure"] == "status_after" and not row["median"]:
+            assert (
+                f"| – ({int(row['n']):,}) |" in text
+                or row["type"] not in text.split("| Type")[1][:2000]
+            )
