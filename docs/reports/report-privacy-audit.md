@@ -49,6 +49,8 @@
 - **Confirm-step tests go first.** H2 keeps −1 day [−77, 36], and its raw win-share row shows only n.
 
 ## Open for Simon
+**Decided 20 Dec 2026 (Simon, DECISIONS):** the three-way combinations wait until before any public website; counts keyed by a protected value are accepted; the pre-registration has a dated note at its end; git history stays as is.
+
 - **Three-way combinations remain.** The sample found 1,808 of 45,931 BF triples and 103 of 51,864 SSSB triples where two cells inside a third leave 1 to k−1 of its rows. These are only counted, not fixed, as agreed.
   - Using them needs both inner sets disjoint and fully published, plus their whole distributions. That is harder than the pairwise attack, but possible for shares and counts.
   - A fix is a rule over triples and would blank many more cells. Worth deciding before the public-website idea.

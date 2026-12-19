@@ -1,0 +1,11 @@
+# Student boards reconnaissance, Akademisk kvart GETs, 2026-12-19 23:39–23:41 UTC (= 20 Dec CET; Simon's yes 20 Dec)
+# Logged out, user-agent "housing-watch/0.1 (+github.com/simon-warne/housing-watch)", >= 6 s apart. No form, no login, no message.
+# robots.txt (read the same evening by the web-fetch tool) allows / and disallows only account paths (/profile/, /conversations/ …).
+# Raw pages kept only in a scratch folder (ad pages show the landlord's name); nothing stored in git.
+# Time (UTC) · Status · URL
+23:39:55Z 200 https://www.akademiskkvart.se/sitemap.xml                 (index of 6 sitemaps, sv/en)
+23:40:02Z 301 https://www.akademiskkvart.se/housing                     (redirect to a language prefix; not followed)
+23:40:16Z 200 https://www.akademiskkvart.se/sv/housing-ad/sitemap.xml   (58 ads; lastmod 16 Sep – 19 Dec 2026)
+23:40:22Z 200 https://www.akademiskkvart.se/sv/housing                  (Next.js shell; listings load in the browser)
+23:40:38Z 200 https://www.akademiskkvart.se/sv/housing-ad/<newest>      (one ad page; facts in server HTML)
+23:40:45Z 200 https://www.akademiskkvart.se/sv/housing-ad/<2nd newest>  (one ad page; facts in server HTML)
