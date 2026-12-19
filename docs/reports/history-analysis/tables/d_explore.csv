@@ -9,8 +9,8 @@ explore,Rum i korridor,top_floor,days,71,308,22,3,0,3,0,48,0.08
 explore,Rum i korridor,top_floor,applicants,71,308,22,0,0,0,0,2,1
 explore,Rum i korridor,no_lift,days,133,71,6,,,,,,
 explore,Rum i korridor,no_lift,applicants,133,71,6,,,,,,
-explore,Rum i korridor,stairs,days,42,174,8,1.5,0,1.5,-2.75,56,0.2339
-explore,Rum i korridor,stairs,applicants,42,174,8,0,0,0,-1,2,1
+explore,Rum i korridor,stairs,days,42,174,8,,,,,,
+explore,Rum i korridor,stairs,applicants,42,174,8,,,,,,
 explore,Rum i korridor,rent_high,days,216,296,36,0,2.5,-2.5,-14,0,0.0015
 explore,Rum i korridor,rent_high,applicants,216,296,36,0,0,0,0,1,1
 explore,Rum i korridor,size_high,days,30,239,13,0,0,0,-6,57,1
@@ -55,8 +55,8 @@ explore,1 rum & pentry,ground,days,40,110,18,-136.5,21.5,-158,-229.03,-12.99,0.0
 explore,1 rum & pentry,ground,applicants,40,110,18,-1,0,-1,-2.5,0,0.073
 explore,1 rum & pentry,short_move_in,days,44,138,19,-56,0,-56,-179.5,40.5,0.0645
 explore,1 rum & pentry,short_move_in,applicants,44,138,19,0,0,0,-1.5,0.25,1
-explore,1 rum & pentry,open_1,days,6,42,5,-88,17.25,-105.25,-275.1,40,0.1609
-explore,1 rum & pentry,open_1,applicants,6,42,5,-1,0.5,-1.5,-5.75,0,0.2879
+explore,1 rum & pentry,open_1,days,6,42,5,,,,,,
+explore,1 rum & pentry,open_1,applicants,6,42,5,,,,,,
 explore,1 rum & pentry,top_floor,days,50,157,21,-0.5,0,-0.5,-101.37,79,0.8136
 explore,1 rum & pentry,top_floor,applicants,50,157,21,0,0,0,-1.5,1,1
 explore,1 rum & pentry,no_lift,days,4,26,3,,,,,,
@@ -91,8 +91,8 @@ explore,1 rum & pentry,works_nearby,days,1,3,1,,,,,,
 explore,1 rum & pentry,works_nearby,applicants,1,3,1,,,,,,
 explore,1 rum & pentry,metering,days,44,9,5,1.5,-7.5,9,-158.44,226,0.7616
 explore,1 rum & pentry,metering,applicants,44,9,5,0,-1,1,-1.5,2.25,0.5147
-explore,1 rum & pentry,ground_notice,days,15,78,9,-172,14,-186,-311.5,130,0.043
-explore,1 rum & pentry,ground_notice,applicants,15,78,9,-2,0,-2,-5,0,0.0455
+explore,1 rum & pentry,ground_notice,days,15,78,9,,,,,,
+explore,1 rum & pentry,ground_notice,applicants,15,78,9,,,,,,
 explore,1 rum & pentry,not_sssb_owned,days,0,0,0,,,,,,
 explore,1 rum & pentry,not_sssb_owned,applicants,0,0,0,,,,,,
 explore,1 rum & pentry,no_storage,days,10,67,6,,,,,,
@@ -103,22 +103,22 @@ explore,1 rum & pentry,protected,days,0,0,0,,,,,,
 explore,1 rum & pentry,protected,applicants,0,0,0,,,,,,
 explore,1 rum & pentry,rent_pending,days,8,5,2,231,-51.5,282.5,41.75,549,0.1789
 explore,1 rum & pentry,rent_pending,applicants,8,5,2,0.75,-0.5,1.25,-4.26,5,0.6632
-explore,1 rum & kök,ground,days,26,114,11,-12.75,0,-12.75,-66.51,1.5,0.3113
-explore,1 rum & kök,ground,applicants,26,114,11,0,0,0,-1,1.25,1
+explore,1 rum & kök,ground,days,26,114,11,,,,,,
+explore,1 rum & kök,ground,applicants,26,114,11,,,,,,
 explore,1 rum & kök,short_move_in,days,54,113,11,-4.5,0,-4.5,-76,-1,0.0615
 explore,1 rum & kök,short_move_in,applicants,54,113,11,-0.5,0,-0.5,-1.5,0,0.048
 explore,1 rum & kök,open_1,days,0,0,0,,,,,,
 explore,1 rum & kök,open_1,applicants,0,0,0,,,,,,
-explore,1 rum & kök,top_floor,days,31,120,10,1,-1,2,0,67,0.2704
-explore,1 rum & kök,top_floor,applicants,31,120,10,0,0,0,-0.5,0,1
+explore,1 rum & kök,top_floor,days,31,120,10,,,,,,
+explore,1 rum & kök,top_floor,applicants,31,120,10,,,,,,
 explore,1 rum & kök,no_lift,days,1,3,1,,,,,,
 explore,1 rum & kök,no_lift,applicants,1,3,1,,,,,,
-explore,1 rum & kök,stairs,days,15,37,3,9,-1,10,-34.07,110,0.2894
-explore,1 rum & kök,stairs,applicants,15,37,3,0,0,0,-1,2.5,1
+explore,1 rum & kök,stairs,days,15,37,3,,,,,,
+explore,1 rum & kök,stairs,applicants,15,37,3,,,,,,
 explore,1 rum & kök,rent_high,days,88,109,16,0,0,0,-23.51,3,1
 explore,1 rum & kök,rent_high,applicants,88,109,16,0,0,0,0,1,1
-explore,1 rum & kök,size_high,days,58,77,11,0,0,0,-30.51,11,1
-explore,1 rum & kök,size_high,applicants,58,77,11,0,0,0,0,0.75,1
+explore,1 rum & kök,size_high,days,58,77,11,,,,,,
+explore,1 rum & kök,size_high,applicants,58,77,11,,,,,,
 explore,1 rum & kök,rent_m2_low,days,87,115,17,0,0,0,-24,16,1
 explore,1 rum & kök,rent_m2_low,applicants,87,115,17,0,0,0,0,1,1
 explore,1 rum & kök,few_photos,days,26,36,5,,,,,,
@@ -133,14 +133,14 @@ explore,1 rum & kök,semester_start,days,55,42,9,26,-45,71,7.98,165.05,0.0045
 explore,1 rum & kök,semester_start,applicants,55,42,9,1.5,-0.75,2.25,0.5,3.5,0.0005
 explore,1 rum & kök,same_day_high,days,33,12,3,-79,92.5,-171.5,-248.26,-14.81,0.015
 explore,1 rum & kök,same_day_high,applicants,33,12,3,-0.5,2,-2.5,-4,-0.5,0.023
-explore,1 rum & kök,recurs,days,75,109,14,0,0,0,-5,23.5,1
-explore,1 rum & kök,recurs,applicants,75,109,14,0,0,0,-1,0,1
+explore,1 rum & kök,recurs,days,75,109,14,,,,,,
+explore,1 rum & kök,recurs,applicants,75,109,14,,,,,,
 explore,1 rum & kök,special_contract,days,0,0,0,,,,,,
 explore,1 rum & kök,special_contract,applicants,0,0,0,,,,,,
-explore,1 rum & kök,renovated,days,34,15,3,0,0,0,-100,38,1
-explore,1 rum & kök,renovated,applicants,34,15,3,0,1,-1,-3,0,0.1399
-explore,1 rum & kök,works_nearby,days,34,15,3,0,0,0,-100,38,1
-explore,1 rum & kök,works_nearby,applicants,34,15,3,0,1,-1,-3,0,0.1399
+explore,1 rum & kök,renovated,days,34,15,3,,,,,,
+explore,1 rum & kök,renovated,applicants,34,15,3,,,,,,
+explore,1 rum & kök,works_nearby,days,34,15,3,,,,,,
+explore,1 rum & kök,works_nearby,applicants,34,15,3,,,,,,
 explore,1 rum & kök,metering,days,14,3,3,,,,,,
 explore,1 rum & kök,metering,applicants,14,3,3,,,,,,
 explore,1 rum & kök,ground_notice,days,6,62,3,-15,0,-15,-196,16.51,0.5847
@@ -149,8 +149,8 @@ explore,1 rum & kök,not_sssb_owned,days,0,0,0,,,,,,
 explore,1 rum & kök,not_sssb_owned,applicants,0,0,0,,,,,,
 explore,1 rum & kök,no_storage,days,0,0,0,,,,,,
 explore,1 rum & kök,no_storage,applicants,0,0,0,,,,,,
-explore,1 rum & kök,view_notice,days,5,80,4,-5,0,-5,-89,98,0.7456
-explore,1 rum & kök,view_notice,applicants,5,80,4,1,0,1,-1,5,0.4043
+explore,1 rum & kök,view_notice,days,5,80,4,,,,,,
+explore,1 rum & kök,view_notice,applicants,5,80,4,,,,,,
 explore,1 rum & kök,protected,days,0,0,0,,,,,,
 explore,1 rum & kök,protected,applicants,0,0,0,,,,,,
 explore,1 rum & kök,rent_pending,days,8,14,3,39,0,39,-47,313.01,0.086

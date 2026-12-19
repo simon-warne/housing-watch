@@ -1,6 +1,6 @@
 privacy audit · fix
 k: bf=10, nastet=5, sssb-stats=5
-before: 694 failures
+before: 771 failures
   bf_level: 43 figure cells, 6 too small, 6 in a pair
     bf_level row 0 [median|p25|p75] n=25: 7 rows from bf_level_area row 7 n=18
     bf_level row 4 [median|p25|p75] n=245: 7 rows from bf_level_area row 23 n=238
@@ -113,7 +113,7 @@ before: 694 failures
     d_area_distance row 19 [median_resid] n=330: 2 rows from d_status_lower row 95 n=328
     d_area_distance row 19 [median_resid] n=330: 2 rows from d_win_share row 80 n=328
     and 7 more
-  d_cluster_90: 98 figure cells, 0 too small, 18 in a pair
+  d_cluster_90: 98 figure cells, 0 too small, 22 in a pair
     d_cluster_90 row 0 [exactly_90] n=216: 3 rows from d_status_lower row 137 n=213
     d_cluster_90 row 0 [exactly_90] n=216: 3 rows from d_win_share row 125 n=213
     d_cluster_90 row 1 [exactly_90] n=330: 2 rows from d_status_lower row 89 n=328
@@ -128,37 +128,43 @@ before: 694 failures
     d_cluster_90 row 19 [exactly_90] n=80: 3 rows from d_explore row 96 n=77
     d_cluster_90 row 19 [exactly_90] n=80: 3 rows from d_explore row 97 n=77
     d_cluster_90 row 24 [exactly_90] n=24: 1 rows from d_cluster_90 row 100 n=23
+    d_cluster_90 row 96 [exactly_90] n=13: 3 rows from d_explore row 96 n=10
+    d_cluster_90 row 96 [exactly_90] n=13: 3 rows from d_explore row 97 n=10
     d_cluster_90 row 96 [exactly_90] n=13: 3 rows from d_status_lower row 96 n=10
     d_cluster_90 row 96 [exactly_90] n=13: 3 rows from d_win_share row 87 n=10
+    d_cluster_90 row 98 [exactly_90] n=7: 2 rows from d_explore row 150 n=5
+    d_cluster_90 row 98 [exactly_90] n=7: 2 rows from d_explore row 151 n=5
     d_cluster_90 row 98 [exactly_90] n=7: 2 rows from d_status_lower row 150 n=5
     d_cluster_90 row 98 [exactly_90] n=7: 2 rows from d_win_share row 136 n=5
-  d_explore: 104 figure cells, 0 too small, 66 in a pair
-    d_explore row 8 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_status_lower row 19 n=206
-    d_explore row 8 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_win_share row 19 n=206
-    d_explore row 9 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_status_lower row 19 n=206
-    d_explore row 9 [median_yes|median_no|effect|ci_low|ci_high|p] n=204: 2 rows from d_win_share row 19 n=206
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 0 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 1 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 2 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 4 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 5 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 6 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 7 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 8 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 9 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 10 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 11 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 12 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 13 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 14 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 15 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 16 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 17 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 18 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 19 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 20 n=525
-    d_explore row 24 [median_yes|median_no|effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 21 n=525
-    and 41 more
+  d_confirm: 28 figure cells, 0 too small, 1 in a pair
+    d_confirm row 1 [median_yes] n=26: 3 rows from d_confirm_win_share row 2 n=29
+  d_explore: 312 figure cells, 0 too small, 138 in a pair
+    d_explore row 8 [effect|ci_low|ci_high|p] n=204: 2 rows from d_status_lower row 19 n=206
+    d_explore row 8 [effect|ci_low|ci_high|p] n=204: 2 rows from d_win_share row 19 n=206
+    d_explore row 9 [effect|ci_low|ci_high|p] n=204: 2 rows from d_status_lower row 19 n=206
+    d_explore row 9 [effect|ci_low|ci_high|p] n=204: 2 rows from d_win_share row 19 n=206
+    d_explore row 10 [median_yes] n=42: 2 rows from d_status_lower row 10 n=44
+    d_explore row 10 [median_yes] n=42: 2 rows from d_win_share row 10 n=44
+    d_explore row 11 [median_yes] n=42: 2 rows from d_status_lower row 10 n=44
+    d_explore row 11 [median_yes] n=42: 2 rows from d_win_share row 10 n=44
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 0 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 1 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 2 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 4 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 5 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 6 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 7 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 8 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 9 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 10 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 11 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 12 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 13 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 14 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 15 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 16 n=525
+    d_explore row 24 [effect|ci_low|ci_high|p] n=521: 4 rows from d_tail row 17 n=525
+    and 113 more
   d_status_lower: 137 figure cells, 0 too small, 72 in a pair
     d_status_lower row 21 [lower|share] n=574: 2 rows from d_status_lower row 47 n=572
     d_status_lower row 21 [lower|share] n=574: 2 rows from d_win_share row 42 n=572
@@ -376,23 +382,24 @@ before: 694 failures
     sssb_within_listing row 21 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=70: 1 rows from sssb_within_listing row 22 n=71
     sssb_within_listing row 21 [median_gap|p25_gap|p75_gap|same_leader|overtaken|fell|median_applicants|median_final_applicants] n=70: 1 rows from sssb_within_listing row 23 n=71
     and 115 more
-blanked: 268 cells
+blanked: 301 cells
   bf_level: 6 of 43
   bf_level_area: 40 of 224
   bf_perflat_agg: 54 of 14452
   bf_perflat_month_agg: 5 of 3071
   bf_trend_year_type: 14 of 226
   d_cluster_90: 2 of 98
-  d_explore: 10 of 104
-  d_status_lower: 8 of 137
+  d_confirm_win_share: 1 of 20
+  d_explore: 38 of 312
+  d_status_lower: 10 of 137
   d_tail: 1 of 78
-  d_win_share: 8 of 137
+  d_win_share: 10 of 137
   sssb_level_area_type: 30 of 157
   sssb_level_month_type: 21 of 143
   sssb_level_type: 6 of 29
   sssb_win_share: 1 of 72
   sssb_within_listing: 62 of 110
 after: 0 failures
-three-way bf: 1861 of 45922 sampled triples leave 1 to k-1 rows
+three-way bf: 1808 of 45931 sampled triples leave 1 to k-1 rows
 three-way nastet: 0 of 0 sampled triples leave 1 to k-1 rows
-three-way sssb-stats: 82 of 49633 sampled triples leave 1 to k-1 rows
+three-way sssb-stats: 103 of 51864 sampled triples leave 1 to k-1 rows

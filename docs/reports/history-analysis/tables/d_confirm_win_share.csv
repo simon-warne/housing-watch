@@ -1,7 +1,7 @@
 id,population,feature,value,n,le_90,le_180,le_365,le_730
 H1,1 rum & pentry,ground,True,29,0.0345,0.0345,0.069,0.7586
 H1,1 rum & pentry,ground,False,175,0,0.0057,0.0686,0.4114
-H2,1 rum & pentry,short_move_in,True,29,0.0345,0.0345,0.069,0.4483
+H2,1 rum & pentry,short_move_in,True,29,,,,
 H2,1 rum & pentry,short_move_in,False,175,0,0.0057,0.0686,0.4629
 H3a,1 rum & pentry,open_1,True,5,0,0,0,0.6
 H3a,1 rum & pentry,open_1,False,199,0.005,0.0101,0.0704,0.4573

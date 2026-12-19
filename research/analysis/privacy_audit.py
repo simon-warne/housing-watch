@@ -113,6 +113,7 @@ LINKED: dict[str, tuple[str, ...]] = {
     "d_confirm_nulls": COMPARE,
     "d_confirm_sensitivity": COMPARE,
 }
+HOLM_FAMILIES = ("S", "N")  # Holm-adjusted together (features.confirm_tables)
 AGGREGATES = {"bf_perflat_agg": bp.AGG_FIELDS, "bf_perflat_month_agg": bp.MONTH_FIELDS}
 DASHBOARD = {
     "dashboard_sssb_ranges": dashboard_tables.RANGE_FIELDS,
@@ -219,15 +220,22 @@ def failures(cs: Iterable[Cell]) -> list[Failure]:
     return out
 
 
+FIRST = ("d_confirm", "d_confirm_nulls", "d_confirm_sensitivity")  # pre-registered (Simon)
+
+
+def _rank(c: Cell) -> tuple:
+    return (c.table not in FIRST, -len(c.ids), c.table, c.row, c.cols)
+
+
 def choose(cs: Iterable[Cell]) -> set[Cell]:
-    """The cells to blank: biggest first, a cell is kept if it is big enough and apart from
-    every cell already kept (as `dashboard_tables.guarded_ranges` does)."""
+    """The cells to blank: the confirm step's tests first, then biggest first; a cell is kept if
+    it is big enough and apart from every cell already kept (as `guarded_ranges` does)."""
     blanked = set()
     for source, group in _by_source(cs).items():
         k = k_of(source)
         kept: list[Cell] = []
         index: dict[int, list[int]] = defaultdict(list)
-        for c in sorted(group, key=lambda c: (-len(c.ids), c.table, c.row, c.cols)):
+        for c in sorted(group, key=_rank):
             near = {m for x in _probe(c, k) for m in index.get(x, ())}
             if len(c.ids) < k or not all(agg.apart(c.ids, kept[m].ids, k) for m in near):
                 blanked.add(c)
@@ -246,11 +254,12 @@ def blank(tables: Mapping[str, Sequence[dict]], blanked: Iterable[Cell]) -> None
         row = tables[c.table][c.row]
         linked = LINKED.get(c.table, ())
         for col in (*c.cols, *(linked if set(c.cols) & set(linked) else ())):
-            row[col] = None
+            if not (col == "verdict" and row.get("family") not in HOLM_FAMILIES):
+                row[col] = None  # a seed test's "seen before" is a label, not a figure
         if c.table == "d_confirm":
             families.add(row["family"])
     for row in tables.get("d_confirm", ()):
-        if row["family"] in families:
+        if row["family"] in families & set(HOLM_FAMILIES):
             row["p_holm"] = row["verdict"] = None
 
 

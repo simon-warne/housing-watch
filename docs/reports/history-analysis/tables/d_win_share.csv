@@ -125,9 +125,9 @@ explore,1 rum & kök,recurs,True,79,0.519,0.6203,0.7848,0.962
 explore,1 rum & kök,recurs,False,137,0.2555,0.5401,0.7518,0.9416
 explore,1 rum & kök,special_contract,True,3,,,,
 explore,1 rum & kök,special_contract,False,213,,,,
-explore,1 rum & kök,renovated,True,34,0.4118,0.6765,0.7941,0.9706
+explore,1 rum & kök,renovated,True,34,,,,
 explore,1 rum & kök,renovated,False,182,0.3407,0.5495,0.7582,0.9451
-explore,1 rum & kök,works_nearby,True,34,0.4118,0.6765,0.7941,0.9706
+explore,1 rum & kök,works_nearby,True,34,,,,
 explore,1 rum & kök,works_nearby,False,182,0.3407,0.5495,0.7582,0.9451
 explore,1 rum & kök,metering,True,209,0.3636,0.5742,0.7751,0.9665
 explore,1 rum & kök,metering,False,7,0,0.4286,0.4286,0.4286

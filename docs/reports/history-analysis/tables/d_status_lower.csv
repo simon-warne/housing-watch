@@ -137,9 +137,9 @@ explore,1 rum & kök,recurs,True,79,12,0.1519
 explore,1 rum & kök,recurs,False,137,23,0.1679
 explore,1 rum & kök,special_contract,True,3,,
 explore,1 rum & kök,special_contract,False,213,,
-explore,1 rum & kök,renovated,True,34,5,0.1471
+explore,1 rum & kök,renovated,True,34,,
 explore,1 rum & kök,renovated,False,182,30,0.1648
-explore,1 rum & kök,works_nearby,True,34,5,0.1471
+explore,1 rum & kök,works_nearby,True,34,,
 explore,1 rum & kök,works_nearby,False,182,30,0.1648
 explore,1 rum & kök,metering,True,209,34,0.1627
 explore,1 rum & kök,metering,False,7,1,0.1429

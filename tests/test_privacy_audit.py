@@ -342,3 +342,33 @@ def test_the_audit_needs_the_confirm_tables_to_rewrite_the_committed_folder(tmp_
     with pytest.raises(SystemExit):
         privacy_audit.main(["--raw", str(tmp_path), "--db", str(tmp_path / "x"),
                             "--data-commit", "abc"])  # fmt: skip
+
+
+def test_seed_tests_keep_their_label_and_have_no_holm_family():
+    cols = dict.fromkeys(("median_yes", "median_no", "effect", "ci_low", "ci_high", "p"), 1)
+    rows = [
+        {"family": "seed", "p_holm": None, "verdict": "seen before", **cols},
+        {"family": "seed", "p_holm": None, "verdict": "seen before", **cols},
+    ]
+    cell = privacy_audit.Cell("d_confirm", 0, ("median_yes",), "sssb-stats", frozenset({1}))
+    privacy_audit.blank({"d_confirm": rows}, {cell})
+    assert rows[0]["effect"] is None and rows[0]["verdict"] == "seen before"
+    assert rows[1]["verdict"] == "seen before" and rows[1]["effect"] == 1
+
+
+def test_confirm_step_tests_are_kept_before_bigger_cells():
+    confirm = privacy_audit.Cell(
+        "d_confirm", 0, ("median_yes",), "sssb-stats", frozenset(range(26))
+    )
+    shares = privacy_audit.Cell("d_confirm_win_share", 0, ("le_90",), "sssb-stats",
+                                frozenset(range(29)))  # fmt: skip
+    assert privacy_audit.choose([confirm, shares]) == {shares}
+
+
+def test_the_bf_coverage_quoted_matches_the_fixed_mix_table():
+    rows = {r["year"]: r for r in _committed("bf_trend_fixed_mix")
+            if r["type"] == "Hyresrätt" and r["rooms"] == "all"}  # fmt: skip
+    share = {y: round(100 * int(rows[y]["n"]) / int(rows[y]["n_all"])) for y in ("2010", "2026")}
+    text = REPORT.read_text(encoding="utf-8")
+    assert f"{share['2010']}% of ordinary lettings in 2010 and {share['2026']}% in 2026" in text
+    assert f"covers {share['2026']}–{share['2010']}% of ordinary lettings" in text
