@@ -15,7 +15,7 @@
 - The "short-term" mark in the SBS digest: the list no longer shows "Korttidkontrakt", so short-term SBS flats (e.g. nekvagen-3-lgh-1103) look like ordinary ones. Getting it back would need the detail pages (BACKLOG).
 
 ## Open for Simon
-- Merge `hotfix-sbs-parse` into main.
+- Done 19 Dec: merged into main (Simon).
 
 ## Not verified
 - A live run on main: after the merge, the next SBS-due run should log `sbs ok: 11` or so. SBS is in back-off (one attempt every 6 h), so it may take up to 6 h.

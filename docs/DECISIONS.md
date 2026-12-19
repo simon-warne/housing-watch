@@ -201,3 +201,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-19 · Privacy audit: the pre-registered confirm-step tests (`d_confirm*`) are kept before any other cell; where one fails against another cell, the other is blanked (first case: H2, short move-in, keeps −1 day [−77, 36]; its raw win-share row shows only n) · H2 supports key finding 8 and was found failing against its own win-share row after the review fix · (Simon)
 - 2026-12-19 · Merge `privacy-audit` into main (Simon). The open items in the report (three-way combinations, counts keyed by a protected value, the unedited pre-registration, old tables in git history) stay open.
 - 2026-12-19 · Fix the SBS parser on branch `hotfix-sbs-parse`: SBS dropped the "Studentbostad" and "Korttidkontrakt" tags, and a card without a tag now parses (tag "") · every SBS fetch had failed since 15 Dec 18:07 UTC · (Simon)
+- 2026-12-19 · Merge `hotfix-sbs-parse` into main (Simon).
