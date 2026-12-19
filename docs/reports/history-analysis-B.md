@@ -3,7 +3,7 @@
 Questions 3–5, the full report and the private note. Plan: `docs/plans/history-analysis.md`. Report: [history-analysis.md](history-analysis.md).
 
 ## Done
-- **BF monthly aggregate** `research/history/bf_perflat_month_agg.csv` (5,476 cells: let year × month × area group × type; no addresses; quartiles only from 10 flats), built by `python -m research.history.bf_perflat aggregate-month`.
+- **BF monthly aggregate** `research/history/bf_perflat_month_agg.csv` (5,476 cells: let year × month × area group × type; no addresses; quartiles only from 10 flats), built by `python -m research.history.bf_perflat aggregate-month` (since the privacy audit of 17 December by `research.analysis.privacy_audit`).
 - **Eight new tables, three new figures** (`season`, `within_listing`, `routes`): BF season index (year and area group held constant), SSSB vacancies by month 2007–2026, leader gaps from sssb-stats' samples (first leader, 72 … 1 h), our own growth from first to final leader, relisting within 30 days, SSSB's status line against the last leader, open days, and every route in years. Rebuild command unchanged; 26 tables, 11 figures.
 - **Tests first** ([red](evidence/history-analysis-B-red.txt), [review fixes red](evidence/history-analysis-B-review-red.txt), [full check](evidence/history-analysis-B-check.txt)): 14 new tests; 1,165 pass in all.
 - **Report** written in full (abstract, key findings, method, one section per question, discussion, limitations, references, appendices). Every number is from a generated table.

@@ -1,0 +1,7 @@
+FAILED tests/test_privacy_audit.py::test_compare_traces_each_side_on_its_own
+FAILED tests/test_privacy_audit.py::test_a_blanked_side_blanks_the_whole_comparison
+FAILED tests/test_privacy_audit.py::test_a_blanked_confirm_row_blanks_its_familys_holm_values
+FAILED tests/test_privacy_audit.py::test_feature_and_timing_tables_are_traced
+FAILED tests/test_privacy_audit.py::test_the_plain_report_build_refuses_the_committed_folder
+FAILED tests/test_privacy_audit.py::test_the_audit_needs_the_confirm_tables_to_rewrite_the_committed_folder
+6 failed, 34 passed, 1 warning in 1.40s

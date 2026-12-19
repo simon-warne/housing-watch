@@ -30,12 +30,12 @@ sssb-stats,leader_before_1h,4 rum & kök,15,1040,924,1196,977,1177
 sssb-stats,leader_before_1h,Rum i kollektiv,31,500,94,738.5,168,596
 sssb-stats,leader_before_1h,Rum i korridor,550,136,91,338.75,120,162
 sssb-stats,status_after,1 rum & kök,487,122,90,311,100,146
-sssb-stats,status_after,1 rum & pentry,631,692,433.5,1009.5,652,731
+sssb-stats,status_after,1 rum & pentry,631,,,,,
 sssb-stats,status_after,1 rum i dubblettlägenhet,11,91,90,107.5,90,109
-sssb-stats,status_after,2 rum & kök,136,826,631.75,1294.75,777,957.15
-sssb-stats,status_after,2 rum & pentry,96,776,416.25,1064.75,687,860.5
-sssb-stats,status_after,3 rum & kök,62,531,262,877.25,373,684
+sssb-stats,status_after,2 rum & kök,136,,,,,
+sssb-stats,status_after,2 rum & pentry,96,,,,,
+sssb-stats,status_after,3 rum & kök,62,,,,,
 sssb-stats,status_after,3 rum & pentry,48,857.5,730.25,1121.75,794,989
-sssb-stats,status_after,4 rum & kök,33,977,726,1176,830,1040
-sssb-stats,status_after,Rum i kollektiv,62,211,98,571,141,399
+sssb-stats,status_after,4 rum & kök,33,,,,,
+sssb-stats,status_after,Rum i kollektiv,62,,,,,
 sssb-stats,status_after,Rum i korridor,1181,152,90,336,136,165.025

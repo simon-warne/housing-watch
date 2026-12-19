@@ -47,10 +47,10 @@ Fix: verify and state the floor; add "share won at ≤ 90, ≤ 120, ≤ 180, ≤
 
 ### M6. Two trend verdicts are contradicted or not shown by the tables (Förvaltaren; BF student flats)
 Where: §4.2 "Förvaltaren: no clear trend"; "BF student flats eased"; `fv_trend.csv`, `bf_trend_fixed_mix.csv`.
-FV average points fall in every size from 2018 to 2025: 1 room 4,704 → 3,969 (−16%), 2 rooms 6,640 → 5,068 (−24%), 3 rooms 6,449 → 4,886 (−24%), 4 rooms 8,027 → 5,619 (−30%), with 2018 and 2023 each having at least 100 contracts per size. "No clear trend" is not what the table shows. The cited reason (changing area mix) could have been tested: the committed FV file is by area, so a fixed-area index is possible and was not built, although it was built for BF and SSSB. For BF student flats the fixed-mix index goes 6.76 (2020) → 4.59 (2021), a 2.2-year step in one year, then flat; such a step is more typical of a rule or definition change (or the pandemic intake) than of a market easing, and the report presents it as "eased" without comment. The 2010 value (n = 99 of 372) is also thin.
+FV average points fall in every size from 2018 to 2025: 1 room 4,704 → 3,969 (−16%), 2 rooms 6,640 → 5,068 (−24%), 3 rooms 6,449 → 4,886 (−24%), 4 rooms 8,027 → 5,619 (−30%), with 2018 and 2023 each having at least 100 contracts per size. "No clear trend" is not what the table shows. The cited reason (changing area mix) could have been tested: the committed FV file is by area, so a fixed-area index is possible and was not built, although it was built for BF and SSSB. For BF student flats the fixed-mix index goes 6.76 (2020) → 4.59 (2021; 6.67 → 4.32 since the privacy audit), a 2.2-year step in one year, then flat; such a step is more typical of a rule or definition change (or the pandemic intake) than of a market easing, and the report presents it as "eased" without comment. The 2010 value (n = 99 of 372) is also thin.
 Fix: build the FV fixed-area index and report its direction; qualify the 2021 BF student break and check the BF rules for that year.
 
-**Author response: fixed for FV; BF qualified, rule check open.** A fixed-area FV index is built (`fv_trend_fixed_mix.csv`: areas with at least five contracts every year, 2024 left out as incomplete). Every size falls from 2018 to 2025: one room −37% (2 areas), two rooms −24% (5), three rooms −16% (5). The verdict is now "lower than in 2018, with some rebound since 2023": two rooms rose 28% from 2023 to 2025 at fixed areas, one room 17% in the raw figures, and the one-room index rests on 2 areas holding 18 of 2018's 37 contracts. The cells are few and the figures are means. BF student flats are now described as a one-year step (6.8 → 4.6 years, 2020 → 2021) that may be a rule or definition change or the pandemic-year intake, not a trend, and the thin 2010 cell (99 of 372) is stated. Checking BF's 2021 rules is in `BACKLOG.md`.
+**Author response: fixed for FV; BF qualified, rule check open.** A fixed-area FV index is built (`fv_trend_fixed_mix.csv`: areas with at least five contracts every year, 2024 left out as incomplete). Every size falls from 2018 to 2025: one room −37% (2 areas), two rooms −24% (5), three rooms −16% (5). The verdict is now "lower than in 2018, with some rebound since 2023": two rooms rose 28% from 2023 to 2025 at fixed areas, one room 17% in the raw figures, and the one-room index rests on 2 areas holding 18 of 2018's 37 contracts. The cells are few and the figures are means. BF student flats are now described as a one-year step (6.8 → 4.6 years, 2020 → 2021; 6.7 → 4.3 since the privacy audit) that may be a rule or definition change or the pandemic-year intake, not a trend, and the thin 2010 cell (99 of 372) is stated. Checking BF's 2021 rules is in `BACKLOG.md`.
 
 ## Minor issues
 
@@ -167,7 +167,7 @@ Bootstrap medians and index values (resampling listings; for the fixed-mix indic
 | 2 | 1 rum & pentry 721, 455–1,029, n 634 | Abstract, §4.1 | sssb_level_type.csv | yes |
 | 3 | Last-hour 136 (550), status 152 (1,181), own 207 (75) corridor | §4.1 | sssb_level_type.csv | yes |
 | 4 | 1 rum & kök 147.5 / 100 (246) / 122 (487) / 179 (42) | §4.1 | sssb_level_type.csv | yes |
-| 5 | 2 rum & kök 845.5 / 920 (71) / 826 / 1,190.5 (10) | §4.1 | sssb_level_type.csv | yes |
+| 5 | 2 rum & kök 845.5 / 920 (71) / – / 1,190.5 (10) (status line withheld since the privacy audit) | §4.1 | sssb_level_type.csv | yes |
 | 6 | 68 of 2,845 closed listings nobody applied for (2,845 − 2,777) | §3 | sssb_open_days.csv, sssb_level_type.csv | yes |
 | 7 | Lappkärrsberget 109 (415), Forum 407 (123), Roslagstull 266.5 (74), Flemingsberg 91 (23) | §4.1 | sssb_level_area_type.csv | yes (Key finding 1 omits Flemingsberg, m1) |
 | 8 | Studios Strix 357 (45), Flemingsberg 477 (49), Idun 804.5 (164) | §4.1 | sssb_level_area_type.csv | yes |
@@ -182,9 +182,9 @@ Bootstrap medians and index values (resampling listings; for the fixed-mix indic
 | 17 | Studio index 639, 831 (31), 696, 703, 537 (181) | §4.2 | sssb_trend_capture_fixed_mix.csv | yes |
 | 18 | Kungshamra studio 825 → 638; Lappkärrsberget 775 → 752, low 657 | §4.2 | sssb_trend_area_avg.csv | yes |
 | 19 | BF ordinary raw 3.0 (1997), 4.8 (2010), 10.1 (2019), 8.0 (2026, 10,874) | §4.2 | bf_trend_year_type.csv | yes |
-| 20 | Fixed mix 5.5 (2010), 8.0 (2013), 11.3 (2017), 11.1–11.8 after; 79 cells | §4.2 | bf_trend_fixed_mix.csv | yes |
-| 21 | 79 cells cover 54% (2010) and 29% (2026) of lettings (3,091/5,683; 3,164/10,874) | §4.2 | bf_trend_fixed_mix.csv | yes |
-| 22 | Student fixed mix 5.9, 7.7, 4.6, 4.6–4.9; raw 6.0, 5.0, 4.4 (3,454); corridor 3.5 → 2.1 (150) | §4.2 | bf_trend_fixed_mix.csv, bf_trend_year_type.csv | yes |
+| 20 | Fixed mix 5.5 (2010), 8.0 (2013), 11.3 (2017), 11.1–11.8 after; 79 cells (as reviewed; since the privacy audit 5.6, 8.2, 11.4, 11.2–11.7 from 42 cells) | §4.2 | bf_trend_fixed_mix.csv | yes |
+| 21 | 79 cells cover 54% (2010) and 29% (2026) of lettings (3,091/5,683; 3,164/10,874) (as reviewed; since the privacy audit 42 cells, 38% and 19%) | §4.2 | bf_trend_fixed_mix.csv | yes |
+| 22 | Student fixed mix 5.9, 7.7, 4.6, 4.6–4.9 (as reviewed; since the privacy audit 6.0, 7.7, 4.3, 4.2–4.5 from 6 cells); raw 6.0, 5.0, 4.4 (3,454); corridor 3.5 → 2.1 (150) | §4.2 | bf_trend_fixed_mix.csv, bf_trend_year_type.csv | yes |
 | 23 | FV 4,704 (37), 3,383 (104), 3,969 (92); 2 rooms 6,640 → 5,068; 2024 68 contracts | §4.2 | fv_trend.csv | yes (verdict "no clear trend" disputed, M6) |
 | 24 | Corridor by month 347 (131), 186 (337), 112 (299), 104.5 (174), 132 (111), 177 (95), 205 (48) | §4.3 | sssb_level_month_type.csv | yes |
 | 25 | Studios 575, then 719–814; kök 89 June, 279 August (67) | §4.3 | sssb_level_month_type.csv | yes |

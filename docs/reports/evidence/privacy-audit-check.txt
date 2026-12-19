@@ -1,0 +1,31 @@
+warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+157 files already formatted
+warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+All checks passed!
+warning: `VIRTUAL_ENV=/Users/simonwarne/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+tests/test_privacy_audit.py::test_figures_draw_when_every_audited_cell_is_blanked
+  /Users/simonwarne/Developer/housing-watch-analysis/research/analysis/figures.py:358: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+    ax.legend(fontsize=7, loc="upper left")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1340 passed, 1 warning in 58.65s

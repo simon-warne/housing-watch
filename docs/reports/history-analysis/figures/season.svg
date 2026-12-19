@@ -359,7 +359,6 @@ z
    </g>
    <g id="line2d_35">
     <path d="M 61.989132 232.732919 
-L 95.819571 217.012742 
 L 129.65001 190.063868 
 L 163.480449 223.300813 
 L 197.310889 217.911038 
@@ -381,7 +380,6 @@ z
     </defs>
     <g clip-path="url(#p3de6ee64b9)">
      <use xlink:href="#m5d6ce95e50" x="61.989132" y="232.732919" style="fill: #2f855a; stroke: #2f855a"/>
-     <use xlink:href="#m5d6ce95e50" x="95.819571" y="217.012742" style="fill: #2f855a; stroke: #2f855a"/>
      <use xlink:href="#m5d6ce95e50" x="129.65001" y="190.063868" style="fill: #2f855a; stroke: #2f855a"/>
      <use xlink:href="#m5d6ce95e50" x="163.480449" y="223.300813" style="fill: #2f855a; stroke: #2f855a"/>
      <use xlink:href="#m5d6ce95e50" x="197.310889" y="217.911038" style="fill: #2f855a; stroke: #2f855a"/>
@@ -437,7 +435,7 @@ L 72.14 91.946
      </g>
     </g>
     <g id="text_21">
-     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="77.74" y="94.396" transform="rotate(-0 77.74 94.396)">1 rum &amp; kök (n = 494)</text>
+     <text style="font-size: 7px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start" x="77.74" y="94.396" transform="rotate(-0 77.74 94.396)">1 rum &amp; kök (n = 371)</text>
     </g>
    </g>
   </g>

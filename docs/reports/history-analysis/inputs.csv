@@ -5,7 +5,7 @@ own history.sqlite,data commit 588d89a999753d00db0346121b8e5d6595cefcda,2026-11-
 research/history/sssb_area_kotid.csv,this commit,,498,465784d238c1d35728c169ba4de904438b7b8d6579bd02cd83ce2f9376109a9b
 research/history/sssb_listings.csv,this commit,,4216,7637aaab3efb8206474a0efd82ac06e3591c8a8ca35130b9a220ed547e4ad1d0
 research/history/sssb_vacancies.csv,this commit,,1091,dcebcc876a8ee2772d53d1684740e635605c34b69f09267cc2ed2699606c70e7
-research/history/bf_perflat_month_agg.csv,this commit,,5476,1443e5de106ee2b5546d1f0d4290f1efef3cb1f4ce4e823ec231cba8b08dbb98
-research/history/bf_perflat_agg.csv,this commit,,25624,3fd2bb598a421862e5e639ee762742d36927004e8a5c32e633ca4d3684fac5f0
+research/history/bf_perflat_month_agg.csv,this commit,,5476,a3d6cbd7fc0b26c8c62dd1cfae1f9402dde7991d2e83d23669ef1638d0f50338
+research/history/bf_perflat_agg.csv,this commit,,25624,5afbd55b5098a6fc73f6b780c2d964a5f3014dae6aa062be226bfffd00441ce7
 BF per-flat lettings (outside git: addresses with queue dates),pull of 13–14 Dec 2026,1994-01-03 to 2026-12-11,280440,
 research/history/fv_avg_points_2018_2025.csv,this commit,,276,74e21f2923f38368afb79489836ffffc87b9e010ba4d2329242f0ae321df9344

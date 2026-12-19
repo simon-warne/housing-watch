@@ -1,7 +1,7 @@
 set,dimension,value,n,exactly_90
 explore,type,1 rum & kök,216,0.1157
 explore,type,1 rum & pentry,330,0
-explore,type,1 rum i dubblettlägenhet,5,0.4
+explore,type,1 rum i dubblettlägenhet,5,
 explore,type,2 rum & kök,76,0
 explore,type,2 rum & pentry,46,0.0217
 explore,type,3 rum & kök,23,0
@@ -99,6 +99,6 @@ explore,no_storage,True,13,0
 explore,view_notice,False,1341,0.082
 explore,view_notice,True,7,0
 explore,protected,False,1325,0.083
-explore,protected,True,23,0
+explore,protected,True,23,
 explore,rent_pending,False,1250,0.0864
 explore,rent_pending,True,98,0.0204

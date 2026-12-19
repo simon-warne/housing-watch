@@ -15,7 +15,7 @@ import pytest
 import yaml
 
 from housing_watch import history
-from research.analysis import agg, dashboard, dashboard_tables
+from research.analysis import agg, dashboard, dashboard_tables, load
 from tests.test_analysis_load import OBS_COLS, stats_listing
 
 ROOT = Path(__file__).parent.parent
@@ -337,9 +337,9 @@ def test_guard_hides_a_cell_one_listing_away_from_another_published_one():
     assert cells[("p1", "p1")]["median"] is None and cells[("p1", "p1")]["n"] == 5
     assert cells[("p2", "p2")]["median"] is None
     # with p1 already published elsewhere (a report table), the bigger set is the one held back
-    fixed = [(lambda r: "g" if r["p"] == "p1" else None, 5)]
+    published = [frozenset(("", i) for i in range(5))]  # p1's rows, by position (untraced)
     cells = {(c["from"], c["to"]): c for c in
-             dashboard_tables.guarded_ranges(rows, fixed=fixed, **args)}  # fmt: skip
+             dashboard_tables.guarded_ranges(rows, published=published, **args)}  # fmt: skip
     assert cells[("p1", "p2")]["median"] is None
     assert cells[("p1", "p1")]["median"] == 3 and cells[("p1", "p1")]["rent"] == 4003
 
@@ -416,11 +416,22 @@ def test_offline_tables_from_raw_sources(tmp_path):
         ["2025,Provby,1,30,2000,a.html", "2025,Provby,1,30,2000,b.html", "2024,Provby,1,10,3000,c"],
     )
     out = tmp_path / "out"
-    assert dashboard_tables.main(["--raw", str(raw), "--fv", str(fv), "--out", str(out)]) == 0
+    # what the privacy audit passes in: the report's kept BF cells (Mitt 2026: 12 lettings, all
+    # 2025: 10, all of 2025–2026: 23), by position in the per-flat file (untraced here)
+    ids = lambda rows: frozenset(("", i) for i in rows)  # noqa: E731
+    published = [ids(range(12)), ids(range(13, 23)), ids(range(23))]
+    stats_rows = load.sssb_stats(stats)
+    flat_rows = load.bf_perflat(bf / "bf_perflat.csv")
+    dashboard_tables.write(out / "dashboard_sssb_ranges.csv", dashboard_tables.RANGE_FIELDS,
+                           dashboard_tables.sssb_ranges(stats_rows))  # fmt: skip
+    dashboard_tables.write(out / "dashboard_bf_ranges.csv", dashboard_tables.BF_FIELDS,
+                           dashboard_tables.bf_ranges(flat_rows, published))  # fmt: skip
+    dashboard_tables.write(out / "dashboard_fv_years.csv", dashboard_tables.FV_FIELDS,
+                           dashboard_tables.fv_years(fv))  # fmt: skip
     with open(out / "dashboard_sssb_ranges.csv", encoding="utf-8") as f:
         ranges = {(r["from"], r["to"]): r for r in csv.DictReader(f)}
     assert ("2026-06", "2026-12") not in ranges  # December belongs to our watch
-    whole = ranges[("2026-06", "2026-11")]  # December is public in our own history: no guard
+    whole = ranges[("2026-06", "2026-11")]  # no report cell given here: nothing to guard against
     assert (whole["n"], whole["median"], whole["rent"]) == ("5", "120", "4200")
     assert ranges[("2026-06", "2026-07")]["median"] == ""  # four listings: only n
     months = dashboard_tables.COLLECTOR

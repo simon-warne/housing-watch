@@ -6,13 +6,12 @@ and queue years, the let date. Ten rows a page, so the full pull is ~20k GETs.
 Safeguards (DECISIONS 2026-12-13): one request per PAUSE_S, newest year first, resumable (pages
 already on disk are skipped), stop at the first 403/429 without retrying, a hard request cap.
 The raw pages and the per-flat CSV stay outside git (an address plus a winner's queue start is
-close to personal data); only `aggregate`'s output is committed, with cells under MIN_CELL
-flats left blank.
+close to personal data); only the aggregates are committed, with cells under MIN_CELL
+flats left blank, and only as the privacy audit writes them (it also blanks any cell another
+published cell could be subtracted from): `python -m research.analysis.privacy_audit`.
 
     python -m research.history.bf_perflat pull <outdir> [first_year last_year]
     python -m research.history.bf_perflat build <outdir> <perflat.csv>
-    python -m research.history.bf_perflat aggregate <perflat.csv> <agg.csv>
-    python -m research.history.bf_perflat aggregate-month <perflat.csv> <month_agg.csv>
 """
 
 import csv
@@ -28,6 +27,7 @@ import urllib.request
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 
+from research.analysis import trace
 from research.analysis.agg import bf_area_group
 
 BASE = "https://bostad.stockholm.se/statistik/data/kotid-per-omrade-bostader"
@@ -39,7 +39,7 @@ YEARS = list(range(1994, dt.date.today().year + 1))
 MAX_REQUESTS = 32_000  # approved: ~30k
 SERVER_RETRIES = 2
 RETRY_WAIT_S = 60.0
-MIN_CELL = 5
+MIN_CELL = 10  # quartiles of fewer lettings come too close to single tenants (audit, 17 Dec)
 REFUSED_MARKER = "REFUSED"  # written on a 403/429; while it exists, pull never starts
 DONE_MARKER = "DONE"
 FIELDS = [
@@ -250,31 +250,55 @@ AGG_FIELDS = [
 ]
 
 
-def aggregate(csv_path: pathlib.Path, agg_path: pathlib.Path) -> int:
-    """Per let year × kommun × stadsdel × rooms × type: count, queue-years quartiles, median
-    rent. No addresses; cells under MIN_CELL flats keep only their count."""
-    cells: dict[tuple, list[dict]] = defaultdict(list)
+def _read(csv_path: pathlib.Path) -> list[dict]:
     with open(csv_path, encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(f):
-            k = (r["let_year"], r["kommun"], r["stadsdel"], r["rooms"], r["type"])
-            cells[k].append(r)
-    with open(agg_path, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, AGG_FIELDS)
+        return list(csv.DictReader(f))
+
+
+def write_cells(
+    path: pathlib.Path, fields: list[str], cells: Iterable[dict], newline: str = "\n"
+) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fields, lineterminator=newline)
         w.writeheader()
-        for k in sorted(cells, key=lambda k: (int(k[0]), *(str(x) for x in k[1:]))):
-            rs = cells[k]
-            row = dict(zip(AGG_FIELDS[:5], k, strict=True)) | {"n": len(rs)}
-            if len(rs) >= MIN_CELL:
-                ys = sorted(float(r["queue_years"]) for r in rs if r["queue_years"])
-                rents = [float(r["rent"]) for r in rs if r["rent"]]
-                q1, _, q3 = statistics.quantiles(ys, n=4, method="inclusive")
-                row |= {
-                    "median_years": round(statistics.median(ys), 2),
-                    "p25_years": round(q1, 2),
-                    "p75_years": round(q3, 2),
-                    "median_rent": round(statistics.median(rents)) if rents else "",
-                }
-            w.writerow({f: row.get(f, "") for f in AGG_FIELDS})
+        for row in cells:
+            w.writerow({k: "" if row.get(k) is None else row[k] for k in fields})
+
+
+AGG_NEWLINE = "\r\n"  # as the committed file was first written
+
+
+def aggregate_cells(rows: Iterable[dict]) -> list[dict]:
+    """Per let year × kommun × stadsdel × rooms × type: count, queue-years quartiles, median
+    rent. No addresses; cells under MIN_CELL flats keep only their count. `rows` are the
+    per-flat CSV's rows."""
+    cells: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        k = (r["let_year"], r["kommun"], r["stadsdel"], r["rooms"], r["type"])
+        cells[k].append(r)
+    out = []
+    for k in sorted(cells, key=lambda k: (int(k[0]), *(str(x) for x in k[1:]))):
+        rs = cells[k]
+        row = dict(zip(AGG_FIELDS[:5], k, strict=True)) | {"n": len(rs)}
+        with_rent = [r for r in rs if r["rent"]]
+        if len(rs) >= MIN_CELL:
+            ys = sorted(float(r["queue_years"]) for r in rs if r["queue_years"])
+            rents = [float(r["rent"]) for r in with_rent]
+            q1, _, q3 = statistics.quantiles(ys, n=4, method="inclusive")
+            row |= {
+                "median_years": round(statistics.median(ys), 2),
+                "p25_years": round(q1, 2),
+                "p75_years": round(q3, 2),
+                "median_rent": round(statistics.median(rents)) if rents else None,
+            }
+        trace.mark(row, [r for r in rs if r["queue_years"]])
+        out.append(trace.mark(row, with_rent, cols=("median_rent",)))
+    return out
+
+
+def aggregate(csv_path: pathlib.Path, agg_path: pathlib.Path) -> int:
+    cells = aggregate_cells(_read(csv_path))
+    write_cells(agg_path, AGG_FIELDS, cells, AGG_NEWLINE)
     return len(cells)
 
 
@@ -292,34 +316,37 @@ MONTH_FIELDS = [
 ]
 
 
-def aggregate_month(csv_path: pathlib.Path, agg_path: pathlib.Path) -> int:
+def aggregate_month_cells(rows: Iterable[dict]) -> list[dict]:
     """Per let year × let month × area group (inner city, rest of Stockholm, other
     municipalities) × type: count and queue-years quartiles, for the season question.
     No addresses; cells under MONTH_QUARTILES_MIN flats keep only their count."""
-    cells: dict[tuple, list[float]] = defaultdict(list)
-    with open(csv_path, encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(f):
-            k = (
-                int(r["let_year"]),
-                int(r["let_date"][5:7]),
-                bf_area_group(r["kommun"], r["stadsdel"]),
-                r["type"],
-            )
-            cells[k].append(float(r["queue_years"]))
-    with open(agg_path, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, MONTH_FIELDS, lineterminator="\n")
-        w.writeheader()
-        for k in sorted(cells):
-            ys = sorted(cells[k])
-            row = dict(zip(MONTH_FIELDS[:4], k, strict=True)) | {"n": len(ys)}
-            if len(ys) >= MONTH_QUARTILES_MIN:
-                q1, _, q3 = statistics.quantiles(ys, n=4, method="inclusive")
-                row |= {
-                    "median_years": round(statistics.median(ys), 2),
-                    "p25_years": round(q1, 2),
-                    "p75_years": round(q3, 2),
-                }
-            w.writerow({f: row.get(f, "") for f in MONTH_FIELDS})
+    cells: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        k = (
+            int(r["let_year"]),
+            int(r["let_date"][5:7]),
+            bf_area_group(r["kommun"], r["stadsdel"]),
+            r["type"],
+        )
+        cells[k].append(r)
+    out = []
+    for k in sorted(cells):
+        ys = sorted(float(r["queue_years"]) for r in cells[k])
+        row = dict(zip(MONTH_FIELDS[:4], k, strict=True)) | {"n": len(ys)}
+        if len(ys) >= MONTH_QUARTILES_MIN:
+            q1, _, q3 = statistics.quantiles(ys, n=4, method="inclusive")
+            row |= {
+                "median_years": round(statistics.median(ys), 2),
+                "p25_years": round(q1, 2),
+                "p75_years": round(q3, 2),
+            }
+        out.append(trace.mark(row, cells[k]))
+    return out
+
+
+def aggregate_month(csv_path: pathlib.Path, agg_path: pathlib.Path) -> int:
+    cells = aggregate_month_cells(_read(csv_path))
+    write_cells(agg_path, MONTH_FIELDS, cells)
     return len(cells)
 
 
@@ -338,12 +365,6 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 3 and argv[0] == "build":
         print(build(pathlib.Path(argv[1]), pathlib.Path(argv[2])))
-        return 0
-    if len(argv) == 3 and argv[0] == "aggregate":
-        print(f"{aggregate(pathlib.Path(argv[1]), pathlib.Path(argv[2]))} cells")
-        return 0
-    if len(argv) == 3 and argv[0] == "aggregate-month":
-        print(f"{aggregate_month(pathlib.Path(argv[1]), pathlib.Path(argv[2]))} cells")
         return 0
     print(__doc__, file=sys.stderr)
     return 2
