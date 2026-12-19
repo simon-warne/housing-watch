@@ -383,3 +383,47 @@ def test_an_empty_second_page_raises():
     get, _ = fake_get({page_url(1): text(P1), page_url(2): text(EMPTY)})
     with pytest.raises(ParseError):
         fetch_sbs(get, lambda s: None, SEEN, max_pages=5, pause=5)
+
+
+# --- hotfix 19 Dec: SBS dropped the "Studentbostad" and "Korttidkontrakt" tags ---
+NO_TAG = FIX / "2026-12-19-lediga-stockholm-no-tag.html"
+TAG_SPAN = (
+    '<span class="listing__tag is-style-tag" data-profile-id='
+    '"f55574c9-8100-4435-a876-5b937473e575">Student &amp; Ungdom</span>'
+)
+
+
+def test_cards_without_a_tag_parse():
+    p = parse_sbs_page(text(NO_TAG), SEEN)
+    assert (p.first, p.last, p.total) == (1, 11, 11)
+    tags = {x.id: x.tag for x in p.listings}
+    assert sum(t == "" for t in tags.values()) == 7
+    assert tags["nekvagen-3-lgh-1103"] == ""
+    assert tags["nekvagen-35-41-2"] == "Student & Ungdom"
+    x = next(x for x in p.listings if x.id == "nekvagen-13-lgh-1103")
+    assert (x.address, x.move_in, x.rent, x.size_m2, x.rooms, x.labels) == (
+        "Nekvägen 13 lgh 1103",
+        None,
+        10106,
+        28,
+        "1 rum",
+        ("Möblerad",),
+    )
+
+
+def test_two_tags_on_a_card_raise():
+    with pytest.raises(ParseError):
+        parse_sbs_page(edited(NO_TAG, TAG_SPAN, TAG_SPAN + TAG_SPAN), SEEN)
+
+
+def test_an_empty_tag_raises():
+    page = edited(NO_TAG, TAG_SPAN, '<span class="listing__tag is-style-tag"> </span>')
+    with pytest.raises(ParseError):
+        parse_sbs_page(page, SEEN)
+
+
+def test_a_tag_with_nested_markup_raises():
+    # Not readable as a plain tag, so it must not pass as "no tag".
+    page = edited(NO_TAG, TAG_SPAN, '<span class="listing__tag is-style-tag"><b>Ny</b></span>')
+    with pytest.raises(ParseError):
+        parse_sbs_page(page, SEEN)

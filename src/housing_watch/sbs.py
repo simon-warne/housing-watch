@@ -63,7 +63,7 @@ _MONTHS = {
 @dataclass(frozen=True)
 class SbsListing:
     id: str  # the listing's URL slug, e.g. nekvagen-23-lgh-1403
-    tag: str  # e.g. "Studentbostad", "Student & Ungdom", "Korttidkontrakt – Student"
+    tag: str  # e.g. "Student & Ungdom", or "" when the card has none (SBS, 15 Dec 2026)
     city: str
     address: str
     move_in: date | None  # None = "Enligt överenskommelse" (by agreement)
@@ -99,6 +99,15 @@ def _one(values: list[str], field: str, nr: str) -> str:
     if len(values) != 1 or not values[0]:
         raise ParseError(field, values, nr)
     return values[0]
+
+
+def _tag(card: str, nr: str) -> str:
+    """The card's type tag, or "" if it has none. Since 15 Dec 2026 SBS shows only "Student &
+    Ungdom"; "Studentbostad" and "Korttidkontrakt – Student" cards came without one."""
+    found = _spans(card, "listing__tag", nr)
+    if len(found) != card.count('class="listing__tag') or len(found) > 1:
+        raise ParseError("tag", found, nr, why="expected at most one plain tag")
+    return _one(found, "tag", nr) if found else ""
 
 
 def _move_in(raw: str, nr: str) -> date | None:
@@ -157,7 +166,7 @@ def _card(href: str, card: str, seen_at: datetime) -> SbsListing:
         raise ParseError("labels", labels, nr)
     return SbsListing(
         id=nr,
-        tag=_one(_spans(card, "listing__tag", nr), "tag", nr),
+        tag=_tag(card, nr),
         city=city,
         address=address,
         move_in=move_in,
