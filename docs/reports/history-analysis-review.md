@@ -183,7 +183,7 @@ Bootstrap medians and index values (resampling listings; for the fixed-mix indic
 | 18 | Kungshamra studio 825 → 638; Lappkärrsberget 775 → 752, low 657 | §4.2 | sssb_trend_area_avg.csv | yes |
 | 19 | BF ordinary raw 3.0 (1997), 4.8 (2010), 10.1 (2019), 8.0 (2026, 10,874) | §4.2 | bf_trend_year_type.csv | yes |
 | 20 | Fixed mix 5.5 (2010), 8.0 (2013), 11.3 (2017), 11.1–11.8 after; 79 cells (as reviewed; since the privacy audit 5.6, 8.2, 11.4, 11.2–11.7 from 42 cells) | §4.2 | bf_trend_fixed_mix.csv | yes |
-| 21 | 79 cells cover 54% (2010) and 29% (2026) of lettings (3,091/5,683; 3,164/10,874) | §4.2 | bf_trend_fixed_mix.csv | yes |
+| 21 | 79 cells cover 54% (2010) and 29% (2026) of lettings (3,091/5,683; 3,164/10,874) (as reviewed; since the privacy audit 42 cells, 38% and 19%) | §4.2 | bf_trend_fixed_mix.csv | yes |
 | 22 | Student fixed mix 5.9, 7.7, 4.6, 4.6–4.9 (as reviewed; since the privacy audit 6.0, 7.7, 4.3, 4.2–4.5 from 6 cells); raw 6.0, 5.0, 4.4 (3,454); corridor 3.5 → 2.1 (150) | §4.2 | bf_trend_fixed_mix.csv, bf_trend_year_type.csv | yes |
 | 23 | FV 4,704 (37), 3,383 (104), 3,969 (92); 2 rooms 6,640 → 5,068; 2024 68 contracts | §4.2 | fv_trend.csv | yes (verdict "no clear trend" disputed, M6) |
 | 24 | Corridor by month 347 (131), 186 (337), 112 (299), 104.5 (174), 132 (111), 177 (95), 205 (48) | §4.3 | sssb_level_month_type.csv | yes |
