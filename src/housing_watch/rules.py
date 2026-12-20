@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
 
+from housing_watch.ak import AkAd
 from housing_watch.bf import BfDetail, BfListing
 from housing_watch.config import Config
 from housing_watch.fv import FvDetail, FvListing
@@ -300,4 +301,50 @@ def hs_classify(x: HsListing, cfg: Config) -> HsVerdict:
         watched=x.rooms.casefold() in (r.casefold() for r in cfg.heimstaden.rooms),
         over_budget=x.rent > cfg.rent_max,
         window=_list_window(x.move_in, cfg),
+    )
+
+
+# --- Akademisk kvart (M9): no queue, an alert means "new and fits" (Simon, 2026-12-20) ---
+@dataclass(frozen=True)
+class AkVerdict:
+    ad: AkAd
+    kind: str  # "flat" (a whole flat with ak.rooms rooms), "bigger" or "other" (room, …)
+    place: str  # "in" (Stockholm, Solna, Sundbyberg), "out" or "unknown"
+    window: str  # "in", "early" or "late"
+    over_budget: bool  # rent > rent.max
+    over_stretch: bool  # rent > rent.stretch: never alerts, only counted in the digest
+
+    @property
+    def alert(self) -> bool:
+        """A whole 1-room flat, not known to be elsewhere, move-in in the window, rent up to
+        rent.stretch, a live ad. An unknown place alerts too, tagged "check area"."""
+        return (
+            self.kind == "flat"
+            and self.place != "out"
+            and self.window == "in"
+            and not self.over_stretch
+            and self.ad.status == 0
+        )
+
+
+def ak_place(ad: AkAd, cfg: Config) -> str:
+    names = {ad.town.casefold(), ad.area.casefold()} - {""}
+    if names & cfg.ak.towns:
+        return "in"
+    return "out" if names & cfg.ak.outside else "unknown"
+
+
+def ak_classify(ad: AkAd, cfg: Config) -> AkVerdict:
+    whole = ad.housing.casefold() in (k.casefold() for k in cfg.ak.kinds)
+    if not whole:
+        kind = "other"
+    else:
+        kind = "flat" if ad.rooms <= cfg.ak.rooms else "bigger"
+    return AkVerdict(
+        ad=ad,
+        kind=kind,
+        place=ak_place(ad, cfg),
+        window=_list_window(ad.move_in, cfg),
+        over_budget=ad.rent > cfg.rent_max,
+        over_stretch=ad.rent > cfg.rent_stretch,
     )

@@ -332,3 +332,29 @@ def test_bad_heimstaden_section_raises(tmp_path, edit):
     edit(data)
     with pytest.raises(ConfigError):
         load_config(write(tmp_path, data))
+
+
+# --- Akademisk kvart (M9) ---
+def test_real_config_ak():
+    ak = load_config(REAL).ak
+    assert ak.detail_cap == 10 and ak.kinds == ("apartment",) and ak.rooms == 1
+    assert {"stockholm", "solna", "sundbyberg", "johanneshov", "skarpnäck"} <= ak.towns
+    assert {"nacka", "täby", "botkyrka"} <= ak.outside
+
+
+@pytest.mark.parametrize(
+    "change, msg",
+    [
+        ({"detail_cap": 0}, "ak.detail_cap"),
+        ({"detail_cap": 26}, "ak.detail_cap"),
+        ({"rooms": True}, "ak.rooms"),
+        ({"kinds": []}, "ak.kinds"),
+        ({"towns": ["Stockholm"], "outside": ["stockholm"]}, "both"),
+        ({"extra": 1}, "ak"),
+    ],
+)
+def test_bad_ak_config(tmp_path, change, msg):
+    data = real_data()
+    data["ak"] = {**data["ak"], **change}
+    with pytest.raises(ConfigError, match=msg):
+        load_config(write(tmp_path, data))

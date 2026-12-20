@@ -282,6 +282,8 @@ def test_history_db_has_no_alerts_table(db):
         "sbs_observations",
         "hs_listings",
         "hs_observations",
+        "ak_listings",
+        "ak_observations",
     }
 
 

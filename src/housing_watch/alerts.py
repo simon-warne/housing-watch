@@ -1,4 +1,5 @@
-"""The alerts of PRD §4 (SSSB, BF, Förvaltaren), their wording, and dedupe via state.db (M3).
+"""The alerts of PRD §4 (SSSB, BF, Förvaltaren, Akademisk kvart), their wording, and dedupe via
+state.db (M3).
 
 state.db holds the alert log, the heartbeat's failure streak and (v2) each SSSB listing's last
 state, so a repeated state alerts again (plan watch-hardening, Simon 2026-12-17). It reveals
@@ -15,6 +16,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from housing_watch.ak import CONTRACT, HOUSING, AkAd
 from housing_watch.bf import BASE as BF_BASE
 from housing_watch.bf import BfDetail, BfListing, bf_deadline
 from housing_watch.config import Config, FvPoints, QueueDays
@@ -23,6 +25,7 @@ from housing_watch.fv import detail_url as fv_url
 from housing_watch.heimstaden import LIST_URL as HS_LIST_URL
 from housing_watch.history import (
     active,
+    ak_seen_since,
     bf_active,
     bf_seen_since,
     fv_active,
@@ -34,12 +37,14 @@ from housing_watch.history import (
 from housing_watch.rules import (
     CHANCE,
     FV_CHANCE,
+    AkVerdict,
     BfStatus,
     BfVerdict,
     FvStatus,
     FvVerdict,
     Status,
     Verdict,
+    ak_classify,
     bf_classify,
     bf_rank_key,
     classify,
@@ -61,6 +66,7 @@ ORDER = {
     "lead_regained": 1,
     "winnable": 2,
     "first_come": 2,
+    "new": 2,
     "heartbeat": 3,
     "setup": 3,
     "digest": 4,
@@ -100,7 +106,8 @@ CREATE TABLE IF NOT EXISTS listing_states (
 
 @dataclass(frozen=True)
 class Alert:
-    kind: str  # last_call | lead_lost | lead_regained | winnable | first_come | heartbeat | digest
+    kind: str  # last_call | lead_lost | lead_regained | winnable | first_come | new (AK) |
+    # heartbeat | setup | digest
     listing_id: str | None
     state_key: str  # with kind and listing_id: one alert per listing and state
     priority: str  # urgent | high | low
@@ -496,6 +503,7 @@ def build_digest(
         _fv_digest(hist, cfg, _fv_mine(fv_points, at), since, until),
         _sbs_digest(hist, cfg, since, until),
         _hs_digest(hist, cfg, since, until),
+        _ak_digest(hist, cfg, since, until),
         _bf_digest(hist, cfg, bf_since, since, until),
     ]
     sections = (sssb, *(s for s in others if s is not None))
@@ -1061,8 +1069,145 @@ def _hs_digest_line(v, new: bool, removed: datetime | None) -> str:
     )
 
 
+# --- Akademisk kvart (M9): no queue, so an alert means "new and fits" (Simon, 2026-12-20) ---
+def _ak_rooms(n: float) -> str:
+    n = int(n) if float(n).is_integer() else n
+    return f"{n} room" + ("" if n == 1 else "s")
+
+
+def _ak_where(ad: AkAd) -> str:
+    """The postal town, with AK's area when it says more (a district or municipality)."""
+    extra = ad.area and ad.area.casefold() != ad.town.casefold()
+    return f"{ad.town} ({ad.area})" if extra else ad.town
+
+
+def _ak_dates(ad: AkAd, open_ended: str) -> str:
+    out = ad.move_out.isoformat() if ad.move_out else open_ended
+    return f"{ad.move_in.isoformat()} – {out}"
+
+
+def ak_alerted(state: sqlite3.Connection) -> frozenset[tuple[str, str]]:
+    """(listing id, lastmod) of every AK ad I was pinged about, from the alert log."""
+    rows = state.execute(
+        "SELECT DISTINCT listing_id, state_key FROM alerts "
+        "WHERE listing_id LIKE 'ak:%' AND kind = 'new'"
+    ).fetchall()
+    return frozenset((r[0], r[1]) for r in rows)
+
+
+def ak_listing_alerts(ads: Iterable[AkAd], cfg: Config, alerted_ids: frozenset[str]) -> list[Alert]:
+    """A ping for each ad read this run that fits (rules.ak_classify), keyed on its lastmod:
+    dispatch never sends an unchanged ad twice, and a changed one that still fits pings again
+    ("Changed" if this ad pinged before). The street is only here, never in history."""
+    out: list[tuple[tuple, Alert]] = []
+    for ad in ads:
+        v = ak_classify(ad, cfg)
+        if not v.alert:
+            continue
+        lid = f"ak:{ad.id}"
+        tags = (" · over budget" if v.over_budget else "") + (
+            " · check area" if v.place == "unknown" else ""
+        )
+        word = "Changed" if lid in alerted_ids else "New"
+        lines = [
+            f"{ad.street}, {_ak_where(ad)} · {CONTRACT.get(ad.contract, ad.contract)},"
+            f" {_ak_rooms(ad.rooms)}",
+            f"Move-in {ad.move_in.isoformat()} – "
+            + (f"move-out {ad.move_out.isoformat()}" if ad.move_out else "no move-out date"),
+        ]
+        if ad.union:
+            lines.append("Kårmedlemskap krävs")
+        alert = Alert(
+            kind="new",
+            listing_id=lid,
+            state_key=ad.lastmod.astimezone(UTC).isoformat(),
+            priority="high",
+            title=f"AK · {word}: {ad.town}, {_kr(ad.rent)}, {ad.size_m2} m²{tags}",
+            body="\n".join(lines),
+            url=ad.url,
+        )
+        out.append(((v.over_budget, v.place != "in", ad.rent, ad.id), alert))
+    out.sort(key=lambda p: p[0])
+    return [a for _, a in out]
+
+
+_AK_WINDOW = {"in": 0, "early": 1, "late": 2}
+
+
+def _ak_tags(v: AkVerdict, new: bool, removed: datetime | None) -> list[str]:
+    ad = v.ad
+    tags = ["new"] if new else []
+    if removed:
+        tags.append("closed")
+    if v.alert:
+        tags.append("fits")
+    if v.kind == "bigger":
+        tags.append("bigger flat")
+    elif v.kind == "other":
+        tags.append("not a whole flat")
+    if v.place == "out":
+        tags.append("outside the area")
+    elif v.place == "unknown":
+        tags.append("check area")
+    if v.window == "early":
+        tags.append("early move-in")
+    elif v.window == "late":
+        tags.append(AFTER_WINDOW)
+    if v.over_budget and not v.over_stretch:
+        tags.append("over budget")
+    if ad.status != 0:
+        tags.append("not live")
+    if ad.union:
+        tags.append("Kårmedlemskap krävs")
+    return tags
+
+
+def _ak_digest_line(v: AkVerdict, new: bool, removed: datetime | None) -> str:
+    ad = v.ad
+    tags = _ak_tags(v, new, removed)
+    return (
+        f"AK {_ak_where(ad)}, {HOUSING.get(ad.housing, ad.housing)}, {_ak_rooms(ad.rooms)},"
+        f" {ad.size_m2} m², {_kr(ad.rent)} · {_ak_dates(ad, 'open-ended')}"
+        + (" · " + ", ".join(tags) if tags else "")
+    )
+
+
+def _ak_digest(
+    hist: sqlite3.Connection, cfg: Config, week_start: datetime, until: datetime | None = None
+) -> Section | None:
+    """Every AK ad read and listed this week, by postal town (never the street): those within
+    rent.stretch are listed (fits first), the rest only counted. None without ads."""
+    rows = [(ak_classify(a, cfg), f, r) for a, f, r in ak_seen_since(hist, week_start, until)]
+    if not rows:
+        return None
+
+    def order(r):
+        v = r[0]
+        return (not v.alert, v.place == "out", _AK_WINDOW[v.window], v.ad.rent, v.ad.id)
+
+    listed = sorted((r for r in rows if not r[0].over_stretch), key=order)
+    over = sorted((r for r in rows if r[0].over_stretch), key=order)
+    fit = sum(1 for r in rows if r[0].alert)
+    head = (
+        f"AK: {len(rows)} seen, {fit} fit"
+        + (f", {len(over)} over stretch rent (not listed)" if over else ""),
+    )
+
+    def row(r, prefix=""):
+        v, first, removed = r
+        return DigestRow(prefix + _ak_digest_line(v, first >= week_start, removed), v.ad.url)
+
+    return Section(
+        "AK",
+        head,
+        tuple(row(r) for r in listed),
+        tuple(row(r, "over stretch rent: ") for r in over),
+        f" · AK {len(rows)} seen, {fit} fit",
+    )
+
+
 # --- heartbeat (failure streak in state.db meta) ---
-SOURCE_NAMES = {"bf": "BF", "fv": "FV", "sbs": "SBS", "hs": "HS"}
+SOURCE_NAMES = {"bf": "BF", "fv": "FV", "sbs": "SBS", "hs": "HS", "ak": "AK"}
 
 
 def _meta(state: sqlite3.Connection, key: str) -> str | None:

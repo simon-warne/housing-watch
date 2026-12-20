@@ -9,7 +9,8 @@ so every push looks alike (Simon, 2026-11-26).
 
 Logs are one fixed line (`ok: N listings`, `skipped: recent fetch`, `failed: <ErrorType>`,
 a ParseError as `failed: ParseError(<field>)`,
-then ` · bf ok: M` for Bostadsförmedlingen and ` · fv ok: K` for Förvaltaren): the Action log
+then ` · bf ok: M` for Bostadsförmedlingen, ` · fv ok: K` for Förvaltaren and ` · ak ok: A`
+for Akademisk kvart, A = ads in its sitemap): the Action log
 is public, so no alert counts, titles, queue days or error text. SSSB, BF and Förvaltaren run
 one after the other, each in its own try: a failure in one never stops the others' alerts,
 and each has its own guard and heartbeat.
@@ -27,10 +28,13 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from housing_watch import bf, fv
+from housing_watch import ak, bf, fv
+from housing_watch.ak import AkAd, AkRef, ak_get, parse_ad, parse_sitemap
 from housing_watch.alerts import (
     GRACE,
     Alert,
+    ak_alerted,
+    ak_listing_alerts,
     bf_listing_alerts,
     digest_alert,
     dispatch,
@@ -71,6 +75,9 @@ from housing_watch.fv import (
 from housing_watch.heimstaden import LIST_URL as HS_LIST_URL
 from housing_watch.heimstaden import hs_get, parse_hs_page
 from housing_watch.history import (
+    ak_active,
+    ak_lastmods,
+    ak_record,
     bf_detail,
     bf_record,
     deadline,
@@ -82,7 +89,7 @@ from housing_watch.history import (
     sbs_record,
 )
 from housing_watch.ntfy import make_send
-from housing_watch.rules import bf_worth_details, fv_worth_details, low_floor
+from housing_watch.rules import ak_classify, bf_worth_details, fv_worth_details, low_floor
 from housing_watch.sbs import fetch_sbs, sbs_get
 from housing_watch.sssb import (
     STOCKHOLM,
@@ -110,7 +117,8 @@ BACK_OFF_AFTER = 3  # failed fetches in a row (the heartbeat's 3rd) before a gua
 GUARD_SLACK = timedelta(minutes=5)  # runs drift: a longer source guard is its interval minus this
 # Only these fail the run (and so ping "run failed"): they send alerts. SBS, Heimstaden and the
 # digest only feed the weekly digest and rely on their own heartbeat (Simon, 2026-11-28).
-ALERTING = ("", "bf", "fv")
+# Akademisk kvart alerts too (M9), so it is one of them.
+ALERTING = ("", "bf", "fv", "ak")
 
 
 class EmptyRun(Exception):
@@ -168,6 +176,7 @@ def _history_counts(hist: sqlite3.Connection) -> tuple[int, ...]:
             "fv_observations",
             "sbs_observations",
             "hs_observations",
+            "ak_observations",
         )
     )
 
@@ -331,6 +340,55 @@ def _watch_fv(hist, cfg, points, state, now, get, sleep) -> tuple[int, list]:
     return len(listings), alerts
 
 
+def pick_ak(
+    hist: sqlite3.Connection, refs: Sequence[AkRef], cfg, alerted: frozenset, cap: int
+) -> list[AkRef]:
+    """AK ad pages to read this run, at most `cap`: first an ad that fits but whose ping was
+    never sent (a failed send: the street for the push is only on the page), then ads never
+    read or whose lastmod changed, newest change first. The rest wait for the next run."""
+    by_id = {r.id: r for r in refs}
+    stored = ak_lastmods(hist)
+    pending = [
+        by_id[a.id]
+        for a in sorted(ak_active(hist), key=lambda a: a.id)
+        if a.id in by_id
+        and stored.get(a.id) == _ak_key(by_id[a.id].lastmod)
+        and (f"ak:{a.id}", _ak_key(a.lastmod)) not in alerted
+        and ak_classify(a, cfg).alert
+    ]
+    stale = sorted(
+        (r for r in refs if stored.get(r.id) != _ak_key(r.lastmod)),
+        key=lambda r: (-r.lastmod.timestamp(), r.id),
+    )
+    return (pending + stale)[:cap]
+
+
+def _ak_key(dt: datetime) -> str:
+    return dt.astimezone(UTC).isoformat()
+
+
+def _watch_ak(hist, cfg, state, now, get, sleep) -> tuple[int, list]:
+    """Akademisk kvart (M9): the sitemap, then up to ak.detail_cap ad pages, each failing
+    alone; pings for read ads that fit."""
+    refs = parse_sitemap(get(ak.SITEMAP_URL))
+    if not refs:
+        raise EmptyRun("0 AK ads in the sitemap")
+    alerted = ak_alerted(state)
+    ads: list[AkAd] = []
+    errors: list[Exception] = []
+    for r in pick_ak(hist, refs, cfg, alerted, cfg.ak.detail_cap):
+        sleep(PAUSE_S)
+        try:
+            ads.append(parse_ad(get(r.url), r, now))
+        except (ParseError, OSError) as e:  # one odd or missing page must not block the others
+            errors.append(e)
+    ak_record(hist, refs, ads, now)
+    alerts = ak_listing_alerts(ads, cfg, frozenset(i for i, _ in alerted))
+    if errors:
+        raise PartialRun(errors[0], len(refs), alerts)
+    return len(refs), alerts
+
+
 def _watch_sbs(hist, cfg, now, get, sleep) -> tuple[int, list]:
     """SBS is digest only: record the list pages, no alerts (Simon, 2026-11-26)."""
     listings = fetch_sbs(get, sleep, now, max_pages=cfg.sbs.max_pages, pause=PAUSE_S)
@@ -404,6 +462,7 @@ def run(
     fv_get: Callable[[str], str] | None = None,
     sbs_get: Callable[[str], str] | None = None,
     hs_get: Callable[[str], str] | None = None,
+    ak_get: Callable[[str], str] | None = None,
     send: Callable[[Alert], object],
     sleep: Callable[[float], object],
     now: datetime,
@@ -411,14 +470,14 @@ def run(
     test_alert: bool = False,
     config: Path = CONFIG,
 ) -> int:
-    """One scheduled run. Returns 0 (ok or skipped) or 1 (saved and ready, but SSSB, BF or
-    Förvaltaren failed, or an alert could not be sent). Failures of SBS, Heimstaden or the
-    digest, and a bad per-source secret (it sends a setup note), keep 0: they show in the log
-    line and feed their own heartbeat (Simon, 2026-11-28).
+    """One scheduled run. Returns 0 (ok or skipped) or 1 (saved and ready, but SSSB, BF,
+    Förvaltaren or Akademisk kvart failed, or an alert could not be sent). Failures of SBS,
+    Heimstaden or the digest, and a bad per-source secret (it sends a setup note), keep 0: they
+    show in the log line and feed their own heartbeat (Simon, 2026-11-28).
 
-    `bf_get` fetches Bostadsförmedlingen, `fv_get` Förvaltaren, `sbs_get` SBS and `hs_get`
-    Heimstaden (the last two with their own guard, `every_hours`); None leaves that source
-    out (tests of one source).
+    `bf_get` fetches Bostadsförmedlingen, `fv_get` Förvaltaren, `sbs_get` SBS, `hs_get`
+    Heimstaden (these two with their own guard, `every_hours`) and `ak_get` Akademisk kvart;
+    None leaves that source out (tests of one source).
 
     Setup problems (config, QUEUE_DAYS, key, missing or unexpected files, a shrinking
     history) raise instead, before `ready` exists, so nothing is pushed. A bad per-source
@@ -542,6 +601,13 @@ def run(
                     lambda: _watch_hs(hist, cfg, now, hs_get),
                     ok_guard=cfg.heimstaden.every - GUARD_SLACK,
                 )
+            if ak_get is not None:
+                part(
+                    "ak",
+                    "ak_last_fetch",
+                    "ak ",
+                    lambda: _watch_ak(hist, cfg, state, now, ak_get, sleep),
+                )
             if ok:  # after every part, so it has this run's data and survives either failing
                 try:
                     alerts.append(
@@ -591,6 +657,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             fv_get=fv_get,
             sbs_get=sbs_get,
             hs_get=hs_get,
+            ak_get=ak_get,
             send=make_send(env.get("NTFY_TOPIC", "")),
             sleep=time.sleep,
             now=datetime.now(UTC),

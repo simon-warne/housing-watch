@@ -94,3 +94,100 @@ heimstaden:
   rooms: [1 rum och kök, 1 rum och kokvrå]
   # Own guard: the list page (~3.8 MB) at most this often.
   every_hours: 6
+
+# Akademisk kvart (M9, Simon 2026-12-20): the student unions' sublet board, no queue, so an
+# alert means "new and fits". Rent (rent.max, stretch to rent.stretch tagged "over budget") and
+# move-in window as above, any length. Everything else is in the digest.
+ak:
+  # Ad pages per run, newest change first (the sitemap is read every run).
+  detail_cap: 10
+  # AK housing codes that are a whole flat ("Boendeform: Lägenhet"). Rooms in someone's home
+  # ("room") and an Uthyrningsdel ("rental-part") are digest only.
+  kinds: [apartment]
+  # A whole flat with this many rooms alerts (1 rok included); bigger: digest only.
+  rooms: 1
+  # Stockholm, Solna and Sundbyberg (as bf.municipalities): postal towns, and the districts AK
+  # sometimes gives as its area. An ad matches on its postal town or its area.
+  towns:
+    - Stockholm
+    - Solna
+    - Sundbyberg
+    - Bandhagen
+    - Bromma
+    - Enskede
+    - Enskededalen
+    - Farsta
+    - Hägersten
+    - Hässelby
+    - Johanneshov
+    - Kista
+    - Skarpnäck
+    - Skärholmen
+    - Sköndal
+    - Spånga
+    - Stockholm-Globen
+    - Vällingby
+    - Årsta
+    - Älvsjö
+    - Enskede-Årsta-Vantör
+    - Hägersten-Älvsjö
+    - Hägersten-Liljeholmen
+    - Hässelby-Vällingby
+    - Kungsholmen
+    - Liljeholmen
+    - Norrmalm
+    - Rinkeby-Kista
+    - Spånga-Tensta
+    - Södermalm
+    - Vasastan
+    - Östermalm
+    - Gamla stan
+  # Places known to be elsewhere: digest only. A place in neither list still alerts, tagged
+  # "check area" (missing a flat costs more than one extra ping).
+  outside:
+    - Botkyrka
+    - Tullinge
+    - Tumba
+    - Norsborg
+    - Huddinge
+    - Segeltorp
+    - Skogås
+    - Trångsund
+    - Flemingsberg
+    - Nacka
+    - Älta
+    - Saltsjö-Boo
+    - Saltsjöbaden
+    - Lidingö
+    - Danderyd
+    - Djursholm
+    - Stocksund
+    - Täby
+    - Sollentuna
+    - Upplands Väsby
+    - Vallentuna
+    - Järfälla
+    - Jakobsberg
+    - Kallhäll
+    - Upplands-Bro
+    - Kungsängen
+    - Bro
+    - Sigtuna
+    - Märsta
+    - Haninge
+    - Handen
+    - Jordbro
+    - Tyresö
+    - Värmdö
+    - Gustavsberg
+    - Österåker
+    - Åkersberga
+    - Vaxholm
+    - Ekerö
+    - Salem
+    - Rönninge
+    - Södertälje
+    - Nykvarn
+    - Norrtälje
+    - Nynäshamn
+    - Uppsala

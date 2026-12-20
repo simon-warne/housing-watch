@@ -9,3 +9,16 @@
 23:40:22Z 200 https://www.akademiskkvart.se/sv/housing                  (Next.js shell; listings load in the browser)
 23:40:38Z 200 https://www.akademiskkvart.se/sv/housing-ad/<newest>      (one ad page; facts in server HTML)
 23:40:45Z 200 https://www.akademiskkvart.se/sv/housing-ad/<2nd newest>  (one ad page; facts in server HTML)
+
+# M9 fixture GETs, 2026-12-20 11:49–11:51 UTC (plan ak-watcher: up to 10). Logged out, same user-agent, >= 6 s apart.
+# Raw pages kept only in a scratch folder: an ad page's embedded data also holds the landlord's email and phone. Fixtures are trimmed and redacted (scripts/ak-fixture.py).
+# Time (UTC) · Status · URL
+11:49:10Z 200 https://www.akademiskkvart.se/sv/housing-ad/sitemap.xml
+11:49:27Z 200 https://www.akademiskkvart.se/sv/housing-ad/f979672348261f-5a724de769-7a5ccd449c51911-853-053
+11:50:07Z 000 (malformed URL from a shell loop bug; rejected by curl, nothing sent)
+11:50:21Z 200 https://www.akademiskkvart.se/sv/housing-ad/d-26675f27-d69d61968f0b36--d0807b86826f4b98371907
+11:50:28Z 200 https://www.akademiskkvart.se/sv/housing-ad/1c6423e4b464a2-96-6-47767cae427c5-725e679e94b16a9
+11:50:35Z 200 https://www.akademiskkvart.se/sv/housing-ad/c7fe04d43a8c90-a7-81f0494f123d28b8c175-be84e-43b7
+11:50:42Z 200 https://www.akademiskkvart.se/sv/housing-ad/6-490ed7ea7-96dd1756456ef9-28fb178271e676-fa8c795
+11:50:49Z 200 https://www.akademiskkvart.se/sv/housing-ad/c-46-4d9974350f34c4829229d4c7-d9539a-bdcba568144e
+11:50:56Z 200 https://www.akademiskkvart.se/sv/housing-ad/cc599-e45718831c161921410-9691787a02-8114643-851f

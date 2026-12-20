@@ -8,7 +8,8 @@ byte-identical.
 This DB is committed to the public `data` branch: it holds only public listing data.
 Schema v2 (M5) adds the `bf_*` tables, v3 (M6) the `fv_*` tables (Förvaltaren), v4 the
 `sbs_*` tables (SBS), v5 the `hs_*` tables (Heimstaden); an older DB gains them in place,
-existing rows untouched. Schema v6 records observed SSSB availability periods.
+existing rows untouched. Schema v6 records observed SSSB availability periods, v7 (M9) the
+`ak_*` tables (Akademisk kvart: facts only, never the street, a name or the description).
 """
 
 import json
@@ -18,13 +19,14 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 
+from housing_watch.ak import AkAd, AkRef
 from housing_watch.bf import BfDetail, BfListing
 from housing_watch.fv import FvDetail, FvListing
 from housing_watch.heimstaden import HsListing
 from housing_watch.sbs import SbsListing
 from housing_watch.sssb import Detail, Listing
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS listings (
@@ -170,7 +172,43 @@ CREATE UNIQUE INDEX IF NOT EXISTS sssb_open_period ON sssb_periods (listing_id)
 INSERT OR IGNORE INTO sssb_periods SELECT id, first_seen, removed_at FROM listings;
 CREATE INDEX IF NOT EXISTS observations_by_time ON observations (listing_id, seen_at, id);
 """
-MIGRATIONS = (SCHEMA, BF_SCHEMA, FV_SCHEMA, SBS_SCHEMA, HS_SCHEMA, SSSB_PERIOD_SCHEMA)
+# v7 (M9): Akademisk kvart. `ak_listings` follows the sitemap (every ad, each run); an ad gets
+# observation rows only once its page is read (at most ak.detail_cap a run), a row per change.
+# No street, landlord name, contact or description: the ad page shows them, this DB is public.
+AK_SCHEMA = """
+CREATE TABLE IF NOT EXISTS ak_listings (
+    id         TEXT PRIMARY KEY,
+    first_seen TEXT NOT NULL,
+    removed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS ak_observations (
+    id             INTEGER PRIMARY KEY,
+    listing_id     TEXT NOT NULL REFERENCES ak_listings(id),
+    seen_at        TEXT NOT NULL,
+    lastmod        TEXT NOT NULL,
+    town           TEXT NOT NULL,
+    area           TEXT NOT NULL,
+    housing        TEXT NOT NULL,
+    contract       TEXT NOT NULL,
+    rooms          REAL NOT NULL,
+    size_m2        INTEGER NOT NULL,
+    rent           INTEGER NOT NULL,
+    move_in        TEXT NOT NULL,
+    move_out       TEXT,
+    union_required INTEGER NOT NULL,
+    status         INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ak_observations_by_listing ON ak_observations (listing_id, id);
+"""
+MIGRATIONS = (
+    SCHEMA,
+    BF_SCHEMA,
+    FV_SCHEMA,
+    SBS_SCHEMA,
+    HS_SCHEMA,
+    SSSB_PERIOD_SCHEMA,
+    AK_SCHEMA,
+)
 
 # Columns compared to decide "changed" (everything but id, listing_id, seen_at, detail_url).
 STATE_COLS = (
@@ -944,3 +982,120 @@ def hs_record(
         seen_at,
         remove_missing=True,
     )
+
+
+# --- Akademisk kvart (M9) ---
+AK_STATE_COLS = (
+    "lastmod town area housing contract rooms size_m2 rent move_in move_out union_required status"
+).split()
+
+
+def _ak_state(x: AkAd) -> dict:
+    """Everything stored for an ad. Deliberately no street (AkAd.street): public DB."""
+    return {
+        "lastmod": _ts(x.lastmod),
+        "town": x.town,
+        "area": x.area,
+        "housing": x.housing,
+        "contract": x.contract,
+        "rooms": float(x.rooms),
+        "size_m2": x.size_m2,
+        "rent": x.rent,
+        "move_in": x.move_in.isoformat(),
+        "move_out": x.move_out.isoformat() if x.move_out else None,
+        "union_required": int(x.union),
+        "status": x.status,
+    }
+
+
+def _ak_ad(row: sqlite3.Row) -> AkAd:
+    rooms = row["rooms"]
+    return AkAd(
+        id=row["listing_id"],
+        lastmod=datetime.fromisoformat(row["lastmod"]),
+        street="",
+        town=row["town"],
+        area=row["area"],
+        housing=row["housing"],
+        contract=row["contract"],
+        rooms=int(rooms) if float(rooms).is_integer() else rooms,
+        size_m2=row["size_m2"],
+        rent=row["rent"],
+        move_in=date.fromisoformat(row["move_in"]),
+        move_out=date.fromisoformat(row["move_out"]) if row["move_out"] else None,
+        union=bool(row["union_required"]),
+        status=row["status"],
+        seen_at=datetime.fromisoformat(row["seen_at"]),
+    )
+
+
+def ak_lastmods(conn: sqlite3.Connection) -> dict[str, str]:
+    """Each read ad's last stored lastmod (as stored: UTC ISO), active or not."""
+    return {
+        r[0]: r[1]
+        for r in conn.execute(
+            "SELECT o.listing_id, o.lastmod FROM ak_observations o "
+            "WHERE o.id = (SELECT MAX(id) FROM ak_observations WHERE listing_id = o.listing_id)"
+        )
+    }
+
+
+def ak_active(conn: sqlite3.Connection) -> list[AkAd]:
+    """Ads in the sitemap whose page has been read, as last read (street "")."""
+    return [_ak_ad(r) for r in _list_rows(conn, "ak", "l.removed_at IS NULL", ())]
+
+
+def ak_seen_since(
+    conn: sqlite3.Connection, since: datetime, until: datetime | None = None
+) -> list[tuple[AkAd, datetime, datetime | None]]:
+    """(ad, first_seen, removed_at) for read ads in the sitemap at or after `since`."""
+    return _list_seen_since(conn, "ak", since, _ak_ad, until)
+
+
+def ak_record(
+    conn: sqlite3.Connection, refs: Sequence[AkRef], ads: Sequence[AkAd], seen_at: datetime
+) -> ListChanges[AkAd]:
+    """The sitemap (`refs`, never empty: an empty one is a failed run) sets which ads are
+    listed: new ones are added, missing ones removed. Each read ad (`ads`) gets a row only on
+    change."""
+    seen = _ts(seen_at)
+    ids = [r.id for r in refs]
+    if not refs or len(set(ids)) != len(ids):
+        raise ValueError("expected a non-empty sitemap without duplicates")
+    if any(a.id not in set(ids) for a in ads) or len({a.id for a in ads}) != len(ads):
+        raise ValueError("an ad not in the sitemap, or read twice")
+    if any(a.seen_at != seen_at for a in ads):
+        raise ValueError("ad seen_at differs from the run's seen_at")
+    new: list[AkAd] = []
+    changed: list[tuple[AkAd, AkAd]] = []
+    unchanged = 0
+    cols = ["listing_id", "seen_at", *AK_STATE_COLS]
+    insert = (
+        f"INSERT INTO ak_observations ({', '.join(cols)}) VALUES ({', '.join('?' for _ in cols)})"
+    )
+    with conn:
+        act = {r[0] for r in conn.execute("SELECT id FROM ak_listings WHERE removed_at IS NULL")}
+        conn.executemany(
+            "INSERT INTO ak_listings (id, first_seen) VALUES (?, ?) "
+            "ON CONFLICT(id) DO UPDATE SET removed_at = NULL, first_seen = excluded.first_seen",
+            [(i, seen) for i in ids if i not in act],
+        )
+        for a in ads:
+            prev = conn.execute(
+                "SELECT * FROM ak_observations WHERE listing_id = ? ORDER BY id DESC LIMIT 1",
+                (a.id,),
+            ).fetchone()
+            state = _ak_state(a)
+            if prev is not None and all(prev[c] == state[c] for c in AK_STATE_COLS):
+                unchanged += 1
+                continue
+            conn.execute(insert, [a.id, seen, *(state[c] for c in AK_STATE_COLS)])
+            if prev is None:
+                new.append(a)
+            else:
+                changed.append((_ak_ad(prev), a))
+        removed = sorted(act - set(ids))
+        conn.executemany(
+            "UPDATE ak_listings SET removed_at = ? WHERE id = ?", [(seen, i) for i in removed]
+        )
+    return ListChanges(new=new, changed=changed, removed=removed, unchanged=unchanged)

@@ -60,6 +60,17 @@ class HsConfig:
 
 
 @dataclass(frozen=True)
+class AkConfig:
+    """Akademisk kvart (M9, Simon 2026-12-20). Rent and move-in window are the shared ones."""
+
+    detail_cap: int  # ad pages per run
+    kinds: tuple[str, ...]  # AK housing codes that count as a whole flat ("apartment")
+    rooms: float  # a whole flat with exactly this many rooms alerts; more: digest only
+    towns: frozenset[str]  # casefolded postal towns and AK areas in scope
+    outside: frozenset[str]  # casefolded places known to be elsewhere: digest only
+
+
+@dataclass(frozen=True)
 class Config:
     alert_types: tuple[str, ...]
     digest_types: tuple[str, ...]
@@ -77,6 +88,7 @@ class Config:
     fv: FvConfig
     sbs: SbsConfig
     heimstaden: HsConfig
+    ak: AkConfig
 
     def tier(self, area: str) -> int:
         """0 = best; unlisted areas rank last (len(area_tiers))."""
@@ -200,6 +212,7 @@ def load_config(path: str | Path) -> Config:
         "fv",
         "sbs",
         "heimstaden",
+        "ak",
     }
     d = _keys(raw, top, "config")
     alert_types, digest_types = _types(d["types"], "types")
@@ -267,6 +280,18 @@ def load_config(path: str | Path) -> Config:
     ):
         raise ConfigError("heimstaden.every_hours: expected a number in [0.5, 24]")
 
+    ak = _keys(d["ak"], {"detail_cap", "kinds", "rooms", "towns", "outside"}, "ak")
+    cap = _int(ak["detail_cap"], "ak.detail_cap")
+    if cap > 25:
+        raise ConfigError("ak.detail_cap: at most 25")
+    ak_rooms = ak["rooms"]
+    if isinstance(ak_rooms, bool) or not isinstance(ak_rooms, int | float) or ak_rooms <= 0:
+        raise ConfigError("ak.rooms: expected a positive number")
+    towns = {t.casefold() for t in _names(ak["towns"], "ak.towns")}
+    outside = {t.casefold() for t in _names(ak["outside"], "ak.outside", empty_ok=True)}
+    if towns & outside:
+        raise ConfigError("ak: a place is in both towns and outside")
+
     return Config(
         alert_types=alert_types,
         digest_types=digest_types,
@@ -297,6 +322,13 @@ def load_config(path: str | Path) -> Config:
             district=hs["district"].strip(),
             rooms=_names(hs["rooms"], "heimstaden.rooms"),
             every=timedelta(hours=hs_every),
+        ),
+        ak=AkConfig(
+            detail_cap=cap,
+            kinds=_names(ak["kinds"], "ak.kinds"),
+            rooms=float(ak_rooms),
+            towns=frozenset(towns),
+            outside=frozenset(outside),
         ),
     )
 
