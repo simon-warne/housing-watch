@@ -202,3 +202,7 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-19 · Merge `privacy-audit` into main (Simon). The open items in the report (three-way combinations, counts keyed by a protected value, the unedited pre-registration, old tables in git history) stay open.
 - 2026-12-19 · Fix the SBS parser on branch `hotfix-sbs-parse`: SBS dropped the "Studentbostad" and "Korttidkontrakt" tags, and a card without a tag now parses (tag "") · every SBS fetch had failed since 15 Dec 18:07 UTC · (Simon)
 - 2026-12-19 · Merge `hotfix-sbs-parse` into main (Simon).
+- 2026-12-20 · Next milestone: a reconnaissance of the KTH and SSE housing boards and the boards they point to (Akademisk kvart first), desk research plus at most ~10 logged-out, logged GETs per site; no login, no posting, no scraper this session · the 17 Dec scan didn't cover them ([plan](plans/student-boards.md)) · (Simon)
+- 2026-12-20 · Privacy audit open items: the three-way combinations wait until before any public website; the counts keyed by a protected value are accepted; the pre-registration gets one dated note at the end and no other edit; git history is not rewritten · no names in the tables, pairwise attack already fixed, a rewrite would break history · (Simon)
+- 2026-12-20 · Merge `student-boards` into main (Simon).
+- 2026-12-20 · Build the Akademisk kvart watcher (next milestone, plan first) · Simon made an account and found no saved-search email on the site · (Simon)
