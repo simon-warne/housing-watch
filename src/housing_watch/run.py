@@ -17,6 +17,8 @@ and each has its own guard and heartbeat.
 """
 
 import argparse
+import http.client
+import json
 import os
 import re
 import sqlite3
@@ -340,12 +342,23 @@ def _watch_fv(hist, cfg, points, state, now, get, sleep) -> tuple[int, list]:
     return len(listings), alerts
 
 
+AK_BAD_WAIT = timedelta(hours=24)  # an ad page that didn't parse: tried again after this
+
+
 def pick_ak(
-    hist: sqlite3.Connection, refs: Sequence[AkRef], cfg, alerted: frozenset, cap: int
+    hist: sqlite3.Connection,
+    refs: Sequence[AkRef],
+    cfg,
+    alerted: frozenset,
+    cap: int,
+    bad: Mapping[str, str] = {},
 ) -> list[AkRef]:
     """AK ad pages to read this run, at most `cap`: first an ad that fits but whose ping was
     never sent (a failed send: the street for the push is only on the page), then ads never
-    read or whose lastmod changed, newest change first. The rest wait for the next run."""
+    read or whose lastmod changed, newest change first. An ad whose page failed (`bad`: id →
+    its lastmod then) waits until its lastmod changes or AK_BAD_WAIT has passed (the caller
+    drops expired entries): AK ads live for months, and one odd page must not keep every run
+    red or take every slot (review, 2026-12-20). The rest wait for the next run."""
     by_id = {r.id: r for r in refs}
     stored = ak_lastmods(hist)
     pending = [
@@ -357,7 +370,11 @@ def pick_ak(
         and ak_classify(a, cfg).alert
     ]
     stale = sorted(
-        (r for r in refs if stored.get(r.id) != _ak_key(r.lastmod)),
+        (
+            r
+            for r in refs
+            if stored.get(r.id) != _ak_key(r.lastmod) and bad.get(r.id) != _ak_key(r.lastmod)
+        ),
         key=lambda r: (-r.lastmod.timestamp(), r.id),
     )
     return (pending + stale)[:cap]
@@ -374,14 +391,26 @@ def _watch_ak(hist, cfg, state, now, get, sleep) -> tuple[int, list]:
     if not refs:
         raise EmptyRun("0 AK ads in the sitemap")
     alerted = ak_alerted(state)
+    # id -> [lastmod, failed at], private state only; entries older than AK_BAD_WAIT expire.
+    bad = {
+        i: v
+        for i, v in json.loads(_meta(state, "ak_bad") or "{}").items()
+        if now - datetime.fromisoformat(v[1]) < AK_BAD_WAIT
+    }
     ads: list[AkAd] = []
     errors: list[Exception] = []
-    for r in pick_ak(hist, refs, cfg, alerted, cfg.ak.detail_cap):
+    picked = pick_ak(hist, refs, cfg, alerted, cfg.ak.detail_cap, {i: v[0] for i, v in bad.items()})
+    for r in picked:
         sleep(PAUSE_S)
         try:
             ads.append(parse_ad(get(r.url), r, now))
-        except (ParseError, OSError) as e:  # one odd or missing page must not block the others
+            bad.pop(r.id, None)
+        # One odd or missing page must not block the others: any fetch or decode error too
+        # (IncompleteRead, a bad charset; review 2026-12-20).
+        except (ParseError, OSError, ValueError, LookupError, http.client.HTTPException) as e:
             errors.append(e)
+            bad[r.id] = [_ak_key(r.lastmod), now.astimezone(UTC).isoformat()]
+    _set_meta(state, "ak_bad", json.dumps(bad, sort_keys=True))
     ak_record(hist, refs, ads, now)
     alerts = ak_listing_alerts(ads, cfg, frozenset(i for i, _ in alerted))
     if errors:

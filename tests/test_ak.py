@@ -277,3 +277,8 @@ def test_fixtures_hold_only_made_up_personal_data(name):
     assert set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", html)) == {"test@example.com"}
     assert set(re.findall(r"\b0[1-9]\d{7,9}\b", html)) <= {"0700000000"}
     assert "<img" not in html and "maps" not in html
+
+
+def test_a_decimal_size_is_rounded():
+    a = parse_ad(_with(page(SSSB_FLAT), size=18.4), ref(SSSB_FLAT), NOW)
+    assert a.size_m2 == 18

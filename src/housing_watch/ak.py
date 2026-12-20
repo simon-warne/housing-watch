@@ -182,7 +182,7 @@ def parse_ad(page: str, ref: AkRef, seen_at: datetime) -> AkAd:
             raise ParseError(k, v, nr)
     rent = _get(obj, "rent", int, nr)
     rooms = _get(obj, "rooms", (int, float), nr)
-    size = _get(obj, "size", int, nr)
+    size = round(_get(obj, "size", (int, float), nr))  # 27.5 m² is plausible
     status = _get(obj, "status", int, nr)
     if rent <= 0 or not 0 < rooms <= 20 or size < 0:
         raise ParseError("rent/rooms/size", (rent, rooms, size), nr)

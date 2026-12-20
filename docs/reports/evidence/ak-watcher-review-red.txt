@@ -1,0 +1,8 @@
+src/housing_watch/ak.py:145: ParseError
+=========================== short test summary info ============================
+FAILED tests/test_run_ak.py::test_a_bad_ad_page_is_skipped_for_a_day_or_until_it_changes
+FAILED tests/test_run_ak.py::test_any_fetch_error_on_one_ad_keeps_the_others[incomplete-read]
+FAILED tests/test_run_ak.py::test_any_fetch_error_on_one_ad_keeps_the_others[decode]
+FAILED tests/test_run_ak.py::test_any_fetch_error_on_one_ad_keeps_the_others[charset]
+FAILED tests/test_ak.py::test_a_decimal_size_is_rounded - housing_watch.sssb....
+5 failed, 60 passed in 1.65s

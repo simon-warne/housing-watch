@@ -219,3 +219,47 @@ def test_the_public_log_line_has_no_ad_facts(tmp_path, ak, capsys):
         assert s not in out
     assert json.dumps(out)  # one plain line
     _ = Clock  # same fakes as the other run tests
+
+
+# --- review fixes (20 Dec) ---
+def test_a_bad_ad_page_is_skipped_for_a_day_or_until_it_changes(tmp_path, ak, capsys):
+    """Review: AK ads live for months; one page that never parses kept every run red."""
+    bad = REFS[0].id
+    ak.pages[bad] = "<html>layout changed</html>"
+    rc, _, _ = run_ak(tmp_path, ak, T0)
+    assert rc == 1
+    ak.calls.clear()
+    rc, _, _ = run_ak(tmp_path, ak, T0 + timedelta(minutes=30))
+    assert rc == 0 and bad not in ak.ads()
+    capsys.readouterr()
+    ak.calls.clear()
+    rc, _, _ = run_ak(tmp_path, ak, T0 + timedelta(hours=24, minutes=30))  # a day later: again
+    assert rc == 1 and ak.ads()[0] == bad
+    ak.calls.clear()
+    old = REFS[0].lastmod.isoformat().replace("+00:00", "Z").replace("000Z", "Z")
+    ak.sitemap = SITEMAP.replace(old, "2026-12-22T09:00:00.000Z")
+    assert ak.sitemap != SITEMAP
+    run_ak(tmp_path, ak, T0 + timedelta(hours=25, minutes=30))  # changed: read again at once
+    assert ak.ads()[0] == bad
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        __import__("http.client").client.IncompleteRead(b"x"),
+        UnicodeDecodeError("utf-8", b"\xff", 0, 1, "bad"),
+        LookupError("unknown charset"),
+    ],
+    ids=["incomplete-read", "decode", "charset"],
+)
+def test_any_fetch_error_on_one_ad_keeps_the_others(tmp_path, ak, error):
+    ak.fail[AD_PREFIX + REFS[4].id] = error  # not the fitting ad (REFS[3])
+    rc, phone, _ = run_ak(tmp_path, ak, T0)
+    assert rc == 1
+    assert len(ak_alerts(phone)) == 1
+    import sqlite3
+
+    conn = sqlite3.connect(tmp_path / "history.sqlite")
+    assert conn.execute("SELECT COUNT(*) FROM ak_observations").fetchone()[0] == 9
+    assert conn.execute("SELECT COUNT(*) FROM ak_listings").fetchone()[0] == 60
+    conn.close()

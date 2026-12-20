@@ -5,7 +5,8 @@
 An ad page shows the landlord's name, and its embedded data also holds their email, phone,
 landlord id, the street address and the description. The fixture keeps only real parts the
 parser reads: the rent, the union marker, postal code and town, the "Om bostaden" rows, and
-one flight chunk whose ad object has every personal field replaced by a made-up value. It then
+one flight chunk whose ad object keeps only listed public facts (KEEP) and made-up personal
+fields. It then
 checks that no original personal value (nor a 25-character piece of a description) is left,
 and refuses to write otherwise. Keep RAW outside the repo.
 """
@@ -28,6 +29,43 @@ PLACEHOLDER = {
     "images": [],
     "imagesURLs": [],
 }
+# Public listing facts kept as they are. Every other key is dropped, so a field AK adds later
+# (a new contact field, say) never reaches a fixture unseen (review, 2026-12-20).
+KEEP = {
+    "id",
+    "housingType",
+    "contractType",
+    "area",
+    "postalArea",
+    "postalCode",
+    "rent",
+    "rooms",
+    "size",
+    "moveInDate",
+    "moveOutDate",
+    "updatedAt",
+    "latestPublishDate",
+    "createdAt",
+    "status",
+    "kitchenDetails",
+    "toiletDetails",
+    "showerDetails",
+    "furnished",
+    "isSSSBAddress",
+    "floor",
+    "numberOfRePublishes",
+    "companySlug",
+    "hasPrivateKitchen",
+    "hasPrivateEntrance",
+    "hasPrivateBathroom",
+    "ownEntrance",
+    "amenities",
+    "spokenLanguages",
+    "electricityIncluded",
+    "heatingIncluded",
+    "internetIncluded",
+    "waterIncluded",
+}
 _PUSH = re.compile(r"<script>self\.__next_f\.push\((\[.*?\])\)</script>", re.S)
 _ROWS = re.compile(
     r'<div class="housingDetailedView_infoRow__\w+"><p>[^<]*</p><span>[^<]*</span></div>'
@@ -48,7 +86,8 @@ def _flight(page: str) -> tuple[str, dict]:
     row_start = chunk.rfind("\n", 0, at) + 1
     row_end = chunk.find("\n", at + end)
     row_end = len(chunk) if row_end < 0 else row_end + 1
-    red = {k: PLACEHOLDER.get(k, v) for k, v in obj.items()}
+    red = {k: PLACEHOLDER[k] if k in PLACEHOLDER else v for k, v in obj.items() if k in KEEP}
+    red.update(PLACEHOLDER)
     new = chunk[row_start:at] + json.dumps(red, ensure_ascii=False, separators=(",", ":"))
     return new + chunk[at + end : row_end], obj
 
