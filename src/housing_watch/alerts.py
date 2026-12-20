@@ -1086,8 +1086,29 @@ def _ak_dates(ad: AkAd, open_ended: str) -> str:
     return f"{ad.move_in.isoformat()} – {out}"
 
 
+def ak_fact_key(ad: AkAd) -> str:
+    """The facts a ping is about. An ad pings again only when one of these changes, not on a
+    republish that only bumps its lastmod (Simon, 2026-12-20). No street: history has none,
+    and run.pick_ak recomputes this from history to retry a failed send."""
+    return "|".join(
+        str(v)
+        for v in (
+            ad.housing,
+            ad.contract,
+            ad.town,
+            ad.area,
+            float(ad.rooms),
+            ad.size_m2,
+            ad.rent,
+            ad.move_in.isoformat(),
+            ad.move_out.isoformat() if ad.move_out else "",
+            int(ad.union),
+        )
+    )
+
+
 def ak_alerted(state: sqlite3.Connection) -> frozenset[tuple[str, str]]:
-    """(listing id, lastmod) of every AK ad I was pinged about, from the alert log."""
+    """(listing id, fact key) of every AK ad I was pinged about, from the alert log."""
     rows = state.execute(
         "SELECT DISTINCT listing_id, state_key FROM alerts "
         "WHERE listing_id LIKE 'ak:%' AND kind = 'new'"
@@ -1096,9 +1117,10 @@ def ak_alerted(state: sqlite3.Connection) -> frozenset[tuple[str, str]]:
 
 
 def ak_listing_alerts(ads: Iterable[AkAd], cfg: Config, alerted_ids: frozenset[str]) -> list[Alert]:
-    """A ping for each ad read this run that fits (rules.ak_classify), keyed on its lastmod:
-    dispatch never sends an unchanged ad twice, and a changed one that still fits pings again
-    ("Changed" if this ad pinged before). The street is only here, never in history."""
+    """A ping for each ad read this run that fits (rules.ak_classify), keyed on its facts
+    (ak_fact_key): dispatch never sends the same facts twice, and an ad whose facts changed and
+    that still fits pings again ("Changed" if this ad pinged before). The street is only here,
+    never in history."""
     out: list[tuple[tuple, Alert]] = []
     for ad in ads:
         v = ak_classify(ad, cfg)
@@ -1120,7 +1142,7 @@ def ak_listing_alerts(ads: Iterable[AkAd], cfg: Config, alerted_ids: frozenset[s
         alert = Alert(
             kind="new",
             listing_id=lid,
-            state_key=ad.lastmod.astimezone(UTC).isoformat(),
+            state_key=ak_fact_key(ad),
             priority="high",
             title=f"AK · {word}: {ad.town}, {_kr(ad.rent)}, {ad.size_m2} m²{tags}",
             body="\n".join(lines),

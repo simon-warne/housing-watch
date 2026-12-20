@@ -36,6 +36,7 @@ from housing_watch.alerts import (
     GRACE,
     Alert,
     ak_alerted,
+    ak_fact_key,
     ak_listing_alerts,
     bf_listing_alerts,
     digest_alert,
@@ -366,7 +367,7 @@ def pick_ak(
         for a in sorted(ak_active(hist), key=lambda a: a.id)
         if a.id in by_id
         and stored.get(a.id) == _ak_key(by_id[a.id].lastmod)
-        and (f"ak:{a.id}", _ak_key(a.lastmod)) not in alerted
+        and (f"ak:{a.id}", ak_fact_key(a)) not in alerted
         and ak_classify(a, cfg).alert
     ]
     stale = sorted(

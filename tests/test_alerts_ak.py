@@ -10,6 +10,7 @@ import pytest
 from housing_watch.ak import AD_PREFIX, AkAd, AkRef
 from housing_watch.alerts import (
     ak_alerted,
+    ak_fact_key,
     ak_listing_alerts,
     build_digest,
     dispatch,
@@ -108,7 +109,8 @@ def test_new_alert_wording():
     a = a[0]
     assert a.kind == "new" and a.priority == "high"
     assert a.listing_id == "ak:0000000a1-aaaa"
-    assert a.state_key == LASTMOD.isoformat()
+    assert a.state_key == ak_fact_key(make_ad())
+    assert "Testgatan" not in a.state_key  # facts only
     assert a.title == "AK · New: Stockholm, 5,500 kr, 20 m²"
     assert a.body.splitlines() == [
         "Testgatan 1, Stockholm · Andrahand, 1 room",
@@ -151,17 +153,31 @@ def test_only_fitting_ads_alert():
     assert [a.listing_id for a in ak_listing_alerts(ads, CFG, frozenset())] == ["ak:0000000a1-aaaa"]
 
 
-def test_dedupe_on_ad_and_lastmod(tmp_path):
+def test_dedupe_on_ad_and_its_facts(tmp_path):
+    """Simon, 2026-12-20: ping again only when a fact changes, not on a republish."""
     state = open_state(tmp_path / "state.db")
     sent = []
     ad = make_ad()
     dispatch(state, ak_listing_alerts([ad], CFG, ak_ids(state)), sent.append, NOW)
     dispatch(state, ak_listing_alerts([ad], CFG, ak_ids(state)), sent.append, NOW)
     assert len(sent) == 1  # unchanged: never again
-    assert ak_alerted(state) == frozenset({("ak:" + ad.id, LASTMOD.isoformat())})
-    later = replace(ad, lastmod=LASTMOD + timedelta(days=1), rent=5000)
-    dispatch(state, ak_listing_alerts([later], CFG, ak_ids(state)), sent.append, NOW)
-    assert len(sent) == 2 and sent[1].title.startswith("AK · Changed: ")
+    assert ak_alerted(state) == frozenset({("ak:" + ad.id, ak_fact_key(ad))})
+    republished = replace(ad, lastmod=LASTMOD + timedelta(days=1))
+    dispatch(state, ak_listing_alerts([republished], CFG, ak_ids(state)), sent.append, NOW)
+    assert len(sent) == 1  # a new lastmod alone: quiet
+    for change in (
+        {"rent": 5000},
+        {"move_in": date(2027, 6, 1)},
+        {"move_out": None},
+        {"size_m2": 25},
+        {"union": True},
+        {"contract": "inherent"},
+        {"town": "Bromma", "area": "Bromma"},
+    ):
+        later = replace(republished, **change)
+        dispatch(state, ak_listing_alerts([later], CFG, ak_ids(state)), sent.append, NOW)
+        assert sent[-1].title.startswith("AK · Changed: "), change
+    assert len(sent) == 8
 
 
 def ak_ids(state: sqlite3.Connection) -> frozenset[str]:

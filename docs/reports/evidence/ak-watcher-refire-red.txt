@@ -1,0 +1,5 @@
+E   ImportError: cannot import name 'ak_fact_key' from 'housing_watch.alerts' (/Users/simonwarne/Developer/housing-watch-analysis/src/housing_watch/alerts.py)
+=========================== short test summary info ============================
+ERROR tests/test_alerts_ak.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.31s

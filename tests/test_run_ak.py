@@ -97,17 +97,31 @@ def test_every_ad_is_read_within_six_runs_then_only_the_sitemap(tmp_path, ak):
     assert ak.calls == [SITEMAP_URL]
 
 
-def test_a_changed_lastmod_is_read_again_and_pings_again(tmp_path, ak):
+def _republish(ak, ad_id: str, when: str = "2026-12-20T13:00:00.000Z") -> None:
+    old = next(r for r in REFS if r.id == ad_id).lastmod
+    ak.sitemap = SITEMAP.replace(old.isoformat().replace("+00:00", "Z").replace("000Z", "Z"), when)
+    assert ak.sitemap != SITEMAP
+
+
+def test_a_republished_ad_is_read_again_but_pings_only_if_a_fact_changed(tmp_path, ak):
+    """Simon, 2026-12-20: a new lastmod alone stays quiet; a new rent pings "Changed"."""
     for n in range(6):
         run_ak(tmp_path, ak, T0 + n * timedelta(minutes=30))
-    old = next(r for r in REFS if r.id == SSSB_FLAT).lastmod
-    new = "2026-12-20T13:00:00.000Z"
-    ak.sitemap = SITEMAP.replace(old.isoformat().replace("+00:00", "Z").replace("000Z", "Z"), new)
-    assert ak.sitemap != SITEMAP
+    _republish(ak, SSSB_FLAT)
     ak.calls.clear()
     _, phone, _ = run_ak(tmp_path, ak, T0 + 6 * timedelta(minutes=30))
     assert ak.ads() == [SSSB_FLAT]
-    assert [a.title for a in ak_alerts(phone)] == ["AK · Changed: Stockholm, 5,300 kr, 18 m²"]
+    assert ak_alerts(phone) == []
+    _republish(ak, SSSB_FLAT, "2026-12-20T16:00:00.000Z")
+    ak.pages[SSSB_FLAT] = (
+        ak.pages[SSSB_FLAT]
+        .replace('\\"rent\\":5300', '\\"rent\\":5100')
+        .replace("5300 kr/mån", "5100 kr/mån")
+    )
+    ak.calls.clear()
+    _, phone, _ = run_ak(tmp_path, ak, T0 + 7 * timedelta(minutes=30))
+    assert ak.ads() == [SSSB_FLAT]
+    assert [a.title for a in ak_alerts(phone)] == ["AK · Changed: Stockholm, 5,100 kr, 18 m²"]
 
 
 def test_an_unchanged_ad_never_pings_twice(tmp_path, ak):
