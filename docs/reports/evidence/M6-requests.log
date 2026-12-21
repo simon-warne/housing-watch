@@ -47,3 +47,4 @@
 2026-11-27T17:09:12Z GET https://www.forvaltaren.se/wp-json/fv/v1/objects?group_id=1&group_slug=lagenhet -> 200 107987 application/json (FV ParseError hotfix: ids with a letter)
 2026-11-27T17:09:31Z GET https://www.forvaltaren.se/objekt/11-08-1-402B -> 200 143311 text/html
 2026-12-19T00:35:48Z GET https://sbsstudent.se/lediga-bostader/?qt_mll_search_tags=Stockholm -> 200 122582 text/html (SBS ParseError(tag) hotfix: cards without a type tag)
+2026-12-21T23:04:37Z GET https://sbsstudent.se/lediga-bostader/nekvagen-3-lgh-1103/ -> 200 (SBS short-term check, title now Nekvägen 13 lgh 1305)

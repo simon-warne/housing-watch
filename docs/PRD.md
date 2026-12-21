@@ -105,3 +105,5 @@ Size **S** under `~/Documents/_hub/skills/code-setup/SKILL.md` (Rotunda retrospe
 The [watch reliability plan](plans/watch-reliability.md) covers history protection, detail priority, setup messages, source redirects, weekly maintenance and failure streaks (Simon, 2026-12-13).
 
 Dashboard box plots (Simon, 21 Dec 2026) show the middle half and median, with p10 and p90 whiskers only where the public aggregate privacy rules permit them.
+
+- (Simon, 2026-12-22) Check one SBS detail page for the lost short-term label and keep one Förvaltaren history row per year, area and room count. Prepare the historical SSSB dashboard plan for a separate session.
