@@ -10,7 +10,7 @@ visible rent must match. Dates are read in Stockholm time: the page's own text p
 date, a day early for a date at midnight (seen 20 Dec 2026). The union marker ("Kårmedlemskap
 krävs") is read from the visible page.
 
-The same object also holds the landlord's name, email and phone, the street address and the
+The same object also carries the landlord's personal data, the street address and the
 description. Only the street is kept, in `AkAd.street`, for the private push; nothing else of
 those is read, and `history.py` never stores the street.
 """

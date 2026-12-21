@@ -2,8 +2,7 @@
 
     python3 -I scripts/ak-fixture.py RAW.html OUT.html
 
-An ad page shows the landlord's name, and its embedded data also holds their email, phone,
-landlord id, the street address and the description. The fixture keeps only real parts the
+An ad page carries the landlord's personal data, the street address and the description. The fixture keeps only real parts the
 parser reads: the rent, the union marker, postal code and town, the "Om bostaden" rows, and
 one flight chunk whose ad object keeps only listed public facts (KEEP) and made-up personal
 fields. It then

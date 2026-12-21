@@ -11,7 +11,7 @@
 23:40:45Z 200 https://www.akademiskkvart.se/sv/housing-ad/<2nd newest>  (one ad page; facts in server HTML)
 
 # M9 fixture GETs, 2026-12-20 11:49–11:51 UTC (plan ak-watcher: up to 10). Logged out, same user-agent, >= 6 s apart.
-# Raw pages kept only in a scratch folder: an ad page's embedded data also holds the landlord's email and phone. Fixtures are trimmed and redacted (scripts/ak-fixture.py).
+# Raw pages kept only in a scratch folder: an ad page's embedded data carries the landlord's personal data. Fixtures are trimmed and redacted (scripts/ak-fixture.py).
 # Time (UTC) · Status · URL
 11:49:10Z 200 https://www.akademiskkvart.se/sv/housing-ad/sitemap.xml
 11:49:27Z 200 https://www.akademiskkvart.se/sv/housing-ad/f979672348261f-5a724de769-7a5ccd449c51911-853-053
