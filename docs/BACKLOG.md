@@ -3,6 +3,8 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 ## Completed
 
+- 22 Dec: [SSSB dashboard history before June 2026](reports/dashboard-sssb-history.md). Further detail depends on the collector authors (koderik/SSSB-Data#1 and henkejo/sssbpp#2).
+
 - 22 Dec: [Förvaltaren cleanup and SBS check](reports/housing-maintenance.md). Revisit the short-term label when a current SBS flat is independently known to be short-term. The old URL changed flats.
 
 - Dashboard box plots for SSSB and BF built 21 December on `dashboard-box-plots`. [Report](reports/dashboard-box-plots.md).
@@ -15,7 +17,7 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Built [watch hardening](reports/watch-hardening.md) on 17 December: an outside "no run in 2 h" ping (healthchecks.io, `HC_PING_URL`), SSSB repeated-state and "lead regained" alerts (state.db v2), and an SSSB detail cap of 25.
 
 ## Later
-- **Dashboard: SSSB before June 2026** (Simon, 2026-12-20, dashboard feedback): [Draft plan](plans/dashboard-sssb-history.md). A "long view" from data already in the repo: the SSSB archive 2007–2026 (4,216 listings, the leader's days at the last archived capture, so a lower bound) and SSSB's own area statistics (`sssb_area_kotid.csv`). Each shown on its own with its caveat, never pooled with the June 2026+ figures. More detail depends on the two collector authors (koderik/SSSB-Data#1, henkejo/sssbpp#2: open, no replies).
+
 - **Privacy audit of the published report tables** (Claude, 2026-12-17, from the M8 review; plan written 17 Dec, waits for Simon's yes: [plan](plans/report-privacy-audit.md)): the dashboard's ranges now pass a difference guard, but the history report's own tables were never checked against each other. `bf_perflat_agg` shows quartiles from 5 flats (the BF decision of 2026-12-16 says 10), and a year × type cell can differ from a district cell by one letting. Check every pair of published cells over the same homes (the guard in `dashboard_tables.guarded_ranges` can be reused) and blank or merge what fails; session D tables too.
 - **Public, user-friendly website** (Simon, 2026-12-17): grow the M8 dashboard into a site we use ourselves and could, in the long run, commercialise. Before any commercial step: the SSSB June–November 2026 figures are aggregates of an unlicensed collector (Svadola/sssb-stats: needs the author's permission or must go); check SSSB's, Bostadsförmedlingen's and Förvaltaren's terms on commercial reuse of their published data; GitHub Pages is not meant for commercial sites (own hosting and domain, which also gives the page its own local storage); privacy (GDPR) the moment anything about visitors is stored server-side, e.g. alerts for other people. Ideas: Swedish version, more queues, alerts by e-mail or push for subscribers.
 - Qasa source: **closed for now** (Simon, 17 Dec). Qasa answered the consent email: regular automated monitoring, even logged out and private, is scraping and not allowed without its prior approval. Simon uses Qasa's own alerts. Back only with Qasa's written consent ([report](reports/other-sources.md)).

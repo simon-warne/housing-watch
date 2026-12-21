@@ -1,6 +1,6 @@
 # SSSB history before June 2026
 
-Draft for the next session · 22 December 2026 · implementation awaits approval.
+Approved 22 December 2026 · [Implementation report](../reports/dashboard-sssb-history.md).
 
 Show how queue times varied in earlier years for a selected area and room type. Keep the existing June 2026 onward comparison and personal queue calculations separate. All inputs are local.
 
