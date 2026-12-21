@@ -103,3 +103,5 @@ Size **S** under `~/Documents/_hub/skills/code-setup/SKILL.md` (Rotunda retrospe
 4. ~~How I mark a listing as "booked"~~ **GitHub secret `BOOKED_IDS`, comma-separated objektNr (Simon, 2026-11-26; a secret instead of a variable since 2026-11-28, variables show in the public logs).**
 
 The [watch reliability plan](plans/watch-reliability.md) covers history protection, detail priority, setup messages, source redirects, weekly maintenance and failure streaks (Simon, 2026-12-13).
+
+Dashboard box plots (Simon, 21 Dec 2026) show the middle half and median, with p10 and p90 whiskers only where the public aggregate privacy rules permit them.

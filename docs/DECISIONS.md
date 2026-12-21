@@ -211,3 +211,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-20 · AK pings again only when a fact of the ad changes (rent, dates, rooms, m², kind, contract, place, union mark), not on a republish that only bumps its lastmod · (Simon, after the M9 review)
 - 2026-12-20 · Merge `ak-watcher` (M9) into main and push; fast-forward the Mac digest checkout (`mac-digest-main`) to main before Sunday 27 Dec (history schema v7) · (Simon)
 - 2026-12-21 · Note to Akademisk kvart about the landlord data in its ad pages sent (Simon). Until AK has fixed it, the repo names it only as "the landlord's personal data" (report, STATUS, request log, `ak.py`); git history is not rewritten · (Simon)
+- 2026-12-21 · Check the AK and SBS rollout and take dashboard box plots from the backlog as the next milestone (Simon).
+- 2026-12-21 · Dashboard box-plot plan approved: at least ten lettings per tail and both percentiles must interpolate between ranks; publish whiskers together only in allowed cells (Simon).
