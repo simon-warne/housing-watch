@@ -2,12 +2,12 @@
 
     python3 -I scripts/ak-fixture.py RAW.html OUT.html
 
-An ad page carries the landlord's personal data, the street address and the description. The fixture keeps only real parts the
-parser reads: the rent, the union marker, postal code and town, the "Om bostaden" rows, and
-one flight chunk whose ad object keeps only listed public facts (KEEP) and made-up personal
-fields. It then
-checks that no original personal value (nor a 25-character piece of a description) is left,
-and refuses to write otherwise. Keep RAW outside the repo.
+An ad page carries the landlord's personal data, the street address and the description. The
+fixture keeps only real parts the parser reads: the rent, the union marker, postal code and
+town, the "Om bostaden" rows, and one flight chunk whose ad object keeps only listed public
+facts (KEEP) and made-up personal fields. It then checks that no original personal value (nor
+a 25-character piece of a description) is left, and refuses to write otherwise. Keep RAW
+outside the repo.
 """
 
 import json
