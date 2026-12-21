@@ -20,7 +20,7 @@ import sys
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 
-from research.analysis import agg, features, load, trace
+from research.analysis import agg, dashboard, features, load, trace
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HISTORY_DIR = ROOT / "research" / "history"
@@ -135,7 +135,19 @@ def sssb_level(own: list[dict], stats: list[dict] | None) -> tuple[list[dict], .
         fixed = {"source": source, "measure": measure}
         by_type += _with(agg.summarise(rows, ["type"], value, ci=True), **fixed)
         by_area += _with(agg.summarise(rows, ["area", "type"], value), **fixed)
-        by_month += _with(agg.summarise(rows, ["month", "type"], value, ci=True), **fixed)
+        month_cells = agg.summarise(
+            rows,
+            ["month", "type"],
+            value,
+            ci=True,
+            whiskers=(source, measure) == ("sssb-stats", "leader_before"),
+        )
+        for cell in month_cells:
+            if (source, measure) != ("sssb-stats", "leader_before") or not (
+                dashboard.COLLECTOR_FIRST <= cell["month"] <= dashboard.COLLECTOR_LAST
+            ):
+                cell.update(p10=None, p90=None)
+        by_month += _with(month_cells, **fixed)
     return by_type, by_area, by_month
 
 
@@ -888,7 +900,11 @@ def build(
     by_type, by_area, by_month = sssb_level(own, stats)
     table("sssb_level_type", ["source", "measure", "type", *STATS, *CI], by_type)
     table("sssb_level_area_type", ["source", "measure", "area", "type", *STATS], by_area)
-    table("sssb_level_month_type", ["source", "measure", "month", "type", *STATS, *CI], by_month)
+    table(
+        "sssb_level_month_type",
+        ["source", "measure", "month", "type", *STATS, *CI, "p10", "p90"],
+        by_month,
+    )
     table(
         "sssb_trend_area_avg",
         ["area", "type", "year", "captures", "avg_days", "min_days", "max_days"],

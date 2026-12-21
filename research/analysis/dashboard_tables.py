@@ -32,8 +32,9 @@ BF_K = dashboard.BF_MIN
 ROOT = pathlib.Path(__file__).parents[2]
 TABLES = ROOT / "docs/reports/history-analysis/tables"
 FV_POINTS = ROOT / "research/history/fv_avg_points_2018_2025.csv"
-RANGE_FIELDS = ["from", "to", "area", "type", "n", "median", "p25", "p75", "rent"]
-BF_FIELDS = ["from", "to", "type", "kommun", "rooms", "n", "median", "p25", "p75", "rent"]
+RANGE_STATS = ["median", "p25", "p75", "rent", "p10", "p90"]
+RANGE_FIELDS = ["from", "to", "area", "type", "n", *RANGE_STATS]
+BF_FIELDS = ["from", "to", "type", "kommun", "rooms", "n", *RANGE_STATS]
 FV_FIELDS = ["year", "area", "rooms", "contracts", "avg_points"]
 
 Rid = tuple[str, int]
@@ -97,7 +98,7 @@ def guarded_ranges(
             values = [r[value] for r in part]
             rents = [r.get("rent") for r in part]
             cell = {"from": first, "to": last, **dict(zip(keys, key, strict=True)), "n": len(ix)}
-            cell |= dict.fromkeys(("median", "p25", "p75", "rent"))
+            cell |= dict.fromkeys(RANGE_STATS)
             if ok:
                 shown.append(ix)
                 cell |= {
@@ -105,6 +106,9 @@ def guarded_ranges(
                     "p25": agg.num(agg.quantile(values, 0.25), digits),
                     "p75": agg.num(agg.quantile(values, 0.75), digits),
                 }
+                if agg.whiskers_allowed(len(values)):
+                    cell["p10"] = agg.num(agg.quantile(values, 0.1), digits)
+                    cell["p90"] = agg.num(agg.quantile(values, 0.9), digits)
                 if all(x is not None for x in rents):
                     cell["rent"] = agg.num(agg.quantile(rents, 0.5), 0)
             out.append(trace.mark(cell, part))

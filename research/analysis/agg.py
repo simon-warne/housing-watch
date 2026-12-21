@@ -31,6 +31,11 @@ def num(x: float, digits: int = 4) -> float | int:
     return int(x) if x == int(x) else x
 
 
+def whiskers_allowed(n: int) -> bool:
+    """At least ten lettings per tail; both type-7 deciles must interpolate between ranks."""
+    return n >= 100 and (n - 1) % 10 != 0
+
+
 def quantile(values: Iterable[float], q: float) -> float:
     """Linear interpolation between the two nearest ranks (the common "type 7" quantile)."""
     xs = sorted(values)
@@ -49,6 +54,7 @@ def summarise(
     min_n: int = MIN_CELL,
     digits: int = 4,
     ci: bool = False,
+    whiskers: bool = False,
 ) -> list[dict]:
     """Per group: n, median and quartiles of `value`; under `min_n` values only n is kept.
 
@@ -74,6 +80,12 @@ def summarise(
                 "p75": num(quantile(xs, 0.75), digits) if shown else None,
             }
         )
+        if whiskers:
+            allowed = shown and whiskers_allowed(len(xs))
+            out[-1].update(
+                p10=num(quantile(xs, 0.1), digits) if allowed else None,
+                p90=num(quantile(xs, 0.9), digits) if allowed else None,
+            )
         if ci:
             low, high = median_ci(xs) if shown else (None, None)
             out[-1].update(

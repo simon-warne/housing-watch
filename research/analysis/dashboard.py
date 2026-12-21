@@ -52,15 +52,23 @@ def _num(s: str | None) -> float | int | None:
     return None if s in (None, "") else agg.num(float(s))
 
 
-def _cell(n: int, median, p25, p75) -> dict:
+def _cell(n: int, median, p25, p75, p10=None, p90=None) -> dict:
     """n always; the quartiles only from MIN_CELL up, whatever the source table holds."""
+    whiskers = agg.whiskers_allowed(n) and None not in (median, p25, p75, p10, p90)
     shown = n >= agg.MIN_CELL
     return {
         "n": n,
+        "p10": p10 if whiskers else None,
+        "p90": p90 if whiskers else None,
         "median": median if shown else None,
         "p25": p25 if shown else None,
         "p75": p75 if shown else None,
     }
+
+
+def _published_cell(row: dict) -> dict:
+    stats = (_num(row.get(c)) for c in ("median", "p25", "p75", "p10", "p90"))
+    return _cell(int(row["n"]), *stats)
 
 
 def month_span(first: str, last: str) -> list[str]:
@@ -97,12 +105,9 @@ def range_cells(
             }
             missing = {tuple(r[k] for k in keys) for r in part if r.get("rent") is None}
             rents = {key: m for key, m in rents.items() if key not in missing}
-            for c in agg.summarise(part, list(keys), value, digits=digits):
+            for c in agg.summarise(part, list(keys), value, digits=digits, whiskers=True):
                 key = tuple(c[k] for k in keys)
-                out.append(
-                    {"from": first, "to": last, **dict(zip(keys, key, strict=True)),
-                     **_cell(c["n"], c["median"], c["p25"], c["p75"]), "rent": rents.get(key)}
-                )  # fmt: skip
+                out.append({"from": first, "to": last, **c, "rent": rents.get(key)})
     return out
 
 
@@ -150,21 +155,18 @@ def _sssb(history: pathlib.Path, tables: pathlib.Path) -> dict:
         rent = _num(r["rent"]) if n >= agg.MIN_CELL else None
         cells[f"{r['from']}..{r['to']}"].append(
             {"area": r["area"], "type": r["type"],
-             **_cell(n, *(_num(r[c]) for c in ("median", "p25", "p75"))), "rent": rent}
+             **_published_cell(r), "rent": rent}
         )  # fmt: skip
     collector = month_span(min(firsts), max(lasts)) if firsts else []
     for c in range_cells(own, own_months):
         cells[f"{c['from']}..{c['to']}"].append(_strip(c))
     by_month = [
         {"month": r["month"], "type": r["type"],
-         **_cell(int(r["n"]), *(_num(r[c]) for c in ("median", "p25", "p75")))}
+         **_published_cell(r)}
         for r in load.csv_rows(tables / "sssb_level_month_type.csv")
         if (r["source"], r["measure"]) == ("sssb-stats", "leader_before")
         and r["month"] in collector
-    ] + [
-        {"month": r["month"], "type": r["type"], **_cell(r["n"], r["median"], r["p25"], r["p75"])}
-        for r in agg.summarise(own, ["month", "type"], "final_days")
-    ]  # fmt: skip
+    ] + agg.summarise(own, ["month", "type"], "final_days", whiskers=True)  # fmt: skip
     types = {c["type"] for cs in cells.values() for c in cs} | {r["type"] for r in by_month}
     return {
         "types": _type_order(types),
@@ -184,7 +186,7 @@ def _type_order(types: set[str]) -> list[str]:
 
 
 BF_MIN = 10  # BF decision 2026-12-16: quartiles only from 10 flats
-BF_COLS = ["type", "kommun", "rooms", "n", "median", "p25", "p75", "rent"]
+BF_COLS = ["type", "kommun", "rooms", "n", "median", "p25", "p75", "rent", "p10", "p90"]
 
 
 def _bf(tables: pathlib.Path) -> dict:
@@ -197,9 +199,11 @@ def _bf(tables: pathlib.Path) -> dict:
         n = int(r["n"])
         if n < BF_MIN or not r["median"]:
             continue
+        stats = _published_cell(r)
         cells[f"{r['from']}..{r['to']}"].append(
             [r["type"], r["kommun"], r["rooms"], n,
-             *(_num(r[c]) for c in ("median", "p25", "p75", "rent"))]
+             stats["median"], stats["p25"], stats["p75"], _num(r["rent"]),
+             stats["p10"], stats["p90"]]
         )  # fmt: skip
     span = [str(y) for y in range(int(min(years)), int(max(years)) + 1)] if years else []
     return {

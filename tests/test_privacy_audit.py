@@ -10,7 +10,7 @@ import pathlib
 
 import pytest
 
-from research.analysis import agg, build_report, features, privacy_audit, trace
+from research.analysis import agg, build_report, dashboard_tables, features, privacy_audit, trace
 from research.history import bf_perflat as bp
 from tests.test_analysis_build import files, world  # noqa: F401  (world is a fixture)
 from tests.test_analysis_d import dworld  # noqa: F401  (a fixture)
@@ -372,3 +372,38 @@ def test_the_bf_coverage_quoted_matches_the_fixed_mix_table():
     text = REPORT.read_text(encoding="utf-8")
     assert f"{share['2010']}% of ordinary lettings in 2010 and {share['2026']}% in 2026" in text
     assert f"covers {share['2026']}–{share['2010']}% of ordinary lettings" in text
+
+
+@pytest.mark.parametrize(
+    "n,expected", [(99, (None, None)), (100, (9.9, 89.1)), (101, (None, None)), (102, (10.1, 90.9))]
+)
+def test_range_whiskers_need_ten_per_tail_and_interpolated_ranks(n, expected):
+    (cell,) = dashboard_tables.guarded_ranges(_rows(range(n)), ["a"], lambda r: "a", ("g",), "v", 5)
+    assert (cell["p10"], cell["p90"]) == expected
+
+
+def test_tied_whiskers_allowed_but_suppressed_range_has_no_whiskers():
+    rows = [{"v": 7, "month": "a" if i < 100 else "b"} for i in range(102)]
+    cells = dashboard_tables.guarded_ranges(rows, ["a", "b"], lambda r: r["month"], (), "v", 5)
+    assert [(c["p10"], c["p90"]) for c in cells] == [(None, None), (7, 7), (None, None)]
+    for name in ("dashboard_sssb_ranges", "dashboard_bf_ranges"):
+        assert {"p10", "p90"} <= set(privacy_audit.FIGURES[name])
+
+
+@pytest.mark.parametrize(
+    "name", ["sssb_level_month_type", "dashboard_sssb_ranges", "dashboard_bf_ranges"]
+)
+def test_committed_whiskers_are_paired_guarded_and_ordered(name):
+    rows = _committed(name)
+    assert rows and {"p10", "p90"} <= rows[0].keys()
+    count = 0
+    for row in rows:
+        assert bool(row["p10"]) == bool(row["p90"])
+        if row["p10"]:
+            n = int(row["n"])
+            assert n >= 100 and (n - 1) % 10 != 0
+            values = [float(row[c]) for c in ("p10", "p25", "median", "p75", "p90")]
+            assert values == sorted(values)
+            count += 1
+    if name.startswith("dashboard_"):
+        assert count > 0

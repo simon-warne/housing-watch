@@ -142,15 +142,19 @@ function groupRows(rows, order) {
     .filter((g) => g.rows.length);
 }
 
+function hasWhiskers(r) {
+  return Number.isFinite(r.p10) && Number.isFinite(r.p90);
+}
+
 // One axis for every group, so the types compare at a glance.
 function axisMax(rows) {
-  return niceMax(Math.max(0, ...rows.map((r) => (typeof r.p75 === "number" ? r.p75 : r.median))));
+  return niceMax(Math.max(0, ...rows.map((r) => (hasWhiskers(r) ? r.p90 : (r.p75 ?? r.median)))));
 }
 
 if (typeof module !== "undefined") {
   module.exports = {
     verdict, fvVerdict, daysToYears, parseWhole, clampRange, fvRange, parsePick, nextPick,
-    groupRows, axisMax, MAX_PICK,
+    groupRows, axisMax, hasWhiskers, MAX_PICK,
   };
 }
 
@@ -246,6 +250,12 @@ if (typeof document !== "undefined") {
       tr.append(th);
       const bar = el("td", "bar");
       const track = el("div", "track");
+      if (hasWhiskers(r)) {
+        const whiskers = el("div", "whiskers");
+        whiskers.style.left = pos(r.p10);
+        whiskers.style.width = `calc(${pos(r.p90)} - ${pos(r.p10)})`;
+        track.append(whiskers);
+      }
       if (typeof r.p25 === "number" && typeof r.p75 === "number") {
         const band = el("div", "band");
         band.style.left = pos(r.p25);
@@ -261,7 +271,12 @@ if (typeof document !== "undefined") {
         track.append(m);
       }
       bar.append(track);
-      tr.append(bar, el("td", "nums", o.numbers(r)), el("td", "rent", o.rent ? money(r.rent) : ""));
+      bar.setAttribute("aria-hidden", "true");
+      const numbers = el("td", "nums", o.numbers(r));
+      if (hasWhiskers(r)) {
+        numbers.append(el("small", "tails", `P10–P90: ${fmt.format(r.p10)}–${fmt.format(r.p90)} ${o.unit}`));
+      }
+      tr.append(bar, numbers, el("td", "rent", o.rent ? money(r.rent) : ""));
       const v = o.verdict(r);
       const vc = el("td", "verdict");
       if (v) vc.append(el("span", `icon l${v.level}`, ICONS[v.level]), el("span", "", " " + v.text));

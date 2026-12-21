@@ -175,7 +175,8 @@ def test_range_cells_cover_every_range_with_small_cells_hidden():
     assert whole["rent"] == 4250  # every rent known
     one = next(c for c in cells if (c["from"], c["to"]) == ("2027-03", "2027-03"))
     assert one == {"from": "2027-03", "to": "2027-03", "area": "A", "type": CORRIDOR, "n": 1,
-                   "median": None, "p25": None, "p75": None, "rent": None}  # fmt: skip
+                   "median": None, "p25": None, "p75": None, "rent": None,
+                   "p10": None, "p90": None}  # fmt: skip
 
 
 def test_own_cells_start_in_december_2026_and_match_the_reports_definition(world):
@@ -238,10 +239,21 @@ def test_bf_cells_by_month_range_and_fv_points_by_year(world):
     bf = d["bf"]
     assert bf["years"] == ["2025", "2026"]
     assert bf["default"] == {"from": "2025", "to": "2026"}
-    assert bf["cols"] == ["type", "kommun", "rooms", "n", "median", "p25", "p75", "rent"]
+    assert bf["cols"] == [
+        "type",
+        "kommun",
+        "rooms",
+        "n",
+        "median",
+        "p25",
+        "p75",
+        "rent",
+        "p10",
+        "p90",
+    ]
     assert bf["cells"]["2025..2026"] == [
-        ["Hyresrätt", "Sundbyberg", "1", 305, 2.8, 1.1, 5, None],
-        ["Studentlägenhet", "Stockholm", "1", 4642, 4.2, 1.9, 6.5, 5210],
+        ["Hyresrätt", "Sundbyberg", "1", 305, 2.8, 1.1, 5, None, None, None],
+        ["Studentlägenhet", "Stockholm", "1", 4642, 4.2, 1.9, 6.5, 5210, None, None],
     ]  # Provkommun (n 9) is left out
     assert bf["cells"]["2026..2026"][0][3] == 400
     fv = d["fv"]
@@ -798,3 +810,57 @@ def test_watch_keep_alive_also_renews_the_dashboard_schedule():
         s for s in watch["jobs"]["watch"]["steps"] if s.get("name") == "Keep the schedule alive"
     )
     assert "workflows/dashboard.yml/enable" in step["run"]
+
+
+def test_whiskers_in_watch_ranges_and_months(world, monkeypatch):
+    db, tables = world
+    rows = [
+        {"month": "2027-01", "area": "A", "type": CORRIDOR, "final_days": i, "rent": 4000}
+        for i in range(100)
+    ]
+    monkeypatch.setattr(dashboard, "_own", lambda _: (rows, None))
+    sssb = dashboard.data(db, tables, BUILT)["sssb"]
+    area = sssb["cells"]["2027-01..2027-01"][0]
+    month = next(r for r in sssb["by_month"] if r["month"] == "2027-01")
+    for cell in (area, month):
+        assert (cell["p10"], cell["p90"]) == (9.9, 89.1)
+
+
+def test_published_whiskers_need_allowed_count_and_complete_cell():
+    for n, median, low, high in [
+        (99, 50, 10, 90),
+        (101, 50, 10, 90),
+        (100, None, 10, 90),
+        (100, 50, None, 90),
+        (100, 50, 10, None),
+    ]:
+        cell = dashboard._cell(n, median, 25, 75, low, high)
+        assert cell["p10"] is cell["p90"] is None
+    cell = dashboard._cell(100, 50, 25, 75, 10, 90)
+    assert (cell["p10"], cell["p90"]) == (10, 90)
+
+
+def test_audited_percentiles_reach_each_offline_chart(world):
+    db, tables = world
+    write_csv(
+        tables / "dashboard_sssb_ranges.csv",
+        "from,to,area,type,n,median,p25,p75,rent,p10,p90",
+        ["2026-06,2026-06,A,T,100,50,25,75,,12,88"],
+    )
+    write_csv(
+        tables / "sssb_level_month_type.csv",
+        "source,measure,month,type,n,median,p25,p75,p10,p90",
+        ["sssb-stats,leader_before,2026-06,T,100,50,25,75,11,89"],
+    )
+    write_csv(
+        tables / "dashboard_bf_ranges.csv",
+        "from,to,type,kommun,rooms,n,median,p25,p75,rent,p10,p90",
+        ["2026,2026,T,K,1,100,5,3,7,,2,8"],
+    )
+    data = dashboard.data(db, tables, BUILT)
+    sssb = data["sssb"]
+    area = sssb["cells"]["2026-06..2026-06"][0]
+    month = next(c for c in sssb["by_month"] if c["month"] == "2026-06")
+    bf = data["bf"]
+    cell = dict(zip(bf["cols"], bf["cells"]["2026..2026"][0], strict=True))
+    assert [(c["p10"], c["p90"]) for c in (area, month, cell)] == [(12, 88), (11, 89), (2, 8)]

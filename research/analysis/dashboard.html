@@ -102,9 +102,16 @@ td.nums { white-space: nowrap; }
 td.rent, th.rent { width: 10%; white-space: nowrap; font-size: 0.85rem; }
 td.verdict, th.verdict { width: 15%; white-space: nowrap; font-size: 0.85rem; }
 .track { position: relative; height: 14px; border-left: 1px solid var(--axis); }
+.whiskers, .key .k-whiskers {
+  border-inline: 1px solid var(--ink-2);
+  background: linear-gradient(var(--ink-2), var(--ink-2)) center / 100% 1px no-repeat;
+}
+.whiskers { position: absolute; top: 3px; height: 8px; }
+.key .k-whiskers { width: 24px; height: 8px; }
+.tails { display: block; font-size: 0.75rem; }
 .band {
-  position: absolute; top: 2px; height: 10px; min-width: 4px;
-  background: var(--series-1); border-radius: 4px;
+  position: absolute; top: 2px; height: 10px; min-width: 1px;
+  background: var(--series-1); border-radius: 1px;
 }
 .median {
   position: absolute; top: -1px; width: 2px; height: 16px; margin-left: -1px;
@@ -130,7 +137,7 @@ td.verdict, th.verdict { width: 15%; white-space: nowrap; font-size: 0.85rem; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--ink-2); padding: 4px 0; }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
 .key i { display: inline-block; }
-.key .k-band { width: 24px; height: 10px; background: var(--series-1); border-radius: 4px; }
+.key .k-band { width: 24px; height: 10px; background: var(--series-1); border-radius: 1px; }
 .key .k-med { width: 2px; height: 14px; background: var(--ink); }
 .key .k-mine { height: 14px; border-left: 2px dashed var(--ink); }
 #oops { color: var(--critical); }
@@ -175,8 +182,11 @@ footer li { margin: 4px 0; }
     <div class="key" aria-label="How to read the bars">
       <span><i class="k-band"></i>middle half of the winners</span>
       <span><i class="k-med"></i>median winner</span>
+      <span><i class="k-whiskers"></i>10th to 90th percentile, where available</span>
       <span><i class="k-mine"></i>you</span>
     </div>
+    <p class="note">Whiskers appear when each tail represents at least ten lettings and both
+    endpoints are calculated between two ranks. Förvaltaren shows a single tick for average points.</p>
     <p class="note">"won ≥ 3 in 4" means your queue time was at least that of 3 in 4 past
     winners there. Rent is the median of those homes. Rows over your max rent are folded away
     under each table, and so, under "Not shown", are rows without figures: fewer than 5 winners
@@ -245,7 +255,7 @@ footer li { margin: 4px 0; }
       <li>Bostadsförmedlingen municipalities: <span id="areas-bf"></span>.</li>
       <li>Förvaltaren areas: <span id="areas-fv"></span>.</li>
       <li>SSSB, June–November 2026: aggregates of a public collector of SSSB's listings
-      (Svadola/sssb-stats, unlicensed, so not redistributed: only medians, quartiles and
+      (Svadola/sssb-stats, unlicensed, so not redistributed: only medians, selected percentiles and
       counts). From December 2026: housing-watch's own half-hourly observations, recomputed
       weekly. The winner is the leader at the last look before the deadline.</li>
       <li>Bostadsförmedlingen: its public lettings statistics, aggregated; cells of fewer than

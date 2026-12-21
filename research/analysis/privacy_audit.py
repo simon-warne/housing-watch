@@ -40,14 +40,14 @@ CI = ("ci_low", "ci_high")
 COMPARE = ("median_yes", "median_no", "effect", "ci_low", "ci_high", "p")
 WIN = ("exactly_90", *(f"le_{t}" for t in build_report.WIN_THRESHOLDS))
 YEARS = ("median_years", "p25_years", "p75_years")
-RANGES = (*STATS, "rent")
+RANGES = (*STATS, "rent", "p10", "p90")
 
 # Every table that holds a figure from a protected source: the columns that reveal a value.
 # Keys and sizes (n, listings, cells, n_yes …) stay; a blanked cell keeps them.
 FIGURES: dict[str, tuple[str, ...]] = {
     "sssb_level_type": (*STATS, *CI),
     "sssb_level_area_type": STATS,
-    "sssb_level_month_type": (*STATS, *CI),
+    "sssb_level_month_type": (*STATS, *CI, "p10", "p90"),
     "sssb_level_month_fixed_area": ("index",),
     "sssb_win_share": WIN,
     "sssb_status_vs_leader": agg.STATUS_OUTCOMES,
