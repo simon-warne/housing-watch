@@ -1,0 +1,8 @@
+privacy audit · fix
+k: bf=10, nastet=5, sssb-stats=5
+before: 771 failures
+blanked: 301 cells
+after: 0 failures
+three-way bf: 1808 of 45931 sampled triples leave 1 to k-1 rows
+three-way nastet: 0 of 0 sampled triples leave 1 to k-1 rows
+three-way sssb-stats: 103 of 51864 sampled triples leave 1 to k-1 rows

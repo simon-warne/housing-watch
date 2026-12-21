@@ -1,0 +1,12 @@
+=========================== short test summary info ============================
+FAILED tests/test_privacy_audit.py::test_range_whiskers_need_ten_per_tail_and_interpolated_ranks[99-expected0]
+FAILED tests/test_privacy_audit.py::test_range_whiskers_need_ten_per_tail_and_interpolated_ranks[100-expected1]
+FAILED tests/test_privacy_audit.py::test_range_whiskers_need_ten_per_tail_and_interpolated_ranks[101-expected2]
+FAILED tests/test_privacy_audit.py::test_range_whiskers_need_ten_per_tail_and_interpolated_ranks[102-expected3]
+FAILED tests/test_privacy_audit.py::test_tied_whiskers_allowed_but_suppressed_range_has_no_whiskers
+5 failed, 43 deselected in 0.41s
+=========================== short test summary info ============================
+FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[sssb_level_month_type]
+FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[dashboard_sssb_ranges]
+FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[dashboard_bf_ranges]
+3 failed, 48 deselected in 0.34s

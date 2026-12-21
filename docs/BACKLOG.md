@@ -3,6 +3,8 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 ## Completed
 
+- Dashboard box plots for SSSB and BF built 21 December on `dashboard-box-plots`. [Report](reports/dashboard-box-plots.md).
+
 - Fixed the week 48 digest delivery bug on 30 November. The iPhone ntfy app dropped large pushes. See the [decision log](DECISIONS.md).
 - Merged the six December [watch reliability fixes](reports/watch-reliability.md) and four [Heimstaden parser and setup-message fixes](reports/heimstaden-scope.md). The reliability report records the evidence on flag order and relistings.
 - Merged [SSSB relisting history and weekly digest ranges](reports/sssb-relisting-digest.md) on 13 December. Each observed closure contributes to its area’s range, and each listing ID counts once.
@@ -11,7 +13,6 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Built [watch hardening](reports/watch-hardening.md) on 17 December: an outside "no run in 2 h" ping (healthchecks.io, `HC_PING_URL`), SSSB repeated-state and "lead regained" alerts (state.db v2), and an SSSB detail cap of 25.
 
 ## Later
-- **Dashboard box plots** (Simon, 2026-12-20, dashboard feedback): show a box (q1, median, q3) with whiskers at p10 and p90 instead of min and max, only in cells big enough that p10 and p90 are not single lettings. Min and max are each one letting, which the privacy rule forbids. The difference guard must cover the new figures.
 - **Dashboard: SSSB before June 2026** (Simon, 2026-12-20, dashboard feedback): a "long view" from data already in the repo: the SSSB archive 2007–2026 (4,216 listings, the leader's days at the last archived capture, so a lower bound) and SSSB's own area statistics (`sssb_area_kotid.csv`). Each shown on its own with its caveat, never pooled with the June 2026+ figures. More detail depends on the two collector authors (koderik/SSSB-Data#1, henkejo/sssbpp#2: open, no replies).
 - **SBS short-term mark** (Claude, 2026-12-19, from hotfix-sbs-parse): SBS's list stopped showing "Korttidkontrakt – Student" on 15 Dec, so the digest can't mark short-term SBS flats. Check whether the detail page says so; that would cost one detail GET per new listing.
 - **Privacy audit of the published report tables** (Claude, 2026-12-17, from the M8 review; plan written 17 Dec, waits for Simon's yes: [plan](plans/report-privacy-audit.md)): the dashboard's ranges now pass a difference guard, but the history report's own tables were never checked against each other. `bf_perflat_agg` shows quartiles from 5 flats (the BF decision of 2026-12-16 says 10), and a year × type cell can differ from a district cell by one letting. Check every pair of published cells over the same homes (the guard in `dashboard_tables.guarded_ranges` can be reused) and blank or merge what fails; session D tables too.
