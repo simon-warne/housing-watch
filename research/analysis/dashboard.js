@@ -426,6 +426,78 @@ if (typeof document !== "undefined") {
 
   const bfCells = (key) => (D.bf.cells[key] || []).map((row) => Object.fromEntries(D.bf.cols.map((c, i) => [c, row[i]])));
 
+  // These series have no personal marker and never enter the monthly range picker.
+  function seriesTable(id, headings, rows, empty) {
+    const target = $(id);
+    if (!rows.length) {
+      target.replaceChildren(el("p", "muted", empty));
+      return;
+    }
+    const max = niceMax(Math.max(1, ...rows.map((r) => r.days ?? 0)));
+    const table = el("table");
+    const header = table.createTHead().insertRow();
+    for (const title of headings) header.append(el("th", "", title));
+    const body = table.createTBody();
+    for (const { label, days, count, conflict } of rows) {
+      const row = body.insertRow();
+      const track = el("td", "trend");
+      if (days != null) {
+        const bar = el("span");
+        bar.style.width = (100 * days / max) + "%";
+        track.append(bar);
+      }
+      const value = days == null ? (conflict ? "Conflict" : "–") : fmt.format(days);
+      row.append(el("th", "", label), track, el("td", "", value));
+      if (count != null) row.append(el("td", "", count));
+    }
+    target.replaceChildren(table);
+  }
+
+  function setupOlder() {
+    const { leaders, official } = D.older;
+    const all = [...leaders, ...official];
+    const area = $("older-area"), type = $("older-type");
+    options(area, [...new Set(all.map((r) => r.area))].sort(), (a) => a || "Unknown area");
+    if (all.some((r) => r.area === "Lappkärrsberget")) area.value = "Lappkärrsberget";
+
+    function draw() {
+      const matches = (r) => r.area === area.value && r.type === type.value;
+      const years = new Map(leaders.filter(matches).map((r) => [r.year, r]));
+      const annual = [];
+      if (years.size) {
+        for (let year = 2007; year <= 2026; year++) {
+          if (year < 2026 && !years.has(String(year))) {
+            const first = year;
+            while (year < 2025 && !years.has(String(year + 1))) year++;
+            annual.push({ label: first === year ? year : first + "–" + year, count: 0 });
+            continue;
+          }
+          const point = years.get(String(year));
+          annual.push({ label: year === 2026 ? "Jan–May 2026" : year,
+            days: point?.median, count: point?.n ?? 0 });
+        }
+      }
+      seriesTable("leaders", ["Year", "", "Days", "Listings"], annual,
+        "No archived leaders for this area and type.");
+      const periods = official.filter(matches).map((r) => ({
+        label: dayName(r.start) + " – " + dayName(r.end), days: r.avg, conflict: r.avg == null,
+      }));
+      seriesTable("official", ["Period", "", "Days"], periods,
+        "No published averages captured for this area and type.");
+    }
+
+    function chooseArea() {
+      const previous = type.value || "Rum i korridor";
+      const types = [...new Set(all.filter((r) => r.area === area.value).map((r) => r.type))].sort();
+      options(type, types);
+      if (types.includes(previous)) type.value = previous;
+      draw();
+    }
+    area.addEventListener("change", chooseArea);
+    type.addEventListener("change", draw);
+    chooseArea();
+  }
+
   function renderBf() {
     if (!D.bf.years.length) {
       $("bf-table").replaceChildren(el("p", "muted", "No BF data."));
@@ -501,6 +573,7 @@ if (typeof document !== "undefined") {
   }
 
   // Setup: selects from the data; saved values are checked like typed ones.
+  setupOlder();
   $("areas-sssb").textContent = D.sssb.areas.join(", ") || "–";
   $("areas-bf").textContent = D.bf.kommuner.join(", ") || "–";
   $("areas-fv").textContent = D.fv.areas.join(", ") || "–";

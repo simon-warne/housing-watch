@@ -911,10 +911,51 @@ def test_older_series_match_report_and_keep_separate_choices(world):
         return r["year"], r["area"], r["type"]
 
     report = {key(r): r for r in load.csv_rows(TABLES / "sssb_trend_capture_area.csv")}
+    totals = {
+        (r["year"], r["type"]): int(r["n"])
+        for r in load.csv_rows(TABLES / "sssb_trend_capture.csv")
+    }
     for r in data["leaders"]:
         if r["year"] < "2026":
             ref = report[key(r)]
-            assert (r["n"], r["median"]) == (int(ref["n"]), dashboard._num(ref["median"]))
+            assert r["n"] == int(ref["n"])
+            diff = totals[r["year"], r["type"]] - r["n"]
+            expected = None if 0 < diff < 5 else dashboard._num(ref["median"])
+            assert r["median"] == expected
     pairs = [{(r["area"], r["type"]) for r in data[k]} for k in ("leaders", "official")]
     assert pairs[0] - pairs[1] and pairs[1] - pairs[0]
     assert len(data["official"]) == 495
+
+
+def test_older_leaders_guard_against_all_area_annual_total():
+    row = dict(
+        first_seen="2016-01-01",
+        last_seen="2016-01-02",
+        type=CORRIDOR,
+        area="West",
+        last_top_days="234",
+    )
+    cells = dashboard.older_leaders([row] * 7 + [dict(row, area="East")])
+    assert [r["median"] for r in cells] == [None, None]
+
+
+def test_older_bundle_contains_only_summary_fields(world):
+    page = _page(world)
+    older = _embedded(page)["older"]
+    assert all(set(r) == {"area", "type", "year", "median", "n"} for r in older["leaders"])
+    official = older["official"]
+    assert all(set(r) == {"area", "type", "start", "end", "avg"} for r in official)
+    source = ROOT / "research/history"
+    for r in load.csv_rows(source / "sssb_area_kotid.csv"):
+        assert (
+            dict(
+                area=agg.sssb_area(r["area_code"]),
+                type=agg.sssb_type(r["type"]),
+                start=r["period_from"],
+                end=r["period_to"],
+                avg=int(r["avg_days"]),
+            )
+            in official
+        )
+    ids = {r["objekt_nr"] for r in load.csv_rows(source / "sssb_listings.csv") if r["objekt_nr"]}
+    assert not any(i in page for i in ids)

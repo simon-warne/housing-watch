@@ -87,6 +87,15 @@ table.range tr.group th {
 details.fold { margin: 8px 0 0; }
 details.fold > summary { cursor: pointer; color: var(--ink-2); font-size: 0.9rem; padding: 4px 0; }
 details.fold[open] > summary { color: var(--ink); }
+.series { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 24px; }
+.series h3 { font-size: 1rem; margin: 8px 0 4px; }
+.series table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.series th, .series td { border-bottom: 1px solid var(--grid); text-align: right; padding: 5px 0; }
+.series th:first-child { text-align: left; }
+.series tbody th { font-weight: 400; }
+.series td.trend { width: 35%; padding: 0 10px; }
+@media (max-width: 430px) { #official td.trend { width: 25%; padding: 0 6px; } }
+.trend span { display: block; height: 7px; background: var(--series-1); border-radius: 2px; }
 table.range {
   width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums;
 }
@@ -199,7 +208,7 @@ footer li { margin: 4px 0; }
 <section id="sssb">
   <h2>SSSB: student rooms and flats</h2>
   <p class="note">All SSSB areas with a closed listing in these months (<span id="sssb-n"></span>).
-  It starts in June 2026: older data is not the winner's days.</p>
+  Comparable listings start in June 2026. Older figures stay out of your comparison.</p>
   <div class="filters">
     <div class="field"><span>Type</span><details class="pick" id="sssb-type"><summary></summary><div class="panel" role="group" aria-label="SSSB types"></div></details></div>
     <label>From <select id="sssb-from"></select></label>
@@ -210,6 +219,29 @@ footer li { margin: 4px 0; }
   <details class="fold">
     <summary>Month by month</summary>
     <div id="sssb-month"></div>
+  </details>
+  <details class="fold" id="older">
+    <summary>SSSB history before June 2026</summary>
+    <div class="filters">
+      <label>Area <select id="older-area"></select></label>
+      <label>Room type <select id="older-type"></select></label>
+    </div>
+    <div class="series">
+      <div>
+        <h3>Archived listings</h3>
+        <p class="note">Median queue days of the last observed leader, by year first seen.
+        Captures can miss hours or days of later bids. Counts include only listings with a leader.</p>
+        <p class="note">A dash means no observations or a hidden median (fewer than five listings
+        or too much overlap with the report).</p>
+        <div id="leaders"></div>
+      </div>
+      <div>
+        <h3>SSSB winning averages</h3>
+        <p class="note">Average winning queue days over each published 12-month period.
+        Overlapping periods share lettings. Only captured periods appear, so dates can be uneven.</p>
+        <div id="official"></div>
+      </div>
+    </div>
   </details>
 </section>
 
@@ -248,12 +280,15 @@ footer li { margin: 4px 0; }
   <details class="fold">
     <summary>Sources and method</summary>
     <ul>
-      <li>No area is picked by us: every area each source publishes is shown, except BF
+      <li>No area is picked by us for the current comparison. Every area each source publishes is shown, except BF
       municipalities that never reach 10 lettings of one type and size. Narrow it down with
       type and max rent.</li>
-      <li>SSSB areas: <span id="areas-sssb"></span>.</li>
+      <li>SSSB areas since June 2026: <span id="areas-sssb"></span>.</li>
       <li>Bostadsförmedlingen municipalities: <span id="areas-bf"></span>.</li>
       <li>Förvaltaren areas: <span id="areas-fv"></span>.</li>
+      <li>Earlier history combines the area and type choices from archived SSSB listings
+      (2007 to May 2026) and SSSB’s published area statistics (2016–2025).
+      Each series uses its own scale.</li>
       <li>SSSB, June–November 2026: aggregates of a public collector of SSSB's listings
       (Svadola/sssb-stats, unlicensed, so not redistributed: only medians, selected percentiles and
       counts). From December 2026: housing-watch's own half-hourly observations, recomputed

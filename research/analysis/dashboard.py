@@ -1,7 +1,7 @@
 """M8: the public history dashboard, one self-contained HTML page (docs/plans/history-dashboard.md).
 
 Built from public inputs only: our own `history.sqlite` (the public `data` branch) and the
-committed SSSB archives and aggregate tables of the history analysis. It takes no personal value and reads no
+committed SSSB archives and analysis tables. It takes no personal value and reads no
 process settings: a visitor types their own queue days, BF queue date or FV points into the page,
 which keeps them in that browser (localStorage) and never sends them anywhere.
 
@@ -253,8 +253,7 @@ def older_leaders(listings: list[dict]) -> list[dict]:
     out = []
     for c in agg.summarise(rows, ["year", "type", "area"], "days"):
         key = c["year"], c["type"], c["area"]
-        # Identical full-year cells already appear in the report.
-        if kept[key] != full_area[key] and not all(
+        if not all(
             agg.apart(kept[key], other, agg.MIN_CELL)
             for other in (full_area[key], full_type[key[:2]])
         ):
