@@ -14,4 +14,4 @@ Keep the digest list-only. Recheck when a known short-term flat can be matched b
 `./scripts/check.sh` passed (1,464 tests, one empty-legend warning). Review added a cutoff-spanning case to the plan. No current archive row spans that boundary.
 
 ## Open for Simon
-Review the dashboard plan in the next chat and decide on merging the maintenance branch.
+Review the dashboard plan in the next chat. Simon approved the maintenance merge on 22 December.
