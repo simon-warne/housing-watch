@@ -240,6 +240,17 @@ SSSB_GROUPS = {
 }
 
 
+def capture_row(r: Mapping) -> dict:
+    """Common grouping and usable leader for the archive report and dashboard."""
+    return {
+        "year": r["first_seen"][:4],
+        "summer": r["first_seen"][5:7] in ("06", "07", "08"),
+        "area": r["area"],
+        "type": sssb_type(r["type"]),
+        "days": int(r["last_top_days"]) if r["last_top_days"] not in ("", None) else None,
+    }
+
+
 def sssb_type(name: str) -> str:
     """Today's SSSB type name for any name used on the site between 2007 and 2026."""
     s = name.lower().strip()

@@ -218,3 +218,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 
 - 2026-12-22 · Check one SBS detail page for the missing contract label, deduplicate Förvaltaren history and draft the pre-June SSSB dashboard plan for a new chat (Simon).
 - 2026-12-22 · Merge housing-maintenance into main after verification (Simon).
+
+- 2026-12-22 · Approved dashboard-sssb-history with one area and type, separate archive and official series and guarded Jan–May 2026 · show older history without affecting win estimates · (Simon)

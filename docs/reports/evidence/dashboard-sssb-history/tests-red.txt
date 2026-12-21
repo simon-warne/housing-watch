@@ -1,0 +1,76 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_older_leaders_cutoff_and_report_difference ________________
+
+    def test_older_leaders_cutoff_and_report_difference():
+        may = dict(
+            first_seen="2026-05-31",
+            last_seen="2026-05-31",
+            type=CORRIDOR,
+            area="Test",
+            last_top_days="0",
+            objekt_nr="SECRET",
+        )
+        june = dict(may, first_seen="2026-06-01", last_seen="2026-06-01", last_top_days="999")
+        spanning = dict(may, last_seen="2026-06-01", last_top_days="999")
+        rows = [may] * 5 + [dict(may, last_top_days="")]
+        cell = dict(year="2026", area="Test", type=CORRIDOR, n=5, median=0)
+>       assert dashboard.older_leaders(rows) == [cell]
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'research.analysis.dashboard' has no attribute 'older_leaders'
+
+tests/test_dashboard.py:882: AttributeError
+__________________ test_official_dates_overlap_and_conflicts ___________________
+
+    def test_official_dates_overlap_and_conflicts():
+        row = dict(
+            area_code="Lappis",
+            type="Ett rum med pentry",
+            avg_days="0",
+            period_from="2018-05-23",
+            period_to="2019-05-23",
+            capture_ts="SECRET",
+        )
+        later = dict(row, period_from="2018-06-01", period_to="2019-06-01", avg_days="124")
+        point = dict(area="Lappkärrsberget", type=STUDIO, start="2018-05-23", end="2019-05-23", avg=0)
+>       assert dashboard.official_periods([later, row, row]) == [
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+            point,
+            dict(point, start="2018-06-01", end="2019-06-01", avg=124),
+        ]
+E       AttributeError: module 'research.analysis.dashboard' has no attribute 'official_periods'
+
+tests/test_dashboard.py:900: AttributeError
+___________ test_older_series_match_report_and_keep_separate_choices ___________
+
+world = (temporary history and tables)
+
+    def test_older_series_match_report_and_keep_separate_choices(world):
+>       data = _embedded(_page(world))["older"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'older'
+
+tests/test_dashboard.py:908: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_dashboard.py::test_older_leaders_cutoff_and_report_difference
+FAILED tests/test_dashboard.py::test_official_dates_overlap_and_conflicts - A...
+FAILED tests/test_dashboard.py::test_older_series_match_report_and_keep_separate_choices
+3 failed, 43 deselected in 0.56s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_older_leaders_guard_against_all_area_annual_total ____________
+
+    def test_older_leaders_guard_against_all_area_annual_total():
+        row = dict(first_seen="2016-01-01",last_seen="2016-01-02",type=CORRIDOR,
+                   area="West",last_top_days="234")
+        cells = dashboard.older_leaders([row]*7+[dict(row,area="East")])
+>       assert [r["median"] for r in cells] == [None,None]
+E       assert [None, 234] == [None, None]
+E
+E         At index 1 diff: 234 != None
+E         Use -v to get more diff
+
+tests/test_dashboard.py:927: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dashboard.py::test_older_leaders_guard_against_all_area_annual_total
+1 failed, 46 deselected in 0.11s

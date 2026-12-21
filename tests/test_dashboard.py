@@ -290,7 +290,7 @@ def test_type_pickers_are_checklists(world):
 def test_page_says_which_areas_and_why_the_spans_start_where_they_do(world):
     text = re.sub(r"\s+", " ", _page(world))
     assert "No area is picked by us" in text
-    assert "older data is not the winner's days" in text  # SSSB from June 2026
+    assert "Older figures stay out of your comparison" in text  # SSSB from June 2026
     assert "doubled 2010–2017" in text  # BF from 2017
     assert "all it publishes" in text  # Förvaltaren 2018–2025
     assert "§4.2" in text  # the long SSSB trend lives in the report
@@ -864,3 +864,57 @@ def test_audited_percentiles_reach_each_offline_chart(world):
     bf = data["bf"]
     cell = dict(zip(bf["cols"], bf["cells"]["2026..2026"][0], strict=True))
     assert [(c["p10"], c["p90"]) for c in (area, month, cell)] == [(12, 88), (11, 89), (2, 8)]
+
+
+def test_older_leaders_cutoff_and_report_difference():
+    may = dict(
+        first_seen="2026-05-31",
+        last_seen="2026-05-31",
+        type=CORRIDOR,
+        area="Test",
+        last_top_days="0",
+        objekt_nr="SECRET",
+    )
+    june = dict(may, first_seen="2026-06-01", last_seen="2026-06-01", last_top_days="999")
+    spanning = dict(may, last_seen="2026-06-01", last_top_days="999")
+    rows = [may] * 5 + [dict(may, last_top_days="")]
+    cell = dict(year="2026", area="Test", type=CORRIDOR, n=5, median=0)
+    assert dashboard.older_leaders(rows) == [cell]
+    assert dashboard.older_leaders(rows + [june] * 4 + [spanning]) == [cell]
+    assert dashboard.older_leaders(rows + [spanning]) == [dict(cell, median=None)]
+    assert dashboard.older_leaders([may] * 4) == [dict(cell, n=4, median=None)]
+    assert dashboard.older_leaders([june, spanning]) == []
+
+
+def test_official_dates_overlap_and_conflicts():
+    row = dict(
+        area_code="Lappis",
+        type="Ett rum med pentry",
+        avg_days="0",
+        period_from="2018-05-23",
+        period_to="2019-05-23",
+        capture_ts="SECRET",
+    )
+    later = dict(row, period_from="2018-06-01", period_to="2019-06-01", avg_days="124")
+    point = dict(area="Lappkärrsberget", type=STUDIO, start="2018-05-23", end="2019-05-23", avg=0)
+    assert dashboard.official_periods([later, row, row]) == [
+        point,
+        dict(point, start="2018-06-01", end="2019-06-01", avg=124),
+    ]
+    assert dashboard.official_periods([row, dict(row, avg_days="1")]) == [dict(point, avg=None)]
+
+
+def test_older_series_match_report_and_keep_separate_choices(world):
+    data = _embedded(_page(world))["older"]
+
+    def key(r):
+        return r["year"], r["area"], r["type"]
+
+    report = {key(r): r for r in load.csv_rows(TABLES / "sssb_trend_capture_area.csv")}
+    for r in data["leaders"]:
+        if r["year"] < "2026":
+            ref = report[key(r)]
+            assert (r["n"], r["median"]) == (int(ref["n"]), dashboard._num(ref["median"]))
+    pairs = [{(r["area"], r["type"]) for r in data[k]} for k in ("leaders", "official")]
+    assert pairs[0] - pairs[1] and pairs[1] - pairs[0]
+    assert len(data["official"]) == 495

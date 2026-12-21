@@ -1,7 +1,7 @@
 """M8: the public history dashboard, one self-contained HTML page (docs/plans/history-dashboard.md).
 
 Built from public inputs only: our own `history.sqlite` (the public `data` branch) and the
-committed aggregate tables of the history analysis. It takes no personal value and reads no
+committed SSSB archives and aggregate tables of the history analysis. It takes no personal value and reads no
 process settings: a visitor types their own queue days, BF queue date or FV points into the page,
 which keeps them in that browser (localStorage) and never sends them anywhere.
 
@@ -230,11 +230,73 @@ def _fv(tables: pathlib.Path) -> dict:
     }
 
 
+def older_leaders(listings: list[dict]) -> list[dict]:
+    """The report groups by first sighting. A new subset must be safe against both
+    its annual area/type and its annual type total. Other years and types are disjoint.
+    """
+    full_area = defaultdict(set)
+    full_type = defaultdict(set)
+    kept = defaultdict(set)
+    rows = []
+    cutoff = COLLECTOR_FIRST + "-01"
+    for i, listing in enumerate(listings):
+        row = agg.capture_row(listing)
+        if row["days"] is None:
+            continue
+        key = row["year"], row["type"], row["area"]
+        full_area[key].add(i)
+        full_type[key[:2]].add(i)
+        if all(listing[k] and listing[k] < cutoff for k in ("first_seen", "last_seen")):
+            kept[key].add(i)
+            rows.append(row)
+
+    out = []
+    for c in agg.summarise(rows, ["year", "type", "area"], "days"):
+        key = c["year"], c["type"], c["area"]
+        # Identical full-year cells already appear in the report.
+        if kept[key] != full_area[key] and not all(
+            agg.apart(kept[key], other, agg.MIN_CELL)
+            for other in (full_area[key], full_type[key[:2]])
+        ):
+            c["median"] = None
+        out.append({k: c[k] for k in ("year", "area", "type", "n", "median")})
+    return out
+
+
+def official_periods(rows: list[dict]) -> list[dict]:
+    """Keep distinct rolling windows, withholding conflicting averages."""
+    periods = defaultdict(set)
+    for r in rows:
+        key = (
+            agg.sssb_area(r["area_code"]),
+            agg.sssb_type(r["type"]),
+            r["period_to"],
+            r["period_from"],
+        )
+        periods[key].add(int(r["avg_days"]))
+    return [
+        dict(
+            area=area,
+            type=kind,
+            start=start,
+            end=end,
+            avg=next(iter(values)) if len(values) == 1 else None,
+        )
+        for (area, kind, end, start), values in sorted(periods.items())
+    ]
+
+
 def data(history: pathlib.Path, tables: pathlib.Path, built_at: datetime) -> dict:
     """Everything the page shows, as plain JSON-ready values."""
     return {
         "built": agg.stockholm_date(built_at),
         "sssb": _sssb(history, tables),
+        "older": {
+            "leaders": older_leaders(load.csv_rows(HERE.parent / "history/sssb_listings.csv")),
+            "official": official_periods(
+                load.csv_rows(HERE.parent / "history/sssb_area_kotid.csv")
+            ),
+        },
         "bf": _bf(tables),
         "fv": _fv(tables),
     }

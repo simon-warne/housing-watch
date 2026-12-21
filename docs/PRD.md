@@ -107,3 +107,5 @@ The [watch reliability plan](plans/watch-reliability.md) covers history protecti
 Dashboard box plots (Simon, 21 Dec 2026) show the middle half and median, with p10 and p90 whiskers only where the public aggregate privacy rules permit them.
 
 - (Simon, 2026-12-22) Check one SBS detail page for the lost short-term label and keep one Förvaltaren history row per year, area and room count. Prepare the historical SSSB dashboard plan for a separate session.
+
+- (Simon, 2026-12-22) M8 also shows pre-June SSSB history for one area and type as separate annual captured leaders and rolling official winning averages. Only safe aggregates are shown. Neither series affects personal comparisons.

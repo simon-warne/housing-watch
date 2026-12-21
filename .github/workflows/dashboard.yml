@@ -13,6 +13,8 @@ on:
     paths:
       - research/analysis/dashboard*
       - research/analysis/agg.py
+      - research/history/sssb_listings.csv
+      - research/history/sssb_area_kotid.csv
       - research/analysis/load.py
       - docs/reports/history-analysis/tables/**
       - .github/workflows/dashboard.yml

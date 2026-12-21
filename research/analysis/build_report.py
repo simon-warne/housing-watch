@@ -237,16 +237,7 @@ def sssb_trend_capture(listings: list[dict]) -> tuple[list[dict], list[dict], li
     listings need fewer days), by year × area × type, and as a fixed-area index over periods of
     years: only areas with at least five listings in every period, at fixed weights.
     """
-    rows = [
-        {
-            "year": r["first_seen"][:4],
-            "summer": r["first_seen"][5:7] in ("06", "07", "08"),
-            "area": r["area"],
-            "type": agg.sssb_type(r["type"]),
-            "days": _int(r["last_top_days"]),
-        }
-        for r in listings
-    ]
+    rows = [agg.capture_row(r) for r in listings]
     by_year = agg.summarise(rows, ["year", "type"], "days")
     for cell in by_year:
         led = [
