@@ -16,7 +16,7 @@ Collection only: what existed before our watcher started on 26 Nov 2026, cleaned
 | BF AllaAnnonser | `bf_ads.csv` | 14,357 | Aug 2021 – Dec 2026 | BF's Q1/Q3 for similar flats (13,879) |
 | BF let last month | `bf_let.csv` | 67 | Mar 2023, Aug 2026 | exact queue years |
 | BF queue by join year · histograms · headlines | `bf_active_queue.csv` · `bf_histograms.csv` · `bf_headlines.csv` | 43 dates · 66 · 122 | 2014–2026 | queue size; lettings per queue-time band |
-| FV average points | `fv_avg_points_2018_2025.csv` | 276 | 2018–2025 | avg points by area and rooms |
+| FV average points | `fv_avg_points_2018_2025.csv` | 242 unique (276 captured) | 2018–2025 | avg points by area and rooms |
 | FV list captures | `fv_snapshots.csv`, `fv_listings.csv` | 336 / 254 | 2016–2026 | applicants at capture (lower bound) |
 | Heimstaden `hose_search` | `hs_listings.csv` | 557 (27 Stockholm region) | May 2022 – Mar 2023 | none |
 

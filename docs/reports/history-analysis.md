@@ -45,7 +45,7 @@ All inputs, with their version (commit or SHA-256), date range and row count, ar
 | **SSSB vacancy count** (`objektsummering` and the old site's total, Wayback) | 2007–2026 | 1,091 captures | number of vacant rooms and flats on offer | `sssb_vacancies.csv` |
 | **SSSB annual reports and press releases** | 2001–2026 | — | published averages and medians by type | [`research/history/SOURCES.md`](../../research/history/SOURCES.md) |
 | **BF per-flat lettings** (BF statistics service, pulled 13–14 Dec 2026) | let 3 Jan 1994 – 11 Dec 2026 | 280,440 flats | each tenant's queue years at letting, with area, rooms, type and let date | addresses kept outside git; committed aggregates `bf_perflat_agg.csv` (year × area × rooms × type) and `bf_perflat_month_agg.csv` (year × month × area group × type) |
-| **Förvaltaren points statistics** (live page and Wayback) | data years 2018–2025 | 276 rows | average points of those who got a permanent contract, by area and rooms | `fv_avg_points_2018_2025.csv` |
+| **Förvaltaren points statistics** (live page and Wayback) | data years 2018–2025 | 242 unique rows (34 duplicate 2025 captures excluded) | average points of those who got a permanent contract, by area and rooms | `fv_avg_points_2018_2025.csv` |
 
 Source: Bostadsförmedlingen i Stockholm; SSSB; Förvaltaren; the collectors above. We thank the authors of sssb-stats and Nästet, whose public data made the validity check and the within-listing analysis possible.
 

@@ -76,3 +76,9 @@ def test_fv_deadline_turning_into_nu_stays_one_listing():
 def test_fv_nu_without_an_earlier_dated_row_stays_its_own_listing():
     snaps = [fv_snap("2019-07-19", "2019-07-19", 5), fv_snap("2019-08-30", None, 7)]
     assert len(build_fv.listings(snaps)) == 2
+
+
+def test_fv_history_has_one_row_per_year_area_and_room_count():
+    history = pathlib.Path(build_fv.__file__).parent / "fv_avg_points_2018_2025.csv"
+    keys = [(r["data_year"], r["omrade"], r["antal_rum"]) for r in rows(history)]
+    assert len(keys) == len(set(keys))
