@@ -1,4 +1,4 @@
-171 files already formatted
+172 files already formatted
 All checks passed!
 ........................................................................ [  4%]
 ........................................................................ [  9%]
@@ -27,4 +27,4 @@ tests/test_privacy_audit.py::test_figures_draw_when_every_audited_cell_is_blanke
     ax.legend(fontsize=7, loc="upper left")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1463 passed, 1 warning in 60.10s (0:01:00)
+1463 passed, 1 warning in 57.44s

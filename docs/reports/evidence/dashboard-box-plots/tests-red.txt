@@ -10,3 +10,12 @@ FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_a
 FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[dashboard_sssb_ranges]
 FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[dashboard_bf_ranges]
 3 failed, 48 deselected in 0.34s
+
+30-letting revision
+FAILED tests/test_privacy_audit.py::test_range_whiskers_need_thirty_lettings_and_interpolated_ranks[30-expected1]
+FAILED tests/test_privacy_audit.py::test_range_whiskers_need_thirty_lettings_and_interpolated_ranks[32-expected3]
+FAILED tests/test_dashboard.py::test_published_whiskers_need_allowed_count_and_complete_cell
+3 failed, 2 passed, 89 deselected in 0.38s
+FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[dashboard_sssb_ranges]
+FAILED tests/test_privacy_audit.py::test_committed_whiskers_are_paired_guarded_and_ordered[dashboard_bf_ranges]
+2 failed, 1 passed, 48 deselected in 0.27s

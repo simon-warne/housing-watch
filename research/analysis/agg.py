@@ -32,8 +32,8 @@ def num(x: float, digits: int = 4) -> float | int:
 
 
 def whiskers_allowed(n: int) -> bool:
-    """At least ten lettings per tail; both type-7 deciles must interpolate between ranks."""
-    return n >= 100 and (n - 1) % 10 != 0
+    """At least 30 lettings; both type-7 deciles must interpolate between ranks."""
+    return n >= 30 and (n - 1) % 10 != 0
 
 
 def quantile(values: Iterable[float], q: float) -> float:

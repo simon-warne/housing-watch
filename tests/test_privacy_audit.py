@@ -375,9 +375,9 @@ def test_the_bf_coverage_quoted_matches_the_fixed_mix_table():
 
 
 @pytest.mark.parametrize(
-    "n,expected", [(99, (None, None)), (100, (9.9, 89.1)), (101, (None, None)), (102, (10.1, 90.9))]
+    "n,expected", [(29, (None, None)), (30, (2.9, 26.1)), (31, (None, None)), (32, (3.1, 27.9))]
 )
-def test_range_whiskers_need_ten_per_tail_and_interpolated_ranks(n, expected):
+def test_range_whiskers_need_thirty_lettings_and_interpolated_ranks(n, expected):
     (cell,) = dashboard_tables.guarded_ranges(_rows(range(n)), ["a"], lambda r: "a", ("g",), "v", 5)
     assert (cell["p10"], cell["p90"]) == expected
 
@@ -399,9 +399,13 @@ def test_committed_whiskers_are_paired_guarded_and_ordered(name):
     count = 0
     for row in rows:
         assert bool(row["p10"]) == bool(row["p90"])
+        if name.startswith("dashboard_"):
+            n = int(row["n"])
+            eligible = bool(row["median"]) and n >= 30 and (n - 1) % 10 != 0
+            assert bool(row["p10"]) == eligible
         if row["p10"]:
             n = int(row["n"])
-            assert n >= 100 and (n - 1) % 10 != 0
+            assert n >= 30 and (n - 1) % 10 != 0
             values = [float(row[c]) for c in ("p10", "p25", "median", "p75", "p90")]
             assert values == sorted(values)
             count += 1

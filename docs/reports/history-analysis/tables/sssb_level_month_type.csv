@@ -16,7 +16,7 @@ own,leader_before,2026-12,4 rum & kök,4,,,,,,,
 own,leader_before,2026-12,Rum i kollektiv,2,,,,,,,
 own,leader_before,2026-12,Rum i korridor,66,245.5,182.75,481,194,418,,
 sssb-stats,leader_before,2026-06,1 rum & kök,122,89,64,157,88.5,90,11,348.5
-sssb-stats,leader_before,2026-06,1 rum & pentry,93,575,366,692,412,640,,
+sssb-stats,leader_before,2026-06,1 rum & pentry,93,575,366,692,412,640,333.4,945.8
 sssb-stats,leader_before,2026-06,2 rum & kök,14,878.5,370.25,1053.75,369,1059,,
 sssb-stats,leader_before,2026-06,2 rum & pentry,18,428,90,750.25,90,748.5,,
 sssb-stats,leader_before,2026-06,3 rum & kök,4,,,,,,,
@@ -34,18 +34,18 @@ sssb-stats,leader_before,2026-07,3 rum & pentry,7,1058,686,1283.5,663,1505,,
 sssb-stats,leader_before,2026-07,4 rum & kök,4,,,,,,,
 sssb-stats,leader_before,2026-07,Rum i kollektiv,6,98,92,115.25,90,966.5,,
 sssb-stats,leader_before,2026-07,Rum i korridor,337,186,90,363,117,243,90,420
-sssb-stats,leader_before,2026-08,1 rum & kök,67,279,110,419,227,360,,
+sssb-stats,leader_before,2026-08,1 rum & kök,67,279,110,419,227,360,95,771.4
 sssb-stats,leader_before,2026-08,1 rum & pentry,209,761,457,1114,712,797.2,396.6,1292.8
 sssb-stats,leader_before,2026-08,1 rum i dubblettlägenhet,2,,,,,,,
-sssb-stats,leader_before,2026-08,2 rum & kök,37,831,666,1216,767,1071,,
+sssb-stats,leader_before,2026-08,2 rum & kök,37,831,666,1216,767,1071,488.4,1380.2
 sssb-stats,leader_before,2026-08,2 rum & pentry,29,949,655,1118,682,1070,,
 sssb-stats,leader_before,2026-08,3 rum & kök,13,800,658,1171,658,1171,,
 sssb-stats,leader_before,2026-08,3 rum & pentry,12,829.5,770.5,1078.5,758,1081,,
 sssb-stats,leader_before,2026-08,4 rum & kök,11,1040,1029,1239.5,1029,1408,,
 sssb-stats,leader_before,2026-08,Rum i kollektiv,7,90,90,644.5,90,647,,
 sssb-stats,leader_before,2026-08,Rum i korridor,299,112,91,346.5,97,183,87.8,436.2
-sssb-stats,leader_before,2026-09,1 rum & kök,39,131,91,357.5,96,290,,
-sssb-stats,leader_before,2026-09,1 rum & pentry,82,757,473,1033.25,694.5,804,,
+sssb-stats,leader_before,2026-09,1 rum & kök,39,131,91,357.5,96,290,77,444
+sssb-stats,leader_before,2026-09,1 rum & pentry,82,757,473,1033.25,694.5,804,393.3,1439.5
 sssb-stats,leader_before,2026-09,1 rum i dubblettlägenhet,1,,,,,,,
 sssb-stats,leader_before,2026-09,2 rum & kök,15,744,534,957,566,994,,
 sssb-stats,leader_before,2026-09,2 rum & pentry,15,773,624,1353.5,601,1203.875,,
@@ -54,8 +54,8 @@ sssb-stats,leader_before,2026-09,3 rum & pentry,5,951,852,1001,642,2028,,
 sssb-stats,leader_before,2026-09,4 rum & kök,5,1001,864,2028,851,2987,,
 sssb-stats,leader_before,2026-09,Rum i kollektiv,3,,,,,,,
 sssb-stats,leader_before,2026-09,Rum i korridor,174,104.5,85.25,132.75,95,108,68,399.5
-sssb-stats,leader_before,2026-10,1 rum & kök,55,155,122,310.5,138,203,,
-sssb-stats,leader_before,2026-10,1 rum & pentry,65,719,461,1159,521,878,,
+sssb-stats,leader_before,2026-10,1 rum & kök,55,155,122,310.5,138,203,88,452.6
+sssb-stats,leader_before,2026-10,1 rum & pentry,65,719,461,1159,521,878,396.4,1542.8
 sssb-stats,leader_before,2026-10,2 rum & kök,22,1425.5,813.25,1542.5,985.5,1518.5,,
 sssb-stats,leader_before,2026-10,2 rum & pentry,9,780,505,796,466,842,,
 sssb-stats,leader_before,2026-10,3 rum & kök,11,515,308.5,640.5,204,684,,
@@ -63,8 +63,8 @@ sssb-stats,leader_before,2026-10,3 rum & pentry,6,830,595,941.25,474,1070.5,,
 sssb-stats,leader_before,2026-10,4 rum & kök,4,,,,,,,
 sssb-stats,leader_before,2026-10,Rum i kollektiv,31,514,375,730.5,395,651,,
 sssb-stats,leader_before,2026-10,Rum i korridor,111,132,117,159.5,129,136,,
-sssb-stats,leader_before,2026-11,1 rum & kök,65,167,129,298,157,191,,
-sssb-stats,leader_before,2026-11,1 rum & pentry,59,808,554.5,995,656,882,,
+sssb-stats,leader_before,2026-11,1 rum & kök,65,167,129,298,157,191,102.4,463.2
+sssb-stats,leader_before,2026-11,1 rum & pentry,59,808,554.5,995,656,882,472.2,1263.2
 sssb-stats,leader_before,2026-11,1 rum i dubblettlägenhet,1,,,,,,,
 sssb-stats,leader_before,2026-11,2 rum & kök,17,722,488,1237,488,1237,,
 sssb-stats,leader_before,2026-11,2 rum & pentry,6,952,718,1141,598.5,1328,,
@@ -72,7 +72,7 @@ sssb-stats,leader_before,2026-11,3 rum & kök,11,172,151,485,141,493,,
 sssb-stats,leader_before,2026-11,3 rum & pentry,7,948,783.5,1724,685,1740,,
 sssb-stats,leader_before,2026-11,4 rum & kök,4,,,,,,,
 sssb-stats,leader_before,2026-11,Rum i kollektiv,5,161,132,237,125,406,,
-sssb-stats,leader_before,2026-11,Rum i korridor,95,177,169.5,252,174,189,,
+sssb-stats,leader_before,2026-11,Rum i korridor,95,177,169.5,252,174,189,147.2,435.4
 sssb-stats,leader_before,2026-12,1 rum & kök,23,181,92,522,94,512,,
 sssb-stats,leader_before,2026-12,1 rum & pentry,20,814,547,1107,557,1057.5,,
 sssb-stats,leader_before,2026-12,1 rum i dubblettlägenhet,1,,,,,,,

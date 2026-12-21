@@ -214,3 +214,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-21 · Check the AK and SBS rollout and take dashboard box plots from the backlog as the next milestone (Simon).
 - 2026-12-21 · Dashboard box-plot plan approved: at least ten lettings per tail and both percentiles must interpolate between ranks; publish whiskers together only in allowed cells (Simon).
 - 2026-12-21 · Merge the checked dashboard box plots and push to main for Pages deployment (Simon).
+- 2026-12-21 · Lower the dashboard whisker minimum from 100 lettings to 30, retain the exact-rank and overlap guards, merge and push to main when verified (Simon).

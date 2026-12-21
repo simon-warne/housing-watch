@@ -828,7 +828,7 @@ def test_whiskers_in_watch_ranges_and_months(world, monkeypatch):
 
 def test_published_whiskers_need_allowed_count_and_complete_cell():
     for n, median, low, high in [
-        (99, 50, 10, 90),
+        (29, 50, 10, 90),
         (101, 50, 10, 90),
         (100, None, 10, 90),
         (100, 50, None, 90),
@@ -836,7 +836,7 @@ def test_published_whiskers_need_allowed_count_and_complete_cell():
     ]:
         cell = dashboard._cell(n, median, 25, 75, low, high)
         assert cell["p10"] is cell["p90"] is None
-    cell = dashboard._cell(100, 50, 25, 75, 10, 90)
+    cell = dashboard._cell(30, 50, 25, 75, 10, 90)
     assert (cell["p10"], cell["p90"]) == (10, 90)
 
 
