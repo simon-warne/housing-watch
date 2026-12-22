@@ -878,11 +878,15 @@ def test_older_leaders_cutoff_and_report_difference():
     june = dict(may, first_seen="2026-06-01", last_seen="2026-06-01", last_top_days="999")
     spanning = dict(may, last_seen="2026-06-01", last_top_days="999")
     rows = [may] * 5 + [dict(may, last_top_days="")]
-    cell = dict(year="2026", area="Test", type=CORRIDOR, n=5, median=0)
+    cell = dict(
+        year="2026", area="Test", type=CORRIDOR, n=5, median=0, p25=0, p75=0, p10=None, p90=None
+    )
     assert dashboard.older_leaders(rows) == [cell]
     assert dashboard.older_leaders(rows + [june] * 4 + [spanning]) == [cell]
-    assert dashboard.older_leaders(rows + [spanning]) == [dict(cell, median=None)]
-    assert dashboard.older_leaders([may] * 4) == [dict(cell, n=4, median=None)]
+    assert dashboard.older_leaders(rows + [spanning]) == [
+        dict(cell, median=None, p25=None, p75=None)
+    ]
+    assert dashboard.older_leaders([may] * 4) == [dict(cell, n=4, median=None, p25=None, p75=None)]
     assert dashboard.older_leaders([june, spanning]) == []
 
 
@@ -920,8 +924,9 @@ def test_older_series_match_report_and_keep_separate_choices(world):
             ref = report[key(r)]
             assert r["n"] == int(ref["n"])
             diff = totals[r["year"], r["type"]] - r["n"]
-            expected = None if 0 < diff < 5 else dashboard._num(ref["median"])
-            assert r["median"] == expected
+            for stat in ("p25", "median", "p75"):
+                expected = None if 0 < diff < 5 else dashboard._num(ref[stat])
+                assert r[stat] == expected
     pairs = [{(r["area"], r["type"]) for r in data[k]} for k in ("leaders", "official")]
     assert pairs[0] - pairs[1] and pairs[1] - pairs[0]
     assert len(data["official"]) == 495
@@ -942,7 +947,10 @@ def test_older_leaders_guard_against_all_area_annual_total():
 def test_older_bundle_contains_only_summary_fields(world):
     page = _page(world)
     older = _embedded(page)["older"]
-    assert all(set(r) == {"area", "type", "year", "median", "n"} for r in older["leaders"])
+    assert all(
+        set(r) == {"area", "type", "year", "median", "n", "p10", "p25", "p75", "p90"}
+        for r in older["leaders"]
+    )
     official = older["official"]
     assert all(set(r) == {"area", "type", "start", "end", "avg"} for r in official)
     source = ROOT / "research/history"
@@ -959,3 +967,21 @@ def test_older_bundle_contains_only_summary_fields(world):
         )
     ids = {r["objekt_nr"] for r in load.csv_rows(source / "sssb_listings.csv") if r["objekt_nr"]}
     assert not any(i in page for i in ids)
+
+
+def test_older_whiskers_and_overlap():
+    r = dict(area="West", type=CORRIDOR, first_seen="2019-01-01", last_seen="2019-01-02")
+    rows = [dict(r, last_top_days=str(i)) for i in range(31)]
+    (point,) = dashboard.older_leaders(rows[:30])
+    assert [point[k] for k in ("p10", "p25", "median", "p75", "p90")] == [
+        2.9,
+        7.25,
+        14.5,
+        21.75,
+        26.1,
+    ]
+    (exact,) = dashboard.older_leaders(rows)
+    assert exact["p10"] is exact["p90"] is None
+    assert exact["median"] == 15
+    for cell in dashboard.older_leaders(rows[:30] + [dict(rows[0], area="East")]):
+        assert all(cell[k] is None for k in ("p10", "p25", "median", "p75", "p90"))

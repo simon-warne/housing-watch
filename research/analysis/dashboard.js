@@ -151,10 +151,26 @@ function axisMax(rows) {
   return niceMax(Math.max(0, ...rows.map((r) => (hasWhiskers(r) ? r.p90 : (r.p75 ?? r.median)))));
 }
 
+// Inputs are for one area and type. Each rolling period belongs to its end year.
+// Keep the latest first even if it is in conflict. Older periods are detail only.
+function annualChart(leaders, official) {
+  const years = new Map();
+  function entry(year) {
+    if (!years.has(year)) years.set(year, { year, periods: [] });
+    return years.get(year);
+  }
+  for (const r of leaders) entry(r.year).leader = r;
+  for (const r of official) entry(r.end.slice(0, 4)).periods.push(r);
+  const rows = [...years.values()].sort((a, b) => a.year.localeCompare(b.year));
+  for (const r of rows) r.periods.sort((a, b) => b.end.localeCompare(a.end));
+  const max = niceMax(Math.max(axisMax(leaders), ...rows.map((r) => r.periods[0]?.avg ?? 0)));
+  return { rows, max };
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     verdict, fvVerdict, daysToYears, parseWhole, clampRange, fvRange, parsePick, nextPick,
-    groupRows, axisMax, hasWhiskers, MAX_PICK,
+    groupRows, axisMax, hasWhiskers, annualChart, MAX_PICK,
   };
 }
 
@@ -221,6 +237,24 @@ if (typeof document !== "undefined") {
   const money = (v) => (typeof v === "number" ? `${fmt.format(v)} kr` : "–");
   const spread = (r, unit) => `${fmt.format(r.median)} ${unit} (${fmt.format(r.p25)}–${fmt.format(r.p75)}) · n ${r.n}`;
 
+  function drawBox(track, r, pos) {
+    if (hasWhiskers(r)) {
+      const whiskers = el("div", "whiskers");
+      whiskers.style.left = pos(r.p10);
+      whiskers.style.width = `calc(${pos(r.p90)} - ${pos(r.p10)})`;
+      track.append(whiskers);
+    }
+    if (typeof r.p25 === "number" && typeof r.p75 === "number") {
+      const band = el("div", "band");
+      band.style.left = pos(r.p25);
+      band.style.width = `calc(${pos(r.p75)} - ${pos(r.p25)})`;
+      track.append(band);
+    }
+    const med = el("div", "median");
+    med.style.left = pos(r.median);
+    track.append(med);
+  }
+
   // One row per cell: label · range bar (middle half, median tick, your marker) · numbers · rent · verdict
   function rangeTable(sections, o) {
     const t = el("table", "range");
@@ -250,21 +284,7 @@ if (typeof document !== "undefined") {
       tr.append(th);
       const bar = el("td", "bar");
       const track = el("div", "track");
-      if (hasWhiskers(r)) {
-        const whiskers = el("div", "whiskers");
-        whiskers.style.left = pos(r.p10);
-        whiskers.style.width = `calc(${pos(r.p90)} - ${pos(r.p10)})`;
-        track.append(whiskers);
-      }
-      if (typeof r.p25 === "number" && typeof r.p75 === "number") {
-        const band = el("div", "band");
-        band.style.left = pos(r.p25);
-        band.style.width = `calc(${pos(r.p75)} - ${pos(r.p25)})`;
-        track.append(band);
-      }
-      const med = el("div", "median");
-      med.style.left = pos(r.median);
-      track.append(med);
+      drawBox(track, r, pos);
       if (o.mine !== null) {
         const m = el("div", "mine");
         m.style.left = pos(o.mine);

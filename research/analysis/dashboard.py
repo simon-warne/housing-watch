@@ -251,14 +251,15 @@ def older_leaders(listings: list[dict]) -> list[dict]:
             rows.append(row)
 
     out = []
-    for c in agg.summarise(rows, ["year", "type", "area"], "days"):
+    for c in agg.summarise(rows, ["year", "type", "area"], "days", whiskers=True):
         key = c["year"], c["type"], c["area"]
         if not all(
             agg.apart(kept[key], other, agg.MIN_CELL)
             for other in (full_area[key], full_type[key[:2]])
         ):
-            c["median"] = None
-        out.append({k: c[k] for k in ("year", "area", "type", "n", "median")})
+            for k in ("p10", "p25", "median", "p75", "p90"):
+                c[k] = None
+        out.append(c)
     return out
 
 

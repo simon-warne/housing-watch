@@ -74,3 +74,56 @@ tests/test_dashboard.py:927: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_dashboard.py::test_older_leaders_guard_against_all_area_annual_total
 1 failed, 46 deselected in 0.11s
+FF.FFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_older_leaders_cutoff_and_report_difference ________________
+tests/test_dashboard.py:884: in test_older_leaders_cutoff_and_report_difference
+    assert dashboard.older_leaders(rows) == [cell]
+E   AssertionError: assert [{'year': '20... 'n': 5, ...}] == [{'year': '20... 'n': 5, ...}]
+E
+E     At index 0 diff: {'year': '2026', 'area': 'Test', 'type': 'Rum i korridor', 'n': 5, 'median': 0} != {'year': '2026', 'area': 'Test', 'type': 'Rum i korridor', 'n': 5, 'median': 0, 'p25': 0, 'p75': 0, 'p10': None, 'p90': None}
+E     Use -v to get more diff
+___________ test_older_series_match_report_and_keep_separate_choices ___________
+tests/test_dashboard.py:929: in test_older_series_match_report_and_keep_separate_choices
+    assert r[stat] == expected
+           ^^^^^^^
+E   KeyError: 'p25'
+________________ test_older_bundle_contains_only_summary_fields ________________
+tests/test_dashboard.py:950: in test_older_bundle_contains_only_summary_fields
+    assert all(
+E   assert False
+E    +  where False = all(<generator object test_older_bundle_contains_only_summary_fields.<locals>.<genexpr> at 0x107568ba0>)
+_______________________ test_older_whiskers_and_overlap ________________________
+tests/test_dashboard.py:976: in test_older_whiskers_and_overlap
+    assert [point[k] for k in ("p10", "p25", "median", "p75", "p90")] == [
+            ^^^^^^^^
+E   KeyError: 'p10'
+_____ test_annual_chart_uses_latest_period_and_preserves_every_observation _____
+tests/test_dashboard_box_plot.py:36: in test_annual_chart_uses_latest_period_and_preserves_every_observation
+    subprocess.run(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:578: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['node', '-e', '\n            const assert = require("node:assert/strict");\n            const d = require(process.argv[1]);\n            const archive = [{year:"2020", p10:0, p25:5, median:10, p75:20, p90:97},\n                             {year:"2022", median:null, n:4}];\n            const early = {end:"2020-03-01",avg:800};\n            const last = {end:"2020-10-12",avg:0};\n            const only = {end:"2018-12-01",avg:177};\n            const conflict = {end:"2021-12-31",avg:null};\n            const {rows,max} = d.annualChart(archive, [last,only,early,conflict]);\n            assert.deepEqual(rows.map(r=>r.year), ["2018","2020","2021","2022"]);\n            assert.equal(rows[1].leader, archive[0]);\n            assert.deepEqual(rows[1].periods, [last,early]);\n            assert.equal(rows[1].periods[0].avg, 0);\n            assert.equal(rows[2].periods[0].avg, null);\n            assert.deepEqual(rows[3].periods, []);\n            assert.equal(max,200);\n            assert.equal(d.annualChart(archive, []).max,100);\n            assert.equal(d.annualChart([], [only]).max,200);\n            ', 'research/analysis/dashboard.js']' returned non-zero exit status 1.
+----------------------------- Captured stderr call -----------------------------
+[eval]:10
+            const {rows,max} = d.annualChart(archive, [last,only,early,conflict]);
+                                 ^
+
+TypeError: d.annualChart is not a function
+    at [eval]:10:34
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:485:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:483:60)
+    at evalFunction (node:internal/process/execution:317:30)
+    at evalTypeScript (node:internal/process/execution:329:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v26.13.0
+=========================== short test summary info ============================
+FAILED tests/test_dashboard.py::test_older_leaders_cutoff_and_report_difference
+FAILED tests/test_dashboard.py::test_older_series_match_report_and_keep_separate_choices
+FAILED tests/test_dashboard.py::test_older_bundle_contains_only_summary_fields
+FAILED tests/test_dashboard.py::test_older_whiskers_and_overlap - KeyError: '...
+FAILED tests/test_dashboard_box_plot.py::test_annual_chart_uses_latest_period_and_preserves_every_observation
+5 failed, 1 passed, 45 deselected in 0.65s

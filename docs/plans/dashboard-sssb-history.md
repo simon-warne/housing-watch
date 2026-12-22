@@ -10,5 +10,6 @@ Show how queue times varied in earlier years for a selected area and room type. 
 4. **Dashboard.** Add a collapsible history view under SSSB with shared area and type selection and two separately labelled series. Show gaps and explicit empty states. Keep archived leaders out of win estimates. Publish aggregates only. Apply the existing small-cell and overlap checks against the full-year report, especially Jan–May 2026. Hide unsafe values. Check the generated bundle for identifiers.
 5. **Verify.** Reconcile complete years with the report tables and spot-check rolling periods against source rows. Run the existing privacy audit on the Mac and `./scripts/check.sh`. Check 375 px and desktop screenshots, keyboard selection, sparse areas and the existing June onward view. Include evidence in the milestone report.
 
-## Needs your call
-Approve this scope? Recommended default is one area and type at a time, with the partial 2026 point only where disclosure checks pass.
+## Compact view approved 22 December
+
+Test latest period per end year, missing sources, conflicts, a real zero, shared scale and suppressed percentiles. Use one row per year with the archive box and eligible whiskers plus a distinct official marker. Expand a year for exact dates and all rolling periods. Check mobile, desktop and keyboard access. Keep the original aggregate and privacy rules.
