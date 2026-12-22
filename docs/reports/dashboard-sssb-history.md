@@ -14,4 +14,4 @@ Simon approved [one area and type at a time](../plans/dashboard-sssb-history.md)
 
 Chromium checked all 109 area and type pairs at both widths with no horizontal overflow. The 27 pairs with counts alone have no scale. Keyboard checks covered expanding a year and switching the selection. The June onward comparison stayed unchanged. [Mobile](evidence/dashboard-sssb-history/history-375.png) · [Desktop](evidence/dashboard-sssb-history/history-1366.png) · Expanded year on [mobile](evidence/dashboard-sssb-history/periods-375.png) and [desktop](evidence/dashboard-sssb-history/periods-1366.png) · Sparse history on [mobile](evidence/dashboard-sssb-history/sparse-375.png) and [desktop](evidence/dashboard-sssb-history/sparse-1366.png).
 
-Simon approved the feature branch push. A merge to main needs separate approval. The live Pages deployment remains unverified.
+Simon approved the merge to main on 22 December. [Dashboard](https://simon-warne.github.io/housing-watch/) · [Pages runs](https://github.com/simon-warne/housing-watch/actions/workflows/dashboard.yml)
