@@ -144,3 +144,47 @@ def test_fv_index_with_the_area_mix_held_constant(built):
     assert [(r["rooms"], r["year"], r["index"], r["cells"]) for r in rows] == [
         ("1", "2025", "5000", "1"),
     ]
+
+
+def test_late_competition_ties_ageing_and_churn():
+    listing = dict(
+        deadline="2026-07-02T10:00",
+        final_ts="2026-07-02T09:55",
+        final_days=121,
+        final_applicants=4,
+        type="room",
+        samples=[("2026-07-01T10:00", 90, 2), ("2026-07-01T10:01", 100, 1)],
+    )
+    (row,) = agg.late_competition([listing], [24])
+    assert row["excess"] == 30
+    assert row["net_share"] == 0.5
+    assert row["decline"]
+    assert row["hours"] == 24
+    assert agg.late_competition([listing], [48]) == []
+    assert agg.late_competition([{**listing, "final_days": None}], [24]) == []
+    assert agg.late_competition([{**listing, "samples": [("2026-07-01T08:59", 90, 2)]}], [24]) == []
+    assert agg.late_competition([{**listing, "final_ts": "2026-07-02T08:59"}], [24]) == []
+
+
+def test_late_competition_keeps_a_falling_leader_and_zero_net_growth():
+    listing = dict(
+        deadline="2026-07-02T10:00",
+        final_ts="2026-07-02T09:55",
+        final_days=80,
+        final_applicants=1,
+        type="room",
+        samples=[("2026-07-02T08:55", 90, 2)],
+    )
+    (row,) = agg.late_competition([listing], [1])
+    assert row["excess"] == -10
+    assert row["decline"] and row["net_share"] == 0
+
+
+def test_margin_summary_separates_ties_and_resamples_whole_days():
+    rows = [dict(day=i, excess=e, net_share=0.25) for i in range(5) for e in [29, 30, 31, 32]]
+    assert agg.margin_summary(rows[:4], 30) == {"n": 4}
+    summary = agg.margin_summary(rows, 30)
+    assert summary["lost"] == 0.5 and summary["tied"] == 0.25
+    summary = agg.margin_summary(rows, 0)
+    assert summary["benchmark"] == 0.25
+    assert summary["difference_ci"] == (0.75, 0.75)  # all exceed zero, every day

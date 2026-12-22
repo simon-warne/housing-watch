@@ -538,3 +538,76 @@ def status_vs_leader(
     if d < 0:
         return "higher"
     return "lower by 1–30" if d <= 30 else "lower by more than 30"
+
+
+def late_competition(
+    listings: Iterable[Mapping], hours: Sequence[int], *, max_age: int = 1
+) -> list[dict]:
+    """Local rows only. Excess is the final lead over a continuously ageing queue
+    tied at the cutoff sample. A margin m trails if excess > m. Ties depend on registration order.
+    Net growth is a benchmark under no withdrawals, not observed new arrivals.
+    """
+    rows = []
+    for item in listings:
+        if item["final_days"] is None or not item["final_applicants"]:
+            continue
+        end = _aware(item["deadline"]).astimezone(UTC)
+        last = _aware(item["final_ts"]).astimezone(UTC)
+        if not timedelta() <= end - last <= timedelta(hours=1):
+            continue
+        samples = sorted(
+            [(_aware(ts).astimezone(UTC), days, n) for ts, days, n in item["samples"]],
+            key=lambda s: s[0],
+        )
+        for h in hours:
+            cutoff = end - timedelta(hours=h)
+            pick = next((s for s in reversed(samples) if s[0] <= cutoff), None)
+            if not pick:
+                continue
+            start, days, n = pick
+            if days is None or not n or cutoff - start > timedelta(hours=max_age) or last <= start:
+                continue
+            final = item["final_applicants"]
+            counts = [n] + [k for ts, _, k in samples if start < ts < last] + [final]
+            rows.append(
+                dict(
+                    hours=h,
+                    type=item["type"],
+                    day=end.astimezone(STOCKHOLM).date(),
+                    excess=item["final_days"] - days - nights_ahead(start, last),
+                    net_share=max(0, final - n) / final,
+                    decline=any(a > b for a, b in zip(counts, counts[1:], strict=False)),
+                    start_days=days,
+                )
+            )
+    return rows
+
+
+def margin_summary(rows: Sequence[Mapping], margin: int) -> dict:
+    """Compare a hypothetical lead with the final sample. The benchmark and
+    its deadline-day bootstrap apply only to overtakes from an initial tie.
+    """
+    n = len(rows)
+    if n < MIN_CELL:
+        return {"n": n}
+    result = dict(
+        n=n,
+        lost=sum(r["excess"] > margin for r in rows) / n,
+        tied=sum(r["excess"] == margin for r in rows) / n,
+    )
+    if margin:
+        return result
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["day"]].append((r["excess"] > 0) - r["net_share"])
+    totals = [(sum(g), len(g)) for g in groups.values()]
+    result.update(days=len(groups), benchmark=sum(r["net_share"] for r in rows) / n)
+    if len(groups) >= MIN_CELL:
+        rng = random.Random(CI_SEED)
+        draws = []
+        for _ in range(CI_REPS):
+            sample = rng.choices(totals, k=len(totals))
+            draws.append(sum(x for x, _ in sample) / sum(k for _, k in sample))
+        draws.sort()
+        result["difference_ci"] = (draws[int(0.025 * CI_REPS)], draws[int(0.975 * CI_REPS)])
+    return result

@@ -30,3 +30,44 @@ Made-up fixtures: winning days = last observation per period (relisting = two pe
 
 ## Decided
 Markdown + SVG charts, dashboard later on the same CSVs; three sessions; BF raw data moved to `history-raw/bf_perflat/` (Simon, 2026-12-15).
+
+## Follow-up approved 22 December
+Check the official queue rules against the summer spike and distinguish a plausible explanation from applicant-level proof. Test synthetic snapshots first. At 48, 24, 6 and 1 hour, compare hypothetical leads against the final leader after overnight ageing. Compare overtakes with an equal-chance benchmark based on applicant counts, checking withdrawals and missing observations. Keep raw records local. Review and run the full checks.
+
+Local reproduction with the frozen Svadola/sssb-stats data. Keep results local pending a cross-table disclosure check. Each cutoff takes the latest observation at or up to one hour before it. Last samples must be within one hour of closing. Thus the 1 h comparison starts 1–2 h before closing. Horizons cover different dates. The benchmark interval resamples closing dates 1,000 times and is exploratory given the small number of dates. A tie in the simulation is equality after allowing the maximum overnight gain.
+
+```python
+from research.analysis import agg, load
+from pathlib import Path
+from collections import Counter
+
+root = Path.home() / "Documents/Personal/Housing/history-raw/github/sssb-stats"
+stats = load.sssb_stats(root)
+snaps = load.sssb_snapshots(root)
+data = [{**s, "samples": snaps.get(s["key"], [])} for s in stats]
+rows = agg.late_competition(data, [48, 24, 6, 1])
+for label, group in [
+    ("all", rows),
+    ("corridor", [r for r in rows if r["type"] == "Rum i korridor"]),
+    ("stable", [r for r in rows if not r["decline"]]),
+    ("wide", agg.late_competition(data, [48, 24, 6, 1], max_age=4)),
+]:
+    for h in (48, 24, 6, 1):
+        a = [r for r in group if r["hours"] == h]
+        s = agg.margin_summary(a, 0)
+        print(
+            label,
+            h,
+            s["n"],
+            s["days"],
+            *[round(100 * x, 1) for x in [s["benchmark"], *s.get("difference_ci", [])]],
+            [
+                (m, round(100 * t["lost"], 1), round(100 * t["tied"], 1))
+                for m in (0, 1, 30, 60, 90)
+                for t in [agg.margin_summary(a, m)]
+            ],
+        )
+for col in ("final_days", "status_days"):
+    july = Counter(s[col] for s in stats if s["deadline"][5:7] == "07" and s[col] is not None)
+    print(col, july.total(), [july[i] for i in (89, 90, 91)])
+```

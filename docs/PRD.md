@@ -70,6 +70,8 @@ Each ends with its acceptance tests green, a short report with evidence in `docs
 
 **M5: Bostadsförmedlingen** (student and youth listings). Can start as soon as M4 works.
 
+Simon, 2026-12-22, approved two SSSB analyses to guide applications. Investigate the summer cluster at exactly 90 days against the allocation rules and estimate how often a winnable position disappears before closing.
+
 **M6: My other queues** (Simon, 2026-11-26). Part A (reconnaissance, `docs/reports/M6.md`) is done. Then one source per session, in this order (Simon, 2026-11-26, after part A):
 1. **Förvaltaren (Sundbyberg).** Top queue points are shown logged out, so it gets the same alerts as SSSB. Points are in GitHub secrets.
 2. **Studentbostäder i Norden (SBS), Stockholm.** No competition figure: **digest only** for now (Simon, 2026-11-26).
