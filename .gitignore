@@ -15,6 +15,7 @@ __pycache__/
 .ruff_cache/
 
 # data (location decided in M0)
+/data/
 *.sqlite
 *.db
 

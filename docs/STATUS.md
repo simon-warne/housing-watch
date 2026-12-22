@@ -1,23 +1,24 @@
 # Status (overwritten at the end of every session)
-**20 Dec (afternoon): M9 Akademisk kvart watcher merged into main (Simon)**, and `mac-digest-main` fast-forwarded to it: sitemap every run, ≤ 10 ad pages, "AK · New" pings for whole 1-room flats in Stockholm/Solna/Sundbyberg in the window ≤ 7,000 kr, everything else in the digest ([report](reports/ak-watcher.md)). Student boards merged earlier the same day.
+Updated 23 December 2026 CET. **All approved work is merged into main**, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
-Updated 19 December 2026 CET (night). **SBS hotfix merged into main (Simon, 19 Dec).** **M8 dashboard live** on GitHub Pages (Pages on, first deploy green 16:08 UTC). **v3 merged into main (Simon, 17 Dec):** several types side by side (at most 4 per picker), a note on which areas and why each span starts where it does ([report](reports/history-dashboard.md) §v3). **Privacy audit merged into main (Simon, 19 Dec)** ([report](reports/report-privacy-audit.md)). The main folder is on branch `mac-digest-main` (fast-forwarded to main `866566f` on 17 Dec for Sunday's digest) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` in the worktree is stale: branch from `origin/main`.
+The main folder is on branch `mac-digest-main` (fast-forwarded to main on 23 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-- 22 Dec: SSSB 90-day and lead-margin analysis on `history-analysis`. See [report](reports/history-analysis.md) and [local reproduction](plans/history-analysis.md#follow-up-approved-22-december). Publication and merge into main approved. BF lead-lost alerts deferred until an active BF application.
-- 22 Dec: [SSSB history before June](reports/dashboard-sssb-history.md) now shows one row per year with archive boxes and the latest official average. Simon approved the merge to main and Pages deployment on 22 Dec. The full audit reproduced the committed tables. Use an isolated `--out` for audit checks because `--check-only` writes unblanked report tables there.
-- 22 Dec: On `housing-maintenance`, the [FV cleanup and SBS check](reports/housing-maintenance.md) are complete. The old SBS URL now identifies a different flat. Merge into main approved by Simon on 22 Dec.
-- **21 Dec: dashboard box plots merged into main**. SSSB and BF now show 10th and 90th percentiles from 30 lettings when the single-rank and overlap checks pass. [Report and checks](reports/dashboard-box-plots.md).
-- **21 Dec: rollout checked.** In 14 watch runs through 02:07 UTC, AK reported 59 ads on all 12 fetches. SBS last fetched at 00:07 UTC and reported 11. The [run with both results](https://github.com/simon-warne/housing-watch/actions/runs/50698696052) succeeded. The deployed dashboard after the previous privacy rebuild also rendered at 375 and 1,366 px.
-- **21 Dec: a note to Akademisk kvart about the landlord data in its ad pages was sent (Simon); waiting for a reply.** The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
-- **20 Dec: M9 merged into main (Simon); `mac-digest-main` fast-forwarded** (main runs move `history.sqlite` to schema v7, which older code refuses). AK pings again only when a fact changes (Simon). Live checks: `ak ok: ~60`, every ad read within ~6 runs, first fitting ad pings "AK · New".
-- **19 Dec: `hotfix-sbs-parse` merged into main (Simon)** ([report](reports/hotfix-sbs-tag.md)). SBS had failed since 15 Dec 18:07 UTC (`ParseError(tag)`: SBS dropped two of its type tags). After the merge: the next SBS-due run logs `sbs ok: ~11` (within 6 h, because of the back-off).
-0. **Qasa: closed for now** (Simon, 17 Dec). Qasa said no to the consent email, so no scraper; Simon uses Qasa's own alerts ([report](reports/other-sources.md)).
-1. **HomeQ said no** (17 Dec, its AI support agent). `homeq.yml` is deleted and out of the keep-alive. The saved copies (CSV + 2 gzipped pages) stay (Simon). Nothing left to do on HomeQ.
-2. Done 17 Dec: `wallenstam` merged into main.
-3. Waiting on live events: the first real repeat or "lead regained" alert (no double pings around midnight), and the Strix live check: the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
-4. Done 17 Dec: `dashboard-types` (v3) merged, 4-per-picker cap kept (Simon); redeployed by the push (green) and checked in Safari on the iPhone (Simon). The offline tables (`dashboard_*.csv`), the report tables and both BF aggregates are rebuilt together, on the Mac only, when a raw source changes: `uv run python -m research.analysis.privacy_audit --raw ~/Documents/Personal/Housing/history-raw --confirm` (it applies the audit's blanks; `build_report` alone refuses the committed folder).
-5. **Privacy audit: merged into main** (Simon, 19 Dec; branch `privacy-audit`, [report](reports/report-privacy-audit.md)). 301 cells blanked, 0 failures left; BF aggregates from 10 flats. Open for Simon (report §Open): three-way combinations (counted only), counts keyed by a protected value, the unedited pre-registration, old tables in git history. Browser check completed 21 Dec (above).
+No milestone is chosen. Ideas are in [BACKLOG](BACKLOG.md); Simon picks.
+
+Waiting on:
+- **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
+- **SSSB alerts:** the first real repeat or "lead regained" alert (no double pings around midnight).
+- **Strix:** the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
+- **Sunday 27 Dec:** the first Mac digest since the AK merge (history schema v7). Check that it arrives and looks right.
+- **BF lead-lost alerts:** deferred until an active BF application (Simon, 22 Dec).
+
+Good to know:
+- Closed: Qasa and HomeQ both said no to automated monitoring, so Simon uses their own alerts ([report](reports/other-sources.md)). The saved HomeQ copies stay.
+- The offline tables (`dashboard_*.csv`), the report tables and both BF aggregates are rebuilt together, on the Mac only, when a raw source changes: `uv run python -m research.analysis.privacy_audit --raw ~/Documents/Personal/Housing/history-raw --confirm` (it applies the audit's blanks; `build_report` alone refuses the committed folder). For audit checks use an isolated `--out`, because `--check-only` writes unblanked report tables there.
+- Privacy audit: three-way combinations wait until before any public website; the other open points are settled (Simon, 20 Dec).
+
+Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](reports/report-privacy-audit.md), [student boards](reports/student-boards.md), [AK watcher](reports/ak-watcher.md), [box plots](reports/dashboard-box-plots.md), [FV cleanup and SBS check](reports/housing-maintenance.md), [SSSB history before June](reports/dashboard-sssb-history.md), [90-day threshold and late competition](reports/history-analysis.md).
 
 ## This session: resume here
 - 20 Dec (afternoon): **M9 Akademisk kvart watcher** ([plan](plans/ak-watcher.md), [report](reports/ak-watcher.md)). 8 logged-out GETs for fixtures. Facts come from the page's embedded JSON (the visible move-out date is a day early: UTC). The page also carries the landlord's personal data: never read; fixtures trimmed and redacted by `scripts/ak-fixture.py` (allowlist). History schema v7 (`ak_*`, no street or names). AK is in `ALERTING`. Fresh review: no leak; fixed test-first: a never-parsing ad now waits 24 h (it kept every run red), any fetch error fails only its page, fixture allowlist, decimal size. Then Simon: ping again only when a fact changes (key = the facts, not lastmod), merge. Check green. Also 2 BACKLOG items (dashboard box plots, SSSB before June 2026).
@@ -41,11 +42,10 @@ Updated 19 December 2026 CET (night). **SBS hotfix merged into main (Simon, 19 D
 - 13 Dec: [watch reliability](reports/watch-reliability.md) merged with all six December review fixes. Full local check passed (1,065 tests). Next live checks after merge are the Sunday backup and keep-alive. BF research uses its existing LaunchAgent.
 - 13 Dec: [Heimstaden scope and setup messages](reports/heimstaden-scope.md) merged. Check the first scheduled Heimstaden fetch after merge.
 - **3. Authors asked:** issues posted 13 Dec, koderik/SSSB-Data#1 and henkejo/sssbpp#2; no replies as of 15 Dec. Check for replies; if data comes, keep it outside git (no licence), commit only aggregates, credited.
-- **2. HomeQ Kötider: live on main.** Action `homeq.yml`, 3rd of each month 05:17 UTC, one GET; commits to main only when the statistics period changes. `research/history/homeq_kotider/` holds Q1 2025 and Q2 2026. First scheduled run 3 Jan 2027: check it ran green (`gh run list -w homeq-kotider`). Next HomeQ quarter (Q3 2026) is still unpublished as of 13 Dec.
 
 ## Where things stand
 - 28 Nov snapshot at 231e911 (BOOKED_IDS secret): every run green since 11:37 UTC 28 Nov. The 23:07–11:07 UTC failures were BF `Vaning: 0.5` (fixed, merged). The 02:56 `schedule` run "passed" only because every guard skipped it.
-- New: the watch workflow's last step "Alert on failure" (`scripts/alert-failure.sh`) posts "housing-watch: run failed" + run URL to ntfy, once per failure streak (first attempt only; skipped if the previous counted watch run failed; cancelled/skipped/test-alert runs don't count; also on timeout). Not yet seen firing live (tested with fakes).
+- New: the watch workflow's last step "Alert on failure" (`scripts/alert-failure.sh`) posts "housing-watch: run failed" + run URL to ntfy, once per failure streak (first attempt only; skipped if the previous counted watch run failed; cancelled/skipped/test-alert runs don't count; also on timeout). Confirmed live on 2 Dec.
 - Claude can push feature branches now (worked 28 Nov); main still needs Simon's yes.
 - Five sources in one scheduled run, each with its own guard, heartbeat and failure isolation: SSSB and BF (alerts), FV (alerts, "FV ·"), SBS and Heimstaden (digest only, every 6 h).
 - M6 Heimstaden: parses the page's `hose_objects_data` JSON (count = total), keeps `Stor-Stockholm` (20 today), watches "1 rum och kök/kokvrå" ≤ 6,000. Digest section "Heimstaden:" between SBS and BF. M6 introduced history schema v5 and passed 792 tests. Report: `docs/reports/M6.md` part D.
@@ -53,21 +53,12 @@ Updated 19 December 2026 CET (night). **SBS hotfix merged into main (Simon, 19 D
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-0. Done 10 Dec: `hotfix-hs-total` merged. Verified 12 Dec 01:31 UTC: 73 main runs since 14:07 UTC 10 Dec, all green, 0 gaps; Heimstaden every 6 h (`hs ok: 20–22`), SBS every 6 h. 7–10 Dec: 300 runs, only 2 red (SSSB TimeoutError 7 Dec 17:37, FV EmptyRun 10 Dec 11:07, one run each).
-0. Done 5 Dec: `sssb-history-growth` merged. Checked 5 Dec 18:07 UTC: SSSB history rows fell from 72/h (~1,700/day) before 10 UTC to ~5/h (~110/day) after. Optional: confirm one full day (6 Dec) is ~100.
-0. Done 3 Dec: `hotfix-sssb-zero-days` merged. Check: main runs show `ok: N listings` for SSSB while 7204-4701-106 is up, and the next Heimstaden-due run `hs ok: ~22`.
-0. "Run failed" ping confirmed live on 2 Dec: GitHub's Actions emails can go off now.
-0. Done 28 Nov: merged (d131d15), ci green, main run 12:07 UTC `bf ok: 617 · fv ok: 25`. Next: the first failure on main should reach the phone as "housing-watch: run failed"; once one has, GitHub's Actions emails can go off (Settings › Notifications › Actions: "Only notify for failed workflows" off, or keep it for ci only).
-0. Done 27 Nov: FV hotfix pushed (CI green 17:24 UTC); watch run 17:37 UTC (`workflow_dispatch`) shows `fv ok: 25`, `Version: 2026…` unmasked.
-1. Done 27 Nov: no "FV: setup problem" note on the phone.
 2. External trigger set up 17:04 UTC: check `gh run list -w watch` shows `workflow_dispatch` runs about every 30 min and `scripts/gaps.sh 1` has no gaps over 45 min after the start.
 3. Sunday 29 Nov digest: check the "SBS:" and "Heimstaden:" lines and the `sbs ok` / `hs ok` log parts.
 4. Check Mina sidor's number against the computed one, and when the daily +1 lands.
 5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports. 5 Dec 18:06 UTC: 351 runs since 28 Nov 20:06, 0 gaps over 45 min; 30 failed, all in the two known, fixed streaks (SSSB semi-basement 30 Nov 15:07–20:07, SSSB ParseError 2 Dec 14:37–3 Dec 09:37), every run green since. Left: false alerts (Simon) and ticking the reports.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
 7. M7 done 30 Nov: merged (3c2be84, ci green); Keychain set (4 items, no `BOOKED_IDS` until something is booked: add it then, and to GitHub); agent installed and run once by hand (exit 0, `2026-W48.md` real, 234 rows). **Sunday 6 Dec:** short push ~17:07, `2026-W49.md` by 17:20 (log `~/Library/Logs/housing-watch-digest.log`), then tick M7 acceptance. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
-8. Done 30 Nov: `digest-sent-log` merged into main, throwaway topic unsubscribed. **Sunday 6 Dec: the ~17:07 UTC main run's log line ends in `digest sent` and the push is on the phone.**
-9. Done 17 Dec: M6 Wallenstam and HomeQ are out (HomeQ's terms forbid automated collection; [report](reports/wallenstam.md)).
 
 ## Open for Simon
 - Done 28 Nov: `review-fixes` merged. Check the next main runs: same log line as before, and no "run failed" ping for SBS/HS blips. A bad BF/FV secret now only sends its setup note (run stays green).
@@ -79,7 +70,6 @@ Updated 19 December 2026 CET (night). **SBS hotfix merged into main (Simon, 19 D
 - Trigger set up 27 Nov 17:04 UTC (test run 204, the run started). Token expires **2027-11-26**: renew before. GitHub says API version `2022-11-28` (the `X-GitHub-Api-Version` header) is deprecated, sunset **10 Mar 2028**: update the header before then.
 - Log in to Heimstaden every 180 days (account deleted otherwise) and to Förvaltaren once a year.
 - Optional: ask GitHub Support to purge cached views of the pre-redaction commits.
-- Done 17 Dec: SSSB detail cap 25 (watch hardening); BF and FV stay 10.
 
 ## Gotchas learned
 - Akademisk kvart: facts are in the `{"ad":{…}}` object in the page's `self.__next_f.push` chunks; dates are ISO with offset (read in Stockholm time, the page text shows UTC dates). That object also carries the landlord's personal data: never store a raw AK page. "area" is a Stockholm district or a municipality; "postalArea" the postal town. Ids can start with "-". Failed ad pages wait 24 h (`ak_bad` in state meta).

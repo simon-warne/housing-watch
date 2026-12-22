@@ -3,6 +3,10 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 ## Completed
 
+- 19 Dec: [privacy audit of the published report tables](reports/report-privacy-audit.md) merged. Three-way combinations wait until before any public website.
+
+- 16 Dec: history analysis, session D ([D1](reports/history-analysis-D1.md), [D2](reports/history-analysis-D2.md)) merged. The brief is at the end of this file; its open follow-ups are under "Later".
+
 - 22 Dec: [90-day threshold and late competition](reports/history-analysis.md) checked. Individual arrival ranks remain unobserved.
 
 - 22 Dec: [SSSB dashboard history before June 2026](reports/dashboard-sssb-history.md). Further detail depends on the collector authors (koderik/SSSB-Data#1 and henkejo/sssbpp#2).
@@ -15,16 +19,14 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 - Merged the six December [watch reliability fixes](reports/watch-reliability.md) and four [Heimstaden parser and setup-message fixes](reports/heimstaden-scope.md). The reliability report records the evidence on flag order and relistings.
 - Merged [SSSB relisting history and weekly digest ranges](reports/sssb-relisting-digest.md) on 13 December. Each observed closure contributes to its area’s range, and each listing ID counts once.
 - Merged [BF application conditions in phone alerts](reports/bf-alert-conditions.md) on 15 December (display only; Simon judges eligibility; automatic eligibility checks stay out of scope).
-- Built the [Akademisk kvart watcher](reports/ak-watcher.md) (M9) on 20 December on branch `ak-watcher`; merge waits for Simon's yes.
+- Built the [Akademisk kvart watcher](reports/ak-watcher.md) (M9) on 20 December and merged it the same day.
 - Built [watch hardening](reports/watch-hardening.md) on 17 December: an outside "no run in 2 h" ping (healthchecks.io, `HC_PING_URL`), SSSB repeated-state and "lead regained" alerts (state.db v2), and an SSSB detail cap of 25.
 
 ## Later
 
-- **Privacy audit of the published report tables** (Claude, 2026-12-17, from the M8 review; plan written 17 Dec, waits for Simon's yes: [plan](plans/report-privacy-audit.md)): the dashboard's ranges now pass a difference guard, but the history report's own tables were never checked against each other. `bf_perflat_agg` shows quartiles from 5 flats (the BF decision of 2026-12-16 says 10), and a year × type cell can differ from a district cell by one letting. Check every pair of published cells over the same homes (the guard in `dashboard_tables.guarded_ranges` can be reused) and blank or merge what fails; session D tables too.
 - **Public, user-friendly website** (Simon, 2026-12-17): grow the M8 dashboard into a site we use ourselves and could, in the long run, commercialise. Before any commercial step: the SSSB June–November 2026 figures are aggregates of an unlicensed collector (Svadola/sssb-stats: needs the author's permission or must go); check SSSB's, Bostadsförmedlingen's and Förvaltaren's terms on commercial reuse of their published data; GitHub Pages is not meant for commercial sites (own hosting and domain, which also gives the page its own local storage); privacy (GDPR) the moment anything about visitors is stored server-side, e.g. alerts for other people. Ideas: Swedish version, more queues, alerts by e-mail or push for subscribers.
 - Qasa source: **closed for now** (Simon, 17 Dec). Qasa answered the consent email: regular automated monitoring, even logged out and private, is scraping and not allowed without its prior approval. Simon uses Qasa's own alerts. Back only with Qasa's written consent ([report](reports/other-sources.md)).
 - Co-living (Colive, Homii) as a fallback: not researched (Simon, 17 Dec: skip for now).
-- **History analysis, session D: what makes a listing cheaper? (approved by Simon 16 Dec). D1 done 16 Dec ([report](reports/history-analysis-D1.md)); D2 done 16 Dec ([report](reports/history-analysis-D2.md)). Merged into main 16 Dec.** Full brief in "Session D brief" at the end of this file.
 - Session D, from the internal review (D-m5): a bootstrap that also resamples each cell's baseline (residuals recomputed per resample), as a sensitivity check on the §4.7 intervals; the reported ones hold the cell medians fixed and are if anything too narrow.
 - Session D follow-ups (description only, not confirmable with the D1 data): features that cover a whole area (special contracts, few photos) compared across areas against type × month; distance to the T-bana (needs an outside station list); test the ground-floor effect again on our own SSSB data from 2027, the first truly fresh set.
 
