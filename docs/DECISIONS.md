@@ -227,3 +227,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-22 · Approved the two SSSB analyses and public rules check. Defer BF lead-lost alerts until an active BF application makes them useful. (Simon)
 - 2026-12-22 · Approved publishing history-analysis and merging the SSSB threshold and late competition findings into main. (Simon)
 - 2026-12-23 · Tidy-up: fast-forward `mac-digest-main` to main, clean up STATUS and BACKLOG, ignore `/data/` (a local copy of the encrypted state must not be committed), and push to main · (Simon)
+- 2026-12-23 · Research co-living (Colive, Homii and similar) as a fallback, same method and limits as the 17 and 20 Dec scans; no scraper · skipped on 17 Dec, now wanted as an extra route · (Simon)
