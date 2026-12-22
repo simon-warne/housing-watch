@@ -12,7 +12,7 @@ Scope: sources beyond the joined queues (M6 is done): second-hand marketplaces, 
 | **Samtrygg** | Second-hand with a 15 % tenant premium (min 750 kr/month) | robots.txt disallows `/RentalObject/Search`; terms §2.2 ban copying without written consent, §1.12 up to 20,000 kr per breach | None; landlord picks after viewing | Stockholm 1 rok seen at 23,000 kr | Not now |
 | **Bostad Direkt** | Mostly company rentals | No clause; no robots.txt | None | None | Not now |
 | **Akelius** | Sold its Swedish flats to Heimstaden in 2021 | — | — | Covered by Heimstaden | Gone |
-| Co-living (Colive, Homii) | ~5,000–11,000 kr all-in | Not researched | — | Possible fallback | Skipped for now (Simon) |
+| Co-living (Colive, Homii) | ~5,000–11,000 kr all-in | Not researched | — | Possible fallback | Skipped for now (Simon); researched 23 Dec: over budget ([report](co-living.md)) |
 
 The watch's strength is a competition figure shown logged out (SSSB, BF, FV), which lets it say "winnable". None of these sources has one. On second-hand sites the landlord picks, so a scraper could only say "new listing", which the sites' own alerts already do.
 

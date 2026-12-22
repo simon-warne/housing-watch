@@ -1,10 +1,10 @@
 # Status (overwritten at the end of every session)
-Updated 23 December 2026 CET. **All approved work is merged into main**, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
+Updated 23 December 2026 CET. All work up to the 23 December tidy-up is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
 The main folder is on branch `mac-digest-main` (fast-forwarded to main on 23 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-No milestone is chosen. Ideas are in [BACKLOG](BACKLOG.md); Simon picks.
+Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merging into main waits for Simon's yes. No next milestone is chosen; ideas are in [BACKLOG](BACKLOG.md), the newest being BF collective houses in the digest.
 
 Waiting on:
 - **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
@@ -21,6 +21,7 @@ Good to know:
 Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](reports/report-privacy-audit.md), [student boards](reports/student-boards.md), [AK watcher](reports/ak-watcher.md), [box plots](reports/dashboard-box-plots.md), [FV cleanup and SBS check](reports/housing-maintenance.md), [SSSB history before June](reports/dashboard-sssb-history.md), [90-day threshold and late competition](reports/history-analysis.md).
 
 ## This session: resume here
+- 23 Dec: **co-living research** ([plan](plans/co-living.md), [report](reports/co-living.md)). Seven operators read; the cheapest confirmed own-bathroom room is 8,404 kr all-in (Colive). Homii turned out to be a second-hand site that forbids automated collection. Side finding: BF's `Kollektivbostad` type is not watched. The confirmed November checks are recorded in the M4 and M7 reports.
 - 20 Dec (afternoon): **M9 Akademisk kvart watcher** ([plan](plans/ak-watcher.md), [report](reports/ak-watcher.md)). 8 logged-out GETs for fixtures. Facts come from the page's embedded JSON (the visible move-out date is a day early: UTC). The page also carries the landlord's personal data: never read; fixtures trimmed and redacted by `scripts/ak-fixture.py` (allowlist). History schema v7 (`ak_*`, no street or names). AK is in `ALERTING`. Fresh review: no leak; fixed test-first: a never-parsing ad now waits 24 h (it kept every run red), any fetch error fails only its page, fixture allowlist, decimal size. Then Simon: ping again only when a fact changes (key = the facts, not lastmod), merge. Check green. Also 2 BACKLOG items (dashboard box plots, SSSB before June 2026).
 - 20 Dec: **student boards** ([plan](plans/student-boards.md), [report](reports/student-boards.md), [requests](reports/evidence/student-boards-requests.log)). Neither KTH, THS, SSE nor SASSE runs a sublet board; all point to Akademisk kvart (SSCO, free, BankID landlords): 58 live ads, public ad sitemap, robots allows it, terms silent on scraping, ad facts in server HTML but with the landlord's name. 6 logged-out GETs. Privacy audit: Simon agreed to the recommendation (triples wait for the website idea, rest accepted, dated note on the pre-registration, no history rewrite).
 - 19 Dec: **SBS hotfix** ([report](reports/hotfix-sbs-tag.md)). Checked the watch: every run green, no gaps since 16 Dec, SSSB/BF/FV fine, but every SBS fetch had failed since 15 Dec 18:07 UTC. Cards without a type tag now parse; new fixture from one GET; 1,344 tests pass. Lost: the short-term mark (BACKLOG).
@@ -53,12 +54,10 @@ Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](rep
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-2. External trigger set up 17:04 UTC: check `gh run list -w watch` shows `workflow_dispatch` runs about every 30 min and `scripts/gaps.sh 1` has no gaps over 45 min after the start.
-3. Sunday 29 Nov digest: check the "SBS:" and "Heimstaden:" lines and the `sbs ok` / `hs ok` log parts.
 4. Check Mina sidor's number against the computed one, and when the daily +1 lands.
-5. After a week: `scripts/gaps.sh 7`, look for false alerts (SSSB and BF), and tick the M4 and M5 acceptance in the reports. 5 Dec 18:06 UTC: 351 runs since 28 Nov 20:06, 0 gaps over 45 min; 30 failed, all in the two known, fixed streaks (SSSB semi-basement 30 Nov 15:07–20:07, SSSB ParseError 2 Dec 14:37–3 Dec 09:37), every run green since. Left: false alerts (Simon) and ticking the reports.
+5. False alerts since 28 Nov (Simon checks the phone, SSSB and BF), then tick the M4 and M5 acceptance. The schedule part is confirmed: 365 runs in the 7 days to 23 Dec, 0 gaps over 45 min.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
-7. M7 done 30 Nov: merged (3c2be84, ci green); Keychain set (4 items, no `BOOKED_IDS` until something is booked: add it then, and to GitHub); agent installed and run once by hand (exit 0, `2026-W48.md` real, 234 rows). **Sunday 6 Dec:** short push ~17:07, `2026-W49.md` by 17:20 (log `~/Library/Logs/housing-watch-digest.log`), then tick M7 acceptance. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
+7. M7: the Mac files for weeks 49–51 were written on time (17:20–17:22). Left: Simon confirms that the short push arrives around 17:07 on Sundays. Add `BOOKED_IDS` to the Keychain and to GitHub once something is booked. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
 
 ## Open for Simon
 - Done 28 Nov: `review-fixes` merged. Check the next main runs: same log line as before, and no "run failed" ping for SBS/HS blips. A bad BF/FV secret now only sends its setup note (run stays green).

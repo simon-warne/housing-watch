@@ -3,6 +3,8 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 ## Completed
 
+- 23 Dec: [co-living as a fallback](reports/co-living.md) researched. Nothing with an own bathroom at 7,000 kr or less, so nothing to watch. Homii is a second-hand site whose terms forbid automated collection.
+
 - 19 Dec: [privacy audit of the published report tables](reports/report-privacy-audit.md) merged. Three-way combinations wait until before any public website.
 
 - 16 Dec: history analysis, session D ([D1](reports/history-analysis-D1.md), [D2](reports/history-analysis-D2.md)) merged. The brief is at the end of this file; its open follow-ups are under "Later".
@@ -26,7 +28,7 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 - **Public, user-friendly website** (Simon, 2026-12-17): grow the M8 dashboard into a site we use ourselves and could, in the long run, commercialise. Before any commercial step: the SSSB June–November 2026 figures are aggregates of an unlicensed collector (Svadola/sssb-stats: needs the author's permission or must go); check SSSB's, Bostadsförmedlingen's and Förvaltaren's terms on commercial reuse of their published data; GitHub Pages is not meant for commercial sites (own hosting and domain, which also gives the page its own local storage); privacy (GDPR) the moment anything about visitors is stored server-side, e.g. alerts for other people. Ideas: Swedish version, more queues, alerts by e-mail or push for subscribers.
 - Qasa source: **closed for now** (Simon, 17 Dec). Qasa answered the consent email: regular automated monitoring, even logged out and private, is scraping and not allowed without its prior approval. Simon uses Qasa's own alerts. Back only with Qasa's written consent ([report](reports/other-sources.md)).
-- Co-living (Colive, Homii) as a fallback: not researched (Simon, 17 Dec: skip for now).
+- BF collective houses (`Kollektivbostad`) in the digest (Claude, 2026-12-23, from the [co-living research](reports/co-living.md)): they are not a watched type, so they show nowhere. One 24 m² 1-room flat for 3,792 kr passed unseen in December. Suggested: digest only, 1 room, within the rent cap, tagged "check conditions", because some houses have age limits.
 - Session D, from the internal review (D-m5): a bootstrap that also resamples each cell's baseline (residuals recomputed per resample), as a sensitivity check on the §4.7 intervals; the reported ones hold the cell medians fixed and are if anything too narrow.
 - Session D follow-ups (description only, not confirmable with the D1 data): features that cover a whole area (special contracts, few photos) compared across areas against type × month; distance to the T-bana (needs an outside station list); test the ground-floor effect again on our own SSSB data from 2027, the first truly fresh set.
 
