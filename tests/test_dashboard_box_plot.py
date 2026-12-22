@@ -56,6 +56,8 @@ def test_annual_chart_uses_latest_period_and_preserves_every_observation():
             assert.equal(max,200);
             assert.equal(d.annualChart(archive, []).max,100);
             assert.equal(d.annualChart([], [only]).max,200);
+            assert.equal(d.annualChart([archive[1]], [conflict]).max, null);
+            assert.equal(d.annualChart([], [last]).max, 1);
             """,
             str(dashboard.JS),
         ],

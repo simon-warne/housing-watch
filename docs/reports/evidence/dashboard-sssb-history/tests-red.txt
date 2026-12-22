@@ -127,3 +127,40 @@ FAILED tests/test_dashboard.py::test_older_bundle_contains_only_summary_fields
 FAILED tests/test_dashboard.py::test_older_whiskers_and_overlap - KeyError: '...
 FAILED tests/test_dashboard_box_plot.py::test_annual_chart_uses_latest_period_and_preserves_every_observation
 5 failed, 1 passed, 45 deselected in 0.65s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_annual_chart_uses_latest_period_and_preserves_every_observation _____
+tests/test_dashboard_box_plot.py:36: in test_annual_chart_uses_latest_period_and_preserves_every_observation
+    subprocess.run(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:578: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['node', '-e', '\n            const assert = require("node:assert/strict");\n            const d = require(process.argv[1]);\n            const archive = [{year:"2020", p10:0, p25:5, median:10, p75:20, p90:97},\n                             {year:"2022", median:null, n:4}];\n            const early = {end:"2020-03-01",avg:800};\n            const last = {end:"2020-10-12",avg:0};\n            const only = {end:"2018-12-01",avg:177};\n            const conflict = {end:"2021-12-31",avg:null};\n            const {rows,max} = d.annualChart(archive, [last,only,early,conflict]);\n            assert.deepEqual(rows.map(r=>r.year), ["2018","2020","2021","2022"]);\n            assert.equal(rows[1].leader, archive[0]);\n            assert.deepEqual(rows[1].periods, [last,early]);\n            assert.equal(rows[1].periods[0].avg, 0);\n            assert.equal(rows[2].periods[0].avg, null);\n            assert.deepEqual(rows[3].periods, []);\n            assert.equal(max,200);\n            assert.equal(d.annualChart(archive, []).max,100);\n            assert.equal(d.annualChart([], [only]).max,200);\n            assert.equal(d.annualChart([archive[1]], [conflict]).max, null);\n            assert.equal(d.annualChart([], [last]).max, 1);\n            ', 'research/analysis/dashboard.js']' returned non-zero exit status 1.
+----------------------------- Captured stderr call -----------------------------
+node:internal/assert/utils:146
+  throw error;
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== null
+
+    at [eval]:20:20
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:485:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:483:60)
+    at evalFunction (node:internal/process/execution:317:30)
+    at evalTypeScript (node:internal/process/execution:329:3)
+    at node:internal/main/eval_string:71:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.0
+=========================== short test summary info ============================
+FAILED tests/test_dashboard_box_plot.py::test_annual_chart_uses_latest_period_and_preserves_every_observation
+1 failed, 1 deselected in 0.25s

@@ -81,7 +81,8 @@ def make_history(path: Path, area: str = "Testberget") -> Path:
         _period(conn, "3000-0000-001", "2027-01-15T10:07:00+00:00", None)  # still open
         _obs(conn, "3000-0000-001", "2027-01-15T10:07:00+00:00", CORRIDOR, "2027-01-15", 999, 2,
              area)  # fmt: skip
-        for id_, days in (("4000-0000-001", 777), ("4000-0000-002", 888)):
+        # A distinct sentinel avoids matching Jerum’s published 2012 percentile (888.2).
+        for id_, days in (("4000-0000-001", 777), ("4000-0000-002", 88881)):
             _period(conn, id_, "2026-12-01T10:07:00+00:00", "2026-12-04T09:07:00+00:00")
             _obs(conn, id_, "2026-12-04T08:37:00+00:00", STUDIO, "2026-12-01", days, 6, area)
     conn.close()
@@ -314,7 +315,7 @@ def test_small_cells_show_only_n(world):
     assert studio["n"] == 2 and studio["median"] is studio["p25"] is studio["p75"] is None
     leak = _cell(d["sssb"]["cells"], "2026-06..2026-11", "Läckby", CORRIDOR)
     assert leak["n"] == 3 and leak["median"] is leak["rent"] is None
-    for value in ("777", "888", "4444", "4141", "4545", "4646", "Provkommun", "7979"):
+    for value in ("777", "88881", "4444", "4141", "4545", "4646", "Provkommun", "7979"):
         assert value not in page
 
 

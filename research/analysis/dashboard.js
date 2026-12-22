@@ -163,7 +163,9 @@ function annualChart(leaders, official) {
   for (const r of official) entry(r.end.slice(0, 4)).periods.push(r);
   const rows = [...years.values()].sort((a, b) => a.year.localeCompare(b.year));
   for (const r of rows) r.periods.sort((a, b) => b.end.localeCompare(a.end));
-  const max = niceMax(Math.max(axisMax(leaders), ...rows.map((r) => r.periods[0]?.avg ?? 0)));
+  const visible = leaders.filter((r) => r.median != null);
+  const averages = rows.map((r) => r.periods[0]?.avg).filter(Number.isFinite);
+  const max = visible.length || averages.length ? niceMax(Math.max(axisMax(visible), ...averages)) : null;
   return { rows, max };
 }
 
@@ -239,18 +241,18 @@ if (typeof document !== "undefined") {
 
   function drawBox(track, r, pos) {
     if (hasWhiskers(r)) {
-      const whiskers = el("div", "whiskers");
+      const whiskers = el("span", "whiskers");
       whiskers.style.left = pos(r.p10);
       whiskers.style.width = `calc(${pos(r.p90)} - ${pos(r.p10)})`;
       track.append(whiskers);
     }
     if (typeof r.p25 === "number" && typeof r.p75 === "number") {
-      const band = el("div", "band");
+      const band = el("span", "band");
       band.style.left = pos(r.p25);
       band.style.width = `calc(${pos(r.p75)} - ${pos(r.p25)})`;
       track.append(band);
     }
-    const med = el("div", "median");
+    const med = el("span", "median");
     med.style.left = pos(r.median);
     track.append(med);
   }
@@ -446,31 +448,72 @@ if (typeof document !== "undefined") {
 
   const bfCells = (key) => (D.bf.cells[key] || []).map((row) => Object.fromEntries(D.bf.cols.map((c, i) => [c, row[i]])));
 
-  // These series have no personal marker and never enter the monthly range picker.
-  function seriesTable(id, headings, rows, empty) {
-    const target = $(id);
-    if (!rows.length) {
-      target.replaceChildren(el("p", "muted", empty));
-      return;
-    }
-    const max = niceMax(Math.max(1, ...rows.map((r) => r.days ?? 0)));
-    const table = el("table");
-    const header = table.createTHead().insertRow();
-    for (const title of headings) header.append(el("th", "", title));
-    const body = table.createTBody();
-    for (const { label, days, count, conflict } of rows) {
-      const row = body.insertRow();
-      const track = el("td", "trend");
-      if (days != null) {
-        const bar = el("span");
-        bar.style.width = (100 * days / max) + "%";
-        track.append(bar);
+  function drawAnnual(leaders, official) {
+    const target = $("annual");
+    const { rows, max } = annualChart(leaders, official);
+    const pos = (v) => (100 * v / max) + "%";
+    const days = (v) => v == null ? "–" : fmt.format(v);
+    const dates = (r) => dayName(r.start) + " – " + dayName(r.end);
+    target.replaceChildren();
+    if (!leaders.length) target.append(el("p", "note", "No archived leaders for this area and type."));
+    else if (!leaders.some(shown)) target.append(el("p", "note", "All archive figures except counts are hidden for privacy."));
+    if (!official.length) target.append(el("p", "note", "No published averages captured for this area and type."));
+
+    const head = el("div", "year-line year-head");
+    const axis = el("div", "axis");
+    if (max != null) axis.append(el("span", "", "0"), el("span", "", days(max / 2)), el("span", "", days(max)));
+    head.append(el("span", "", "Year"), axis, el("span", "", "Median"), el("span", "", "SSSB"), el("span", "", "n"));
+    target.append(head);
+
+    let previous;
+    for (const { year, leader, periods } of rows) {
+      if (previous && +year > previous + 1) {
+        const first = previous + 1, last = +year - 1;
+        const gap = first === last ? first : first + "–" + last;
+        target.append(el("div", "year-gap", gap + " · No observations"));
       }
-      const value = days == null ? (conflict ? "Conflict" : "–") : fmt.format(days);
-      row.append(el("th", "", label), track, el("td", "", value));
-      if (count != null) row.append(el("td", "", count));
+      previous = +year;
+      const latest = periods[0];
+      const fold = el("details");
+      const summary = el("summary", "year-line");
+      const label = el("span", "", year);
+      if (year === "2026") label.append(el("small", "", "Jan–May"));
+      const track = el("span", max == null ? "" : "annual-track");
+      track.setAttribute("aria-hidden", "true");
+      if (leader && shown(leader)) drawBox(track, leader, pos);
+      if (latest?.avg != null) {
+        const dot = el("i", "official-dot");
+        dot.style.left = pos(latest.avg);
+        track.append(dot);
+      }
+      if (latest) summary.title = "SSSB · " + dates(latest);
+      const median = days(leader?.median);
+      const avg = latest && latest.avg == null ? "!" : days(latest?.avg);
+      const n = leader?.n ?? 0;
+      summary.append(label, track, el("span", "", median), el("span", "", avg), el("span", "", n));
+      summary.setAttribute("aria-label", [
+        year === "2026" ? "January to May 2026" : year, "archive median " + median, "SSSB average " + avg, n + " archived listings",
+      ].join(", "));
+
+      const detail = el("div", "annual-detail");
+      if (leader && shown(leader)) {
+        const tails = hasWhiskers(leader) ? " · P10–P90 " + days(leader.p10) + "–" + days(leader.p90) : "";
+        detail.append(el("p", "", "Archive · Median " + median + " days · P25–P75 " +
+          days(leader.p25) + "–" + days(leader.p75) + tails));
+      } else {
+        detail.append(el("p", "muted", leader ? "Archive figures hidden for privacy." : "No archived leaders."));
+      }
+      if (latest) {
+        detail.append(el("p", "muted", "SSSB winning averages · Latest first"));
+        for (const r of periods) {
+          const line = el("div", "period");
+          line.append(el("span", "", dates(r)), el("strong", "", r.avg == null ? "Conflict" : days(r.avg) + " days"));
+          detail.append(line);
+        }
+      } else detail.append(el("p", "muted", "No official period captured."));
+      fold.append(summary, detail);
+      target.append(fold);
     }
-    target.replaceChildren(table);
   }
 
   function setupOlder() {
@@ -482,28 +525,7 @@ if (typeof document !== "undefined") {
 
     function draw() {
       const matches = (r) => r.area === area.value && r.type === type.value;
-      const years = new Map(leaders.filter(matches).map((r) => [r.year, r]));
-      const annual = [];
-      if (years.size) {
-        for (let year = 2007; year <= 2026; year++) {
-          if (year < 2026 && !years.has(String(year))) {
-            const first = year;
-            while (year < 2025 && !years.has(String(year + 1))) year++;
-            annual.push({ label: first === year ? year : first + "–" + year, count: 0 });
-            continue;
-          }
-          const point = years.get(String(year));
-          annual.push({ label: year === 2026 ? "Jan–May 2026" : year,
-            days: point?.median, count: point?.n ?? 0 });
-        }
-      }
-      seriesTable("leaders", ["Year", "", "Days", "Listings"], annual,
-        "No archived leaders for this area and type.");
-      const periods = official.filter(matches).map((r) => ({
-        label: dayName(r.start) + " – " + dayName(r.end), days: r.avg, conflict: r.avg == null,
-      }));
-      seriesTable("official", ["Period", "", "Days"], periods,
-        "No published averages captured for this area and type.");
+      drawAnnual(leaders.filter(matches), official.filter(matches));
     }
 
     function chooseArea() {

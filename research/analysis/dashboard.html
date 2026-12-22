@@ -87,15 +87,41 @@ table.range tr.group th {
 details.fold { margin: 8px 0 0; }
 details.fold > summary { cursor: pointer; color: var(--ink-2); font-size: 0.9rem; padding: 4px 0; }
 details.fold[open] > summary { color: var(--ink); }
-.series { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 24px; }
-.series h3 { font-size: 1rem; margin: 8px 0 4px; }
-.series table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.series th, .series td { border-bottom: 1px solid var(--grid); text-align: right; padding: 5px 0; }
-.series th:first-child { text-align: left; }
-.series tbody th { font-weight: 400; }
-.series td.trend { width: 35%; padding: 0 10px; }
-@media (max-width: 430px) { #official td.trend { width: 25%; padding: 0 6px; } }
-.trend span { display: block; height: 7px; background: var(--series-1); border-radius: 2px; }
+#annual { font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+.year-line {
+  display: grid; grid-template-columns: 6rem 1fr 5rem 5rem 4rem;
+  align-items: center; padding: 5px 0; text-align: right;
+}
+.year-line > :first-child { text-align: left; }
+.year-line small { display: block; font-size: 0.7rem; }
+summary.year-line { cursor: pointer; list-style: none; border-top: 1px solid var(--grid); }
+summary.year-line::-webkit-details-marker { display: none; }
+summary.year-line > :first-child::before { content: "▸"; color: var(--ink-2); margin-right: 5px; }
+details[open] > summary.year-line > :first-child::before { content: "▾"; }
+summary.year-line:hover, .annual-detail { background: color-mix(in srgb, var(--series-1) 6%, transparent); }
+.annual-detail { padding: 6px 12px; }
+.annual-detail p { margin: 3px 0; }
+.period { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+.period strong { white-space: nowrap; }
+.year-head, .year-gap { font-size: 0.75rem; color: var(--ink-2); }
+.year-gap { padding: 3px 0; border-top: 1px solid var(--grid); }
+.annual-track {
+  position: relative; margin-inline: 5px; height: 25px;
+  border-inline: 1px solid var(--grid);
+  background: linear-gradient(var(--grid), var(--grid)) center / 1px 100% no-repeat;
+}
+.official-dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: #be5400; box-shadow: 0 0 0 1px var(--surface);
+}
+.annual-track .official-dot { position: absolute; bottom: 0; transform: translateX(-50%); }
+@media (prefers-color-scheme: dark) { .official-dot { background: #ffac58; } }
+@media (max-width: 600px) {
+  .year-line { grid-template-columns: 3.8rem 1fr 3.2rem 2.9rem 1.8rem; }
+  #annual { font-size: 0.76rem; }
+  .year-head .axis { font-size: 0.68rem; }
+  .annual-track .median { box-shadow: 0 0 0 1px var(--surface); }
+}
 table.range {
   width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums;
 }
@@ -226,22 +252,18 @@ footer li { margin: 4px 0; }
       <label>Area <select id="older-area"></select></label>
       <label>Room type <select id="older-type"></select></label>
     </div>
-    <div class="series">
-      <div>
-        <h3>Archived listings</h3>
-        <p class="note">Median queue days of the last observed leader, by year first seen.
-        Captures can miss hours or days of later bids. Counts include only listings with a leader.</p>
-        <p class="note">A dash means no observations or a hidden median (fewer than five listings
-        or too much overlap with the report).</p>
-        <div id="leaders"></div>
-      </div>
-      <div>
-        <h3>SSSB winning averages</h3>
-        <p class="note">Average winning queue days over each published 12-month period.
-        Overlapping periods share lettings. Only captured periods appear, so dates can be uneven.</p>
-        <div id="official"></div>
-      </div>
+    <div class="key">
+      <span><i class="k-band"></i>Archived middle 50%</span>
+      <span><i class="k-med"></i>Median</span>
+      <span><i class="k-whiskers"></i>10th–90th percentile when available</span>
+      <span><i class="official-dot"></i>SSSB winning average</span>
     </div>
+    <p class="note">Queue days by year. Archived leaders are grouped by year first seen and can miss later bids.
+    Each dot shows the latest captured 12-month SSSB average ending that year.</p>
+    <p class="note">Select a year for quartiles and all captured periods. Periods can overlap.</p>
+    <div id="annual"></div>
+    <p class="note">n counts archived listings with a leader. A dash means no data or a hidden
+    figure (fewer than five listings or too much overlap with the report).</p>
   </details>
 </section>
 
@@ -288,7 +310,7 @@ footer li { margin: 4px 0; }
       <li>Förvaltaren areas: <span id="areas-fv"></span>.</li>
       <li>Earlier history combines the area and type choices from archived SSSB listings
       (2007 to May 2026) and SSSB’s published area statistics (2016–2025).
-      Each series uses its own scale.</li>
+      The chart uses one queue-days scale for both sources.</li>
       <li>SSSB, June–November 2026: aggregates of a public collector of SSSB's listings
       (Svadola/sssb-stats, unlicensed, so not redistributed: only medians, selected percentiles and
       counts). From December 2026: housing-watch's own half-hourly observations, recomputed
