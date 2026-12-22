@@ -3,7 +3,7 @@ Ideas for later. Nothing here is in scope until Simon says "now" (then it moves 
 
 ## Completed
 
-- 23 Dec: [co-living as a fallback](reports/co-living.md) researched. Nothing with an own bathroom at 7,000 kr or less, so nothing to watch. Homii is a second-hand site whose terms forbid automated collection.
+- 23 Dec: [co-living as a fallback](reports/co-living.md) researched. Nothing with an own bathroom at 7,000 kr or less, so nothing to watch. Kept for reference: reopen if Simon's budget or own-bathroom requirement changes (Simon, 23 Dec), and re-check the prices first. Homii is a second-hand site whose terms forbid automated collection.
 
 - 19 Dec: [privacy audit of the published report tables](reports/report-privacy-audit.md) merged. Three-way combinations wait until before any public website.
 

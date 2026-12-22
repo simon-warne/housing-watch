@@ -4,7 +4,7 @@ Updated 23 December 2026 CET. All work up to the 23 December tidy-up is merged i
 The main folder is on branch `mac-digest-main` (fast-forwarded to main on 23 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merging into main waits for Simon's yes. No next milestone is chosen; ideas are in [BACKLOG](BACKLOG.md), the newest being BF collective houses in the digest.
+Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merged into main (Simon, 23 Dec) and kept for reference if his budget changes. No next milestone is chosen; ideas are in [BACKLOG](BACKLOG.md), the newest being BF collective houses in the digest.
 
 Waiting on:
 - **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
