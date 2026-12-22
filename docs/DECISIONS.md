@@ -225,3 +225,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-22 · Approved merging dashboard-sssb-history into main and deploying the compact SSSB history chart to GitHub Pages. (Simon)
 - 2026-12-22 · Investigate the SSSB 90-day cluster, quantify late competition and add BF lead-lost alerts for booked listings · help decide when to apply and when to reconsider an application. Scope requested, plan pending. (Simon)
 - 2026-12-22 · Approved the two SSSB analyses and public rules check. Defer BF lead-lost alerts until an active BF application makes them useful. (Simon)
+- 2026-12-22 · Approved publishing history-analysis and merging the SSSB threshold and late competition findings into main. (Simon)
