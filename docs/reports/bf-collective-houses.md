@@ -11,6 +11,7 @@
 ## Checked
 - Tests first ([red output](evidence/bf-collective-houses-red.txt)). The never-alert tests passed from the start, because these houses were hidden, so they were proved by a deliberate break: with the type treated as an ordinary watched one, [they fail](evidence/bf-collective-houses-mutation.txt).
 - Weeks 49 and 50 rebuilt from the real history to a scratch folder with the old and the new code. The only differences are the count line, the BF section's row count and one row: Hökarängen, 3,792 kr. It is in both weeks because it closed on 8 December. None of the nine Sandhamnsgatan flats appears.
+- Full check green: lint, secret scan and 1,498 tests. A fresh review of the diff found nothing to fix.
 
 ## Decided by Simon (23 December)
 - A collective house let as Bostad snabbt still alerts as "first come". None has been seen so far.
