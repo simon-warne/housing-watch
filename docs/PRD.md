@@ -88,6 +88,8 @@ For SSSB, the weekly digest counts each listing ID once and includes the last ob
 
 **M9: Akademisk kvart** (Simon, 2026-12-20). The student unions' free sublet board ([scan](reports/student-boards.md)). No queue, so an alert means "new and fits": a whole flat (Lägenhet) with 1 room in Stockholm, Solna or Sundbyberg, move-in in the window (any length, move-out shown), rent up to `rent.max`, or up to `rent.stretch` tagged "over budget". Rooms in someone's home, bigger flats and other municipalities: digest only. One GET of the ad sitemap per run, then at most 10 ad pages (new or changed), logged out. An ad pings again only when one of its facts changes, not on a republish (Simon, 2026-12-20). The landlord's name, the street address, the description and photos are never stored; the street address appears only in the private push. Contacting a landlord stays manual. Plan: `docs/plans/ak-watcher.md`.
 
+**M10: Room brief** (Simon, 2026-12-24). Give a listing link, get one page: a recommendation, the trade-offs that need Simon, the facts with source and date, and what is still unknown. Building profiles are written once per address; the listing check runs per link. Briefs, profiles, destinations and queue days stay in the private Housing folder; the repo holds code and made-up test data. No scores, dashboard or automatic runs, and never booking. Plan: `docs/plans/room-brief.md`.
+
 ## 7. Principles (never broken)
 - **Notify only. Never book, decline or log in on my behalf.** (reCAPTCHA on booking; a second decline wipes my queue days.)
 - Be polite to SSSB: at most every 30 min, a clear user-agent, no parallel hammering.
