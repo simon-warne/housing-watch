@@ -361,6 +361,16 @@ def sssb_periods_since(
     return [(_listing(r), _removed(r, until)) for r in rows]
 
 
+def sssb_deadlines(conn: sqlite3.Connection, until: datetime) -> dict[str, datetime]:
+    """Each listing's booking deadline as known at `until`; unknown ones are left out."""
+    rows = conn.execute(
+        "SELECT listing_id, deadline FROM observations WHERE id IN "
+        "(SELECT MAX(id) FROM observations WHERE seen_at <= ? GROUP BY listing_id)",
+        (_ts(until),),
+    )
+    return {r["listing_id"]: _dl(r) for r in rows if r["deadline"]}
+
+
 def _insert(conn: sqlite3.Connection, id_: str, seen: str, state: dict) -> None:
     cols = ["listing_id", "seen_at", *ROW_COLS]
     marks = ", ".join("?" for _ in cols)

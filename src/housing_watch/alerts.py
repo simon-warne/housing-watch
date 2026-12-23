@@ -10,7 +10,7 @@ Sending is a callable (`send(alert)`), so M4 plugs in ntfy and tests plug in a f
 """
 
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
@@ -32,6 +32,7 @@ from housing_watch.history import (
     fv_seen_since,
     hs_seen_since,
     sbs_seen_since,
+    sssb_deadlines,
     sssb_periods_since,
 )
 from housing_watch.rules import (
@@ -59,7 +60,7 @@ from housing_watch.sssb import STOCKHOLM, Listing
 
 GRACE = timedelta(minutes=30)  # a late GitHub run still gets the last call
 DIGEST_CATCH_UP = timedelta(hours=24)
-NTFY_BODY_MAX = 1500  # under ntfy.PUSH_MAX with the title: the iPhone drops big pushes
+LIVE_WINDOW = timedelta(hours=48)  # PRD §1: live top days this close to a deadline
 ORDER = {
     "last_call": 0,
     "lead_lost": 1,
@@ -405,15 +406,37 @@ class DigestRow:
 
 
 @dataclass(frozen=True)
+class Pick:
+    """An open room to apply for: a line in the Sunday push (plan digest-push)."""
+
+    text: str
+    url: str
+    deadline: datetime | None
+
+
+@dataclass(frozen=True)
+class Early:
+    """An open room I could win within rent.max, but its move-in is before the window. SSSB only:
+    BF and FV ad pages with such a move-in are never read again, so their queue is stale."""
+
+    area: str
+    rent: int
+
+
+@dataclass(frozen=True)
 class Section:
-    """One source in the weekly digest: summary lines, the listed rows, the rows the push only
-    counts (over budget, after the window, other type), and the push title's suffix (M7)."""
+    """One source in the weekly digest: summary lines, the listed rows, the rows only counted in
+    the summary (over budget, after the window, other type), and the title's suffix (M7). For
+    the push: `picks`, `early`, and `also` (a source that never alerts: open rooms that fit)."""
 
     name: str
     head: tuple[str, ...]
     rows: tuple[DigestRow, ...]
     counted: tuple[DigestRow, ...]
     title: str
+    picks: tuple[Pick, ...] = ()
+    early: tuple[Early, ...] = ()
+    also: tuple[str, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -423,6 +446,7 @@ class Digest:
     since: datetime  # 7 days before
     title: str
     sections: tuple[Section, ...]  # SSSB first; other sources only with rows
+    early_before: str  # the month the move-in window starts, "April"
 
     @property
     def head(self) -> list[str]:
@@ -433,9 +457,85 @@ class Digest:
         """Every summary line, then every listed row: the full digest as text, never cut."""
         return "\n".join(self.head + [r.text for s in self.sections for r in s.rows])
 
+    # --- the Sunday push, also the top of the Mac file (Simon, 2026-12-23) ---
+    @property
+    def picks(self) -> list[Pick]:
+        """Every open room to apply for, first deadline first, unknown deadlines last."""
+        found = [p for s in self.sections for p in s.picks]
+        return sorted(found, key=lambda p: (p.deadline is None, p.deadline or self.moment))
+
+    @property
+    def push_title(self) -> str:
+        n = len(self.picks)
+        return f"Week {self.moment.isocalendar().week}: {n or 'nothing'} to apply for"
+
+    @property
+    def push_notes(self) -> list[str]:
+        """The lines under the rooms: could win but too early, and sources that never alert."""
+        early = [e for s in self.sections for e in s.early]
+        also = [s.also for s in self.sections if s.also and s.also[1]]
+        notes = [_early_line(early, self.early_before)] if early else []
+        if also:
+            notes.append("Also in the full list: " + ", ".join(f"{a} {n}" for a, n in also) + ".")
+        return notes
+
+
+PUSH_ROOMS = 5  # rooms, and areas in the "before April" line
+
+
+def _early_line(early: list[Early], month: str) -> str:
+    areas = sorted(Counter(e.area for e in early).items(), key=lambda p: (-p[1], p[0]))
+    rent = _kr(min(e.rent for e in early))
+    if len(early) == 1:
+        return f"1 room you could win, but move-in is before {month}: {areas[0][0]}. {rent}."
+    where = [f"{a} {n}" for a, n in areas[:PUSH_ROOMS]]
+    if (rest := len(areas) - PUSH_ROOMS) > 0:
+        where.append(f"{rest} other area" + ("" if rest == 1 else "s"))
+    return (
+        f"{len(early)} rooms you could win, but move-in is before {month}: "
+        f"{', '.join(where)}. From {rent}."
+    )
+
+
+# Short names for the push; any other type is shown as it is.
+PUSH_KINDS = {
+    "rum i korridor": "corridor",
+    "studentkorridor": "corridor",
+    "studentlägenhet": "student flat",
+    "ungdomslägenhet": "youth flat",
+    "1 rum & pentry": "studio",
+    "1 rum & kök": "studio",
+    "1 rum o kokvrå": "studio",
+    "1 rum o kök": "studio",
+}
+
+
+def _pick(
+    area: str, kind: str, source: str, rent: int, dl: datetime | None, tags: Iterable[str], url: str
+) -> Pick:
+    kind = PUSH_KINDS.get(kind.casefold(), kind)
+    parts = [f"{area} {kind}{f' ({source})' if source else ''}, {_kr(rent)}"]
+    if dl:
+        parts.append(f"by {_day(dl.astimezone(STOCKHOLM).date())}")
+    if tags := ", ".join(tags):
+        parts.append(tags)
+    return Pick(" · ".join(parts), url, dl)
+
+
+def _queue_tags(v: BfVerdict | FvVerdict, dl: datetime, at: datetime) -> list[str]:
+    """BF and FV: a tie may be my own application, and the queue is on the ad page, which is
+    read once and then only in the last LIVE_WINDOW (run.pick_bf_details)."""
+    tags = []
+    if v.status == "tied":
+        tags.append("tied (maybe you)")
+    elif v.status == "no applicants shown":
+        tags.append("no applicants shown")
+    if dl - at > LIVE_WINDOW and v.status != BfStatus.FIRST_COME:
+        tags.append("check queue")
+    return tags + (["over budget"] if getattr(v, "over_budget", False) else [])
+
 
 AFTER_WINDOW = "after the move-in window"
-DIGEST_DIR = "Housing/_claude/digests"  # on the Mac (M7, Simon 2026-11-30)
 
 
 def build_digest(
@@ -476,6 +576,19 @@ def build_digest(
         for v, removed in rows
         if not removed and v.eligible and v.ahead and v.listing.id not in booked
     )
+    # For the push: open now and not booked by me already. `at`, not `moment`: the counts end at
+    # the digest time, but this run's own fetch comes after it and decides what I can book.
+    deadlines = sssb_deadlines(hist, at)
+    current = {x.id: (x, removed) for x, removed in sssb_periods_since(hist, since, at)}
+    chances = [
+        (v, dl)
+        for x, removed in current.values()
+        if not removed
+        and x.id not in booked
+        and (v := classify(x, cfg, mine)).ahead
+        and ((dl := deadlines.get(x.id)) is None or dl > at)
+    ]
+    chances.sort(key=lambda p: rank_key(p[0]))
     # Move-in before the window: listed (Simon, 2026-11-26). After it: counted only.
     shown = sorted(
         (p for p in rows if p[0].listing.move_in <= cfg.move_in_to),
@@ -498,13 +611,34 @@ def build_digest(
         tuple(row(v, r) for v, r in shown),
         tuple(row(v, r, f"{AFTER_WINDOW}: ") for v, r in late),
         "",
+        picks=tuple(
+            _pick(
+                x.area,
+                x.type,
+                "",
+                x.rent,
+                dl,
+                (["tied"] if v.status == Status.TIED else [])
+                + (["over budget"] if v.over_budget else []),
+                _link(x.detail_url),
+            )
+            for v, dl in chances
+            if v.eligible and (x := v.listing)
+        ),
+        early=tuple(
+            Early(v.listing.area, v.listing.rent)
+            for v, _ in chances
+            if v.category == "alert"
+            and v.listing.move_in < cfg.move_in_from
+            and v.listing.rent <= cfg.rent_max
+        ),
     )
     others = [
-        _fv_digest(hist, cfg, _fv_mine(fv_points, at), since, until),
+        _fv_digest(hist, cfg, _fv_mine(fv_points, at), since, at, until),
         _sbs_digest(hist, cfg, since, until),
         _hs_digest(hist, cfg, since, until),
         _ak_digest(hist, cfg, since, until),
-        _bf_digest(hist, cfg, bf_since, since, until),
+        _bf_digest(hist, cfg, bf_since, since, at, until),
     ]
     sections = (sssb, *(s for s in others if s is not None))
     week = moment.isocalendar()
@@ -515,6 +649,7 @@ def build_digest(
         title=f"Weekly digest, week {week.week}: {len(rows)} seen, {open_ahead} winnable"
         + "".join(s.title for s in sections),
         sections=sections,
+        early_before=f"{cfg.move_in_from:%B}",
     )
 
 
@@ -528,22 +663,22 @@ def digest_alert(
     fv_points: FvPoints | None = None,
 ) -> Alert | None:
     """The weekly digest push, due from the digest time until 24 h later (catch-up for late
-    runs). Summary lines only, then where the full list is: the Mac builds that file (M7)."""
+    runs). Only the rooms to apply for, what I could win too early, and where the full list is
+    (Simon, 2026-12-23): the counts and winning ranges are in the Mac file (M7)."""
     moment = _digest_moment(cfg, now)
     if now.astimezone(UTC) - moment.astimezone(UTC) > DIGEST_CATCH_UP:
         return None
     d = build_digest(hist, cfg, queue, booked, now, bf_since, fv_points)
-    pointer = f"Full list: {DIGEST_DIR}/{d.week}.md"
-    lines = d.head
-    while lines and len("\n".join([*lines, pointer]).encode()) > NTFY_BODY_MAX:  # safety net
-        lines = lines[:-1]
+    lines = [f"• {p.text}" for p in d.picks[:PUSH_ROOMS]]
+    if len(d.picks) > PUSH_ROOMS:
+        lines.append(f"+{len(d.picks) - PUSH_ROOMS} more")
     return Alert(
         kind="digest",
         listing_id=None,
         state_key=d.week,
         priority="low",
-        title=d.title,
-        body="\n".join([*lines, pointer]),
+        title=d.push_title,
+        body="\n".join([*lines, *d.push_notes, f"Full list on the Mac: {d.week}"]),
         url=None,
     )
 
@@ -710,6 +845,7 @@ def _bf_digest(
     cfg: Config,
     since: date | None,
     week_start: datetime,
+    at: datetime,
     until: datetime | None = None,
 ) -> Section | None:
     """The BF section; None without BF rows in scope of a watched type. Collective houses are
@@ -740,6 +876,16 @@ def _bf_digest(
         key=lambda p: (not p[0].in_window, bf_rank_key(p[0])),
     )
     late = sorted((p for p in rows if p not in shown), key=lambda p: bf_rank_key(p[0]))
+    # As bf_listing_alerts: no queue date set → nothing to claim.
+    chances = [
+        v
+        for v, removed in sorted(rows, key=lambda p: bf_rank_key(p[0]))
+        if since
+        and not removed
+        and v.eligible
+        and v.status in CHANCE
+        and bf_deadline(v.listing.deadline) > at
+    ]
     head = []
     if rows:
         head = [
@@ -759,6 +905,23 @@ def _bf_digest(
         tuple(row(v, r) for v, r in shown + collective),
         tuple(row(v, r, f"{AFTER_WINDOW}: ") for v, r in late),
         f" · BF {len(rows)} seen, {open_chance} winnable" if rows else "",
+        picks=tuple(
+            _pick(
+                x.district,
+                _bf_kind(x),
+                "BF",
+                x.rent,
+                dl,
+                _queue_tags(v, dl, at),
+                BF_BASE + x.url,
+            )
+            for v in chances
+            if (x := v.listing) and (dl := bf_deadline(x.deadline))
+        ),
+        also=(
+            "BF collective houses",
+            sum(1 for v, r in collective if not r and bf_deadline(v.listing.deadline) > at),
+        ),
     )
 
 
@@ -915,6 +1078,7 @@ def _fv_digest(
     cfg: Config,
     mine: int | None,
     week_start: datetime,
+    at: datetime,
     until: datetime | None = None,
 ) -> Section | None:
     """The FV section; None without FV rows."""
@@ -942,6 +1106,14 @@ def _fv_digest(
         key=lambda p: (not p[0].in_window, p[0].category != "alert", fv_rank_key(p[0])),
     )
     late = [p for p in listed if p not in shown]
+    chances = [
+        v
+        for v, removed in sorted(rows, key=lambda p: fv_rank_key(p[0]))
+        if not removed
+        and v.eligible
+        and v.status in FV_CHANCE
+        and fv_deadline(v.listing.deadline) > at
+    ]
     head = (
         f"FV: {len(rows)} seen, {open_chance} winnable"
         + (f", {len(late)} after the window" if late else "")
@@ -962,6 +1134,11 @@ def _fv_digest(
             for (v, r), why in sorted(counted, key=lambda c: fv_rank_key(c[0][0]))
         ),
         f" · FV {len(rows)} seen, {open_chance} winnable",
+        picks=tuple(
+            _pick(x.area, x.type, "FV", x.rent, dl, _queue_tags(v, dl, at), fv_url(x))
+            for v in chances
+            if (x := v.listing) and (dl := fv_deadline(x.deadline))
+        ),
     )
 
 
@@ -1025,6 +1202,7 @@ def _list_digest(
         tuple(row(r) for r in shown),
         tuple(row(r, f"{w}: ") for r, w in sorted(why, key=lambda c: order(c[0]))),
         f" · {title_name} {len(rows)} seen, {len(shown)} within rent",
+        also=(name, sum(1 for v, _, removed in shown if not removed and v.window != "early")),
     )
 
 
@@ -1237,6 +1415,22 @@ def _ak_digest(
         tuple(row(r) for r in listed),
         tuple(row(r, "over stretch rent: ") for r in over),
         f" · AK {len(rows)} seen, {fit} fit",
+        picks=tuple(
+            _pick(
+                v.ad.town,
+                "flat",
+                "AK",
+                v.ad.rent,
+                None,
+                (["new"] if first >= week_start else [])
+                + ["fits"]
+                + (["check area"] if v.place == "unknown" else [])
+                + (["over budget"] if v.over_budget else []),
+                v.ad.url,
+            )
+            for v, first, removed in listed
+            if v.alert and not removed
+        ),
     )
 
 

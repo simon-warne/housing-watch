@@ -18,8 +18,8 @@ Busy week:
 > • Solna flat (AK), 5,500 kr · new, fits
 > Full list on the Mac: 2027-W14
 
-- **Listed:** open rooms that meet the alert rules and aren't booked, by deadline (unknown last), at most 5, then "+2 more". Tags: tied, over budget, no applicants shown. Akademisk kvart has no queue: "new, fits".
-- **"Before April":** open, winnable or tied, watched type, rent up to `rent.max`, only the move-in is too early. No line at 0.
+- **Listed:** open rooms that meet the alert rules and aren't booked, by deadline (unknown last), at most 5, then "+2 more". Tags: tied, over budget, no applicants shown. Akademisk kvart has no queue: "new, fits". BF and Förvaltaren: "check queue" when the deadline is more than 48 h away (their queue is read once, then only close to the deadline), and "tied (maybe you)". SSSB rooms come from this run's list, not the 17:00 cutoff the counts use.
+- **"Before April":** open, winnable or tied, watched type, rent up to `rent.max`, only the move-in is too early. SSSB only: other sources' queues are never read again for such rooms. No line at 0.
 - **"Also in the full list":** open rooms that fit from the sources that never alert (SBS, Heimstaden, BF collective houses), as counts. No line at 0. Added by Claude while building: the digest is their only way to the phone.
 - **Left out of the push:** seen and over-budget counts, winning ranges. They stay in the Mac file.
 - **Mac file:** opens with the same block, with links; the rest is unchanged.

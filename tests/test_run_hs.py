@@ -134,10 +134,11 @@ def test_a_bad_page_records_nothing(tmp_path, sssb, hs, capsys):
     assert count(tmp_path, "SELECT COUNT(*) FROM hs_observations") == 0
 
 
-def test_digest_has_this_runs_hs(tmp_path, sssb, hs):
+def test_digest_has_this_runs_hs(tmp_path, sssb, hs, built):
     sunday = datetime(2026, 11, 29, 18, 7, tzinfo=STHLM)
     _, phone = go(tmp_path, sssb, hs, sunday)
-    [d] = [a for a in phone.got if a.kind == "digest"]
+    assert [a.kind for a in phone.got].count("digest") == 1
+    [d] = built
     assert " · HS 20 seen, 1 within rent" in d.title and "Heimstaden: 20 seen" in d.body
 
 

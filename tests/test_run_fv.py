@@ -230,10 +230,11 @@ def test_setup_note_recurs_after_source_recovers(tmp_path, sssb, fv):
     assert state_rows(tmp_path, "SELECT count(*) FROM alerts WHERE kind='setup'") == [(2,)]
 
 
-def test_digest_has_this_runs_fv(tmp_path, sssb, fv):
+def test_digest_has_this_runs_fv(tmp_path, sssb, fv, built):
     sunday = datetime(2026, 11, 29, 18, 7, tzinfo=STHLM)
     _, phone, _ = go(tmp_path, sssb, fv, sunday)
-    [d] = [a for a in phone.got if a.kind == "digest"]
+    assert [a.kind for a in phone.got].count("digest") == 1
+    [d] = built
     assert "FV 17 seen" in d.title and "FV:" in d.body
 
 

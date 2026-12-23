@@ -336,11 +336,12 @@ def test_one_bad_detail_page_does_not_block_the_others(tmp_path, sssb):
     assert stored == [(CORRIDOR,)]
 
 
-def test_digest_survives_an_sssb_failure_and_has_this_runs_bf(tmp_path, sssb, bf):
+def test_digest_survives_an_sssb_failure_and_has_this_runs_bf(tmp_path, sssb, bf, built):
     sunday = datetime(2026, 11, 29, 18, 7, tzinfo=STHLM)
     sssb.fail = OSError("down")
     _, phone, _ = go(tmp_path, sssb, bf, sunday)
-    [d] = [a for a in phone.got if a.kind == "digest"]
+    assert [a.kind for a in phone.got].count("digest") == 1
+    [d] = built
     assert "BF 3 seen" in d.title  # Huddinge is out of scope
     assert "BF:" in d.body  # BF recorded in this very run
 

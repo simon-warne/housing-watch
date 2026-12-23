@@ -37,7 +37,7 @@ Never miss an SSSB room I can win, and build my own data on how many queue days 
 | **Winnable now** | New or changed listing that matches, and my queue days > current top (a tie is alerted as "tied", since SSSB's tie rule is unknown) | high |
 | **Last call** | About 5 h before a deadline (Simon, 2026-11-26): matches, and I'm still ahead | urgent (rings through Do Not Disturb) |
 | **Lead lost** | A listing I marked as booked: someone with more days has applied | high |
-| **Weekly digest** | Sunday 17:00 (Simon, 2026-11-30): the open rooms to apply for (at most 5, by deadline), rooms I could win if the move-in weren't too early, and counts of fitting rooms from sources that never alert (Simon, 2026-12-23). Counts, winning ranges and the full list, every listing with its link, are in a Markdown file built on the Mac (M7) | low |
+| **Weekly digest** | Sunday 17:00 (Simon, 2026-11-30): the open rooms to apply for (at most 5, by deadline), SSSB rooms I could win if the move-in weren't too early, and counts of fitting rooms from sources that never alert (Simon, 2026-12-23). Counts, winning ranges and the full list, every listing with its link, are in a Markdown file built on the Mac (M7) | low |
 | **Heartbeat** | Scraper failed, or 0 listings parsed, for 3 runs in a row | high |
 
 Each alert: area, address, rent, move-in, top days vs mine, applicants, deadline, link. No duplicates for the same listing and state.

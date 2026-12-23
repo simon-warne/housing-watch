@@ -245,4 +245,5 @@ def test_week_with_only_a_collective_house(tmp_path):
 def test_collective_line_in_the_push_but_not_the_rows(tmp_path):
     conn = hist_with(tmp_path, {}, with_type("Kollektivbostad"))
     a = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18, bf_since=SINCE)
+    assert "Also in the full list: BF collective houses 1." in a.body.splitlines()
     assert a.body.count("ollective") == 1 and "Kollektivbostad" not in a.body

@@ -263,7 +263,6 @@ def test_removed_listing_gets_no_alerts(hist):
 # --- Weekly digest ---
 SUNDAY_17 = datetime(2026, 11, 29, 17, 0, tzinfo=STHLM)  # digest time (Simon, 2026-11-30)
 SUNDAY_18 = datetime(2026, 11, 29, 18, 0, tzinfo=STHLM)
-POINTER = "Full list: Housing/_claude/digests/2026-W48.md"
 
 
 @pytest.mark.parametrize(
@@ -343,22 +342,6 @@ def test_full_digest_is_never_cut(tmp_path):
     a = build_digest(many_rows(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
     assert a.body.count("Strix, Rum i korridor") == 300 and "more" not in a.body
     assert len(a.sections[0].rows) == 300
-
-
-def test_digest_push_is_summary_only(hist):
-    full = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
-    a = digest_alert(hist, CFG, Q, frozenset(), SUNDAY_18)
-    assert a.title == full.title
-    lines = a.body.splitlines()
-    assert lines[0].startswith("Winning days by area: ")
-    assert lines[-1] == POINTER
-    assert not any(" · top " in line for line in lines)  # no listing lines
-
-
-def test_digest_push_stays_short(tmp_path):
-    a = digest_alert(many_rows(tmp_path), CFG, Q, frozenset(), SUNDAY_18)
-    assert len(a.body.encode()) < 1000 and "more" not in a.body
-    assert len((a.title + a.body).encode()) < 1500  # well under ntfy.PUSH_MAX (week 48 bug)
 
 
 def test_rows_link_to_https(hist):
@@ -481,11 +464,8 @@ def test_sssb_monday_catchup_uses_sunday_queue_days(tmp_path):
     record(hist, [replace(strix, top_days=184)], {}, T0)  # behind on Sunday, tied on Monday
     monday = SUNDAY_17 + timedelta(hours=12)
     push = digest_alert(hist, CFG, Q, frozenset(), monday)
-    assert "1 seen, 0 winnable" in push.title
-    assert (
-        push.title
-        == build_digest(
-            hist, CFG, Q, frozenset(), monday + timedelta(days=7), moment=SUNDAY_17
-        ).title
-    )
+    assert push.title == "Week 48: nothing to apply for"
+    late = build_digest(hist, CFG, Q, frozenset(), monday)
+    rebuilt = build_digest(hist, CFG, Q, frozenset(), monday + timedelta(days=7), moment=SUNDAY_17)
+    assert "1 seen, 0 winnable" in late.title and late.title == rebuilt.title
     hist.close()

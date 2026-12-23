@@ -87,9 +87,17 @@ def render(d: Digest, built: datetime) -> str:
         f"{_at(d.since)} – {_at(d.moment)} (Stockholm). Built {_at(built)}. "
         "SSSB rows show the state at the weekly cutoff. Heimstaden links go to its list page.",
         "",
-        f"**{d.title}**",
+        f"**{d.push_title}**",
         "",
+    ]
+    if d.picks:
+        out += [*(item(p.text, p.url) for p in d.picks), ""]
+    for note in d.push_notes:
+        out += [note, ""]
+    out += [
         "## Summary",
+        "",
+        f"**{d.title}**",
         "",
         *(f"- {line}" for line in d.head),
         "",
@@ -98,7 +106,7 @@ def render(d: Digest, built: datetime) -> str:
         out += [f"## {s.name} ({len(s.rows)} listed)", ""]
         out += [item(r.text, r.url) for r in s.rows] or ["- none"]
         if s.counted:
-            out += ["", "### Not alerted (counted in the push)", ""]
+            out += ["", "### Not alerted (counted in the summary)", ""]
             out += [item(r.text, r.url) for r in s.counted]
         out.append("")
     return "\n".join(out)

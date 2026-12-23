@@ -150,10 +150,11 @@ def test_a_page_that_doesnt_line_up_records_nothing(tmp_path, sssb, sbs, capsys)
     assert count(tmp_path, "SELECT COUNT(*) FROM sbs_observations") == 0
 
 
-def test_digest_has_this_runs_sbs(tmp_path, sssb, sbs):
+def test_digest_has_this_runs_sbs(tmp_path, sssb, sbs, built):
     sunday = datetime(2026, 11, 29, 18, 7, tzinfo=STHLM)
     _, phone, _ = go(tmp_path, sssb, sbs, sunday)
-    [d] = [a for a in phone.got if a.kind == "digest"]
+    assert [a.kind for a in phone.got].count("digest") == 1
+    [d] = built
     assert "SBS 16 seen, 0 within rent" in d.title and "SBS: 16 seen" in d.body
 
 

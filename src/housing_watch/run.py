@@ -34,6 +34,7 @@ from housing_watch import ak, bf, fv
 from housing_watch.ak import AkAd, AkRef, ak_get, parse_ad, parse_sitemap
 from housing_watch.alerts import (
     GRACE,
+    LIVE_WINDOW,
     Alert,
     ak_alerted,
     ak_fact_key,
@@ -114,7 +115,6 @@ DETAIL_CAP = 10  # BF and FV detail requests per run
 # July 2026 had up to 23 SSSB listings worth a detail closing within 48 h (plan
 # watch-hardening, Simon 2026-12-17): still PAUSE_S apart, well inside the job timeout.
 SSSB_DETAIL_CAP = 25
-LIVE_WINDOW = timedelta(hours=48)  # PRD §1: live top days this close to a deadline
 GUARD = timedelta(minutes=25)  # never two list fetches closer than this (plan M4)
 BACK_OFF_AFTER = 3  # failed fetches in a row (the heartbeat's 3rd) before a guarded source waits
 GUARD_SLACK = timedelta(minutes=5)  # runs drift: a longer source guard is its interval minus this

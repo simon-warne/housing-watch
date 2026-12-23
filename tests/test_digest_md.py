@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from housing_watch import digest_md
-from housing_watch.alerts import build_digest, digest_alert
+from housing_watch.alerts import build_digest
 from housing_watch.bf import BfDetail
 from housing_watch.config import load_config, load_queue_days
 from housing_watch.fv import FvDetail
@@ -72,7 +72,7 @@ def test_every_source_has_a_section(hist):
     assert text.index("## SBS") < text.index("## Heimstaden") < text.index("## BF")
 
 
-def test_summary_matches_the_push(hist):
+def test_the_summary_has_every_count(hist):
     d = build_digest(hist, CFG, Q, frozenset(), SUNDAY_1720)
     text = digest_md.render(d, built=SUNDAY_1720)
     assert f"**{d.title}**" in text
@@ -95,7 +95,7 @@ def test_counted_rows_are_listed_too(hist):
     text = digest_md.render(d, built=SUNDAY_1720)
     sbs = next(s for s in d.sections if s.name == "SBS")
     assert sbs.counted  # SBS has rooms over budget today
-    assert "### Not alerted (counted in the push)" in text
+    assert "### Not alerted (counted in the summary)" in text
     for r in sbs.counted:
         assert r.text in text
 
@@ -235,7 +235,7 @@ def test_failed_fetch_writes_nothing(tmp_path):
     assert not (tmp_path / "digests").exists() or not list((tmp_path / "digests").iterdir())
 
 
-def test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild(tmp_path):
+def test_sssb_relisting_keeps_closed_ranges_in_the_file_and_week_rebuild(tmp_path):
     path = tmp_path / "history.sqlite"
     conn = open_db(path)
     base = next(x for x in fixture_listings(T0) if x.id == STRIX)
@@ -253,9 +253,9 @@ def test_sssb_relisting_keeps_closed_ranges_in_push_and_week_rebuild(tmp_path):
         poll(when, top)
         poll(when, top)  # repeating a successful run is harmless
     expected = "Winning days by area: Strix 23–75"
-    push = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_1720)
-    assert expected in push.body
-    assert "2 seen, 1 winnable" in push.title
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_1720)
+    assert expected in d.head
+    assert "2 seen, 1 winnable" in d.title
 
     cutoff = SUNDAY_1720.replace(minute=0)
     poll(cutoff + timedelta(minutes=5), 260)
