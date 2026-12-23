@@ -233,3 +233,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-23 · November checks closed: queue days match Mina sidor, no false SSSB or BF alerts, the Sunday push arrives. Redesign the cluttered digest push: top of the backlog · (Simon)
 - 2026-12-23 · Merge `close-november-checks` into main, push, and fast-forward `mac-digest-main` · (Simon)
 - 2026-12-23 · BF collective houses plan approved ([plan](plans/bf-collective-houses.md)): digest only, at most 1.5 rooms, rent up to `rent.max`, tagged "collective house, check conditions"; one let as Bostad snabbt still alerts as first come; PRD §3 changed to match · small ones passed unseen · (Simon)
+- 2026-12-23 · Merge `bf-collective-houses` into main, push, and fast-forward `mac-digest-main` · (Simon)

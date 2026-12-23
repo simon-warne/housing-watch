@@ -1,10 +1,10 @@
 # Status (overwritten at the end of every session)
-Updated 23 December 2026 CET. All work up to the 23 December tidy-up is merged into main, with no open PRs; `bf-collective-houses` is not merged yet. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
+Updated 23 December 2026 CET. All work up to the BF collective houses (23 December) is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
 The main folder is on branch `mac-digest-main` (fast-forwarded to main on 23 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merged into main (Simon, 23 Dec) and kept for reference if his budget changes. M4, M5 and M7 are accepted (Simon, 23 Dec): the computed queue days match Mina sidor, there were no false alerts, and the Sunday push arrives. BF collective houses in the digest are built on branch `bf-collective-houses` ([report](reports/bf-collective-houses.md)), waiting for Simon's yes to merge; after the merge, fast-forward `mac-digest-main` too, before Sunday 27 Dec 17:00. Next: the digest push redesign ([BACKLOG](BACKLOG.md)).
+Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merged into main (Simon, 23 Dec) and kept for reference if his budget changes. M4, M5 and M7 are accepted (Simon, 23 Dec): the computed queue days match Mina sidor, there were no false alerts, and the Sunday push arrives. BF collective houses are in the digest, merged into main (Simon, 23 Dec; [report](reports/bf-collective-houses.md)); the first digest with them is Sunday 27 Dec. Next: the digest push redesign ([BACKLOG](BACKLOG.md)).
 
 Waiting on:
 - **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
