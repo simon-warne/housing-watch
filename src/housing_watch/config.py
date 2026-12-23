@@ -27,6 +27,7 @@ class ConfigError(Exception):
 @dataclass(frozen=True)
 class BfConfig:
     types: tuple[str, ...]
+    collective_types: tuple[str, ...]  # small ones are listed in the digest, never alerted
     bostad_snabbt: bool
     municipalities: tuple[str, ...]
     tier1: tuple[str, ...]
@@ -251,8 +252,21 @@ def load_config(path: str | Path) -> Config:
         raise ConfigError('digest.time: expected "HH:MM"')
 
     bf = _keys(
-        d["bf"], {"types", "bostad_snabbt", "municipalities", "tier1", "alert_max_rooms"}, "bf"
+        d["bf"],
+        {
+            "types",
+            "collective_types",
+            "bostad_snabbt",
+            "municipalities",
+            "tier1",
+            "alert_max_rooms",
+        },
+        "bf",
     )
+    bf_types = _names(bf["types"], "bf.types")
+    bf_collective = _names(bf["collective_types"], "bf.collective_types")
+    if {t.casefold() for t in bf_types} & {t.casefold() for t in bf_collective}:
+        raise ConfigError("bf: a type is in both types and collective_types")
     if not isinstance(bf["bostad_snabbt"], bool):
         raise ConfigError("bf.bostad_snabbt: expected true or false")
     rooms = bf["alert_max_rooms"]
@@ -306,7 +320,8 @@ def load_config(path: str | Path) -> Config:
         digest_weekday=WEEKDAYS.index(dig["weekday"]),
         digest_time=time(int(m.group(1)), int(m.group(2))),
         bf=BfConfig(
-            types=_names(bf["types"], "bf.types"),
+            types=bf_types,
+            collective_types=bf_collective,
             bostad_snabbt=bf["bostad_snabbt"],
             municipalities=_names(bf["municipalities"], "bf.municipalities"),
             tier1=_names(bf["tier1"], "bf.tier1"),

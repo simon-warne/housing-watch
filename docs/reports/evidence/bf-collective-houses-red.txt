@@ -1,0 +1,58 @@
+warning: `VIRTUAL_ENV=~/Developer/housing-watch/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+.......................................F...F............................ [ 38%]
+......................................................FFFF.............. [ 77%]
+.........FF...FF...........................                              [100%]
+=================================== FAILURES ===================================
+E   AttributeError: 'BfConfig' object has no attribute 'collective_types'
+tests/test_config.py:163: AttributeError: 'BfConfig' object has no attribute 'collective_types'
+E   KeyError: 'collective_types'
+tests/test_config.py:181: KeyError: 'collective_types'
+E   AssertionError: assert ('other' == 'collective'
+      
+      - collective
+      + other)
+tests/test_rules_bf.py:133: AssertionError: assert ('other' == 'collective'
+E   AssertionError: assert ('other' == 'collective'
+      
+      - collective
+      + other)
+tests/test_rules_bf.py:133: AssertionError: assert ('other' == 'collective'
+E   AssertionError: assert ('other' == 'collective'
+      
+      - collective
+      + other)
+tests/test_rules_bf.py:133: AssertionError: assert ('other' == 'collective'
+E   AssertionError: assert ('other' == 'collective'
+      
+      - collective
+      + other)
+tests/test_rules_bf.py:133: AssertionError: assert ('other' == 'collective'
+E   AssertionError: assert ('BF: 107 see...ed this week') == ('BF: 107 see...ve houses: 1')
+      
+      Right contains one more item: 'BF collective houses: 1'
+      Use -v to get more diff
+tests/test_alerts_bf.py:214: AssertionError: assert ('BF: 107 see...ed this week') == ('BF: 107 see...ve houses: 1')
+E   AssertionError: assert False
+     +  where False = <built-in method endswith of str object at 0x10be8fab0>(' · collective house, check conditions, closed')
+     +    where <built-in method endswith of str object at 0x10be8fab0> = 'BF Tallkrogen, Studentlägenhet, 12,290 kr · top ? · no detail yet'.endswith
+     +      where 'BF Tallkrogen, Studentlägenhet, 12,290 kr · top ? · no detail yet' = DigestRow(text='BF Tallkrogen, Studentlägenhet, 12,290 kr · top ? · no detail yet', url='https://bostad.stockholm.se/bostad/202620854/').text
+tests/test_alerts_bf.py:227: AssertionError: assert False
+E   AttributeError: 'NoneType' object has no attribute 'head'
+tests/test_alerts_bf.py:241: AttributeError: 'NoneType' object has no attribute 'head'
+E   AssertionError: assert (0 == 1)
+     +  where 0 = <built-in method count of str object at 0x111087df0>('ollective')
+     +    where <built-in method count of str object at 0x111087df0> = 'Winning days by area: none closed this week\nBF: 107 seen, 0 winnable\nBF winning dates: none closed this week\nFull list: Housing/_claude/digests/2026-W48.md'.count
+     +      where 'Winning days by area: none closed this week\nBF: 107 seen, 0 winnable\nBF winning dates: none closed this week\nFull list: Housing/_claude/digests/2026-W48.md' = Alert(kind='digest', listing_id=None, state_key='2026-W48', priority='low', title='Weekly digest, week 48: 0 seen, 0 w...nBF winning dates: none closed this week\nFull list: Housing/_claude/digests/2026-W48.md', url=None, compact_body=None).body
+tests/test_alerts_bf.py:248: AssertionError: assert (0 == 1)
+=========================== short test summary info ============================
+FAILED tests/test_config.py::test_real_config_bf_section - AttributeError: 'B...
+FAILED tests/test_config.py::test_bad_bf_section_raises[<lambda>3] - KeyError...
+FAILED tests/test_rules_bf.py::test_small_collective_house_has_its_own_category[kw0]
+FAILED tests/test_rules_bf.py::test_small_collective_house_has_its_own_category[kw1]
+FAILED tests/test_rules_bf.py::test_small_collective_house_has_its_own_category[kw2]
+FAILED tests/test_rules_bf.py::test_small_collective_house_has_its_own_category[kw3]
+FAILED tests/test_alerts_bf.py::test_collective_house_in_the_digest - Asserti...
+FAILED tests/test_alerts_bf.py::test_closed_collective_house_is_marked_and_not_in_the_winning_dates
+FAILED tests/test_alerts_bf.py::test_week_with_only_a_collective_house - Attr...
+FAILED tests/test_alerts_bf.py::test_collective_line_in_the_push_but_not_the_rows
+10 failed, 177 passed in 2.72s

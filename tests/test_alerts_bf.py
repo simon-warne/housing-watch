@@ -10,6 +10,7 @@ import pytest
 from housing_watch.alerts import (
     bf_listing_alerts,
     build_digest,
+    digest_alert,
     dispatch,
     open_state,
     run_failed,
@@ -176,3 +177,72 @@ def test_digest_without_bf_rows_is_unchanged(tmp_path):
     hist = open_db(tmp_path / "h.sqlite")
     a = build_digest(hist, CFG, Q, frozenset(), SUNDAY_18)
     assert "BF" not in a.title and "BF" not in a.body
+
+
+# --- collective houses: digest only (Simon, 2026-12-23) ---
+def with_type(type_, **kw):
+    """The corridor listing with made-up facts that would alert for a watched type."""
+    facts = {"type": type_, "rent": 4000, "rooms": 1.0, **kw}
+    return [replace(x, **facts) if x.id == CORRIDOR else x for x in bf_listings()]
+
+
+def bf_section(conn):
+    d = build_digest(conn, CFG, Q, frozenset(), SUNDAY_18, bf_since=SINCE)
+    return d, next((s for s in d.sections if s.name == "BF"), None)
+
+
+@pytest.mark.parametrize("when", [T0, LAST_CALL_AT])
+@pytest.mark.parametrize("top", [DET.top_dates, ()])
+def test_collective_house_never_alerts(tmp_path, when, top):
+    """Winning queue date, move-in in the window, detail fetched this run: still silent.
+    The same listing as a student flat does alert, so the type alone decides."""
+    det = replace(DET, top_dates=top)
+    house = hist_with(tmp_path, {CORRIDOR: det}, with_type("Kollektivbostad"))
+    assert bf_listing_alerts(house, CFG, SINCE, FRESH, when) == []
+    assert bf_listing_alerts(house, CFG, SINCE, {CORRIDOR: det}, when) == []
+    (tmp_path / "flat").mkdir()
+    flat = hist_with(tmp_path / "flat", {CORRIDOR: det}, with_type("Studentlägenhet"))
+    if when == LAST_CALL_AT or top:  # no applicants shown: last call only
+        assert len(bf_listing_alerts(flat, CFG, SINCE, FRESH, when)) == 1
+
+
+def test_collective_house_in_the_digest(tmp_path):
+    (tmp_path / "b").mkdir()
+    before, plain = bf_section(hist_with(tmp_path / "b", {}, with_type("Hyresrätt")))
+    after, s = bf_section(hist_with(tmp_path, {}, with_type("Kollektivbostad")))
+    assert after.title == before.title  # not in "seen", the title is no longer
+    assert s.head == (*plain.head, "BF collective houses: 1")
+    assert s.rows[:-1] == plain.rows and s.counted == plain.counted
+    assert s.rows[-1].text == (
+        "BF Norra Djurgården, Kollektivbostad, 4,000 kr · apply by 2026-11-29"
+        " · collective house, check conditions"
+    )
+    assert s.rows[-1].url == "https://bostad.stockholm.se/bostad/202619429/"
+
+
+def test_closed_collective_house_is_marked_and_not_in_the_winning_dates(tmp_path):
+    conn = hist_with(tmp_path, {CORRIDOR: DET}, with_type("Kollektivbostad"))
+    bf_record(conn, [x for x in bf_listings(SUNDAY_18) if x.id != CORRIDOR], {}, SUNDAY_18)
+    _, s = bf_section(conn)
+    assert s.rows[-1].text.endswith(" · collective house, check conditions, closed")
+    assert "BF winning dates: none closed this week" in s.head
+
+
+@pytest.mark.parametrize("kw", [{"rooms": 3.0}, {"rent": 9000}, {"municipality": "Huddinge"}])
+def test_no_collective_line_when_none_fits(tmp_path, kw):
+    d, s = bf_section(hist_with(tmp_path, {}, with_type("Kollektivbostad", **kw)))
+    assert "ollekti" not in d.body and "collective" not in d.body
+    assert len(s.head) == 2
+
+
+def test_week_with_only_a_collective_house(tmp_path):
+    only = [x for x in with_type("Kollektivbostad") if x.id == CORRIDOR]
+    d, s = bf_section(hist_with(tmp_path, {}, only))
+    assert s.head == ("BF collective houses: 1",) and len(s.rows) == 1
+    assert "BF" not in d.title
+
+
+def test_collective_line_in_the_push_but_not_the_rows(tmp_path):
+    conn = hist_with(tmp_path, {}, with_type("Kollektivbostad"))
+    a = digest_alert(conn, CFG, Q, frozenset(), SUNDAY_18, bf_since=SINCE)
+    assert a.body.count("ollective") == 1 and "Kollektivbostad" not in a.body

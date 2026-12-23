@@ -1,0 +1,7 @@
+FF.FF                                                                    [100%]
+=========================== short test summary info ============================
+FAILED tests/test_alerts_bf.py::test_collective_house_never_alerts[top0-when0]
+FAILED tests/test_alerts_bf.py::test_collective_house_never_alerts[top0-when1]
+FAILED tests/test_alerts_bf.py::test_collective_house_never_alerts[top1-when1]
+FAILED tests/test_run_bf.py::test_collective_house_gets_no_detail_page_and_no_ping
+4 failed, 1 passed, 48 deselected in 0.16s

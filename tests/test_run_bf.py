@@ -393,3 +393,13 @@ def test_conditions_yield_to_queue_and_deadline_at_push_limit(tmp_path, sssb, bf
     assert len(payload) <= PUSH_MAX
     assert json.loads(payload)["message"].startswith(core)
     assert json.loads(payload)["click"] == alert.url
+
+
+def test_collective_house_gets_no_detail_page_and_no_ping(tmp_path, sssb, bf):
+    """Digest only (Simon, 2026-12-23): no extra request to BF, even close to the deadline."""
+    item = next(i for i in bf.items if str(i["LagenhetId"]) == CORRIDOR)
+    item.update(Lagenhetstyp="Kollektivbostad", Hyra=4000)
+    for when in (T0, CLOSE - timedelta(hours=40), CLOSE - timedelta(hours=4)):
+        bf.calls.clear()
+        rc, phone, _ = go(tmp_path, sssb, bf, when)
+        assert rc == 0 and bf.calls == [LIST_URL] and bf_ids(phone) == []

@@ -8,7 +8,7 @@ import pytest
 
 from housing_watch.bf import BfDetail, parse_bf_list
 from housing_watch.config import load_config
-from housing_watch.rules import BfStatus, bf_classify, bf_ranked, bf_status
+from housing_watch.rules import BfStatus, bf_classify, bf_ranked, bf_status, bf_worth_details
 
 FIX = Path(__file__).parent / "fixtures" / "bf"
 T0 = datetime(2026, 11, 26, 19, 34, tzinfo=UTC)
@@ -118,3 +118,29 @@ def test_ranking_below_ground_last_and_no_floor_is_fine(corridor):
     b = bf_classify(replace(corridor, id="2", rent=5000, floor=None), IN_WINDOW, CFG, SINCE)
     c = bf_classify(replace(corridor, id="3", rent=5900, floor=0.5), IN_WINDOW, CFG, SINCE)
     assert [v.listing.id for v in bf_ranked([a, b, c])] == ["2", "3", "1"]
+
+
+# --- collective houses: digest only (Simon, 2026-12-23) ---
+def collective(corridor, **kw):
+    """Made up: small, cheap and in the inner city, so only the type can hold it back."""
+    return replace(corridor, **{"type": "Kollektivbostad", "rooms": 1.0, "rent": 4000, **kw})
+
+
+@pytest.mark.parametrize("kw", [{}, {"rooms": 1.5}, {"rent": CFG.rent_max}, {"district": "Kista"}])
+def test_small_collective_house_has_its_own_category(corridor, kw):
+    x = collective(corridor, **kw)
+    v = bf_classify(x, IN_WINDOW, CFG, SINCE)
+    assert v.category == "collective" and v.tier is not None
+    assert v.status == BfStatus.WINNABLE and v.in_window and not v.eligible
+    assert not bf_worth_details(x, CFG)
+
+
+@pytest.mark.parametrize("kw", [{"rooms": 2.0}, {"rent": CFG.rent_max + 1}, {"rent": None}])
+def test_large_or_expensive_collective_house_stays_hidden(corridor, kw):
+    v = bf_classify(collective(corridor, **kw), IN_WINDOW, CFG, SINCE)
+    assert v.category == "other" and not v.eligible
+
+
+def test_collective_house_as_bostad_snabbt_still_counts_as_first_come(corridor):
+    v = bf_classify(collective(corridor, bostad_snabbt=True), IN_WINDOW, CFG, SINCE)
+    assert v.category == "alert" and v.status == BfStatus.FIRST_COME and v.eligible

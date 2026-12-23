@@ -46,6 +46,9 @@ digest:
 bf:
   # Lagenhetstyp values that count. Bostad snabbt listings count whatever their type.
   types: [Studentlägenhet, Studentkorridor, Ungdomslägenhet, UngdomKorttid, Korttidskontrakt]
+  # Collective houses (Simon, 2026-12-23): digest only, never an alert. Listed up to
+  # alert_max_rooms and rent.max, tagged "check conditions" (some have age limits or an own queue).
+  collective_types: [Kollektivbostad]
   bostad_snabbt: true
   # Everything outside these municipalities is out of scope (not alerted, not in the digest).
   municipalities: [Stockholm, Solna, Sundbyberg]

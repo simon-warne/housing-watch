@@ -160,6 +160,7 @@ def test_real_config_bf_section():
         "UngdomKorttid",
         "Korttidskontrakt",
     )
+    assert bf.collective_types == ("Kollektivbostad",)
     assert bf.bostad_snabbt is True
     assert bf.municipalities == ("Stockholm", "Solna", "Sundbyberg")
     assert bf.alert_max_rooms == 1.5
@@ -177,6 +178,10 @@ def test_real_config_bf_section():
         lambda d: d.pop("bf"),
         lambda d: d["bf"].pop("tier1"),
         lambda d: d["bf"].update(types=[]),
+        lambda d: d["bf"].pop("collective_types"),
+        lambda d: d["bf"].update(collective_types=[]),
+        lambda d: d["bf"].update(collective_types="Kollektivbostad"),
+        lambda d: d["bf"].update(collective_types=["studentkorridor"]),  # also in types
         lambda d: d["bf"].update(municipalities=[]),
         lambda d: d["bf"].update(bostad_snabbt="yes"),
         lambda d: d["bf"].update(alert_max_rooms=0),

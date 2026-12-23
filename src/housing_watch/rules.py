@@ -115,12 +115,15 @@ CHANCE = {BfStatus.WINNABLE, BfStatus.TIED, BfStatus.NO_APPLICANTS_SHOWN, BfStat
 
 
 def bf_category(x: BfListing, cfg: Config) -> str:
-    """'alert' (watched type, few rooms), 'digest' (watched, more rooms) or 'other'."""
+    """'alert' (watched type, few rooms), 'digest' (watched, more rooms), 'collective' (a small
+    collective house within rent: digest only) or 'other'."""
     watched = (x.bostad_snabbt and cfg.bf.bostad_snabbt) or x.type.casefold() in (
         t.casefold() for t in cfg.bf.types
     )
     if not watched:
-        return "other"
+        fits = x.rooms <= cfg.bf.alert_max_rooms and x.rent is not None and x.rent <= cfg.rent_max
+        collective = x.type.casefold() in (t.casefold() for t in cfg.bf.collective_types)
+        return "collective" if collective and fits else "other"
     return "alert" if x.rooms <= cfg.bf.alert_max_rooms else "digest"
 
 

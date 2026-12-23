@@ -712,14 +712,19 @@ def _bf_digest(
     week_start: datetime,
     until: datetime | None = None,
 ) -> Section | None:
-    """The BF section; None without BF rows in scope of a watched type."""
-    rows = [
+    """The BF section; None without BF rows in scope of a watched type. Collective houses are
+    listed last and counted on their own line, never in "seen" (Simon, 2026-12-23)."""
+    in_scope = [
         (v, removed)
         for x, d, removed in bf_seen_since(hist, week_start, until)
         if (v := bf_classify(x, d, cfg, since)).tier is not None and v.category != "other"
     ]
-    if not rows:
+    if not in_scope:
         return None
+    rows = [p for p in in_scope if p[0].category != "collective"]
+    collective = sorted(
+        (p for p in in_scope if p[0].category == "collective"), key=lambda p: bf_rank_key(p[0])
+    )
     winning: dict[tuple[int, str], list[date]] = defaultdict(list)
     for v, removed in rows:
         if removed and v.category == "alert" and v.detail and v.detail.top_dates:
@@ -735,26 +740,33 @@ def _bf_digest(
         key=lambda p: (not p[0].in_window, bf_rank_key(p[0])),
     )
     late = sorted((p for p in rows if p not in shown), key=lambda p: bf_rank_key(p[0]))
-    head = (
-        f"BF: {len(rows)} seen, {open_chance} winnable"
-        + (f", {len(late)} after the window" if late else ""),
-        "BF winning dates: " + (" · ".join(ranges) or "none closed this week"),
-    )
+    head = []
+    if rows:
+        head = [
+            f"BF: {len(rows)} seen, {open_chance} winnable"
+            + (f", {len(late)} after the window" if late else ""),
+            "BF winning dates: " + (" · ".join(ranges) or "none closed this week"),
+        ]
+    if collective:  # last, so a push that is too long loses this line first
+        head.append(f"BF collective houses: {len(collective)}")
 
     def row(v: BfVerdict, removed, prefix=""):
         return DigestRow(prefix + _bf_digest_line(v, removed, cfg), BF_BASE + v.listing.url)
 
     return Section(
         "BF",
-        head,
-        tuple(row(v, r) for v, r in shown),
+        tuple(head),
+        tuple(row(v, r) for v, r in shown + collective),
         tuple(row(v, r, f"{AFTER_WINDOW}: ") for v, r in late),
-        f" · BF {len(rows)} seen, {open_chance} winnable",
+        f" · BF {len(rows)} seen, {open_chance} winnable" if rows else "",
     )
 
 
 def _bf_digest_line(v: BfVerdict, removed: datetime | None, cfg: Config) -> str:
     x, d = v.listing, v.detail
+    if v.category == "collective":  # no detail page is fetched: no queue or move-in dates
+        tags = "collective house, check conditions" + (", closed" if removed else "")
+        return f"BF {_bf_head(x)} · apply by {x.deadline.isoformat()} · {tags}"
     tags = [str(v.status)]
     if x.rent is not None and x.rent > cfg.rent_max and v.category == "alert":
         tags.append("over budget")
