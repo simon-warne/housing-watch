@@ -231,3 +231,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-23 · Co-living plan approved ([plan](plans/co-living.md)): research only, ceiling 7,000 kr all-in, own bathroom stays a must; record the confirmed November checks in the same branch · (Simon)
 - 2026-12-23 · Merge `co-living` into main and push; keep the research for reference in case the budget requirements change · (Simon)
 - 2026-12-23 · November checks closed: queue days match Mina sidor, no false SSSB or BF alerts, the Sunday push arrives. Redesign the cluttered digest push: top of the backlog · (Simon)
+- 2026-12-23 · Merge `close-november-checks` into main, push, and fast-forward `mac-digest-main` · (Simon)
