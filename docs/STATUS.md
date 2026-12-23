@@ -4,7 +4,7 @@ Updated 23 December 2026 CET. All work up to the 23 December tidy-up is merged i
 The main folder is on branch `mac-digest-main` (fast-forwarded to main on 23 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merged into main (Simon, 23 Dec) and kept for reference if his budget changes. No next milestone is chosen; ideas are in [BACKLOG](BACKLOG.md), the newest being BF collective houses in the digest.
+Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merged into main (Simon, 23 Dec) and kept for reference if his budget changes. M4, M5 and M7 are accepted (Simon, 23 Dec): the computed queue days match Mina sidor, there were no false alerts, and the Sunday push arrives. Next: BF collective houses in the digest, then the digest push redesign (both in [BACKLOG](BACKLOG.md)).
 
 Waiting on:
 - **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
@@ -54,10 +54,8 @@ Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](rep
 - With a Nov 2026 BF queue start, expect few BF alerts for now: top dates seen are 2020–2021.
 
 ## Next, in order
-4. Check Mina sidor's number against the computed one, and when the daily +1 lands.
-5. False alerts since 28 Nov (Simon checks the phone, SSSB and BF), then tick the M4 and M5 acceptance. The schedule part is confirmed: 365 runs in the 7 days to 23 Dec, 0 gaps over 45 min.
 6. On the first real BF last call: check whether BF really closes at 23:59 (`bf.CLOSES_AT`). After you apply for an FV flat: check that "Högst köpoäng" equals your points.
-7. M7: the Mac files for weeks 49–51 were written on time (17:20–17:22). Left: Simon confirms that the short push arrives around 17:07 on Sundays. Add `BOOKED_IDS` to the Keychain and to GitHub once something is booked. Changing a value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
+7. Add `BOOKED_IDS` to the Keychain and to GitHub once something is booked. Changing a Keychain value later: `security add-generic-password -U -s housing-watch -a <NAME> -w`.
 
 ## Open for Simon
 - Done 28 Nov: `review-fixes` merged. Check the next main runs: same log line as before, and no "run failed" ping for SBS/HS blips. A bad BF/FV secret now only sends its setup note (run stays green).
