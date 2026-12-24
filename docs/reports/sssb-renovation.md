@@ -8,7 +8,7 @@ Seven public SSSB pages, read once, logged out ([requests](evidence/M10-requests
 | [Roslagstull](https://www.sssb.se/nyheter/renovering-pa-roslagstull/) | Roslagstullsbacken 5 | 2027, no month given | No right to stay | 14 Jan 2026 |
 | [Strix](https://www.sssb.se/nyheter/vi-renoverar-pa-strix/) | Armégatan 32A; rooms 1001 and 1002 at 34 | January 2028 | No right to stay | 22 Oct 2026 |
 | [Kungshamra](https://www.sssb.se/nyheter/vi-renoverar-pa-kungshamra/) | Kungshamra 41 | Spring 2027 | No right to stay | 12 Nov 2026 |
-| [Pax](https://www.sssb.se/nyheter/avtalssignering-och-besittningsskydd-2/) | Emmylundsvägen 1, 3, 5 | None given | The waiver is no longer used for corridor rooms | 30 Sep 2026 |
+| [Pax](https://www.sssb.se/nyheter/avtalssignering-och-besittningsskydd-pax/) | Emmylundsvägen 1, 3, 5 | None given | The waiver is no longer used for corridor rooms | 30 Sep 2026 |
 | [Lappis](https://www.sssb.se/nyheter/sanering-av-pcb-fogar-och-renovering-av-fonster/) | Forskarbacken 9–15 | Windows and PCB joints, weeks 3–29 of 2027, from outside | No change mentioned | 21 Dec 2026 |
 | Jerum, Fyrtalet | – | Nothing in the listing notes; not looked up further | – | – |
 
