@@ -82,6 +82,8 @@ class Config:
     rent_stretch: int
     move_in_from: date
     move_in_to: date
+    short_from: date  # short stays may start this early (SSSB fixed term, AK)
+    ak_room_contracts: frozenset[str]  # casefolded; AK rooms with these alert
     last_call_hours: float
     digest_weekday: int  # Monday = 0
     digest_time: time
@@ -207,6 +209,7 @@ def load_config(path: str | Path) -> Config:
         "area_stretch",
         "rent",
         "move_in",
+        "short_stay",
         "last_call_hours",
         "digest",
         "bf",
@@ -239,6 +242,11 @@ def load_config(path: str | Path) -> Config:
     m_from, m_to = _date(move["from"], "move_in.from"), _date(move["to"], "move_in.to")
     if m_from > m_to:
         raise ConfigError("move_in: from must be <= to")
+    short = _keys(d["short_stay"], {"move_in_from", "ak_room_contracts"}, "short_stay")
+    short_from = _date(short["move_in_from"], "short_stay.move_in_from")
+    if short_from > m_from:
+        raise ConfigError("short_stay: move_in_from must be <= move_in.from")
+    contracts = _names(short["ak_room_contracts"], "short_stay.ak_room_contracts")
 
     hours = d["last_call_hours"]
     if isinstance(hours, bool) or not isinstance(hours, int | float) or not 0 < hours <= 48:
@@ -316,6 +324,8 @@ def load_config(path: str | Path) -> Config:
         rent_stretch=rent_stretch,
         move_in_from=m_from,
         move_in_to=m_to,
+        short_from=short_from,
+        ak_room_contracts=frozenset(c.casefold() for c in contracts),
         last_call_hours=float(hours),
         digest_weekday=WEEKDAYS.index(dig["weekday"]),
         digest_time=time(int(m.group(1)), int(m.group(2))),

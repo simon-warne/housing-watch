@@ -1,8 +1,9 @@
 """Which listings match, whether I can win them, and in what order (PRD §3, plan M3).
 
 Pure functions: no DB, no clock. `eligible` means "would alert if winnable": the type alerts,
-the move-in date is in the window, and the rent fits (the stretch band needs a stretch area
-and a winnable or tied status; Strix has its own cap, `area_stretch`).
+the move-in date is in the window (a fixed-term room may start earlier, `short_stay`), and
+the rent fits (the stretch band needs a stretch area and a winnable or tied status; Strix has
+its own cap, `area_stretch`).
 """
 
 from collections.abc import Iterable
@@ -55,6 +56,18 @@ def _category(type_: str, cfg: Config) -> str:
     return "other"
 
 
+def fixed_term(x: Listing) -> bool:
+    """SSSB's "Tidsbestämt hyresavtal" flag (at most 12 months)."""
+    return any(k in f.casefold() for f in x.flags for k in ("tidsbestäm", "tidsbegräns"))
+
+
+def sssb_in_time(x: Listing, cfg: Config) -> bool:
+    """Move-in fits: the window, or from short_stay.move_in_from for a fixed-term room.
+    Public facts only: run._worth_details uses it too."""
+    start = cfg.short_from if fixed_term(x) else cfg.move_in_from
+    return start <= x.move_in <= cfg.move_in_to
+
+
 def classify(x: Listing, cfg: Config, mine: int) -> Verdict:
     st = status(x.top_days, mine)
     category = _category(x.type, cfg)
@@ -62,7 +75,7 @@ def classify(x: Listing, cfg: Config, mine: int) -> Verdict:
     within = x.rent <= cfg.rent_max
     cap = cfg.stretch_cap(x.area)
     stretch = cap is not None and cfg.rent_max < x.rent <= cap and st != Status.BEHIND
-    eligible = category == "alert" and in_window and (within or stretch)
+    eligible = category == "alert" and sssb_in_time(x, cfg) and (within or stretch)
     return Verdict(
         listing=x,
         status=st,
@@ -311,20 +324,22 @@ def hs_classify(x: HsListing, cfg: Config) -> HsVerdict:
 @dataclass(frozen=True)
 class AkVerdict:
     ad: AkAd
-    kind: str  # "flat" (a whole flat with ak.rooms rooms), "bigger" or "other" (room, …)
+    kind: str  # "flat" (whole, ak.rooms rooms), "room" (a sublet room), "bigger" or "other"
     place: str  # "in" (Stockholm, Solna, Sundbyberg), "out" or "unknown"
     window: str  # "in", "early" or "late"
     over_budget: bool  # rent > rent.max
     over_stretch: bool  # rent > rent.stretch: never alerts, only counted in the digest
+    in_time: bool  # in the window, or a short stay that may start before it
 
     @property
     def alert(self) -> bool:
-        """A whole 1-room flat, not known to be elsewhere, move-in in the window, rent up to
-        rent.stretch, a live ad. An unknown place alerts too, tagged "check area"."""
+        """A whole 1-room flat or a sublet room, not known to be elsewhere, move-in from
+        short_stay.move_in_from to move_in.to, rent up to rent.stretch, a live ad. An
+        unknown place alerts too, tagged "check area"."""
         return (
-            self.kind == "flat"
+            self.kind in ("flat", "room")
             and self.place != "out"
-            and self.window == "in"
+            and self.in_time
             and not self.over_stretch
             and self.ad.status == 0
         )
@@ -340,7 +355,12 @@ def ak_place(ad: AkAd, cfg: Config) -> str:
 def ak_classify(ad: AkAd, cfg: Config) -> AkVerdict:
     whole = ad.housing.casefold() in (k.casefold() for k in cfg.ak.kinds)
     if not whole:
-        kind = "other"
+        sublet = (
+            ad.housing.casefold() == "room"
+            and ad.contract.casefold() in cfg.ak_room_contracts
+            and ad.rooms <= 1
+        )
+        kind = "room" if sublet else "other"
     else:
         kind = "flat" if ad.rooms <= cfg.ak.rooms else "bigger"
     return AkVerdict(
@@ -350,4 +370,5 @@ def ak_classify(ad: AkAd, cfg: Config) -> AkVerdict:
         window=_list_window(ad.move_in, cfg),
         over_budget=ad.rent > cfg.rent_max,
         over_stretch=ad.rent > cfg.rent_stretch,
+        in_time=cfg.short_from <= ad.move_in <= cfg.move_in_to,
     )

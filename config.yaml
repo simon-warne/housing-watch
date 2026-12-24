@@ -35,6 +35,14 @@ move_in:
   from: 2027-04-01
   to: 2027-10-31
 
+# Short stays (Simon, 2026-12-25): these may start before move_in.from, up to move_in.to.
+# SSSB: only fixed-term rooms ("Tidsbestämt hyresavtal"; the queue days are kept if you stay the
+# whole period). Akademisk kvart: every ad that fits, plus rooms with one of these contracts
+# (a lodger's room in someone's home, "inherent", stays digest only).
+short_stay:
+  move_in_from: 2027-01-01
+  ak_room_contracts: [second_hand]
+
 last_call_hours: 5
 
 digest:
@@ -106,8 +114,8 @@ heimstaden:
 ak:
   # Ad pages per run, newest change first (the sitemap is read every run).
   detail_cap: 10
-  # AK housing codes that are a whole flat ("Boendeform: Lägenhet"). Rooms in someone's home
-  # ("room") and an Uthyrningsdel ("rental-part") are digest only.
+  # AK housing codes that are a whole flat ("Boendeform: Lägenhet"). A "room" alerts only with a
+  # contract in short_stay.ak_room_contracts; an Uthyrningsdel ("rental-part") is digest only.
   kinds: [apartment]
   # A whole flat with this many rooms alerts (1 rok included); bigger: digest only.
   rooms: 1

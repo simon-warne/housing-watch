@@ -312,3 +312,16 @@ def test_a_rebuilt_week_uses_that_weeks_deadline(conn):
     sunday = datetime(2026, 11, 29, 17, 0, tzinfo=STHLM)
     d = build_digest(conn, CFG, Q, NONE, after + timedelta(days=6), moment=sunday)
     assert [p.text for p in d.picks] == ["Strix corridor, 3,841 kr · by Mon 30 Nov"]
+
+
+def test_a_fixed_term_room_is_listed_once_not_as_early(conn):
+    sssb(conn, [room(1, move_in=EARLY, flags=("Tidsbestämt hyresavtal",))])
+    a = push(conn)
+    assert a.title == "Week 48: 1 to apply for"
+    assert a.body.splitlines() == ["• Strix corridor, 3,841 kr · fixed term", END]
+
+
+def test_an_ak_sublet_room_is_called_a_room(conn):
+    ad = make_ad(housing="room", move_in=EARLY, seen_at=T0)
+    ak_record(conn, [_ref(ad)], [ad], T0)
+    assert "Stockholm room (AK), 5,500 kr" in push(conn).body

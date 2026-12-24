@@ -282,3 +282,12 @@ def test_fixtures_hold_only_made_up_personal_data(name):
 def test_a_decimal_size_is_rounded():
     a = parse_ad(_with(page(SSSB_FLAT), size=18.4), ref(SSSB_FLAT), NOW)
     assert a.size_m2 == 18
+
+
+def test_toilet_and_kitchen_are_read_but_never_required():
+    raw = page(SSSB_FLAT)
+    ad = parse_ad(raw, ref(SSSB_FLAT), NOW)
+    assert (ad.toilet, ad.kitchen) == ("Eget", "Eget")
+    gone = raw.replace('\\"toiletDetails\\":\\"Eget\\"', '\\"toiletDetails\\":null')
+    assert gone != raw
+    assert parse_ad(gone, ref(SSSB_FLAT), NOW).toilet == ""

@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from housing_watch.alerts import (
+    _last_call,
+    _winnable,
     build_digest,
     digest_alert,
     dispatch,
@@ -19,6 +21,7 @@ from housing_watch.alerts import (
 )
 from housing_watch.config import load_config, load_queue_days
 from housing_watch.history import open_db, record
+from housing_watch.rules import classify
 from housing_watch.sssb import load_jsonp, parse_detail, parse_list
 
 FIX = Path(__file__).parent / "fixtures"
@@ -469,3 +472,19 @@ def test_sssb_monday_catchup_uses_sunday_queue_days(tmp_path):
     rebuilt = build_digest(hist, CFG, Q, frozenset(), monday + timedelta(days=7), moment=SUNDAY_17)
     assert "1 seen, 0 winnable" in late.title and late.title == rebuilt.title
     hist.close()
+
+
+def test_fixed_term_room_says_when_the_days_are_kept(tmp_path):
+    """Simon, 2026-12-25: the days are kept only by staying the whole period."""
+    x = replace(
+        next(x for x in fixture_listings() if x.id == STRIX),
+        flags=("10 mån hyra", "Tidsbestämt hyresavtal"),
+        move_in=date(2027, 2, 1),
+    )
+    v = classify(x, CFG, 180)
+    note = "Fixed term: you keep your days only if you stay the whole period"
+    assert note in _winnable(v, 180, None).body.splitlines()
+    dl = T0 + timedelta(hours=3)
+    assert note in _last_call(v, 180, dl, T0, CFG).body.splitlines()
+    plain = classify(replace(x, flags=("10 mån hyra",)), CFG, 180)
+    assert "Fixed term" not in _winnable(plain, 180, None).body

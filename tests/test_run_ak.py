@@ -1,15 +1,18 @@
 """M9: Akademisk kvart in the scheduled run. Offline: the saved sitemap and redacted ad pages."""
 
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
 from housing_watch import run as runmod
-from housing_watch.ak import AD_PREFIX, SITEMAP_URL, allowed, parse_sitemap
-from housing_watch.run import PAUSE_S
+from housing_watch.ak import AD_PREFIX, SITEMAP_URL, AkRef, allowed, parse_sitemap
+from housing_watch.alerts import ak_fact_key
+from housing_watch.history import ak_record, open_db
+from housing_watch.run import PAUSE_S, pick_ak
 from tests.test_ak import PAGES, ROOM, SITEMAP, SSSB_FLAT
+from tests.test_alerts_ak import CFG, make_ad
 from tests.test_run import Clock, FakeSSSB, Phone, go, state_rows
 
 T0 = datetime(2026, 12, 20, 12, 7, tzinfo=UTC)
@@ -276,4 +279,16 @@ def test_any_fetch_error_on_one_ad_keeps_the_others(tmp_path, ak, error):
     conn = sqlite3.connect(tmp_path / "history.sqlite")
     assert conn.execute("SELECT COUNT(*) FROM ak_observations").fetchone()[0] == 9
     assert conn.execute("SELECT COUNT(*) FROM ak_listings").fetchone()[0] == 60
+    conn.close()
+
+
+def test_an_ad_already_in_history_that_now_fits_is_read_once_more(tmp_path):
+    """New criteria reach ads that are already online (Simon, 2026-12-25)."""
+    ad = make_ad(housing="room", move_in=date(2027, 2, 1))
+    ref = AkRef(ad.id, ad.url, ad.lastmod)
+    conn = open_db(tmp_path / "h.sqlite")
+    ak_record(conn, [ref], [ad], T0)
+    assert pick_ak(conn, [ref], CFG, frozenset(), 10) == [ref]
+    sent = frozenset({(f"ak:{ad.id}", ak_fact_key(ad))})
+    assert pick_ak(conn, [ref], CFG, sent, 10) == []
     conn.close()

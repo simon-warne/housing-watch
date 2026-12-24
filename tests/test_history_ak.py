@@ -52,7 +52,8 @@ def test_sitemap_ads_are_listed_and_fetched_ads_observed(hist):
     assert set(got) == set(PAGES)
     assert all(a.street == "" for a in got.values())  # the street is never stored
     first = next(a for a in ads if a.housing == "rental-part")
-    assert replace(got[first.id], street=first.street) == first
+    push_only = {k: getattr(first, k) for k in ("street", "toilet", "kitchen")}
+    assert replace(got[first.id], **push_only) == first
 
 
 def _find(refs, i):

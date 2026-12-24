@@ -57,13 +57,15 @@ def test_a_whole_one_room_flat_in_scope_fits():
 @pytest.mark.parametrize(
     "kw, why",
     [
-        ({"housing": "room"}, "room in someone's home"),
+        ({"housing": "room", "contract": "inherent"}, "lodging in someone's home"),
+        ({"housing": "room", "contract": "first_hand"}, "a room, not a sublet"),
+        ({"housing": "room", "rooms": 2}, "a room ad with 2 rooms"),
         ({"housing": "rental-part"}, "Uthyrningsdel"),
         ({"housing": "corridor"}, "unknown kind"),
         ({"rooms": 2}, "bigger flat"),
         ({"town": "Täby", "area": "Täby"}, "other municipality"),
         ({"town": "Älta", "area": "Nacka"}, "other municipality, by area"),
-        ({"move_in": date(2027, 3, 31)}, "before the window"),
+        ({"move_in": date(2026, 12, 31)}, "before short_stay.move_in_from"),
         ({"move_in": date(2027, 11, 1)}, "after the window"),
         ({"rent": 7001}, "over rent.stretch"),
         ({"status": 1}, "not a live ad"),
@@ -74,6 +76,7 @@ def test_digest_only(kw, why):
 
 
 def test_window_edges_and_any_length():
+    assert ak_classify(make_ad(move_in=date(2027, 1, 1)), CFG).alert  # a short stay
     assert ak_classify(make_ad(move_in=date(2027, 4, 1)), CFG).alert
     assert ak_classify(make_ad(move_in=date(2027, 10, 31)), CFG).alert
     assert ak_classify(make_ad(move_out=None), CFG).alert  # open-ended
@@ -149,7 +152,11 @@ def test_a_changed_ad_says_changed():
 
 
 def test_only_fitting_ads_alert():
-    ads = [make_ad("a1"), make_ad("a2", housing="room"), make_ad("a3", rent=9000)]
+    ads = [
+        make_ad("a1"),
+        make_ad("a2", housing="room", contract="inherent"),
+        make_ad("a3", rent=9000),
+    ]
     assert [a.listing_id for a in ak_listing_alerts(ads, CFG, frozenset())] == ["ak:0000000a1-aaaa"]
 
 
@@ -193,7 +200,15 @@ def test_digest_section_lists_by_postal_town_never_the_street(tmp_path):
     hist = open_db(tmp_path / "history.sqlite")
     ads = [
         make_ad("a1"),
-        make_ad("a2", housing="room", town="Älta", area="Nacka", rent=3800, move_out=None),
+        make_ad(
+            "a2",
+            housing="room",
+            contract="inherent",
+            town="Älta",
+            area="Nacka",
+            rent=3800,
+            move_out=None,
+        ),
         make_ad("a3", rooms=2, rent=6800, union=True),
         make_ad("a4", rent=11000),
     ]
@@ -224,3 +239,34 @@ def test_no_ak_section_without_ads(tmp_path):
     hist = open_db(tmp_path / "history.sqlite")
     d = build_digest(hist, CFG, QUEUE, frozenset(), NOW)
     assert "AK" not in [s.name for s in d.sections]
+
+
+# --- short stays (Simon, 2026-12-25) ---
+def test_a_sublet_room_fits_from_january():
+    v = ak_classify(make_ad(housing="room", move_in=date(2027, 2, 1)), CFG)
+    assert v.kind == "room" and v.alert
+    far = make_ad(housing="room", town="T\u00e4by", area="T\u00e4by")
+    assert not ak_classify(far, CFG).alert
+    assert not ak_classify(make_ad(housing="room", rent=7001), CFG).alert
+
+
+def test_push_says_room_and_shows_toilet_and_kitchen():
+    ad = make_ad(housing="room", toilet="Delat", kitchen="Delat")
+    a = ak_listing_alerts([ad], CFG, frozenset())[0]
+    assert a.title == "AK · New: Stockholm, 5,500 kr, 20 m² · room · shared toilet"
+    assert "Toilet: shared · kitchen: shared" in a.body.splitlines()
+    own = ak_listing_alerts([make_ad(toilet="Eget", kitchen="Eget")], CFG, frozenset())[0]
+    assert own.title == "AK · New: Stockholm, 5,500 kr, 20 m²"
+    assert "Toilet: own · kitchen: own" in own.body.splitlines()
+
+
+def test_missing_or_odd_facilities():
+    a = ak_listing_alerts([make_ad(housing="room")], CFG, frozenset())[0]
+    assert a.title.endswith("· room · check toilet")
+    odd = ak_listing_alerts([make_ad(toilet="Annat", kitchen="")], CFG, frozenset())[0]
+    assert "Toilet: Annat · kitchen: not stated" in odd.body.splitlines()
+
+
+def test_facilities_do_not_change_the_fact_key():
+    """History doesn't store them, and pick_ak recomputes the key from history."""
+    assert ak_fact_key(make_ad(toilet="Delat", kitchen="Eget")) == ak_fact_key(make_ad())

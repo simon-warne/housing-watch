@@ -75,6 +75,11 @@ def test_area_match_ignores_case(tmp_path):
         lambda d: d.update(stretch_areas=["Nowhere"]),  # not in any tier
         lambda d: d.update(area_tiers=[["Forum"], ["forum"]]),  # duplicate
         lambda d: d.pop("area_stretch"),
+        lambda d: d.pop("short_stay"),
+        lambda d: d["short_stay"].update(move_in_from="soon"),
+        lambda d: d["short_stay"].update(move_in_from=date(2027, 4, 2)),  # after move_in.from
+        lambda d: d["short_stay"].update(ak_room_contracts="second_hand"),
+        lambda d: d["short_stay"].update(extra=1),
         lambda d: d.update(area_stretch=["Strix"]),  # not a mapping
         lambda d: d.update(area_stretch={"Nowhere": 7500}),  # not in any tier
         lambda d: d.update(area_stretch={"Strix": 6000}),  # not above rent.max

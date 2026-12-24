@@ -93,7 +93,13 @@ from housing_watch.history import (
     sbs_record,
 )
 from housing_watch.ntfy import make_send
-from housing_watch.rules import ak_classify, bf_worth_details, fv_worth_details, low_floor
+from housing_watch.rules import (
+    ak_classify,
+    bf_worth_details,
+    fv_worth_details,
+    low_floor,
+    sssb_in_time,
+)
 from housing_watch.sbs import fetch_sbs, sbs_get
 from housing_watch.sssb import (
     STOCKHOLM,
@@ -203,11 +209,10 @@ def _worth_details(x: Listing, cfg) -> bool:
     Never my status or BOOKED_IDS: which listings get detail requests shows in the public
     history and in the step's run time, so it must not depend on anything private (M4 review).
     """
-    in_window = cfg.move_in_from <= x.move_in <= cfg.move_in_to
     cap = cfg.stretch_cap(x.area)
     rent_ok = x.rent <= cfg.rent_max or (cap is not None and x.rent <= cap)
     alert_type = x.type.casefold() in (t.casefold() for t in cfg.alert_types)
-    return alert_type and in_window and rent_ok
+    return alert_type and sssb_in_time(x, cfg) and rent_ok
 
 
 def _rotate(xs: list, now: datetime, cap: int) -> list:

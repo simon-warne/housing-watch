@@ -70,6 +70,9 @@ class AkAd:
     union: bool  # "Kårmedlemskap krävs"
     status: int  # 0 on every live ad seen so far
     seen_at: datetime
+    # "Eget" or "Delat"; for the push only, like the street: "" when read back from history.
+    toilet: str = ""
+    kitchen: str = ""
 
     @property
     def url(self) -> str:
@@ -166,6 +169,12 @@ def _name(obj: dict, key: str, nr: str, *, empty_ok: bool = False) -> str:
     return v
 
 
+def _facility(obj: dict, key: str) -> str:
+    """Own or shared, as AK writes it. Only shown, so anything odd reads as not stated."""
+    v = obj.get(key)
+    return v if isinstance(v, str) and re.fullmatch(r"[^\W\d_]{1,20}", v) else ""
+
+
 def parse_ad(page: str, ref: AkRef, seen_at: datetime) -> AkAd:
     """One ad page, checked against its sitemap entry."""
     nr = ref.id
@@ -213,6 +222,8 @@ def parse_ad(page: str, ref: AkRef, seen_at: datetime) -> AkAd:
         union=bool(union),
         status=status,
         seen_at=seen_at,
+        toilet=_facility(obj, "toiletDetails"),
+        kitchen=_facility(obj, "kitchenDetails"),
     )
 
 

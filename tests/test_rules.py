@@ -172,3 +172,35 @@ def test_semi_basement_sorts_last_with_ground_floor(room):
 def test_fixture_today_nothing_eligible(by_id):
     # All fixture listings move in Dec 2026/Jan 2027, outside the default window.
     assert not any(classify(x, CFG, 200).eligible for x in by_id.values())
+
+
+# --- short stays: SSSB fixed-term rooms (Simon, 2026-12-25) ---
+FIXED = ("10 mån hyra", "Tidsbestämt hyresavtal")
+
+
+@pytest.mark.parametrize(
+    ("flags", "move_in", "ok"),
+    [
+        (FIXED, date(2027, 2, 1), True),
+        (("tidsbegränsat boende",), date(2027, 2, 1), True),
+        (FIXED, date(2027, 1, 1), True),
+        (FIXED, date(2026, 12, 31), False),
+        (FIXED, date(2027, 10, 31), True),
+        (FIXED, date(2027, 11, 1), False),
+        (("10 mån hyra", "Max 4 år"), date(2027, 2, 1), False),
+        ((), date(2027, 2, 1), False),
+    ],
+)
+def test_only_a_fixed_term_room_may_start_early(room, flags, move_in, ok):
+    x = replace(room, flags=flags, move_in=move_in)
+    assert classify(x, CFG, MINE).eligible == ok
+    # Requests are public: the same answer whatever my days are.
+    for top in (None, 100, 180, 900):
+        assert _worth_details(replace(x, top_days=top), CFG) == ok
+
+
+def test_fixed_term_keeps_the_rent_and_type_rules(room):
+    x = replace(room, flags=FIXED, move_in=date(2027, 2, 1), area="Kungshamra")
+    assert not classify(replace(x, rent=6001), CFG, MINE).eligible
+    assert not classify(replace(x, type="Rum i dubbel"), CFG, MINE).eligible
+    assert not classify(replace(x, top_days=500), CFG, MINE).ahead

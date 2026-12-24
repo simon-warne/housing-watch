@@ -49,6 +49,7 @@ from housing_watch.rules import (
     bf_classify,
     bf_rank_key,
     classify,
+    fixed_term,
     fv_classify,
     fv_rank_key,
     hs_classify,
@@ -181,6 +182,9 @@ def _episode_key(base: str, episode: int) -> str:
     return base if episode == 0 else f"{base}#{episode}"
 
 
+FIXED_TERM_NOTE = "Fixed term: you keep your days only if you stay the whole period"
+
+
 def _winnable(v: Verdict, mine: int, dl: datetime | None, episode: int = 0) -> Alert:
     x = v.listing
     flags = f" ({', '.join(x.flags)})" if x.flags else ""
@@ -195,6 +199,8 @@ def _winnable(v: Verdict, mine: int, dl: datetime | None, episode: int = 0) -> A
     ]
     if dl:
         lines.append(f"Book by {_when(dl)}")
+    if fixed_term(x):
+        lines.append(FIXED_TERM_NOTE)
     return Alert(
         kind="winnable",
         listing_id=x.id,
@@ -223,7 +229,8 @@ def _last_call(v: Verdict, mine: int, dl: datetime, now: datetime, cfg: Config) 
         priority="urgent",
         title=f"LAST CALL, closes {local:%H:%M}{_marks(v)}: {_head(x)}",
         body=f"Closes {local:%H:%M} {day} (in {_left(dl - now)}) · {lead}\n"
-        f"{x.address}, {_floor(x.floor)} · move-in {x.move_in.isoformat()}",
+        f"{x.address}, {_floor(x.floor)} · move-in {x.move_in.isoformat()}"
+        + (f"\n{FIXED_TERM_NOTE}" if fixed_term(x) else ""),
         url=_link(x.detail_url),
     )
 
@@ -619,7 +626,8 @@ def build_digest(
                 x.rent,
                 dl,
                 (["tied"] if v.status == Status.TIED else [])
-                + (["over budget"] if v.over_budget else []),
+                + (["over budget"] if v.over_budget else [])
+                + (["fixed term"] if fixed_term(x) else []),
                 _link(x.detail_url),
             )
             for v, dl in chances
@@ -629,6 +637,7 @@ def build_digest(
             Early(v.listing.area, v.listing.rent)
             for v, _ in chances
             if v.category == "alert"
+            and not v.eligible  # a fixed-term room is a pick already
             and v.listing.move_in < cfg.move_in_from
             and v.listing.rent <= cfg.rent_max
         ),
@@ -1306,6 +1315,13 @@ def ak_alerted(state: sqlite3.Connection) -> frozenset[tuple[str, str]]:
     return frozenset((r[0], r[1]) for r in rows)
 
 
+_OWN = {"eget": "own", "delat": "shared"}
+
+
+def _facility(v: str) -> str:
+    return _OWN.get(v.casefold(), v) or "not stated"
+
+
 def ak_listing_alerts(ads: Iterable[AkAd], cfg: Config, alerted_ids: frozenset[str]) -> list[Alert]:
     """A ping for each ad read this run that fits (rules.ak_classify), keyed on its facts
     (ak_fact_key): dispatch never sends the same facts twice, and an ad whose facts changed and
@@ -1317,9 +1333,16 @@ def ak_listing_alerts(ads: Iterable[AkAd], cfg: Config, alerted_ids: frozenset[s
         if not v.alert:
             continue
         lid = f"ak:{ad.id}"
-        tags = (" · over budget" if v.over_budget else "") + (
-            " · check area" if v.place == "unknown" else ""
+        toilet, kitchen = _facility(ad.toilet), _facility(ad.kitchen)
+        tags = (
+            (" · room" if v.kind == "room" else "")
+            + (" · over budget" if v.over_budget else "")
+            + (" · check area" if v.place == "unknown" else "")
         )
+        if toilet == "shared":  # own bathroom is a must for summer (Simon, 2026-12-25: mark it)
+            tags += " · shared toilet"
+        elif toilet != "own" and v.kind == "room":
+            tags += " · check toilet"
         word = "Changed" if lid in alerted_ids else "New"
         lines = [
             f"{ad.street}, {_ak_where(ad)} · {CONTRACT.get(ad.contract, ad.contract)},"
@@ -1327,6 +1350,8 @@ def ak_listing_alerts(ads: Iterable[AkAd], cfg: Config, alerted_ids: frozenset[s
             f"Move-in {ad.move_in.isoformat()} – "
             + (f"move-out {ad.move_out.isoformat()}" if ad.move_out else "no move-out date"),
         ]
+        if ad.toilet or ad.kitchen or v.kind == "room":
+            lines.append(f"Toilet: {toilet} · kitchen: {kitchen}")
         if ad.union:
             lines.append("Kårmedlemskap krävs")
         alert = Alert(
@@ -1361,7 +1386,7 @@ def _ak_tags(v: AkVerdict, new: bool, removed: datetime | None) -> list[str]:
         tags.append("outside the area")
     elif v.place == "unknown":
         tags.append("check area")
-    if v.window == "early":
+    if v.window == "early" and not v.in_time:
         tags.append("early move-in")
     elif v.window == "late":
         tags.append(AFTER_WINDOW)
@@ -1418,7 +1443,7 @@ def _ak_digest(
         picks=tuple(
             _pick(
                 v.ad.town,
-                "flat",
+                v.kind,
                 "AK",
                 v.ad.rent,
                 None,
