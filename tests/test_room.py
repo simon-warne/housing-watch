@@ -543,3 +543,9 @@ def test_sssb_and_sl_never_see_my_days(world):
     world()
     sent = " ".join(world.sssb.urls + world.sl.urls)
     assert "4711" not in sent and "Hemligskolan" not in sent
+
+
+def test_a_fixed_term_room_may_start_early(world):
+    """The same dates as the watch (Simon, 2026-12-25)."""
+    seen(world.db, [forum(flags=("Tidsbestämt hyresavtal",))], NOW - timedelta(hours=1))
+    assert world()["fit"]["move_in_in_window"] is True

@@ -39,7 +39,7 @@ from housing_watch.digest_md import NAMES, Run, _write, fetch_history, read_keyc
 from housing_watch.history import deadline as watch_deadline
 from housing_watch.history import latest, open_db, sssb_periods_since
 from housing_watch.http import open_without_redirects
-from housing_watch.rules import classify
+from housing_watch.rules import classify, sssb_in_time
 from housing_watch.run import CONFIG
 from housing_watch.sssb import STOCKHOLM, Listing, ParseError
 
@@ -484,7 +484,7 @@ def facts(
         },
         "fit": {
             "watched_type": v.category == "alert",
-            "move_in_in_window": v.in_window,
+            "move_in_in_window": sssb_in_time(x, cfg),  # a fixed-term room may start earlier
             "rent_within_max": x.rent <= cfg.rent_max,
             "rent_cap_here": cfg.stretch_cap(x.area) or cfg.rent_max,
         },

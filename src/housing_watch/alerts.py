@@ -55,6 +55,7 @@ from housing_watch.rules import (
     hs_classify,
     rank_key,
     sbs_classify,
+    sssb_in_time,
 )
 from housing_watch.sbs import BASE as SBS_BASE
 from housing_watch.sssb import STOCKHOLM, Listing
@@ -599,7 +600,7 @@ def build_digest(
     # Move-in before the window: listed (Simon, 2026-11-26). After it: counted only.
     shown = sorted(
         (p for p in rows if p[0].listing.move_in <= cfg.move_in_to),
-        key=lambda p: (not p[0].in_window, rank_key(p[0])),
+        key=lambda p: (not sssb_in_time(p[0].listing, cfg), rank_key(p[0])),
     )
     late = sorted((p for p in rows if p not in shown), key=lambda p: rank_key(p[0]))
 
@@ -702,8 +703,11 @@ def _digest_line(v: Verdict, removed: datetime | None, booked: frozenset[str], c
         tags.append("booked")
     if removed:
         tags.append("closed")
+    if fixed_term(x):
+        tags.append("fixed term")
     if x.move_in < cfg.move_in_from:
-        tags.append(f"early move-in {x.move_in.isoformat()}")
+        early = "" if sssb_in_time(x, cfg) else "early "
+        tags.append(f"{early}move-in {x.move_in.isoformat()}")
     top = x.top_days if x.top_days is not None else "none"
     return f"{x.area}, {kind}, {_kr(x.rent)} · top {top} · {', '.join(tags)}"
 

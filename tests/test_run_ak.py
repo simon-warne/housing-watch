@@ -292,3 +292,14 @@ def test_an_ad_already_in_history_that_now_fits_is_read_once_more(tmp_path):
     sent = frozenset({(f"ak:{ad.id}", ak_fact_key(ad))})
     assert pick_ak(conn, [ref], CFG, sent, 10) == []
     conn.close()
+
+
+def test_a_newly_fitting_ad_with_a_broken_page_waits_too(tmp_path):
+    """Review 2026-12-25: it was read again, and failed the run, every 30 minutes."""
+    ad = make_ad(move_in=date(2027, 2, 1))
+    ref = AkRef(ad.id, ad.url, ad.lastmod)
+    conn = open_db(tmp_path / "h.sqlite")
+    ak_record(conn, [ref], [ad], T0)
+    assert pick_ak(conn, [ref], CFG, frozenset(), 10, {ad.id: ad.lastmod.isoformat()}) == []
+    assert pick_ak(conn, [ref], CFG, frozenset(), 10, {ad.id: T0.isoformat()}) == [ref]
+    conn.close()

@@ -14,6 +14,8 @@ from typing import Any
 
 import yaml
 
+from housing_watch.ak import CONTRACT as AK_CONTRACTS
+
 WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
 _QUEUE = re.compile(r"(\d{1,5})@(\d{4}-\d{2}-\d{2})")
 _ID = re.compile(r"[0-9]{3,5}(?:-[0-9]{2,5}){2}")
@@ -247,6 +249,8 @@ def load_config(path: str | Path) -> Config:
     if short_from > m_from:
         raise ConfigError("short_stay: move_in_from must be <= move_in.from")
     contracts = _names(short["ak_room_contracts"], "short_stay.ak_room_contracts")
+    if odd := {c.casefold() for c in contracts} - set(AK_CONTRACTS):
+        raise ConfigError(f"short_stay.ak_room_contracts: unknown {sorted(odd)}")
 
     hours = d["last_call_hours"]
     if isinstance(hours, bool) or not isinstance(hours, int | float) or not 0 < hours <= 48:

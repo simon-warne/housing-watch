@@ -325,3 +325,12 @@ def test_an_ak_sublet_room_is_called_a_room(conn):
     ad = make_ad(housing="room", move_in=EARLY, seen_at=T0)
     ak_record(conn, [_ref(ad)], [ad], T0)
     assert "Stockholm room (AK), 5,500 kr" in push(conn).body
+
+
+def test_the_mac_list_does_not_call_a_fixed_term_room_too_early(conn):
+    fixed = ("Tidsbestämt hyresavtal",)
+    sssb(conn, [room(1, move_in=EARLY, flags=fixed), room(2, move_in=EARLY, flags=())])
+    d = build_digest(conn, CFG, Q, NONE, SUNDAY_18, bf_since=SINCE, fv_points=PTS)
+    rows = [r.text for r in next(s for s in d.sections if s.name == "SSSB").rows]
+    assert rows[0].endswith("winnable, fixed term, move-in 2027-02-01")
+    assert rows[1].endswith("winnable, early move-in 2027-02-01")
