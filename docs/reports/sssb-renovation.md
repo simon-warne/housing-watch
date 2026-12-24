@@ -1,6 +1,6 @@
 # Report: renovation and contract terms on the corridor shortlist (24 Dec 2026)
 
-Seven public SSSB pages, read once, logged out ([requests](evidence/M10-requests.log)). All start dates are SSSB's preliminary ones. Areas mean the corridor addresses unless stated.
+Nine public SSSB pages, read once, logged out ([requests](evidence/M10-requests.log)). All start dates are SSSB's preliminary ones. Areas mean the corridor addresses unless stated.
 
 | Area | Addresses | Work starts | New contracts | Page updated |
 |---|---|---|---|---|
@@ -10,7 +10,8 @@ Seven public SSSB pages, read once, logged out ([requests](evidence/M10-requests
 | [Kungshamra](https://www.sssb.se/nyheter/vi-renoverar-pa-kungshamra/) | Kungshamra 41 | Spring 2027 | No right to stay | 12 Nov 2026 |
 | [Pax](https://www.sssb.se/nyheter/avtalssignering-och-besittningsskydd-pax/) | Emmylundsvägen 1, 3, 5 | None given | The waiver is no longer used for corridor rooms | 30 Sep 2026 |
 | [Lappis](https://www.sssb.se/nyheter/sanering-av-pcb-fogar-och-renovering-av-fonster/) | Forskarbacken 9–15 | Windows and PCB joints, weeks 3–29 of 2027, from outside | No change mentioned | 21 Dec 2026 |
-| Jerum, Fyrtalet | – | Nothing in the listing notes; not looked up further | – | – |
+| Jerum | Studentbacken 21–27 | **Unclear.** An undated SSSB page, now removed, said 2027 | No contract note in 172 listings, June–December | 404 on 24 Dec 2026 |
+| Fyrtalet | Värtavägen 66 | None found; pipes and bathrooms already done, says SSSB (search summary) | No contract note in 55 listings | – |
 
 ## What the contracts mean ([SSSB](https://www.sssb.se/vara-olika-hyresavtal/))
 - **Standard:** up to 8 years. Queue days are deleted on signing; you can start collecting again.
@@ -26,4 +27,5 @@ Seven public SSSB pages, read once, logged out ([requests](evidence/M10-requests
 
 ## Not verified
 - Whether the dates hold; Roslagstull's page is almost a year old.
-- Jerum and Fyrtalet: no note is not a promise.
+- **Jerum:** the old page (`sssb.se/en/renovations-at-jerum`) was seen only as a search summary: renovate Studentbacken 21–27 and extend the buildings, preliminary start 2027. The corridor rooms at Forum, Roslagstull, Strix and Kungshamra that SSSB plans to renovate all carry the clause now, and Jerum's don't, so the plan may have changed. Only SSSB can say.
+- **Fyrtalet:** no note is not a promise.
