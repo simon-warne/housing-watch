@@ -243,3 +243,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-24 · M10 plan approved ([plan](plans/room-brief.md)): build the room brief, SSSB links only at first (Bostadsförmedlingen after the first real use) · (Simon)
 - 2026-12-24 · New area ranking for summer 2027: central › Forum › Jerum, Fyrtalet › Pax › Lappkärrsberget › Roslagstull, Strix, Kungshamra. It only orders alerts, nothing is excluded; Strix studios move down too, as the ranking is per area · SSSB plans renovations at Roslagstull (2027), Kungshamra 41 (spring 2027) and Strix 32A (January 2028) ([report](reports/sssb-renovation.md)) · (Simon)
 - 2026-12-24 · Room brief: floor plans are only linked, never fetched (`sssb.bim.cloud` disallows bots and AI input); briefs, facts and profiles live in the Housing home's `_claude/rooms/` · (Claude, reversible)
+- 2026-12-25 · Room briefs approved after the first three; the essentials (rent, area, size, move-in, book by, address) go in a table under a short title · easier to scan than a long title line · (Simon)
+- 2026-12-25 · Merge `room-brief` into main, push, and fast-forward `mac-digest-main` · (Simon)

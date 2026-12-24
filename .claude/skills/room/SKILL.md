@@ -19,7 +19,8 @@ SSSB gets one request per 30 minutes and the script enforces it. If the contract
 ## 2. Write the brief
 Save as `~/Documents/Personal/Housing/_claude/rooms/<YYYY-MM-DD> <area> <objektNr>.md`, at most one page:
 
-- **Title line:** area, type, rent, move-in, book by (day and time).
+- **Title:** area and type only ("Jerum corridor room").
+- **Table** right under it, one row: rent (with months charged a year), area, size and floor, move-in, book by (day and time, bold), address (linked to the listing).
 - **Recommendation:** book, skip, or book only if (one condition), and the main reason in one or two sentences.
 - **Needs you:** the 2–3 trade-offs data can't settle, each as a choice with its consequence. None is a fine answer.
 - **What living there means:** contract and how long he can stay, cost over the year, travel, the room, the building, everyday things. Only what differs from his criteria gets a sentence; everything that simply fits shares one line.

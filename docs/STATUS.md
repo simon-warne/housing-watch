@@ -1,14 +1,15 @@
 # Status (overwritten at the end of every session)
-Updated 24 December 2026 CET. All work up to the digest push redesign (23 December) is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
+Updated 25 December 2026 CET. All work up to the room brief (M10) is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
-The main folder is on branch `mac-digest-main` (fast-forwarded to main on 23 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
+The main folder is on branch `mac-digest-main` (fast-forwarded to main on 25 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-**M10, room brief, is built and waits for Simon's yes to merge** (branch `room-brief`, [report](reports/room-brief.md)). After the merge, fast-forward `mac-digest-main`, or `/room` won't exist in the main folder. Then: his feedback on the first three briefs, and Bostadsförmedlingen links after the first real use. SSSB's renovation dates are in [this report](reports/sssb-renovation.md); Jerum's is unclear until SSSB answers.
+**M10, room brief, is merged into main** (Simon, 25 Dec; [report](reports/room-brief.md)): `/room <SSSB link>` works in the main folder. He approved the first three briefs and asked for a table with the essentials under the title. Next: Bostadsförmedlingen links after the first real use. SSSB's renovation dates are in [this report](reports/sssb-renovation.md); Jerum's is unclear until SSSB answers.
 
 Co-living research is done on branch `co-living` ([report](reports/co-living.md)): nothing fits, nothing to watch. Merged into main (Simon, 23 Dec) and kept for reference if his budget changes. M4, M5 and M7 are accepted (Simon, 23 Dec): the computed queue days match Mina sidor, there were no false alerts, and the Sunday push arrives. BF collective houses are in the digest, merged into main (Simon, 23 Dec; [report](reports/bf-collective-houses.md)); the first digest with them is Sunday 27 Dec. The digest push redesign is merged into main (Simon, 23 Dec; [report](reports/digest-push.md)); the first push with it is Sunday 27 Dec. Next: pick from the [BACKLOG](BACKLOG.md).
 
 Waiting on:
+- **SSSB's reply about Jerum** (will Studentbacken 21–27 be renovated?), sent by Simon; expected after 4 January. Then update the Jerum building profile and the renovation report.
 - **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
 - **SSSB alerts:** the first real repeat or "lead regained" alert (no double pings around midnight).
 - **Strix:** the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).

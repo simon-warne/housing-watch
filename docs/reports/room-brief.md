@@ -13,14 +13,14 @@ Plan: [plans/room-brief.md](../plans/room-brief.md). Branch `room-brief`.
 
 ## Decided by Simon
 - Build it as planned, SSSB only at first, with the new ranking (24 Dec).
+- The briefs look good. The essentials move from the title into a table (25 Dec, done in the skill and the three briefs).
+- Merge into main and fast-forward `mac-digest-main` (25 Dec).
 
 ## Changed from the plan
 - **Floor plans are linked, not read:** `sssb.bim.cloud` disallows all bots and AI input in robots.txt. So whether the bathroom is private is for Simon to check on the plan.
 
 ## Open for Simon
-- Merge into main, then fast-forward `mac-digest-main`: `/room` only works in the main folder after that.
-- Read the three briefs: what was missing, what was noise?
-- **Jerum:** ask SSSB whether Studentbacken 21–27 will be renovated ([why](sssb-renovation.md)).
+- **Jerum:** SSSB has been asked whether Studentbacken 21–27 will be renovated ([why](sssb-renovation.md)); the reply comes after 4 January.
 
 ## Not verified
 - Noise: no usable noise map or measurement found, only distances to roads and tracks (OpenStreetMap).
