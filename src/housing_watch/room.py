@@ -237,11 +237,18 @@ def _find(building: str, city: str, get: Get) -> tuple[float, float]:
     raise LookupError("SL doesn't know the address")
 
 
-def _leg(leg: dict) -> str:
-    t = leg.get("transportation") or {}
-    kind = (t.get("product") or {}).get("name", "?")
-    name = "walk" if kind == "footpath" else f"{kind} {t.get('disassembledName', '')}".strip()
-    return f"{name} {round(leg.get('duration', 0) / 60)}"
+def _route(legs: Sequence[dict]) -> str:
+    """ "walk 4 · Metro 14 6 · walk 3": minutes last, walks in a row added up."""
+    out: list[tuple[str, float]] = []
+    for leg in legs:
+        t = leg.get("transportation") or {}
+        kind = (t.get("product") or {}).get("name", "?")
+        name = "walk" if kind == "footpath" else f"{kind} {t.get('disassembledName', '')}".strip()
+        minutes = leg.get("duration", 0) / 60
+        if name == "walk" and out and out[-1][0] == "walk":
+            minutes += out.pop()[1]
+        out.append((name, minutes))
+    return " · ".join(f"{name} {round(m)}" for name, m in out)
 
 
 def travel(building: str, city: str, places: dict, now: datetime, get: Get, pause) -> dict:
@@ -268,7 +275,7 @@ def travel(building: str, city: str, places: dict, now: datetime, get: Get, paus
         to[d["name"]] = {
             "minutes": round(best["tripDuration"] / 60),
             "changes": best["interchanges"],
-            "route": " · ".join(_leg(x) for x in best["legs"]),
+            "route": _route(best["legs"]),
         }
     when = f"arriving by {places['arrive_by']} on {day.isoformat()}"
     return {"to": to, "when": when, "source": "SL journey planner", "read_at": now.isoformat()}

@@ -84,7 +84,12 @@ class Sl:
         fast = {
             "tripDuration": 780,
             "interchanges": 1,
-            "legs": [leg(4, "footpath"), leg(6, "Metro", "14"), leg(3, "footpath")],
+            "legs": [
+                leg(3, "footpath"),
+                leg(1, "footpath"),
+                leg(6, "Metro", "14"),
+                leg(3, "footpath"),
+            ],
         }
         return json.dumps({"journeys": [slow, fast]})
 
