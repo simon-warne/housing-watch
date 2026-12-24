@@ -30,15 +30,15 @@ Q = load_queue_days({"QUEUE_DAYS": "180@2026-11-26", "QUEUE_DAYS_UNTIL": "2027-1
 IN_WINDOW = date(2027, 7, 1)
 STRIX = "5102-3203-028"  # corridor, 3,841 kr, top 132, has the detail fixture
 FORUM = "2118-0403-042"  # corridor, 4,690 kr, top 504
-WINNABLE_ORDER = [
+WINNABLE_ORDER = [  # the summer 2027 ranking (Simon, 2026-12-24)
+    "7909-0104-012",  # Lappkärrsberget floor 3
+    "7505-1302-028",  # Lappkärrsberget ground floor
+    STRIX,  # Strix 3,841, floor 1: last tier, by rent
     "2405-0509-005",  # Roslagstull 4,514
     "2405-0508-011",  # Roslagstull 4,523
-    STRIX,  # Strix 3,841, floor 1
     "5102-3503-004",  # Strix 1 rum & kök 6,864, floor 1 (Strix's own cap, Simon 2026-12-16)
     "5102-3604-013",  # Strix 1 rum & kök 7,172, floor 3
     "6202-4102-013",  # Kungshamra 4,171, ground floor
-    "7909-0104-012",  # Lappkärrsberget floor 3
-    "7505-1302-028",  # Lappkärrsberget ground floor
 ]
 
 

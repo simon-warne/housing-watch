@@ -40,7 +40,10 @@ def test_real_config_loads():
     assert cfg.move_in_from == date(2027, 4, 1) and cfg.move_in_to == date(2027, 10, 31)
     assert cfg.last_call_hours == 5
     assert cfg.digest_weekday == 6 and cfg.digest_time == time(17, 0)
-    assert cfg.tier("Idun") == 0 and cfg.tier("Forum") == 1 and cfg.tier("Lappkärrsberget") == 5
+    # Summer 2027 ranking (Simon, 2026-12-24): areas with an early renovation last.
+    tiers = ["Idun", "Forum", "Jerum", "Pax", "Lappkärrsberget", "Roslagstull"]
+    assert [cfg.tier(a) for a in tiers] == [0, 1, 2, 3, 4, 5]
+    assert cfg.tier("Fyrtalet") == 2 and cfg.tier("Strix") == cfg.tier("Kungshamra") == 5
     assert cfg.tier("Somewhere new") == 6
     assert cfg.is_stretch("Roslagstull") and not cfg.is_stretch("Strix")
     # Strix studios: own stretch cap (Simon, 2026-12-16); BF/FV's is_stretch is unchanged.

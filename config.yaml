@@ -9,13 +9,15 @@ types:
   digest: [2 rum & kök, 2 rum & pentry, 3 rum & kök, 3 rum & pentry, 4 rum & kök]
 
 # Best first. Ranking only orders alerts, it never excludes; unlisted areas rank last.
+# Order for summer 2027 (Simon, 2026-12-24).
 area_tiers:
   - [Idun, Domus, Mjölner, Tanto, Nyponet, Kurland]
   - [Forum]
-  - [Roslagstull]
   - [Jerum, Fyrtalet]
-  - [Kungshamra, Strix, Pax]
+  - [Pax]
   - [Lappkärrsberget]
+  # Renovations planned before or soon after a summer 2027 move-in (docs/reports/sssb-renovation.md).
+  - [Roslagstull, Strix, Kungshamra]
 
 # 6,001 to rent.stretch alerts only here, and only when winnable or tied ("over budget").
 stretch_areas: [Idun, Domus, Mjölner, Tanto, Nyponet, Kurland, Forum, Roslagstull]

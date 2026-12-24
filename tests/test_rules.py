@@ -41,7 +41,7 @@ def test_status_at_tie_boundary(top, want):
 def test_eligible_room(room):
     v = classify(room, CFG, MINE)
     assert v.eligible and v.status == Status.WINNABLE and not v.over_budget
-    assert v.category == "alert" and v.in_window and v.tier == 2
+    assert v.category == "alert" and v.in_window and v.tier == 5
 
 
 def test_behind_but_cheap_is_still_eligible(room):
