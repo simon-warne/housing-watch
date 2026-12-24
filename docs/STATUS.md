@@ -17,13 +17,14 @@ Waiting on:
 - **BF lead-lost alerts:** deferred until an active BF application (Simon, 22 Dec).
 
 Good to know:
-- Closed: Qasa and HomeQ both said no to automated monitoring, so Simon uses their own alerts ([report](reports/other-sources.md)). The saved HomeQ copies stay.
+- Closed: Qasa and HomeQ both said no to automated monitoring, so Simon uses their own alerts ([report](reports/other-sources.md)). The saved HomeQ data, pages and code were removed from the repo on 25 Dec (Simon); older commits and branches still hold them, and history isn't rewritten.
 - The offline tables (`dashboard_*.csv`), the report tables and both BF aggregates are rebuilt together, on the Mac only, when a raw source changes: `uv run python -m research.analysis.privacy_audit --raw ~/Documents/Personal/Housing/history-raw --confirm` (it applies the audit's blanks; `build_report` alone refuses the committed folder). For audit checks use an isolated `--out`, because `--check-only` writes unblanked report tables there.
 - Privacy audit: three-way combinations wait until before any public website; the other open points are settled (Simon, 20 Dec).
 
 Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](reports/report-privacy-audit.md), [student boards](reports/student-boards.md), [AK watcher](reports/ak-watcher.md), [box plots](reports/dashboard-box-plots.md), [FV cleanup and SBS check](reports/housing-maintenance.md), [SSSB history before June](reports/dashboard-sssb-history.md), [90-day threshold and late competition](reports/history-analysis.md).
 
 ## This session: resume here
+- 25 Dec: **M10 merged**, briefs get a table with the essentials. **HomeQ content removed** (Kötider data and pages, `homeq.py`, its tests and fixtures): HomeQ said no to automated collection. A private copy is outside git. Nothing else used it.
 - 24 Dec: **M10 room brief** ([plan](plans/room-brief.md), [report](reports/room-brief.md)): script, `/room` skill, five private building profiles, three live trials, new area ranking for summer 2027. SSSB's renovation and contract pages read ([report](reports/sssb-renovation.md)).
 - 23 Dec (evening): **digest push redesign** ([plan](plans/digest-push.md), [report](reports/digest-push.md)). Only rooms to apply for, by deadline; counts and ranges moved to the Mac file. The review found the push used 17:00 data and stale BF/FV queues; both fixed test-first. 1,528 tests pass.
 - 23 Dec (later): **BF collective houses in the digest** ([plan](plans/bf-collective-houses.md), [report](reports/bf-collective-houses.md)). Digest only, new config key `bf.collective_types`, own category, no detail pages. Weeks 49 and 50 rebuilt: only the Hökarängen flat is added.
