@@ -282,21 +282,29 @@ def list_url() -> str:
     )
 
 
-def detail_url(listing: Listing) -> str:
-    """The detail widgets (deadline, live status) for a listing, by the refid in its detaljUrl."""
-    u = urllib.parse.urlsplit(listing.detail_url)
+def refid_of(url: str) -> str:
+    """The refid in one of SSSB's own listing links; ValueError for any other link."""
+    u = urllib.parse.urlsplit(url)
     refids = urllib.parse.parse_qs(u.query).get("refid", [])
     if u.hostname != _HOST or len(refids) != 1 or not re.fullmatch(r"[0-9A-Za-z]+", refids[0]):
-        raise ValueError(f"unexpected detaljUrl for {listing.id}")
+        raise ValueError("not an SSSB listing link with one refid")
+    return refids[0]
+
+
+def detail_widgets_url(refid: str, extra: tuple[str, ...] = ()) -> str:
+    """The detail widgets for a refid; `extra` adds more of them to the same request (M10)."""
+    widgets = ("objektinformation@lagenheter", "objektintresse", "objektintressestatus", *extra)
     return _widgets_url(
-        [
-            ("refid", refids[0]),
-            ("callback", "cb"),
-            ("widgets[]", "objektinformation@lagenheter"),
-            ("widgets[]", "objektintresse"),
-            ("widgets[]", "objektintressestatus"),
-        ]
+        [("refid", refid), ("callback", "cb"), *(("widgets[]", w) for w in widgets)]
     )
+
+
+def detail_url(listing: Listing) -> str:
+    """The detail widgets (deadline, live status) for a listing, by the refid in its detaljUrl."""
+    try:
+        return detail_widgets_url(refid_of(listing.detail_url))
+    except ValueError:
+        raise ValueError(f"unexpected detaljUrl for {listing.id}") from None
 
 
 def http_get(url: str, *, opener=open_without_redirects) -> str:

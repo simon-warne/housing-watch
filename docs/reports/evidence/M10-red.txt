@@ -1,0 +1,11 @@
+E   ImportError: cannot import name 'room' from 'housing_watch' (/Users/simonwarne/Developer/housing-watch-analysis/src/housing_watch/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_room.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.06s
+______________________ test_a_failed_request_also_counts _______________________
+    def test_a_failed_request_also_counts(world):
+FAILED tests/test_room.py::test_another_room_has_to_wait - AssertionError: as...
+FAILED tests/test_room.py::test_unknown_link_while_waiting_is_an_error - asse...
+FAILED tests/test_room.py::test_a_failed_request_also_counts - AssertionError...
+3 failed, 42 passed in 0.49s
