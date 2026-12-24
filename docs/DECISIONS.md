@@ -246,3 +246,5 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-25 · Room briefs approved after the first three; the essentials (rent, area, size, move-in, book by, address) go in a table under a short title · easier to scan than a long title line · (Simon)
 - 2026-12-25 · Merge `room-brief` into main, push, and fast-forward `mac-digest-main` · (Simon)
 - 2026-12-25 · Remove HomeQ's saved content from the repo: the Kötider data and pages (`research/history/homeq_kotider/`), `homeq.py`, its tests and fixtures. Replaces the 2026-12-17 decision to keep the copies. A private copy is kept outside git, nothing more is fetched from HomeQ, and git history is not rewritten, so older commits still hold the files · HomeQ said no to automated collection, and this repo is public · (Simon)
+- 2026-12-25 · Room briefs: the rent column also shows the effective rent, averaged over 12 months · rooms charging 10 months compare fairly with studios charging 12 · (Simon)
+- 2026-12-25 · Merge `remove-homeq` into main after seeing the diff, push, and fast-forward `mac-digest-main` · (Simon)
