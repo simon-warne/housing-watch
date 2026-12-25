@@ -250,3 +250,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-25 · Merge `remove-homeq` into main after seeing the diff, push, and fast-forward `mac-digest-main` · (Simon)
 - 2026-12-25 · Plan a change to the watch: alert on SSSB fixed-term rooms and on Akademisk kvart sublets with move-in from January 2027 ([plan](plans/short-stay.md), not approved yet) · a short stay that keeps the queue days could fit before the summer move · (Simon)
 - 2026-12-25 · Short-stay plan approved ([plan](plans/short-stay.md)): AK rooms with a shared toilet alert too, clearly marked; the ads already online that fit may ping at once on the first run; build it and push the branch (merge separately) · (Simon)
+- 2026-12-25 · Merge `short-stay` into main, push, and fast-forward `mac-digest-main` · (Simon)
