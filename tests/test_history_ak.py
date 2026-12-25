@@ -34,10 +34,6 @@ def rows(conn, sql):
     return conn.execute(sql).fetchall()
 
 
-def test_schema_v7_adds_ak_tables():
-    assert SCHEMA_VERSION == 7
-
-
 def test_sitemap_ads_are_listed_and_fetched_ads_observed(hist):
     refs = parse_sitemap(SITEMAP)
     ads = [
@@ -166,7 +162,7 @@ def test_v6_db_gains_the_ak_tables_and_keeps_its_rows(tmp_path):
     conn.commit()
     conn.close()
     new = open_db(p)
-    assert new.execute("PRAGMA user_version").fetchone()[0] == 7
+    assert new.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
     assert new.execute("SELECT COUNT(*) FROM listings").fetchone()[0] == 1
     assert new.execute("SELECT COUNT(*) FROM ak_listings").fetchone()[0] == 0
     new.close()

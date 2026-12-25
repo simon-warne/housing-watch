@@ -266,8 +266,9 @@ def test_one_request_with_the_two_extra_widgets(world):
     assert {"objektpubliceringstexter", "objektdokument", "objektintresse"} <= set(q["widgets[]"])
 
 
-def test_the_watch_still_asks_for_three_widgets():
-    assert sssb.detail_url(forum()).count("widgets") == 1 + 3  # the path, then three
+def test_the_watch_asks_for_the_notes_but_not_the_documents():
+    assert sssb.detail_url(forum()).count("widgets") == 1 + 4  # the path, then four
+    assert "objektdokument" not in sssb.detail_url(forum())
 
 
 def test_link_finds_the_room_by_the_answer(world):

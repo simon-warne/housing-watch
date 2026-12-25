@@ -342,7 +342,8 @@ def test_v5_migration_keeps_known_bounds_and_tracks_future_periods(tmp_path, lis
     record(conn, [room, anchor], {}, T0)
     record(conn, at([anchor], T1), {}, T1)
     conn.executescript(
-        "DROP TABLE sssb_periods; DROP INDEX observations_by_time; PRAGMA user_version=5;"
+        "DROP TABLE sssb_periods; DROP INDEX observations_by_time;"
+        "ALTER TABLE observations DROP COLUMN contract; PRAGMA user_version=5;"
     )
     conn.close()
 

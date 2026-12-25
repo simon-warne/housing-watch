@@ -147,6 +147,7 @@ def test_v3_db_migrates_in_place_and_keeps_other_rows(tmp_path):
     c.execute("DROP INDEX observations_by_time")
     c.execute("DROP TABLE sbs_observations")
     c.execute("DROP TABLE sbs_listings")
+    c.execute("ALTER TABLE observations DROP COLUMN contract")
     c.execute("PRAGMA user_version = 3")
     c.commit()
     tables = ("observations", "bf_observations", "fv_observations", "listings", "bf_listings")
@@ -158,6 +159,7 @@ def test_v3_db_migrates_in_place_and_keeps_other_rows(tmp_path):
 
     c = open_db(path)
     assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
+    dump["observations"] = [(*r, None) for r in dump["observations"]]  # v8: contract
     for t, rows in dump.items():
         assert [tuple(r) for r in c.execute(f"SELECT * FROM {t} ORDER BY id")] == rows
     assert n(c, "sbs_listings") == 0

@@ -150,6 +150,7 @@ def test_v2_db_migrates_in_place_and_keeps_sssb_and_bf_rows(tmp_path):
     c.execute("DROP TABLE sbs_listings")
     c.execute("DROP TABLE fv_observations")
     c.execute("DROP TABLE fv_listings")
+    c.execute("ALTER TABLE observations DROP COLUMN contract")
     c.execute("PRAGMA user_version = 2")
     c.commit()
     dump = {
@@ -161,6 +162,7 @@ def test_v2_db_migrates_in_place_and_keeps_sssb_and_bf_rows(tmp_path):
 
     c = open_db(path)
     assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
+    dump["observations"] = [(*r, None) for r in dump["observations"]]  # v8: contract
     for t, rows in dump.items():
         assert [tuple(r) for r in c.execute(f"SELECT * FROM {t} ORDER BY id")] == rows
     assert n(c, "fv_listings") == 0

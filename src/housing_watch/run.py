@@ -79,12 +79,12 @@ from housing_watch.fv import (
 from housing_watch.heimstaden import LIST_URL as HS_LIST_URL
 from housing_watch.heimstaden import hs_get, parse_hs_page
 from housing_watch.history import (
+    active,
     ak_active,
     ak_lastmods,
     ak_record,
     bf_detail,
     bf_record,
-    deadline,
     fv_detail,
     fv_record,
     hs_record,
@@ -228,27 +228,33 @@ def pick_details(
 ) -> list[Listing]:
     """Listings that need a detail request this run (public facts only, see _worth_details).
 
-    No known deadline: fetched once (record() keeps it). Closing within 48 h: every run, for
-    live top days, those in the last-call window first; rotated when there are more than
-    SSSB_DETAIL_CAP. Closed: never. At most SSSB_DETAIL_CAP; the rest wait for the next run.
+    No known deadline or contract terms, or published anew: fetched once (record() keeps
+    them). Closing within 48 h: every run, for live top days,
+    those in the last-call window first; rotated when there are more than SSSB_DETAIL_CAP.
+    Closed: never. At most SSSB_DETAIL_CAP; the rest wait for the next run.
     """
     urgent_by = timedelta(hours=cfg.last_call_hours) + GRACE
     urgent: list[Listing] = []
     near: list[Listing] = []
     unknown: list[Listing] = []
+    no_terms: list[Listing] = []  # read before the terms were kept (v8)
+    stored = {x.id: (x, dl) for x, dl in active(hist)}
     for x in sorted(listings, key=lambda x: x.id):
         if not _worth_details(x, cfg):
             continue
-        dl = deadline(hist, x.id)
-        if dl is None:
+        known, dl = stored.get(x.id, (None, None))
+        if known is None or dl is None or known.published != x.published:
             unknown.append(x)
         elif now < dl <= now + urgent_by:
             urgent.append(x)
         elif now < dl <= now + LIVE_WINDOW:
             near.append(x)
-    unknown.sort(key=lambda x: (cfg.tier(x.area), low_floor(x.floor), x.rent, x.id))
+        elif now < dl and known.contract is None:
+            no_terms.append(x)
+    for xs in (unknown, no_terms):
+        xs.sort(key=lambda x: (cfg.tier(x.area), low_floor(x.floor), x.rent, x.id))
     cap = SSSB_DETAIL_CAP
-    return (_rotate(urgent, now, cap) + _rotate(near, now, cap) + unknown)[:cap]
+    return (_rotate(urgent, now, cap) + _rotate(near, now, cap) + unknown + no_terms)[:cap]
 
 
 def pick_bf_details(
@@ -451,7 +457,11 @@ def _watch(hist, cfg, queue: QueueDays, booked, now, get, sleep, state) -> tuple
     for x in pick_details(hist, listings, cfg, now):
         sleep(PAUSE_S)
         try:
-            details[x.id] = parse_detail(load_jsonp(get(detail_url(x))), x.id)
+            d = parse_detail(load_jsonp(get(detail_url(x))), x.id, x.flags)
+            if d.deadline > now:
+                details[x.id] = d
+            else:  # closed, or relisted with a page that lags the list: quiet, read again
+                failed.add(x.id)
         except (ParseError, OSError) as e:  # one odd or missing page must not block the others
             failed.add(x.id)
             errors.append(e)

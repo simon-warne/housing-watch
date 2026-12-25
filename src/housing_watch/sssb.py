@@ -5,19 +5,23 @@ Strict by design: anything that doesn't have the expected shape raises `ParseErr
 so a layout change on SSSB's side is loud, never silent zeros.
 """
 
+import html as htmllib
 import json
 import math
 import re
 import urllib.parse
 import urllib.request
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
+from enum import StrEnum
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from housing_watch.http import open_without_redirects
 
 LISTINGS_KEY = "objektlistabilder@lagenheter"
+NOTES_KEY = "objektpubliceringstexter"  # SSSB's notes on a detail page
 TOTAL_KEY = "objektsummering-TOTAL@lagenheter"
 STOCKHOLM = ZoneInfo("Europe/Stockholm")
 
@@ -65,6 +69,7 @@ class Listing:
     applicants: int
     detail_url: str
     seen_at: datetime
+    contract: Contract | None = None  # from the detail page via the history; None = not read
 
 
 @dataclass(frozen=True)
@@ -72,6 +77,7 @@ class Detail:
     deadline: datetime  # Europe/Stockholm, tz-aware
     applicants: int
     top_days: int | None
+    contract: Contract | None = None  # None = the notes couldn't be read
 
 
 def load_jsonp(text: str) -> dict:
@@ -239,12 +245,90 @@ def parse_list(payload: dict, seen_at: datetime, *, check_total: bool = True) ->
     return listings
 
 
-def parse_detail(payload: dict, expected_id: str) -> Detail:
+# --- contract terms, from SSSB's notes on the detail page (M10, in the alerts since v8) ---
+# A note starts at a heading, or at a new block without one.
+_NOTE = re.compile(r"<h[1-6][^>]*>(.*?)</h[1-6]>|<div[^>]*>", re.DOTALL)
+# Notes that say nothing about the contract: every other kind seen June-December 2026, by heading,
+# or by how they start if they have none. A note that isn't on this list makes the contract
+# unknown, so a new wording is never missed.
+_HARMLESS = re.compile(
+    r"bredband ingår|individuell (mätning|elmätning|varmvattenmätning)|hiss(ar)?$"
+    r"|nyrenoverad bostad|viktig information gällande angiven hyra|q-märkt fastighet"
+    r"|sanering av pcb-fogar|kommande fasadrenovering|bostad i mark(plan|nivå)"
+    r"|tidigare avtalsstart är möjlig|förråd saknas|rum med kakelugn|kollektivt boende"
+    r"|rum i dubblett|bilderna är endast i illustrativt syfte|med reservation för avvikelser"
+    r"|underhåll av fasaden|för bilder, se|vänligen notera att (bostaden ligger|fastigheten är)",
+    re.IGNORECASE,
+)
+# Words about the contract, which count even under a harmless heading.
+_ABOUT_CONTRACT = re.compile(
+    r"besittningsskydd|security of tenure|tidsbest|tidsbegr|evakuering|upphör|flytta|signera ett"
+    r"|(max|högst|längst) (\d+|ett|två|tre|fyra) (år|mån)|längst till|avtalet (gäller|löper)"
+    r"|waive|right to stay|move out|fixed.term|(contract|lease) (ends|expires|is valid)",
+    re.IGNORECASE,
+)
+_WAIVER = re.compile(r"avstående från besittningsskydd", re.IGNORECASE)
+_LEAVE = re.compile(r"\bflytta|\blämna|renover|stambyt|evakuer", re.IGNORECASE)
+_KNOWN_FLAGS = re.compile(r"10 mån hyra|elström ingår", re.IGNORECASE)
+
+
+class Contract(StrEnum):
+    STANDARD = "standard"
+    NO_RIGHT = "no right to stay"  # avstående från besittningsskydd
+    LEAVE_EARLY = "may have to leave early"  # the same, and SSSB already plans for it
+    FIXED = "fixed term"
+    UNKNOWN = "unknown"
+
+
+# A clause SSSB states wins over a note that isn't recognised; facts() still flags that note.
+_WORST_FIRST = (Contract.FIXED, Contract.LEAVE_EARLY, Contract.NO_RIGHT, Contract.UNKNOWN)
+
+
+def note_text(fragment: str) -> str:
+    plain = htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</?a\b[^>]*>", "", fragment)))
+    return re.sub(r"\s+", " ", plain).strip()
+
+
+def parse_notes(raw: Any) -> list[tuple[str, str]] | None:
+    """SSSB's notes as (heading, text), with no text left out; None when they can't be read."""
+    if not isinstance(raw, str):
+        return None
+    parts = ["", *_NOTE.split(raw)]  # heading (None for a block), text, heading, text...
+    notes = [
+        (note_text(h or ""), note_text(b)) for h, b in zip(parts[::2], parts[1::2], strict=True)
+    ]
+    return [n for n in notes if any(n)]
+
+
+def note_kind(heading: str, text: str) -> Contract | None:
+    """What one note says about the contract; None if nothing, UNKNOWN if it isn't recognised."""
+    both = f"{heading} {text}"
+    if _HARMLESS.match(heading or text) and not _ABOUT_CONTRACT.search(both):
+        return None
+    if re.search(r"tidsbest|tidsbegr", both, re.IGNORECASE):
+        return Contract.FIXED
+    if not _WAIVER.search(text):
+        return Contract.UNKNOWN
+    return Contract.LEAVE_EARLY if _LEAVE.search(both) else Contract.NO_RIGHT
+
+
+def contract(notes: Sequence[tuple[str, str]] | None, flags: Sequence[str]) -> Contract:
+    """The contract type, from SSSB's own wording. Anything unrecognised is never "standard"."""
+    if notes is None:
+        return Contract.UNKNOWN
+    kinds = {note_kind(heading, text) for heading, text in notes}
+    if found := next((k for k in _WORST_FIRST if k in kinds), None):
+        return found
+    return Contract.STANDARD if all(map(_KNOWN_FLAGS.fullmatch, flags)) else Contract.UNKNOWN
+
+
+def parse_detail(payload: dict, expected_id: str, flags: Sequence[str] = ()) -> Detail:
     """Deadline and live booking status from the detail widgets.
 
     `expected_id` is the objektNr of the listing whose detaljUrl was fetched; the response must
     be about that object (refids are opaque). An empty or missing status means nobody has
-    booked yet (same assumption as the list's antalIntresse, plan M1).
+    booked yet (same assumption as the list's antalIntresse, plan M1). Notes that are missing or
+    unreadable give no contract, never an error: they must not cost the deadline.
     """
     html = payload.get("html") if isinstance(payload, dict) else None
     if not isinstance(html, dict):
@@ -258,13 +342,20 @@ def parse_detail(payload: dict, expected_id: str) -> Detail:
         deadline = parse_deadline(html.get("objektintresse"))
     except ParseError as e:
         raise ParseError("objektintresse", e.raw, expected_id) from e
+    notes = parse_notes(html.get(NOTES_KEY))
+    kind = None if notes is None else contract(notes, flags)
     status = html.get("objektintressestatus")
     if status is None or (isinstance(status, str) and not status.strip()):
-        return Detail(deadline=deadline, applicants=0, top_days=None)
+        return Detail(deadline=deadline, applicants=0, top_days=None, contract=kind)
     m = _STATUS.search(status) if isinstance(status, str) else None
     if not m or int(m.group(1)) == 0:  # 0 ködagar is real (3 Dec 2026), 0 people is not
         raise ParseError("objektintressestatus", status, expected_id)
-    return Detail(deadline=deadline, applicants=int(m.group(1)), top_days=int(m.group(2)))
+    return Detail(
+        deadline=deadline,
+        applicants=int(m.group(1)),
+        top_days=int(m.group(2)),
+        contract=kind,
+    )
 
 
 def _widgets_url(params: list[tuple[str, str]]) -> str:
@@ -300,9 +391,9 @@ def detail_widgets_url(refid: str, extra: tuple[str, ...] = ()) -> str:
 
 
 def detail_url(listing: Listing) -> str:
-    """The detail widgets (deadline, live status) for a listing, by the refid in its detaljUrl."""
+    """The detail widgets (deadline, status, notes) for a listing, by its detaljUrl's refid."""
     try:
-        return detail_widgets_url(refid_of(listing.detail_url))
+        return detail_widgets_url(refid_of(listing.detail_url), (NOTES_KEY,))
     except ValueError:
         raise ValueError(f"unexpected detaljUrl for {listing.id}") from None
 

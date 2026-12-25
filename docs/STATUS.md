@@ -1,9 +1,11 @@
 # Status (overwritten at the end of every session)
-Updated 25 December 2026 CET. All work up to the room brief (M10) is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
+Updated 26 December 2026 CET. All work up to the SSSB contract terms is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
-The main folder is on branch `mac-digest-main` (fast-forwarded to main on 25 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
+The main folder is on branch `mac-digest-main` (fast-forwarded to main on 26 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
+**SSSB contract terms in the alerts are merged into main** (Simon, 26 Dec; [report](reports/sssb-contract-terms.md)); `mac-digest-main` follows, since older code refuses the new history (schema v8). It also fixes rooms republished at their deadline, which would never have alerted. Next: check the first live alert with a contract line. Details for every listing are not built: no bathroom information, and deadlines are mostly known from when a room disappears.
+
 **Short stays are merged into main** (Simon, 25 Dec; [plan](plans/short-stay.md), [report](reports/short-stay.md)): SSSB fixed-term rooms and Akademisk kvart sublets alert from January 2027. Next: check the first run after the merge (about five AK pings, then none for the same ads) and the first live fixed-term room.
 
 **M10, room brief, is merged into main** (Simon, 25 Dec; [report](reports/room-brief.md)): `/room <SSSB link>` works in the main folder. He approved the first three briefs and asked for a table with the essentials under the title. Next: Bostadsförmedlingen links after the first real use. SSSB's renovation dates are in [this report](reports/sssb-renovation.md); Jerum's is unclear until SSSB answers.
@@ -15,7 +17,7 @@ Waiting on:
 - **Akademisk kvart's reply** to the note about the landlord data in its ad pages (sent by Simon, 21 Dec). The details stay out of the repo until AK has fixed it (the draft is in the Housing home, `_claude/ak-email-draft.md`); then the report can say it in full.
 - **SSSB alerts:** the first real repeat or "lead regained" alert (no double pings around midnight).
 - **Strix:** the next Strix studio with a move-in from April 2027 gets a detail request and alerts if winnable ([report](reports/strix-studios.md)).
-- **Sunday 27 Dec:** the first Mac digest since the AK merge (history schema v7). Check that it arrives and looks right. Also check the redesigned push on the phone.
+- **Sunday 27 Dec:** the first Mac digest since the AK merge (now history schema v8). Check that it arrives and looks right. Also check the redesigned push on the phone.
 - **BF lead-lost alerts:** deferred until an active BF application (Simon, 22 Dec).
 
 Good to know:
@@ -26,6 +28,7 @@ Good to know:
 Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](reports/report-privacy-audit.md), [student boards](reports/student-boards.md), [AK watcher](reports/ak-watcher.md), [box plots](reports/dashboard-box-plots.md), [FV cleanup and SBS check](reports/housing-maintenance.md), [SSSB history before June](reports/dashboard-sssb-history.md), [90-day threshold and late competition](reports/history-analysis.md).
 
 ## This session: resume here
+- 25–26 Dec: **SSSB contract terms** ([plan](plans/sssb-contract-terms.md), [report](reports/sssb-contract-terms.md)) built test-first, reviewed and merged. Rooms republished at their deadline now alert. 1,658 tests pass.
 - 25 Dec (later): **short stays** built test-first, reviewed and merged ([report](reports/short-stay.md)). SSSB says a declined room is published again, not passed to the next in the queue.
 - 25 Dec: **M10 merged**, briefs get a table with the essentials. **HomeQ content removed** (Kötider data and pages, `homeq.py`, its tests and fixtures): HomeQ said no to automated collection. A private copy is outside git. Nothing else used it.
 - 24 Dec: **M10 room brief** ([plan](plans/room-brief.md), [report](reports/room-brief.md)): script, `/room` skill, five private building profiles, three live trials, new area ranking for summer 2027. SSSB's renovation and contract pages read ([report](reports/sssb-renovation.md)).

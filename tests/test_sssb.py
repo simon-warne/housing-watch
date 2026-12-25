@@ -266,7 +266,9 @@ NR = "5102-3203-028"
 
 def test_detail_fixture(detail_payload):
     assert parse_detail(detail_payload, NR) == Detail(
-        deadline=datetime(2026, 11, 30, 16, 0, tzinfo=STHLM), applicants=5, top_days=132
+        deadline=datetime(2026, 11, 30, 16, 0, tzinfo=STHLM),
+        applicants=5,
+        top_days=132,
     )
 
 
@@ -278,7 +280,9 @@ def test_detail_one_person(detail_payload):
     )
     got = parse_detail(p, NR)
     assert got == Detail(
-        deadline=datetime(2027, 6, 1, 9, 30, tzinfo=STHLM), applicants=1, top_days=7
+        deadline=datetime(2027, 6, 1, 9, 30, tzinfo=STHLM),
+        applicants=1,
+        top_days=7,
     )
     assert got.deadline.utcoffset().total_seconds() == 7200  # summer time
 
@@ -299,7 +303,9 @@ def test_detail_nobody_booked(detail_payload, status):
     p = copy.deepcopy(detail_payload)
     p["html"]["objektintressestatus"] = status
     assert parse_detail(p, NR) == Detail(
-        deadline=datetime(2026, 11, 30, 16, 0, tzinfo=STHLM), applicants=0, top_days=None
+        deadline=datetime(2026, 11, 30, 16, 0, tzinfo=STHLM),
+        applicants=0,
+        top_days=None,
     )
 
 

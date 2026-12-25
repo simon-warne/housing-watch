@@ -156,6 +156,7 @@ def test_v1_db_migrates_in_place_and_keeps_sssb_rows(tmp_path):
     c.execute("DROP TABLE fv_listings")
     c.execute("DROP TABLE bf_observations")
     c.execute("DROP TABLE bf_listings")
+    c.execute("ALTER TABLE observations DROP COLUMN contract")
     c.execute("PRAGMA user_version = 1")
     c.commit()
     rows = c.execute("SELECT * FROM observations ORDER BY id").fetchall()
@@ -168,7 +169,8 @@ def test_v1_db_migrates_in_place_and_keeps_sssb_rows(tmp_path):
     c = open_db(path)
     assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
     assert [tuple(r) for r in c.execute("SELECT * FROM observations ORDER BY id")] == [
-        tuple(r) for r in rows
+        (*r, None)
+        for r in rows  # v8: contract, not read yet
     ]
     assert n(c, "bf_listings") == 0
     c.close()

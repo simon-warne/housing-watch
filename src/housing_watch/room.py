@@ -26,7 +26,6 @@ import urllib.request
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
-from enum import StrEnum
 from http.client import HTTPException
 from pathlib import Path
 from typing import Any, TextIO
@@ -41,7 +40,15 @@ from housing_watch.history import latest, open_db, sssb_periods_since
 from housing_watch.http import open_without_redirects
 from housing_watch.rules import classify, sssb_in_time
 from housing_watch.run import CONFIG
-from housing_watch.sssb import STOCKHOLM, Listing, ParseError
+from housing_watch.sssb import (
+    STOCKHOLM,
+    Contract,
+    Listing,
+    ParseError,
+    contract,
+    note_kind,
+    parse_notes,
+)
 
 HOME = Path.home() / "Documents" / "Personal" / "Housing" / "_claude" / "rooms"
 CACHE = Path.home() / "Library" / "Application Support" / "housing-watch" / "room"
@@ -49,50 +56,14 @@ GAP = timedelta(minutes=30)  # CLAUDE.md: SSSB at most every 30 min
 KEEP = timedelta(days=60)  # travel times and building profiles: re-check after this
 RECENT = timedelta(days=90)
 OLD_HISTORY = timedelta(hours=3)  # the watch runs every 30 min and leaders gain a day at midnight
-WIDGETS = ("objektpubliceringstexter", "objektdokument")
+WIDGETS = (sssb.NOTES_KEY, "objektdokument")
 SL = "https://journeyplanner.integration.sl.se/v2/"
 SL_AGENT = "housing-watch/0.1"
 
 _ID = re.compile(r"\d{4}-\d{4}-\d{3,4}")
 _NR = re.compile(r'<dd class="ObjektNummer">\s*([^<\s]+)\s*</dd>')
-# A note starts at a heading, or at a new block without one.
-_NOTE = re.compile(r"<h[1-6][^>]*>(.*?)</h[1-6]>|<div[^>]*>", re.DOTALL)
 _DOCUMENT = re.compile(r'DokumentItem (Typ\w+)".*?href="([^"]+)"', re.DOTALL)
-# Notes that say nothing about the contract: every other kind seen June-December 2026, by heading,
-# or by how they start if they have none. A note that isn't on this list makes the contract
-# unknown, so a new wording is never missed.
-_HARMLESS = re.compile(
-    r"bredband ingår|individuell (mätning|elmätning|varmvattenmätning)|hiss(ar)?$"
-    r"|nyrenoverad bostad|viktig information gällande angiven hyra|q-märkt fastighet"
-    r"|sanering av pcb-fogar|kommande fasadrenovering|bostad i mark(plan|nivå)"
-    r"|tidigare avtalsstart är möjlig|förråd saknas|rum med kakelugn|kollektivt boende"
-    r"|rum i dubblett|bilderna är endast i illustrativt syfte|med reservation för avvikelser"
-    r"|underhåll av fasaden|för bilder, se|vänligen notera att (bostaden ligger|fastigheten är)",
-    re.IGNORECASE,
-)
-# Words about the contract, which count even under a harmless heading.
-_ABOUT_CONTRACT = re.compile(
-    r"besittningsskydd|security of tenure|tidsbest|tidsbegr|evakuering|upphör|flytta|signera ett"
-    r"|(max|högst|längst) (\d+|ett|två|tre|fyra) (år|mån)",
-    re.IGNORECASE,
-)
-_WAIVER = re.compile(r"avstående från besittningsskydd", re.IGNORECASE)
-_LEAVE = re.compile(r"\bflytta|\blämna|renover|stambyt|evakuer", re.IGNORECASE)
-_KNOWN_FLAGS = re.compile(r"10 mån hyra|elström ingår", re.IGNORECASE)
-
 Get = Callable[[str], str]
-
-
-class Contract(StrEnum):
-    STANDARD = "standard"
-    NO_RIGHT = "no right to stay"  # avstående från besittningsskydd
-    LEAVE_EARLY = "may have to leave early"  # the same, and SSSB already plans for it
-    FIXED = "fixed term"
-    UNKNOWN = "unknown"
-
-
-# A clause SSSB states wins over a note that isn't recognised; facts() still flags that note.
-_WORST_FIRST = (Contract.FIXED, Contract.LEAVE_EARLY, Contract.NO_RIGHT, Contract.UNKNOWN)
 
 
 def parse_target(raw: str) -> tuple[str | None, str | None]:
@@ -107,42 +78,6 @@ def parse_target(raw: str) -> tuple[str | None, str | None]:
 
 
 # --- SSSB's detail answer ---
-def _text(fragment: str) -> str:
-    plain = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</?a\b[^>]*>", "", fragment)))
-    return re.sub(r"\s+", " ", plain).strip()
-
-
-def parse_notes(raw: Any) -> list[tuple[str, str]] | None:
-    """SSSB's notes as (heading, text), with no text left out; None when they can't be read."""
-    if not isinstance(raw, str):
-        return None
-    parts = ["", *_NOTE.split(raw)]  # heading (None for a block), text, heading, text...
-    notes = [(_text(h or ""), _text(b)) for h, b in zip(parts[::2], parts[1::2], strict=True)]
-    return [n for n in notes if any(n)]
-
-
-def _note_kind(heading: str, text: str) -> Contract | None:
-    """What one note says about the contract; None if nothing, UNKNOWN if it isn't recognised."""
-    both = f"{heading} {text}"
-    if _HARMLESS.match(heading or text) and not _ABOUT_CONTRACT.search(both):
-        return None
-    if re.search(r"tidsbest|tidsbegr", both, re.IGNORECASE):
-        return Contract.FIXED
-    if not _WAIVER.search(text):
-        return Contract.UNKNOWN
-    return Contract.LEAVE_EARLY if _LEAVE.search(both) else Contract.NO_RIGHT
-
-
-def contract(notes: Sequence[tuple[str, str]] | None, flags: Sequence[str]) -> Contract:
-    """The contract type, from SSSB's own wording. Anything unrecognised is never "standard"."""
-    if notes is None:
-        return Contract.UNKNOWN
-    kinds = {_note_kind(heading, text) for heading, text in notes}
-    if found := next((k for k in _WORST_FIRST if k in kinds), None):
-        return found
-    return Contract.STANDARD if all(map(_KNOWN_FLAGS.fullmatch, flags)) else Contract.UNKNOWN
-
-
 def _documents(raw: str | None) -> dict[str, str]:
     """Links to SSSB's floor plan of the building and the plan of the room. Never fetched."""
     names = {"TypVanrit": "floor_plan", "TypOrit": "room_plan"}
@@ -428,7 +363,7 @@ def facts(
     if read_at:
         body = sssb.load_jsonp(entry["body"])
         page = body.get("html") or {}
-        notes, city = parse_notes(page.get("objektpubliceringstexter")), _city(body)
+        notes, city = parse_notes(page.get(sssb.NOTES_KEY)), _city(body)
         links |= _documents(page.get("objektdokument"))
         if now - read_at >= GAP:  # the notes may still hold; the queue and deadline don't
             unknown.append(f"changes to SSSB's notes since {_day(read_at)}")
@@ -444,7 +379,7 @@ def facts(
     kind = contract(notes, x.flags)
     if notes is None:
         unknown.append("contract type: SSSB's notes not read")
-    elif kind == Contract.UNKNOWN or Contract.UNKNOWN in {_note_kind(*n) for n in notes}:
+    elif kind == Contract.UNKNOWN or Contract.UNKNOWN in {note_kind(*n) for n in notes}:
         unknown.append("contract: some notes or flags aren't recognised, read them")
     mine = queue.on(now.astimezone(STOCKHOLM).date())
     v = classify(x, cfg, mine)

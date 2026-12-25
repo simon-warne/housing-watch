@@ -9,7 +9,8 @@ This DB is committed to the public `data` branch: it holds only public listing d
 Schema v2 (M5) adds the `bf_*` tables, v3 (M6) the `fv_*` tables (Förvaltaren), v4 the
 `sbs_*` tables (SBS), v5 the `hs_*` tables (Heimstaden); an older DB gains them in place,
 existing rows untouched. Schema v6 records observed SSSB availability periods, v7 (M9) the
-`ak_*` tables (Akademisk kvart: facts only, never the street, a name or the description).
+`ak_*` tables (Akademisk kvart: facts only, never the street, a name or the description), v8
+the SSSB contract category (never the text of the notes).
 """
 
 import json
@@ -24,9 +25,9 @@ from housing_watch.bf import BfDetail, BfListing
 from housing_watch.fv import FvDetail, FvListing
 from housing_watch.heimstaden import HsListing
 from housing_watch.sbs import SbsListing
-from housing_watch.sssb import Detail, Listing
+from housing_watch.sssb import Contract, Detail, Listing
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS listings (
@@ -200,6 +201,8 @@ CREATE TABLE IF NOT EXISTS ak_observations (
 );
 CREATE INDEX IF NOT EXISTS ak_observations_by_listing ON ak_observations (listing_id, id);
 """
+# v8: a sssb.Contract value from the detail page; NULL = not read since the room was published.
+CONTRACT_SCHEMA = "ALTER TABLE observations ADD COLUMN contract TEXT;\n"
 MIGRATIONS = (
     SCHEMA,
     BF_SCHEMA,
@@ -208,12 +211,13 @@ MIGRATIONS = (
     HS_SCHEMA,
     SSSB_PERIOD_SCHEMA,
     AK_SCHEMA,
+    CONTRACT_SCHEMA,
 )
 
 # Columns compared to decide "changed" (everything but id, listing_id, seen_at, detail_url).
 STATE_COLS = (
     "area area_code address type size_m2 rent floor flags_json move_in published "
-    "top_days applicants deadline"
+    "top_days applicants deadline contract"
 ).split()
 ROW_COLS = [*STATE_COLS, "detail_url"]  # stored in every row
 
@@ -251,7 +255,7 @@ def _ts(dt: datetime) -> str:
     return dt.astimezone(UTC).isoformat()
 
 
-def _state(x: Listing, deadline: str | None) -> dict:
+def _state(x: Listing, deadline: str | None, contract: str | None) -> dict:
     return {
         "area": x.area,
         "area_code": x.area_code,
@@ -267,6 +271,7 @@ def _state(x: Listing, deadline: str | None) -> dict:
         "applicants": x.applicants,
         "detail_url": x.detail_url,
         "deadline": deadline,
+        "contract": contract,
     }
 
 
@@ -287,6 +292,7 @@ def _listing(row: sqlite3.Row) -> Listing:
         applicants=row["applicants"],
         detail_url=row["detail_url"],
         seen_at=datetime.fromisoformat(row["seen_at"]),
+        contract=Contract(row["contract"]) if row["contract"] else None,
     )
 
 
@@ -387,9 +393,10 @@ def record(
     """Store one run's listings and return what changed since the previous run.
 
     `details` holds the detail pages fetched this run, by listing id; a listing without one
-    keeps its last known deadline (unless it was removed in between: a re-listing starts with
-    no deadline). An empty `listings` is treated as a failed run (PRD §4 heartbeat): nothing
-    is written or removed. Every listing's `seen_at` must equal `seen_at`.
+    keeps its last known deadline and contract terms, unless it was removed in between or has a
+    new `published` (SSSB relists some rooms at once): a re-listing starts with
+    neither. An empty `listings` is treated as a failed run (PRD §4 heartbeat): nothing is
+    written or removed. Every listing's `seen_at` must equal `seen_at`.
     """
     seen = _ts(seen_at)
     ids = [x.id for x in listings]
@@ -410,13 +417,12 @@ def record(
         active = {r["id"] for r in conn.execute("SELECT id FROM listings WHERE removed_at IS NULL")}
         for x in listings:
             prev = _latest_row(conn, x.id)
-            if x.id in details:
-                dl = _ts(details[x.id].deadline)
-            elif x.id in active and prev is not None:
-                dl = prev["deadline"]
-            else:
-                dl = None
-            state = _state(x, dl)
+            dl = terms = None
+            if x.id in active and prev and prev["published"] == x.published.isoformat():
+                dl, terms = prev["deadline"], prev["contract"]
+            if d := details.get(x.id):
+                dl, terms = _ts(d.deadline), d.contract or terms or Contract.UNKNOWN
+            state = _state(x, dl, terms)
             if x.id not in active:
                 conn.execute(
                     "INSERT INTO listings (id, first_seen) VALUES (?, ?) "

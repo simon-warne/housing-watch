@@ -43,6 +43,8 @@ Never miss an SSSB room I can win, and build my own data on how many queue days 
 
 Each alert: area, address, rent, move-in, top days vs mine, applicants, deadline, link. No duplicates for the same listing and state.
 
+SSSB winnable and last-call alerts say when the contract is not standard (may have to leave early, no right to stay, fixed term) or that the terms are unclear (Simon, 2026-12-25).
+
 BF alerts show a short Swedish summary of the listing's application conditions and link to the full terms. Simon judges eligibility (Simon, 2026-12-13).
 
 ## 5. How it works

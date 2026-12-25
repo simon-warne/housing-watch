@@ -251,3 +251,6 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-25 · Plan a change to the watch: alert on SSSB fixed-term rooms and on Akademisk kvart sublets with move-in from January 2027 ([plan](plans/short-stay.md), not approved yet) · a short stay that keeps the queue days could fit before the summer move · (Simon)
 - 2026-12-25 · Short-stay plan approved ([plan](plans/short-stay.md)): AK rooms with a shared toilet alert too, clearly marked; the ads already online that fit may ping at once on the first run; build it and push the branch (merge separately) · (Simon)
 - 2026-12-25 · Merge `short-stay` into main, push, and fast-forward `mac-digest-main` · (Simon)
+- 2026-12-25 · Plan details for every SSSB listing ([plan](plans/sssb-contract-terms.md), not approved yet); the second-hand market and rental market trends stay in the backlog for later · (Simon)
+- 2026-12-25 · Contract terms plan: build Part 1 only (contract terms in the SSSB alerts, with the "Contract terms unclear: check the listing" line) on branch `sssb-contract-terms`; details for every listing are not built · (Simon)
+- 2026-12-26 · Merge `sssb-contract-terms` into main, push, and fast-forward `mac-digest-main` · (Simon)

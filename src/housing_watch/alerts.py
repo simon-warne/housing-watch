@@ -58,7 +58,7 @@ from housing_watch.rules import (
     sssb_in_time,
 )
 from housing_watch.sbs import BASE as SBS_BASE
-from housing_watch.sssb import STOCKHOLM, Listing
+from housing_watch.sssb import STOCKHOLM, Contract, Listing
 
 GRACE = timedelta(minutes=30)  # a late GitHub run still gets the last call
 DIGEST_CATCH_UP = timedelta(hours=24)
@@ -184,6 +184,20 @@ def _episode_key(base: str, episode: int) -> str:
 
 
 FIXED_TERM_NOTE = "Fixed term: you keep your days only if you stay the whole period"
+TERMS_UNCLEAR = "Contract terms unclear: check the listing"
+TERMS_NOTES = {
+    Contract.STANDARD: None,
+    Contract.LEAVE_EARLY: "May have to leave early: renovation planned",
+    Contract.NO_RIGHT: "No right to stay: SSSB can end the contract",
+    Contract.FIXED: FIXED_TERM_NOTE,
+}
+
+
+def _terms(x: Listing) -> list[str]:
+    """The contract line of an SSSB alert, none for a standard contract. Terms not read yet
+    count as unclear: silence would look like a standard contract (Simon, 2026-12-25)."""
+    note = FIXED_TERM_NOTE if fixed_term(x) else TERMS_NOTES.get(x.contract, TERMS_UNCLEAR)
+    return [note] if note else []
 
 
 def _winnable(v: Verdict, mine: int, dl: datetime | None, episode: int = 0) -> Alert:
@@ -200,8 +214,7 @@ def _winnable(v: Verdict, mine: int, dl: datetime | None, episode: int = 0) -> A
     ]
     if dl:
         lines.append(f"Book by {_when(dl)}")
-    if fixed_term(x):
-        lines.append(FIXED_TERM_NOTE)
+    lines += _terms(x)
     return Alert(
         kind="winnable",
         listing_id=x.id,
@@ -231,7 +244,7 @@ def _last_call(v: Verdict, mine: int, dl: datetime, now: datetime, cfg: Config) 
         title=f"LAST CALL, closes {local:%H:%M}{_marks(v)}: {_head(x)}",
         body=f"Closes {local:%H:%M} {day} (in {_left(dl - now)}) · {lead}\n"
         f"{x.address}, {_floor(x.floor)} · move-in {x.move_in.isoformat()}"
-        + (f"\n{FIXED_TERM_NOTE}" if fixed_term(x) else ""),
+        + "".join(f"\n{line}" for line in _terms(x)),
         url=_link(x.detail_url),
     )
 
