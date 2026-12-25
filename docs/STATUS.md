@@ -4,7 +4,7 @@ Updated 25 December 2026 CET. All work up to the room brief (M10) is merged into
 The main folder is on branch `mac-digest-main` (fast-forwarded to main on 25 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-**Short stays are merged into main** (Simon, 25 Dec; [plan](plans/short-stay.md), [report](reports/short-stay.md)): SSSB fixed-term rooms and Akademisk kvart sublets alert from January 2027. Next: check the first run after the merge (about five AK pings, then none for the same ads) and the first live fixed-term room.
+**Short stays are merged into main** (Simon, 25 Dec; [plan](plans/short-stay.md), [report](reports/short-stay.md)): SSSB fixed-term rooms and Akademisk kvart sublets alert from January 2027. The first live run worked: Simon got the five expected AK pings (25 Dec). Next: check the first live fixed-term room.
 
 **M10, room brief, is merged into main** (Simon, 25 Dec; [report](reports/room-brief.md)): `/room <SSSB link>` works in the main folder. He approved the first three briefs and asked for a table with the essentials under the title. Next: Bostadsförmedlingen links after the first real use. SSSB's renovation dates are in [this report](reports/sssb-renovation.md); Jerum's is unclear until SSSB answers.
 
