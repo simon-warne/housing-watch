@@ -1,0 +1,18 @@
+   1 16 errors in 0.10s
+  16 E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/simonwarne/Developer/housing-watch-dev/scripts/compact-history.py'
+   1 ERROR tests/test_compact_history.py::test_a_changed_fact_is_never_dropped[change0]
+   1 ERROR tests/test_compact_history.py::test_a_changed_fact_is_never_dropped[change1]
+   1 ERROR tests/test_compact_history.py::test_a_changed_fact_is_never_dropped[change2]
+   1 ERROR tests/test_compact_history.py::test_a_changed_fact_is_never_dropped[change3]
+   1 ERROR tests/test_compact_history.py::test_a_changed_fact_is_never_dropped[change4]
+   1 ERROR tests/test_compact_history.py::test_a_duplicate_outside_the_known_days_stops_it[2026-11-25]
+   1 ERROR tests/test_compact_history.py::test_a_duplicate_outside_the_known_days_stops_it[2026-12-06]
+   1 ERROR tests/test_compact_history.py::test_a_relisting_with_the_same_facts_keeps_its_own_row
+   1 ERROR tests/test_compact_history.py::test_a_second_pass_finds_nothing - FileN...
+   1 ERROR tests/test_compact_history.py::test_every_real_change_stays_also_back_to_an_earlier_state
+   1 ERROR tests/test_compact_history.py::test_it_never_overwrites_a_file - FileNo...
+   1 ERROR tests/test_compact_history.py::test_link_only_rows_collapse_into_the_first_with_the_newest_link
+   1 ERROR tests/test_compact_history.py::test_other_tables_and_the_input_file_are_untouched
+   1 ERROR tests/test_compact_history.py::test_rooms_are_compared_with_themselves_only
+   1 ERROR tests/test_compact_history.py::test_the_next_watch_run_passes_the_shrink_guard
+   1 ERROR tests/test_compact_history.py::test_the_readers_see_the_same_rooms_and_a_later_record_continues
