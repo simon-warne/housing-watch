@@ -34,3 +34,4 @@ The dropped rows are from 26 November–5 December and differ from the row befor
 - Done 26 December 02:09 CET, between the 02:07 and 02:37 runs: `data` c04ed0f → 4905e73, a normal push. 14,573 → 4,940 rows, 7,987,200 → 3,768,320 bytes. Every dry-run comparison was repeated on that exact file, with the same result.
 - **Backup:** `~/Documents/Personal/Housing/history-raw/own/before-compaction-c04ed0f-history.sqlite` (and `-state.db.enc`, still encrypted), with SHA-256 beside it. Checked against git's own copy, integrity ok, 14,573 rows.
 - **Undo:** put the missing ids and old links back from the backup; ids are never reused, so newer rows stay.
+- **After:** the 02:37 and 03:07 runs were green and saved the file as usual. The file passes its integrity check.

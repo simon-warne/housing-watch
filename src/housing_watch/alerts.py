@@ -570,11 +570,14 @@ def build_digest(
     moment: datetime | None = None,
 ) -> Digest:
     """The whole weekly digest for the week ending at `moment` (default: the latest digest
-    time at or before now). An earlier week only has listings first seen by its end, and
-    removals after it don't count. SSSB uses each period's last state by the cutoff."""
+    time at or before now). A past week, or the latest one from 24 h after its end, shows
+    each listing as known at its end: nothing first seen, changed or removed later. SSSB uses
+    each period's last state by the cutoff."""
     latest = _digest_moment(cfg, now)
     moment = moment or latest
-    until = None if moment == latest else moment
+    # Current data only as long as the push could still go out; later it is a past week.
+    fresh = moment == latest and now.astimezone(UTC) - moment.astimezone(UTC) <= DIGEST_CATCH_UP
+    until = None if fresh else moment
     at = until or now
     since = datetime.combine(moment.date() - timedelta(days=7), cfg.digest_time, STOCKHOLM)
     mine = _mine(queue, moment)

@@ -261,3 +261,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-26 · Own-bathroom split of the corridor figures closed, nothing built · SSSB describes corridor rooms as having their own toilet and shower; shared ones are collective or double rooms, a separate type. Seen in search results only, and not confirmed for Hammarbyhemmet · (Simon)
 - 2026-12-26 · Do the live swap: replace `history.sqlite` on `data` with the compacted file, after a verified backup, with a normal push between two watch runs · (Simon)
 - 2026-12-26 · Merge `history-compaction` and `digest-past-weeks` into main once the runs after the swap are green, push, and fast-forward `mac-digest-main` · (Simon)
+- 2026-12-26 · Rebuilt weeks: the latest finished week also counts as past once it ended more than 24 h ago, the push's own catch-up limit · rebuilt six days later, week 51 tagged 59 Bostadsförmedlingen listings "closed" too early · (Claude, reversible)

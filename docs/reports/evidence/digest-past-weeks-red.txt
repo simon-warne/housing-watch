@@ -1,0 +1,11 @@
+FAILED tests/test_history_past_week.py::test_later_changes_do_not_reach_a_past_week[bf_seen_since]
+FAILED tests/test_history_past_week.py::test_later_changes_do_not_reach_a_past_week[fv_seen_since]
+FAILED tests/test_history_past_week.py::test_later_changes_do_not_reach_a_past_week[sbs_seen_since]
+FAILED tests/test_history_past_week.py::test_later_changes_do_not_reach_a_past_week[hs_seen_since]
+FAILED tests/test_history_past_week.py::test_a_rebuilt_digest_file_does_not_change_later
+5 failed, 5 passed in 1.15s
+FAILED tests/test_history_ak.py::test_a_past_week_shows_ads_as_read_by_its_end
+1 failed, 12 passed in 0.06s
+FAILED tests/test_history_past_week.py::test_a_rebuilt_digest_file_does_not_change_later[6]
+FAILED tests/test_history_past_week.py::test_a_late_digest_uses_current_data_only_while_the_push_would[25-False]
+2 failed, 12 passed in 0.88s

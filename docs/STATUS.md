@@ -1,9 +1,11 @@
 # Status (overwritten at the end of every session)
-Updated 26 December 2026 CET. All work up to the SSSB contract terms is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
+Updated 26 December 2026 CET. All work up to the history compaction and the past-week digests is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
 The main folder is on branch `mac-digest-main` (fast-forwarded to main on 26 Dec) and runs the Sunday Mac digest, so build only in the worktree (`../housing-watch-dev`, called `housing-watch-analysis` until 26 Dec). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
+**The SSSB history is compacted and rebuilt past weeks use that week's data** (Simon, 26 Dec; [plan](plans/history-compaction.md), [compaction report](reports/history-compaction.md), [digest report](reports/digest-past-weeks.md)). Both are merged into main. The live file went from 14,573 to 4,940 SSSB rows and from 7.99 to 3.77 MB; the two watch runs after the swap were green. The backup is in the Housing home, `history-raw/own/before-compaction-c04ed0f-*`. Next: pick from the [BACKLOG](BACKLOG.md).
+
 **SSSB contract terms in the alerts are merged into main** (Simon, 26 Dec; [report](reports/sssb-contract-terms.md)); `mac-digest-main` follows, since older code refuses the new history (schema v8). It also fixes rooms republished at their deadline, which would never have alerted. The first run after the merge was green and the live history is on v8. Next: check the first live alert with a contract line. Details for every listing are not built: no bathroom information, and deadlines are mostly known from when a room disappears.
 
 **Short stays are merged into main** (Simon, 25 Dec; [plan](plans/short-stay.md), [report](reports/short-stay.md)): SSSB fixed-term rooms and Akademisk kvart sublets alert from January 2027. Next: check the first run after the merge (about five AK pings, then none for the same ads) and the first live fixed-term room.
@@ -28,6 +30,7 @@ Good to know:
 Merged 19–22 Dec: [SBS hotfix](reports/hotfix-sbs-tag.md), [privacy audit](reports/report-privacy-audit.md), [student boards](reports/student-boards.md), [AK watcher](reports/ak-watcher.md), [box plots](reports/dashboard-box-plots.md), [FV cleanup and SBS check](reports/housing-maintenance.md), [SSSB history before June](reports/dashboard-sssb-history.md), [90-day threshold and late competition](reports/history-analysis.md).
 
 ## This session: resume here
+- 26 Dec: **history compaction and past-week digests** built test-first; live swap at 02:09 CET between two runs, with a normal push. 1,689 tests pass.
 - 25–26 Dec: **SSSB contract terms** ([plan](plans/sssb-contract-terms.md), [report](reports/sssb-contract-terms.md)) built test-first, reviewed and merged. Rooms republished at their deadline now alert. 1,658 tests pass.
 - 25 Dec (later): **short stays** built test-first, reviewed and merged ([report](reports/short-stay.md)). SSSB says a declined room is published again, not passed to the next in the queue.
 - 25 Dec: **M10 merged**, briefs get a table with the essentials. **HomeQ content removed** (Kötider data and pages, `homeq.py`, its tests and fixtures): HomeQ said no to automated collection. A private copy is outside git. Nothing else used it.
