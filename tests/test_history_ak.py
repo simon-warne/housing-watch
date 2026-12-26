@@ -125,6 +125,18 @@ def test_seen_since_has_first_seen_and_removal(hist):
     assert got == {a.id: (NOW, None), b.id: (NOW, t1)}
 
 
+def test_a_past_week_shows_ads_as_read_by_its_end(hist):
+    a, b = make_ad("a1"), make_ad("a2")
+    ak_record(hist, [_ref(a), _ref(b)], [a], NOW)
+    end, later = NOW + timedelta(days=1), NOW + timedelta(days=2)
+    changed = [replace(x, seen_at=later, rent=1) for x in (a, b)]
+    ak_record(hist, [_ref(a), _ref(b)], changed, later)
+    since = NOW - timedelta(days=1)
+    # b was listed that week, but its page was first read after it: nothing known to show
+    assert [(x.id, x.rent) for x, _, _ in ak_seen_since(hist, since, end)] == [(a.id, a.rent)]
+    assert {x.rent for x, _, _ in ak_seen_since(hist, since)} == {1}
+
+
 def test_listed_but_not_yet_fetched_is_not_in_the_digest_rows(hist):
     a, b = make_ad("a1"), make_ad("a2")
     ak_record(hist, [_ref(a), _ref(b)], [a], NOW)

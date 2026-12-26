@@ -256,3 +256,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-26 · Merge `sssb-contract-terms` into main, push, and fast-forward `mac-digest-main` · (Simon)
 - 2026-12-26 · Rename the worktree folder `housing-watch-analysis` to `housing-watch-dev` · all building happens there, not only analysis; older plans and evidence keep the old name · (Simon)
 - 2026-12-26 · Commit the rename notes, push them to main, and fast-forward `mac-digest-main` · (Simon)
+- 2026-12-26 · Rebuilt weeks: the latest finished week also counts as past once it ended more than 24 h ago, the push's own catch-up limit · rebuilt six days later, week 51 tagged 59 Bostadsförmedlingen listings "closed" too early · (Claude, reversible)

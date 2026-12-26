@@ -341,6 +341,15 @@ def _window(since: datetime, until: datetime | None) -> tuple[str, tuple]:
     return where + " AND l.first_seen <= ?", (_ts(since), _ts(until))
 
 
+def _latest_ids(table: str, until: datetime | None) -> tuple[str, tuple]:
+    """SQL for listing `l`'s latest row id; with `until`, the latest as known then (a past week
+    rebuilt later must not show what changed after it)."""
+    if until is None:
+        return f"(SELECT MAX(id) FROM {table} WHERE listing_id = l.id)", ()
+    sql = f"(SELECT MAX(id) FROM {table} WHERE listing_id = l.id AND seen_at <= ?)"
+    return sql, (_ts(until),)
+
+
 def _removed(row: sqlite3.Row, until: datetime | None) -> datetime | None:
     """removed_at, except a removal after `until` (that week, the listing was still open)."""
     at = datetime.fromisoformat(row["removed_at"]) if row["removed_at"] else None
@@ -543,12 +552,14 @@ def bf_detail(conn: sqlite3.Connection, id_: str) -> BfDetail | None:
     return _bf_det(rows[0]) if rows else None
 
 
-def _bf_rows(conn: sqlite3.Connection, where: str, args: tuple) -> list[sqlite3.Row]:
+def _bf_rows(
+    conn: sqlite3.Connection, where: str, args: tuple, until: datetime | None = None
+) -> list[sqlite3.Row]:
+    latest_id, at = _latest_ids("bf_observations", until)
     return conn.execute(
-        "SELECT o.*, l.removed_at FROM bf_listings l JOIN bf_observations o ON o.id = "
-        "(SELECT MAX(id) FROM bf_observations WHERE listing_id = l.id) "
-        f"WHERE {where} ORDER BY l.id",
-        args,
+        "SELECT o.*, l.removed_at FROM bf_listings l "
+        f"JOIN bf_observations o ON o.id = {latest_id} WHERE {where} ORDER BY l.id",
+        at + args,
     ).fetchall()
 
 
@@ -559,7 +570,7 @@ def bf_active(conn: sqlite3.Connection) -> list[tuple[BfListing, BfDetail | None
 def bf_seen_since(
     conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[BfListing, BfDetail | None, datetime | None]]:
-    rows = _bf_rows(conn, *_window(since, until))
+    rows = _bf_rows(conn, *_window(since, until), until)
     return [(_bf_listing(r), _bf_det(r), _removed(r, until)) for r in rows]
 
 
@@ -695,12 +706,14 @@ def _fv_det(row: sqlite3.Row) -> FvDetail | None:
     )
 
 
-def _fv_rows(conn: sqlite3.Connection, where: str, args: tuple) -> list[sqlite3.Row]:
+def _fv_rows(
+    conn: sqlite3.Connection, where: str, args: tuple, until: datetime | None = None
+) -> list[sqlite3.Row]:
+    latest_id, at = _latest_ids("fv_observations", until)
     return conn.execute(
-        "SELECT o.*, l.removed_at FROM fv_listings l JOIN fv_observations o ON o.id = "
-        "(SELECT MAX(id) FROM fv_observations WHERE listing_id = l.id) "
-        f"WHERE {where} ORDER BY l.id",
-        args,
+        "SELECT o.*, l.removed_at FROM fv_listings l "
+        f"JOIN fv_observations o ON o.id = {latest_id} WHERE {where} ORDER BY l.id",
+        at + args,
     ).fetchall()
 
 
@@ -717,7 +730,7 @@ def fv_active(conn: sqlite3.Connection) -> list[tuple[FvListing, FvDetail | None
 def fv_seen_since(
     conn: sqlite3.Connection, since: datetime, until: datetime | None = None
 ) -> list[tuple[FvListing, FvDetail | None, datetime | None]]:
-    rows = _fv_rows(conn, *_window(since, until))
+    rows = _fv_rows(conn, *_window(since, until), until)
     return [(_fv_listing(r), _fv_det(r), _removed(r, until)) for r in rows]
 
 
@@ -794,18 +807,19 @@ class ListChanges[T]:
     unchanged: int
 
 
-def _list_rows(conn: sqlite3.Connection, p: str, where: str, args: tuple) -> list[sqlite3.Row]:
+def _list_rows(
+    conn: sqlite3.Connection, p: str, where: str, args: tuple, until: datetime | None = None
+) -> list[sqlite3.Row]:
+    latest_id, at = _latest_ids(f"{p}_observations", until)
     return conn.execute(
         f"SELECT o.*, l.first_seen, l.removed_at FROM {p}_listings l "
-        f"JOIN {p}_observations o ON o.id = "
-        f"(SELECT MAX(id) FROM {p}_observations WHERE listing_id = l.id) "
-        f"WHERE {where} ORDER BY l.id",
-        args,
+        f"JOIN {p}_observations o ON o.id = {latest_id} WHERE {where} ORDER BY l.id",
+        at + args,
     ).fetchall()
 
 
 def _list_seen_since(conn, p: str, since: datetime, from_row, until=None) -> list:
-    rows = _list_rows(conn, p, *_window(since, until))
+    rows = _list_rows(conn, p, *_window(since, until), until)
     return [
         (from_row(r), datetime.fromisoformat(r["first_seen"]), _removed(r, until)) for r in rows
     ]
