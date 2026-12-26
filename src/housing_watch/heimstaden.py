@@ -9,10 +9,12 @@ are returned.
 
 Since 7 Dec 2026 the page is slimmer: no total, and no `district_name`, `publish_status`,
 `restriction` or `available_from_date` per listing. Each is checked where the page still has
-it; without `district_name`, classify the area prefix and city using known place names.
+it; without `district_name`, classify the area prefix and city using known place names. A town
+we don't know is outside only if its coordinates are far from Stockholm (Simon, 2026-12-26).
 """
 
 import json
+import math
 import re
 import urllib.error
 import urllib.request
@@ -78,6 +80,7 @@ _OUTSIDE_PLACES = {
     "Jönköping",
     "Karlskrona",
     "Katrineholm",
+    "Korsberga",
     "Landskrona",
     "Linköping",
     "Ljungsbro",
@@ -103,6 +106,28 @@ _OUTSIDE_PLACES = {
     "Örebro",
 }
 
+# An unknown town this far from central Stockholm is outside. The county's far end (north
+# Norrtälje) is about 100 km away, so the margin also covers a slightly wrong map pin.
+_FAR_KM = 150
+_STOCKHOLM = (59.33, 18.07)
+
+
+def _far_from_stockholm(o: dict) -> bool:
+    """True only for usable coordinates in Sweden, more than `_FAR_KM` away."""
+    lat, lon = o.get("latitude"), o.get("longitude")
+    if any(isinstance(v, bool) or not isinstance(v, str | int | float) for v in (lat, lon)):
+        return False
+    try:
+        lat, lon = float(lat), float(lon)
+    except ValueError:
+        return False
+    if not (55 <= lat <= 69.5 and 10.5 <= lon <= 24.5):  # also false for nan
+        return False
+    lat0, lon0 = _STOCKHOLM
+    (p, q, p0, q0) = map(math.radians, (lat, lon, lat0, lon0))
+    h = math.sin((p - p0) / 2) ** 2 + math.cos(p) * math.cos(p0) * math.sin((q - q0) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h)) > _FAR_KM
+
 
 def _in_district(o: dict, nr: str, district: str) -> bool:
     if "district_name" in o:
@@ -119,6 +144,8 @@ def _in_district(o: dict, nr: str, district: str) -> bool:
         places.add(" ".join(city.split()))
     inside = bool(places & _STOCKHOLM_PLACES)
     outside = bool(places & _OUTSIDE_PLACES)
+    if not inside and not outside and _far_from_stockholm(o):
+        return False
     if inside == outside:
         reason = "conflicting area and city" if inside else "unrecognised area and city"
         raise ParseError("area_name", (area, city), nr, why=reason)

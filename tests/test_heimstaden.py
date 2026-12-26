@@ -339,7 +339,10 @@ def test_new_page_scope_from_area_and_city(area, city, kept):
     [
         pytest.param(page_with({"objects": []}), id="no listings"),
         pytest.param(new_edit("6853140-1504", area_name="Nacka - X"), id="conflicting city"),
-        pytest.param(new_edit("6853140-1504", area_name="X - Y", city="X"), id="unknown place"),
+        pytest.param(
+            new_edit("6853140-1504", area_name="X - Y", city="X", latitude=None, longitude=None),
+            id="unknown place, no coordinates",
+        ),
         pytest.param(new_edit("6938117-0902", available_from_date_text="Snart"), id="odd move-in"),
         pytest.param(new_edit("6938117-0902", rental_cost=""), id="no rent"),
         pytest.param(new_edit("6938117-0902", publish_status="draft"), id="unpublished if shown"),
@@ -452,3 +455,73 @@ def test_hs_get_caps_a_gzip_bomb():
     bomb = gzip.compress(b"\0" * (hs.MAX_BYTES + 10))
     with pytest.raises(ValueError):
         hs_get(LIST_URL, opener=lambda r, timeout: Resp(bomb, "gzip"))
+
+
+# --- 26 Dec 2026: an unknown town far from Stockholm must not stop the source ---
+
+DEC26 = FIX / "2026-12-26-sok-lagenhet.html.gz"
+DEC26_PAGE = gzip.decompress(DEC26.read_bytes()).decode("utf-8")
+DEC26_SEEN = datetime(2026, 12, 26, 11, 7, tzinfo=UTC)
+
+
+def unknown_at(lat, lon, **changes) -> str:
+    """The Malmö listing, moved to a town in neither place list."""
+    where = {"area_name": "X - Y", "city": "X", "latitude": lat, "longitude": lon}
+    return new_edit("6853140-1504", **(where | changes))
+
+
+def test_page_with_a_korsberga_listing_parses():
+    got = parse_hs_page(DEC26_PAGE, DEC26_SEEN, DISTRICT)
+    assert len(got) == 17
+    assert "8330100-1202" not in {x.id for x in got}  # Korsberga, Vetlanda
+
+
+def test_korsberga_is_known_without_coordinates():
+    where = {"area_name": "Korsberga - Korsberga", "city": "Korsberga"}
+    page = unknown_at(None, None, **where)
+    assert len(parse_hs_page(page, NEW_SEEN, DISTRICT)) == 22
+
+
+@pytest.mark.parametrize(
+    ("lat", "lon"),
+    [
+        pytest.param("57.300846", "15.124871", id="Småland"),
+        pytest.param(65.58, 22.15, id="Luleå, as numbers"),
+        pytest.param("57.70", "11.97", id="Göteborg"),
+        pytest.param("60.6749", "17.1413", id="Gävle, about 158 km"),
+    ],
+)
+def test_unknown_town_far_from_stockholm_is_outside(lat, lon):
+    got = parse_hs_page(unknown_at(lat, lon), NEW_SEEN, DISTRICT)
+    assert len(got) == 22
+    assert "6853140-1504" not in {x.id for x in got}
+
+
+@pytest.mark.parametrize(
+    ("lat", "lon"),
+    [
+        pytest.param("59.33", "18.07", id="central Stockholm"),
+        pytest.param("60.10", "18.80", id="north Norrtälje"),
+        pytest.param("59.37", "16.51", id="Eskilstuna, too near to rule out"),
+        pytest.param("0", "0", id="zeros"),
+        pytest.param("18.07", "59.33", id="swapped"),
+        pytest.param("40.7", "-74.0", id="not in Sweden"),
+        pytest.param("", "", id="empty"),
+        pytest.param("nan", "15.1", id="nan"),
+        pytest.param("inf", "15.1", id="infinite"),
+        pytest.param("57,3", "15,1", id="decimal commas"),
+        pytest.param(True, 15.1, id="bool"),
+        pytest.param(None, "15.1", id="one missing"),
+    ],
+)
+def test_unknown_town_near_or_without_usable_coordinates_raises(lat, lon):
+    with pytest.raises(ParseError, match="area_name"):
+        parse_hs_page(unknown_at(lat, lon), NEW_SEEN, DISTRICT)
+
+
+def test_coordinates_never_overrule_a_known_or_conflicting_place():
+    far = {"latitude": "57.3", "longitude": "15.1"}
+    page = new_edit("6938117-0902", **far)  # Skärholmen
+    assert len(parse_hs_page(page, NEW_SEEN, DISTRICT)) == 22
+    with pytest.raises(ParseError, match="conflicting"):
+        parse_hs_page(new_edit("6853140-1504", area_name="Nacka - X", **far), NEW_SEEN, DISTRICT)

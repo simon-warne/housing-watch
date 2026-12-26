@@ -12,3 +12,10 @@ One GET of the same list URL, logged out, 10 Dec 2026 ~13:10 UTC, same user-agen
 | File | What it shows |
 |---|---|
 | `2026-12-10-sok-lagenhet.html.gz` | The slimmer page live since 7 Dec: `hose_objects_data` is `{"objects": [...]}` with 422 Swedish listings and no `total_nr_of_objects`; each listing lost 46 fields, among them `district_name`, `publish_status`, `restriction` and `available_from_date`. `area_name` is "Kommun - område"; 22 listings in Stockholm County |
+
+## 2026-12-26 (hotfix-hs-place)
+One GET of the same list URL, logged out, 26 Dec 2026 ~11:07 UTC, same user-agent. The `ajax_nonce` and `data-public-agent-key` were replaced with `REDACTED`; everything else is unedited.
+
+| File | What it shows |
+|---|---|
+| `2026-12-26-sok-lagenhet.html.gz` | 462 Swedish listings, 17 in Stockholm County. One is in Korsberga (Vetlanda), a town missing from the place lists, which failed every fetch from 21 Dec 20:07 UTC. Every listing has `latitude`/`longitude` as strings |
