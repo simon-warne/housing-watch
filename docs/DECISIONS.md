@@ -262,3 +262,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-26 · Do the live swap: replace `history.sqlite` on `data` with the compacted file, after a verified backup, with a normal push between two watch runs · (Simon)
 - 2026-12-26 · Merge `history-compaction` and `digest-past-weeks` into main once the runs after the swap are green, push, and fast-forward `mac-digest-main` · (Simon)
 - 2026-12-26 · Rebuilt weeks: the latest finished week also counts as past once it ended more than 24 h ago, the push's own catch-up limit · rebuilt six days later, week 51 tagged 59 Bostadsförmedlingen listings "closed" too early · (Claude, reversible)
+- 2026-12-26 · Push the correction to the compaction report to main and fast-forward `mac-digest-main` · (Simon)
