@@ -1,10 +1,10 @@
 # Status (overwritten at the end of every session)
 Updated 26 December 2026 CET. All work up to the SSSB contract terms is merged into main, with no open PRs. The [dashboard](reports/history-dashboard.md) is live on GitHub Pages. In the 22 Dec 22:37 UTC run, SSSB, BF, FV and AK fetched fine; SBS and Heimstaden were skipped because of a recent fetch.
 
-The main folder is on branch `mac-digest-main` (fast-forwarded to main on 26 Dec) and runs the Sunday Mac digest, so do analysis work only in the worktree (`../housing-watch-analysis`). Local `main` is stale: branch from `origin/main`.
+The main folder is on branch `mac-digest-main` (fast-forwarded to main on 26 Dec) and runs the Sunday Mac digest, so build only in the worktree (`../housing-watch-dev`, called `housing-watch-analysis` until 26 Dec). Local `main` is stale: branch from `origin/main`.
 
 ## Next session: start here
-**SSSB contract terms in the alerts are merged into main** (Simon, 26 Dec; [report](reports/sssb-contract-terms.md)); `mac-digest-main` follows, since older code refuses the new history (schema v8). It also fixes rooms republished at their deadline, which would never have alerted. Next: check the first live alert with a contract line. Details for every listing are not built: no bathroom information, and deadlines are mostly known from when a room disappears.
+**SSSB contract terms in the alerts are merged into main** (Simon, 26 Dec; [report](reports/sssb-contract-terms.md)); `mac-digest-main` follows, since older code refuses the new history (schema v8). It also fixes rooms republished at their deadline, which would never have alerted. The first run after the merge was green and the live history is on v8. Next: check the first live alert with a contract line. Details for every listing are not built: no bathroom information, and deadlines are mostly known from when a room disappears.
 
 **Short stays are merged into main** (Simon, 25 Dec; [plan](plans/short-stay.md), [report](reports/short-stay.md)): SSSB fixed-term rooms and Akademisk kvart sublets alert from January 2027. Next: check the first run after the merge (about five AK pings, then none for the same ads) and the first live fixed-term room.
 
