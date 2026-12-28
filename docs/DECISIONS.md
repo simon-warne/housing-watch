@@ -265,3 +265,4 @@ One line each, newest last: `YYYY-MM-DD · decision · why · (Simon | Claude, r
 - 2026-12-26 · Push the correction to the compaction report to main and fast-forward `mac-digest-main` · (Simon)
 - 2026-12-26 · Hotfix approved (branch `hotfix-hs-place`): add Korsberga to the places outside Stockholm; an unknown town more than 150 km from central Stockholm by the listing's coordinates counts as outside, anything nearer or without usable coordinates still raises · one Korsberga flat failed every Heimstaden fetch from 21 Dec 20:07 UTC; keeps the 13 Dec rule against silently missing Stockholm flats · (Simon)
 - 2026-12-26 · Merge `hotfix-hs-place` into main, push, and fast-forward `mac-digest-main` · Heimstaden back before the Sunday digest · (Simon)
+- 2026-12-28 · Commit the Jerum reply notes (SSSB: no published decision on a renovation starting in 2027), merge `jerum-reply` into main, push, and fast-forward `mac-digest-main` · area ranking unchanged · (Simon)

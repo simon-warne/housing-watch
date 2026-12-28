@@ -20,7 +20,7 @@ Plan: [plans/room-brief.md](../plans/room-brief.md). Branch `room-brief`.
 - **Floor plans are linked, not read:** `sssb.bim.cloud` disallows all bots and AI input in robots.txt. So whether the bathroom is private is for Simon to check on the plan.
 
 ## Open for Simon
-- **Jerum:** SSSB has been asked whether Studentbacken 21–27 will be renovated ([why](sssb-renovation.md)); the reply comes after 4 January.
+- **Jerum:** SSSB has been asked whether Studentbacken 21–27 will be renovated ([why](sssb-renovation.md)). Its reply (28 Dec): no published decision on a start in 2027.
 
 ## Not verified
 - Noise: no usable noise map or measurement found, only distances to roads and tracks (OpenStreetMap).
